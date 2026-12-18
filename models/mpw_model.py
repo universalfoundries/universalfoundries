@@ -191,9 +191,14 @@ def evaluate_scale(
     )
     grad_contrib = grad_rev - grad_direct_cost
 
-    mpw_contrib = shuttles_per_year * shuttle.shuttle_contribution_usd - float(
-        strat["annual_fixed_mask_shop_cost_usd"]
-    )
+    annual_plates = shuttles_per_year * int(strat.get("custom_plates_per_shuttle", 0))
+    one_shift_cap = int(strat.get("one_shift_plate_capacity", 0))
+    if one_shift_cap > 0 and annual_plates > one_shift_cap and "annual_fixed_mask_shop_24x7_usd" in strat:
+        fixed_mask_shop = float(strat["annual_fixed_mask_shop_24x7_usd"])
+    else:
+        fixed_mask_shop = float(strat["annual_fixed_mask_shop_cost_usd"])
+
+    mpw_contrib = shuttles_per_year * shuttle.shuttle_contribution_usd - fixed_mask_shop
     total_contrib = mpw_contrib + grad_contrib
     shadow_val = shuttles_per_year * shuttle.self_improvement_shadow_value_usd
 
@@ -266,6 +271,59 @@ def print_shuttle_comparison(data: dict[str, Any]) -> None:
         print(f"{metric:<{label_w}}" + "".join(f"{v:>{col_w}}" for v in vals))
 
 
+def mask_tco_per_plate(data: dict[str, Any], annual_plates: int) -> dict[str, float]:
+    """Full TCO per 180 nm binary 6025 plate across merchant, used ALTA, and new SLX."""
+    b = data["mask_shop_tco_benchmarks"]
+    alta = b["used_alta_cell"]
+    slx = b["new_slx_cell"]
+
+    if annual_plates <= alta["one_shift_cap_plates"]:
+        alta_fixed = alta["fixed_1shift_usd"]
+    elif annual_plates <= alta["max_24x7_cap_plates"]:
+        alta_fixed = alta["fixed_24x7_1tool_usd"]
+    else:
+        alta_fixed = alta["fixed_24x7_2tool_usd"]
+
+    if annual_plates <= slx["one_shift_cap_plates"]:
+        slx_fixed = slx["fixed_1shift_usd"]
+    else:
+        slx_fixed = slx["fixed_24x7_1tool_usd"]
+
+    return {
+        "merchant_180_std": float(b["merchant_180nm_std_per_plate_usd"]),
+        "merchant_180_rush": float(b["merchant_180nm_rush_per_plate_usd"]),
+        "used_alta_per_plate": alta_fixed / annual_plates + alta["variable_per_plate_usd"],
+        "new_slx_per_plate": slx_fixed / annual_plates + slx["variable_per_plate_usd"],
+    }
+
+
+def print_mask_tco_table(data: dict[str, Any]) -> None:
+    print("\n--- Captive Mask-Shop TCO Crossover ($/plate, 180 nm binary 6025) ---")
+    print("Note: 1 Mycronic SLX covers up to 1,850 plates/yr on 1 shift (4 FTEs); ALTA needs 24/7 (7 FTEs) above 700 plates/yr.\n")
+    volumes = [
+        ("12/yr (4x MLM)", 84),
+        ("12/yr (Full set)", 300),
+        ("52/yr (4x MLM)", 364),
+        ("52/yr (Full set)", 1300),
+        ("250/yr (4x MLM)", 1750),
+        ("120/yr (Full set)", 3000),
+        ("250/yr (Full set)", 6250),
+    ]
+    hdr = f"{'Demand Tier':<20s}{'Plates/yr':>10s}{'Merch Std':>12s}{'Merch Rush':>12s}{'Used ALTA':>12s}{'New SLX':>12s}"
+    print(hdr)
+    print("-" * len(hdr))
+    for label, plates in volumes:
+        r = mask_tco_per_plate(data, plates)
+        print(
+            f"{label:<20s}"
+            f"{plates:>10,d}"
+            f"{fmt_usd(r['merchant_180_std']):>12s}"
+            f"{fmt_usd(r['merchant_180_rush']):>12s}"
+            f"{fmt_usd(r['used_alta_per_plate']):>12s}"
+            f"{fmt_usd(r['new_slx_per_plate']):>12s}"
+        )
+
+
 def print_scale_table(data: dict[str, Any]) -> None:
     print("\n--- Scale-Up Ramp (In-House Laser Mask Writer + 4x MLM + Small-Batch Graduation Reorders) ---")
     print("Shows physical WSPM consumed vs. contribution margin against right-sized 5k WSPM fab fixed-opex floors:\n")
@@ -336,6 +394,7 @@ def main() -> int:
     print_shuttle_comparison(data)
     if args.scale:
         print_scale_table(data)
+        print_mask_tco_table(data)
     return 0
 
 

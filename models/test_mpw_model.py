@@ -14,6 +14,7 @@ from mpw_model import (
     compute_geometry,
     evaluate_scale,
     evaluate_shuttle,
+    mask_tco_per_plate,
 )
 
 
@@ -58,6 +59,20 @@ class MpwModelTests(unittest.TestCase):
             (s250.mpw_wafers_per_year + s250.graduation_wafers_per_year) / 12.0,
             places=6,
         )
+
+    def test_mask_tco_crossover_patterns(self) -> None:
+        low = mask_tco_per_plate(self.data, 364)
+        mid = mask_tco_per_plate(self.data, 1750)
+        high = mask_tco_per_plate(self.data, 6250)
+        # Merchant wins cleanly at low volume (<400 plates/yr)
+        self.assertLess(low["merchant_180_rush"], low["used_alta_per_plate"])
+        self.assertLess(low["merchant_180_rush"], low["new_slx_per_plate"])
+        # 1-shift SLX ties/beats 24/7 ALTA by 1,750 plates/yr and beats merchant rush
+        self.assertLess(mid["new_slx_per_plate"], mid["merchant_180_rush"])
+        self.assertLessEqual(mid["new_slx_per_plate"], mid["used_alta_per_plate"])
+        # High volume: single SLX beats multi-ALTA and standard merchant
+        self.assertLess(high["new_slx_per_plate"], high["used_alta_per_plate"])
+        self.assertLess(high["new_slx_per_plate"], high["merchant_180_std"])
 
     def test_cli_runs_cleanly(self) -> None:
         script = Path(__file__).with_name("mpw_model.py")

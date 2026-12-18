@@ -13,6 +13,7 @@ Open-source silicon has shown that independent teams can design chips and share 
 | [`SCOPE.md`](SCOPE.md) | Public vs. confidential/NDA boundary, citation discipline, and what never enters this repo |
 | [`docs/vision.md`](docs/vision.md) | Core thesis: shared process-variation shuttles, forkable recipes, and independent replication |
 | [`docs/mpw-business-model.md`](docs/mpw-business-model.md) | **"JLCPCB of Semiconductors" model:** standardized-tile MPW aggregation, zero-idle-silicon self-improvement flywheel, mask-writer economics, and graduation ladder |
+| [`docs/mask-shop.md`](docs/mask-shop.md) | Captive 180/130 nm photomask shop physics, BOM, AI ADC / scrap-and-rewrite automation, template-mask analysis, and Merchant vs. ALTA vs. Mycronic SLX TCO crossover |
 | [`docs/agent-architecture.md`](docs/agent-architecture.md) | Agent-native fab control plane: versioned experiment plans, bounded equipment APIs, independent safety interlocks, and wafer-lineage metrology |
 | [`docs/ai-instrumentation.md`](docs/ai-instrumentation.md) | Deep research memo: retrofitting legacy 200 mm fabs with sensors/edge gateways, strangler-fig MES/APC modernization, and SEMI S2/E187/IATF 16949 rules |
 | [`docs/fab-deals-and-targets.md`](docs/fab-deals-and-targets.md) | Research memo: 2017–2026 SEC-verified fab M&A precedents, live late-2026 acquisition targets, sovereign co-funding landscape, and cold-fab/PFAS risks |

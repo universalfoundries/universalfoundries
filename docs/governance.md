@@ -15,6 +15,27 @@ A foundry that accepts external money — whether from commercial wafer buyers, 
 3. **Open licenses with upfront IP hygiene.** Collective process recipes, test structures, and characterization datasets release under open licenses permitting reuse and modification. Any third-party PDK or tool-vendor restriction must be flagged *before* a project is accepted.
 4. **Separation of commercial and open-research tracks.** Commercial anchor customers may run proprietary designs on standard baseline flows to keep the fab financially viable, while the reserved open-research track operates under strict public-release rules.
 
+## Preferred Structure: Nonprofit Parent + Wholly Owned Taxable Subsidiary
+
+To serve **for-profit commercial customers** (proprietary MPW tiles, small-batch graduation reorders, anchor wafer supply agreements, and commercial ATS/NRE) *without* jeopardizing charitable tax-exempt status or triggering excessive Unrelated Business Income Tax (UBIT), a clean two-entity architecture (analogous to public-interest foundation + operating-subsidiary structures) separates mission from commercial commerce:
+
+- **Nonprofit Parent (e.g., 501(c)(3) Scientific/Educational Foundation or European Equivalent):**
+  - Holds the public-interest charter, open PDKs, published process recipes, open-source EDA/fab-automation software, and community/staff board governance.
+  - Operates the **exempt mission tracks:** open-access published MPW runs, university/independent researcher subsidies, open process-variation experiments, workforce training/fellowships, and automated self-improvement experiment slots.
+  - Receives philanthropic grants, public R&D awards, and **tax-deductible surplus equipment/facility donations** from IDMs retiring mature 200 mm and mask-shop tools.
+- **Wholly Owned Taxable Operating Subsidiary (C-Corp / PBC):**
+  - Contracts directly with **for-profit customers** for confidential/proprietary MPW tiles, small-batch graduation production lots, anchor commercial WSAs, and proprietary NRE.
+  - Pays standard corporate tax on commercial profits and flows net dividends/royalties upward to cross-subsidize the nonprofit parent's open-access research and subsidized researcher slots.
+  - Operates under a binding **capacity-reservation and non-veto covenant** with the nonprofit parent so commercial demand cannot crowd out open-track shuttle cadence or block publication of collective process research.
+
+### Why Nonprofit Status Directly Improves Fab TCO & Recruiting
+Beyond governance alignment, a credible public-interest nonprofit mission creates tangible operating-model advantages over a conventional venture-backed foundry:
+1. **Equipment & Facility Donations:** IDMs retiring 200 mm tools, mask writers, metrology, or cleanroom shells often face negative net salvage value (decommissioning/scrapping costs). Donating usable equipment to a qualified scientific/educational nonprofit offers a charitable tax deduction and workforce goodwill, reducing upfront CapEx.
+2. **Open-Source & Veteran-Engineer Talent Leverage:** Attracts open-source software, AI, and EDA engineers motivated by open silicon — alongside senior/late-career fab process and equipment engineers who want to publish, modernize legacy tools, and mentor rather than work inside a closed corporate IDM — plus university visiting researchers and fellowships.
+3. **Grant, Tax & Software Leverage:** Unlocks philanthropic science funding, public R&D grants, academic/nonprofit software and metrology licensing tiers, tax-exempt facility financing, and (for exempt educational/research real estate) local property-tax relief.
+
+*(All entity, tax-exemption, UBIT, and transfer-pricing boundaries require review by qualified nonprofit tax counsel before incorporation.)*
+
 ## Entity & Funding Archetypes
 
 | Structure | Strengths | Key Risks & Safeguards Needed |

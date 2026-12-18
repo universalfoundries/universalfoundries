@@ -1,8 +1,8 @@
 {
   "_meta": {
-    "status": "DRAFT — Standardized-tile MPW ('JLCPCB of Semiconductors') unit-economics & scale-up model",
+    "status": "DRAFT — Standardized-tile MPW ('JLCPCB of Semiconductors') unit-economics & mask-shop TCO model",
     "currency": "USD",
-    "notes": "All parameters are transparent exploratory hypotheses grounded in 200 mm 180/130 nm stepper geometry and SEC-benchmarked foundry opex."
+    "notes": "Grounded in 200 mm 180/130 nm stepper geometry, SEC-benchmarked foundry opex, and primary captive mask-shop specs (docs/mask-shop.md)."
   },
   "reticle_and_tile": {
     "reticle_width_mm": 22.0,
@@ -25,25 +25,53 @@
   },
   "mask_strategies": {
     "external_full": {
-      "label": "External Mask Shop (Full 25-layer set)",
-      "short_label": "External Full Set",
-      "marginal_mask_cost_per_shuttle_usd": 110000,
-      "annual_fixed_mask_shop_cost_usd": 0,
-      "mask_lead_time_days": 35
-    },
-    "external_mlm": {
-      "label": "External Mask Shop (4-in-1 MLM)",
-      "short_label": "External 4x MLM",
-      "marginal_mask_cost_per_shuttle_usd": 35000,
+      "label": "Merchant Full Set (25 layers, 130/180nm rush)",
+      "short_label": "Merchant Full Set",
+      "custom_plates_per_shuttle": 25,
+      "marginal_mask_cost_per_shuttle_usd": 75000,
       "annual_fixed_mask_shop_cost_usd": 0,
       "mask_lead_time_days": 21
     },
+    "external_mlm": {
+      "label": "Merchant 4-in-1 MLM (7 plates rush, compact field)",
+      "short_label": "Merchant 4x MLM",
+      "custom_plates_per_shuttle": 7,
+      "marginal_mask_cost_per_shuttle_usd": 16800,
+      "annual_fixed_mask_shop_cost_usd": 0,
+      "mask_lead_time_days": 10
+    },
     "inhouse_mask_writer": {
-      "label": "In-House Laser Mask Writer + 4x MLM",
-      "short_label": "In-House Writer+MLM",
-      "marginal_mask_cost_per_shuttle_usd": 9500,
-      "annual_fixed_mask_shop_cost_usd": 1800000,
+      "label": "In-House Mycronic SLX + Frozen Layers + Blank Reclaim",
+      "short_label": "In-House SLX (Full)",
+      "custom_plates_per_shuttle": 20,
+      "marginal_mask_cost_per_shuttle_usd": 9200,
+      "annual_fixed_mask_shop_cost_usd": 2700000,
+      "annual_fixed_mask_shop_24x7_usd": 3370000,
+      "one_shift_plate_capacity": 1850,
+      "max_24x7_plate_capacity": 7500,
       "mask_lead_time_days": 2
+    }
+  },
+  "mask_shop_tco_benchmarks": {
+    "merchant_180nm_std_per_plate_usd": 1600,
+    "merchant_180nm_rush_per_plate_usd": 2400,
+    "merchant_130nm_blended_per_plate_usd": 3000,
+    "used_alta_cell": {
+      "capex_usd": 3800000,
+      "one_shift_cap_plates": 700,
+      "max_24x7_cap_plates": 2900,
+      "fixed_1shift_usd": 1920000,
+      "fixed_24x7_1tool_usd": 2640000,
+      "fixed_24x7_2tool_usd": 3850000,
+      "variable_per_plate_usd": 550
+    },
+    "new_slx_cell": {
+      "capex_usd": 12000000,
+      "one_shift_cap_plates": 1850,
+      "max_24x7_cap_plates": 7500,
+      "fixed_1shift_usd": 2700000,
+      "fixed_24x7_1tool_usd": 3370000,
+      "variable_per_plate_usd": 510
     }
   },
   "graduation_ladder": {

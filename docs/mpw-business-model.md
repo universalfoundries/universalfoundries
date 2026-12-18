@@ -47,11 +47,10 @@ Instead of filling empty space with dummy metal or delaying customer shipments, 
 Running the actual physics and accounting (see [`models/mpw_model.py`](../models/mpw_model.py)) exposes three hard engineering constraints that must be solved deliberately:
 
 ### Bottleneck 1: Photomask Cost & Lead Time (The #1 Unit-Economics Lever)
-- An external commercial 180 nm / 130 nm 25-layer mask set costs **$110k–$250k** and takes **3–6 weeks**. Paying external mask shops $110k per shuttle makes low-cost, weekly MPW shuttles impossible unless every shuttle grosses >$150k.
-- **Engineering solution (phased):**
-  1. **Phase 1 — 4-in-1 Multi-Layer Masks (MLM):** Pack four mask layers per 6" reticle plate (standard 180/130 nm stepper technique), cutting plate count and external mask cost by ~3× (to ~$35k/shuttle).
-  2. **Phase 2 — Captive In-House Laser Mask Writer + MLM:** At 130–180 nm (4×/5× reticle feature sizes of 0.5–0.9 µm on the mask plate!), a single captive laser pattern generator (e.g., Heidelberg / Mycronic class, ~$4M–$8M CapEx) produces masks internally at **$300–$800 marginal blank/process cost per plate** → **~$8k–$15k per shuttle** with **24–48 hour mask turnaround**.
-  3. **Optional Fast-Track — Frozen-FEOL / Metal-Programmable Base Wafers:** Pre-fabricate standardized transistor/gate-array base wafers in bulk and customize only the top 3–6 metal/via layers per shuttle — collapsing both mask count and wafer cycle time to ~1–2 weeks.
+- An external commercial 180 nm / 130 nm 25-layer mask set costs **$40k–$110k+** and takes **1–5 weeks**. Paying full external rush prices on every shuttle breaks low-cost weekly MPW economics.
+- **Engineering solution (phased — full technical & TCO analysis in [`docs/mask-shop.md`](mask-shop.md)):**
+  1. **Phase 1 (<1,000 plates/yr) — Merchant 4-in-1 Multi-Layer Masks (MLM) + Frozen Layers:** Pack four mask layers per 6" reticle plate (25 layers → 7 plates, ~$11k–$17k/shuttle from merchant mask houses) and reuse permanent frozen-layer masks for standardized passivation/pad/seal-ring layers (saving 15–25% of plates; up to 50–70% on an optional structured-ASIC frozen-FEOL tier). *Note:* physical two-pass "template" masks fail on raster laser writers (0% write-time savings + resist/overlay penalties); use **software pre-fractured templates + frozen reusable layers + quartz blank reclamation** instead.
+  2. **Phase 2 (>1,200–1,750 plates/yr) — Captive Automated Mycronic SLX Mask Cell:** At ~1,300–1,750 plates/yr, a **single new Mycronic SLX running 1 shift (4 FTEs)** ties a **24/7 used ALTA (7 FTEs)** on full TCO (~$2,055/plate) without Ar-ion gas-laser obsolescence, and scales to 7,500+ plates/yr at **~$1,050/plate** (marginal ~$385–$535/plate with quartz blank reclamation, AI Automatic Defect Classification, and scrap-and-rewrite instead of FIB repair).
 
 ### Bottleneck 2: Back-End Singulation, Test & Packaging per Customer
 - Front-end wafer processing is amortized across all 36 tiles on a shuttle, but **back-end fulfillment scales per customer**: dicing, die sorting/pick-and-place, standard package assembly (or bare-die waffle packing), automated probe test, and shipping.
