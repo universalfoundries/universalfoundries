@@ -75,17 +75,20 @@ function computeMpwMetrics(paidFillPct, yieldPct, maskMode) {
   const goodDiesPerTile = Math.round(shots * wafers * (yieldPct / 100));
   const freeRdShadow = expTiles * 3500;
 
-  return {
-    paidTiles,
-    expTiles,
-    shuttleRev,
-    contrib,
-    marginPct,
-    goodDiesPerTile,
-    freeRdShadow,
-    surplusVs50: goodDiesPerTile / 50,
-    leadDays: maskMode === "slx" ? 2 : 10,
-  };
+    const leadDays = maskMode === "slx" ? 2 : 10;
+    const totalTatDays = 1 + leadDays + 18 + 5; // 1d MDP + masks + 18d hot-lot fab + 5d KGD probe/pack
+    return {
+      paidTiles,
+      expTiles,
+      shuttleRev,
+      contrib,
+      marginPct,
+      goodDiesPerTile,
+      freeRdShadow,
+      surplusVs50: goodDiesPerTile / 50,
+      leadDays,
+      totalTatDays,
+    };
 }
 
 function fmtUsd(v) {
@@ -525,12 +528,14 @@ export function initExplainer() {
     const el = (id) => document.getElementById(id);
     if (el("fill-readout")) el("fill-readout").textContent = `${state.paidFillPct}% (${m.paidTiles} paid · ${m.expTiles} exp)`;
     if (el("yield-readout")) el("yield-readout").textContent = `${state.yieldPct}% raw yield`;
-    if (el("kpi-kgd")) {
-      el("kpi-kgd").textContent = `${m.goodDiesPerTile.toLocaleString()} dies`;
-      el("kpi-kgd").className = `kpi-val ${m.goodDiesPerTile >= 50 ? "good" : "warn"}`;
+    if (el("kpi-tat")) {
+      el("kpi-tat").textContent =
+        m.totalTatDays < 30 ? `~${m.totalTatDays} days (<1 mo)` : `~${m.totalTatDays} days`;
+      el("kpi-tat").className = `kpi-val ${m.totalTatDays < 30 ? "good" : "warn"}`;
     }
-    if (el("kpi-surplus")) {
-      el("kpi-surplus").textContent = `${m.surplusVs50.toFixed(1)}× (50-die order)`;
+    if (el("kpi-kgd")) {
+      el("kpi-kgd").textContent = `${m.goodDiesPerTile.toLocaleString()} dies (${m.surplusVs50.toFixed(1)}×)`;
+      el("kpi-kgd").className = `kpi-val ${m.goodDiesPerTile >= 50 ? "good" : "warn"}`;
     }
     if (el("kpi-margin")) {
       el("kpi-margin").textContent = `${m.marginPct.toFixed(1)}% (${fmtUsd(m.contrib)})`;

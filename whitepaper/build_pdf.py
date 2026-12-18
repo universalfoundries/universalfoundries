@@ -126,20 +126,20 @@ def build_html() -> str:
 
       <div class="cover-metrics">
         <div class="cover-metric">
-          <span class="val">30 Tiles</span>
-          <span class="lbl">Standard 4×4 mm grid on one 6025 reticle (28 customer + 2 PCM)</span>
+          <span class="val">&lt;30 Days</span>
+          <span class="lbl">Target turnaround (~26 d w/ in-house SLX) for real silicon design iteration</span>
         </div>
         <div class="cover-metric">
           <span class="val">25 Wafers</span>
-          <span class="lbl">One full cassette/shuttle = 1,050 raw dies/tile; KGD-viable down to 10% yield</span>
+          <span class="lbl">1 full cassette/shuttle = 1,050 raw dies/tile; KGD-viable down to 10% yield</span>
         </div>
         <div class="cover-metric">
-          <span class="val">54.5% Margin</span>
-          <span class="lbl">Direct shuttle contribution with captive SLX mask cell (breakeven 8/28 tiles)</span>
+          <span class="val">30 Tiles</span>
+          <span class="lbl">Standard 4×4 mm open-PDK grid; unsold slots auto-fill with fab experiments</span>
         </div>
         <div class="cover-metric">
-          <span class="val">+$7.9M/yr</span>
-          <span class="lbl">Phase 1–2 AI utility, PdM &amp; yield retrofit uplift on a 20k WSPM 200 mm fab</span>
+          <span class="val">100% Open</span>
+          <span class="lbl">Open PDK, forkable process recipes, metrology, AI control plane &amp; models</span>
         </div>
       </div>
 

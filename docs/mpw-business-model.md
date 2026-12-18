@@ -21,7 +21,17 @@ Standardization collapses per-customer onboarding cost toward zero:
 1. **Fixed Tile Grid & Multi-Tile Spanning:** Define a canonical base tile (e.g., **4 mm × 4 mm = 16 mm²** gross, plus **2 mm × 2 mm** mini-tiles and **2×1 / 2×2** stitched tiles for larger designs) packed deterministically onto a single 200 mm stepper reticle (e.g., 22 mm × 26 mm = 572 mm² → ~32–36 standard tiles per reticle, or 100+ mini-tiles).
 2. **Standardized Physical & Test Harness:** Every tile inherits a validated seal ring, ESD clamp library, power-grid template, and standard padring / scan-chain footprint. That allows **one shared automated probe card** and **one shared dicing/packaging template** (e.g., bare-die waffle pack or standard QFN/QFP/BGA) across thousands of distinct customer designs.
 3. **Zero-Touch Open-PDK Tape-Out Pipeline:** Customers run open-source EDA flows against the published open PDK (DRC, LVS, antenna, density fill, electrical rule checks). Validated GDSII/OASIS uploads automatically flow into reticle tiling, mask data prep (MDP), and scheduling with no human NRE quote cycle.
-4. **Clockwork Cadence (Never Wait to Fill a Shuttle):** Speed and predictability are the primary moat. Shuttles launch on a fixed schedule (monthly → weekly → daily) regardless of whether paid customer bookings are at 50% or 95%.
+4. **Clockwork Cadence & Sub-30-Day Turnaround (Enable Real Silicon Iteration):** Conventional MPW shuttles take **4–9 months** from tape-out to packaged silicon (waiting for shuttle windows to fill, external mask queues, commercial fab priority queues, and bespoke packaging). Optimizing an MPW-first fab around standardized 25-wafer cassettes and zero queue contention unlocks **< 30-day tape-out-to-silicon turnaround** — letting teams iterate on real silicon 10+ times per year:
+
+| Stage | Conventional MPW | Universal Foundries Target (In-House SLX) | How the Time Is Saved |
+|---|---:|---:|---|
+| **Shuttle wait + intake / MDP** | 30–90 days | **1 day** | Clockwork launch (unsold slots auto-fill with foundry experiments); automated open-PDK DRC/LVS/tiling/fracturing |
+| **Photomasks** | 21–42 days | **2 days** *(~10 d w/ Phase 1 merchant 4× MLM)* | Captive Mycronic SLX + frozen reusable passivation/pad layers + AI ADC + scrap-and-rewrite |
+| **25-Wafer Fab Cycle Time** | 60–110 days | **18 days** *(~0.75 d/mask hot lot)* | Every MPW cassette runs as a priority hot lot with zero commercial queue contention (~7–10 d for optional frozen-FEOL metal-only tier) |
+| **Automated KGD Probe, Dice & Ship** | 21–45 days | **5 days** | Standardized tile padring/BIST probe card + automated KGD waffle-pack / standard QFN sort |
+| **Total Tape-Out → Tested Silicon** | **4–9 months** | **~26 days (< 1 month)** | Enables rapid design-fab-test-optimize loops |
+
+5. **Everything Open:** The PDK, process recipes, wafer metrology and yield maps, standardized tile/test-harness specs, and AI fab control software stay open under permissive/attribution licenses — turning the foundry itself into shared public infrastructure while serving both open-source/academic teams and for-profit customers.
 
 ---
 
