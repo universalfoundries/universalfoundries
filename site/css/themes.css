@@ -364,6 +364,29 @@ table.data-table tr.highlight td {
   gap: 8px;
 }
 
+.nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: var(--bg);
+  border: 1px solid var(--border-grid);
+  color: var(--ink);
+  border-radius: 0;
+  padding: 6px 10px;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 36px;
+}
+
+.nav-toggle svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
 .mode-switch {
   display: inline-flex;
   align-items: center;
@@ -412,6 +435,7 @@ table.data-table tr.highlight td {
     border-bottom: 1px solid var(--border-grid);
   }
   .nav-toggle {
+    display: inline-flex;
     background: var(--bg);
     color: var(--ink);
     border-color: var(--border-grid);
