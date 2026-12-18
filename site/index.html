@@ -1,0 +1,474 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Universal Foundries — An Open, Agent-Native Semiconductor Foundry</title>
+  <meta name="description" content="Exploring an open-access, agent-native 200 mm semiconductor foundry: standardized-tile MPW shuttles, self-improving unused reticle slots, lean donated-tool operations, and public-interest governance." />
+  <link rel="stylesheet" href="./css/styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#">
+        <svg viewBox="0 0 36 36" width="30" height="30" fill="none" aria-hidden="true">
+          <circle cx="18" cy="18" r="15.5" stroke="#38bdf8" stroke-width="1.8" />
+          <rect x="9.5" y="9.5" width="7" height="7" rx="1.2" fill="#38bdf8" fill-opacity="0.32" stroke="#38bdf8" stroke-width="1.2" />
+          <rect x="19.5" y="9.5" width="7" height="7" rx="1.2" fill="#34d399" fill-opacity="0.35" stroke="#34d399" stroke-width="1.2" />
+          <rect x="9.5" y="19.5" width="7" height="7" rx="1.2" fill="#fbbf24" fill-opacity="0.32" stroke="#fbbf24" stroke-width="1.2" />
+          <rect x="19.5" y="19.5" width="7" height="7" rx="1.2" fill="#38bdf8" fill-opacity="0.32" stroke="#38bdf8" stroke-width="1.2" />
+        </svg>
+        <span>Universal Foundries</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#explainer">3D Explainer</a>
+        <a href="#pillars">Architecture</a>
+        <a href="#economics">Economics</a>
+        <a href="#resources">Whitepaper &amp; GitHub</a>
+        <a href="#collaborate" class="btn btn-primary btn-sm">Get Involved</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero & Interactive 3D Explainer -->
+    <section class="hero" id="explainer">
+      <div class="container">
+        <div class="hero-header">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="dot"></span> Open Exploratory Project · universalfoundries.org</div>
+            <h1>The <span class="gradient-text">JLCPCB of Semiconductors</span>, Built in the Open</h1>
+            <p class="hero-lead">
+              Exploring a public-interest, agent-native 200 mm foundry optimized for standardized-tile MPW shuttles — where long-tail chip designers get fast, affordable silicon and every unused reticle slot runs experiments that improve the fab.
+            </p>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/universalfoundries/universalfoundries" target="_blank" rel="noopener">
+              Explore GitHub Repo
+            </a>
+            <a class="btn btn-gold" href="./downloads/Universal-Foundries-Whitepaper.pdf" target="_blank" rel="noopener">
+              Download Whitepaper PDF
+            </a>
+            <a class="btn btn-outline" href="#collaborate">Register Interest</a>
+          </div>
+        </div>
+
+        <div class="explainer-shell">
+          <div class="viewport-wrap">
+            <canvas id="scene-canvas" aria-label="Interactive 3D explainer of Universal Foundries reticle, 25-wafer cassette, AI instrumentation, and KGD sorting"></canvas>
+            <div class="viewport-badge"><span id="viewport-badge-text">Stage 01 · Standardized-Tile Reticle</span></div>
+            <div class="viewport-hint">Drag to orbit · Scroll to zoom · ← / → keys switch stages</div>
+            <div class="viewport-legend">
+              <span class="legend-item"><span class="swatch" style="background:#38bdf8"></span>Paid Customer Tile</span>
+              <span class="legend-item"><span class="swatch" style="background:#34d399"></span>Self-Improvement Exp / KGD</span>
+              <span class="legend-item"><span class="swatch" style="background:#fbbf24"></span>PCM / Hardwired Safety</span>
+            </div>
+          </div>
+
+          <div class="hud-panel">
+            <div>
+              <div class="stage-pills" role="tablist" aria-label="Explainer stages">
+                <button type="button" class="stage-pill active" data-stage="0">01 Reticle</button>
+                <button type="button" class="stage-pill" data-stage="1">02 Cassette</button>
+                <button type="button" class="stage-pill" data-stage="2">03 AI Fab</button>
+                <button type="button" class="stage-pill" data-stage="3">04 KGD</button>
+                <button type="button" class="stage-pill" data-stage="4">05 Loop</button>
+              </div>
+            </div>
+
+            <div class="stage-card">
+              <div class="stage-tag" id="stage-tag">Stage 01 · Standardized-Tile Reticle</div>
+              <h2 id="stage-title">30 Standard Tiles — Unsold Slots Run Foundry Experiments</h2>
+              <p id="stage-body">
+                A single 6025 photomask packs 30 standardized 4×4 mm tiles (28 customer slots + 2 PCM). Paid customer tiles glow cyan; every unsold slot automatically fills in emerald with AI-scheduled self-improvement experiments.
+              </p>
+              <div class="stage-nav">
+                <button type="button" class="btn btn-outline btn-sm" id="btn-prev-stage">← Previous</button>
+                <button type="button" class="btn btn-primary btn-sm" id="btn-next-stage">Next Stage →</button>
+              </div>
+            </div>
+
+            <div class="sliders-card">
+              <div class="sliders-head">
+                <span>Live Shuttle Simulator</span>
+                <div class="mode-toggle" role="group" aria-label="Photomask strategy">
+                  <button type="button" class="mode-btn active" data-mode="slx">In-House SLX</button>
+                  <button type="button" class="mode-btn" data-mode="mlm">Merchant 4× MLM</button>
+                </div>
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-label">
+                  <span>Paid Shuttle Fill</span>
+                  <strong id="fill-readout">70% (20 paid · 10 exp)</strong>
+                </div>
+                <input id="slider-fill" type="range" min="25" max="95" step="5" value="70" />
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-label">
+                  <span>Raw Fab Electrical Yield</span>
+                  <strong id="yield-readout">35% raw yield</strong>
+                </div>
+                <input id="slider-yield" type="range" min="5" max="85" step="5" value="35" />
+              </div>
+
+              <div class="telemetry-grid">
+                <div class="kpi">
+                  <div class="kpi-lbl">Good Dies / Tile (25w)</div>
+                  <div class="kpi-val good" id="kpi-kgd">368 dies</div>
+                </div>
+                <div class="kpi">
+                  <div class="kpi-lbl">Surplus vs. 50-Die Order</div>
+                  <div class="kpi-val" id="kpi-surplus">7.4× (50-die order)</div>
+                </div>
+                <div class="kpi">
+                  <div class="kpi-lbl">Direct Shuttle Margin</div>
+                  <div class="kpi-val accent" id="kpi-margin">54.5% ($49,050)</div>
+                </div>
+                <div class="kpi">
+                  <div class="kpi-lbl">Free R&amp;D Slot Value</div>
+                  <div class="kpi-val warn" id="kpi-rd">$35,000 / shuttle</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Six Core Pillars -->
+    <section class="band" id="pillars">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Architecture &amp; Strategy</div>
+          <h2>Six ideas that make an open 200 mm foundry viable</h2>
+          <p>
+            Every design choice below is documented in the open GitHub repository and backed by primary SEC filings, OEM tool specs, and reproducible Python models.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <div>
+              <div class="pillar-num">01 · Long-Tail Aggregation</div>
+              <h3>Standardized-Tile MPW Shuttles</h3>
+              <p>
+                Fix the die grid (4×4 mm tiles), seal ring, padring, and BIST test harness against an open PDK so automated tape-out collapses per-customer NRE to near zero — plus a small-batch reorder ladder when prototypes succeed.
+              </p>
+            </div>
+            <a class="pillar-link" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/mpw-business-model.md" target="_blank" rel="noopener">docs/mpw-business-model.md →</a>
+          </article>
+
+          <article class="pillar-card">
+            <div>
+              <div class="pillar-num">02 · Zero-Idle-Silicon Flywheel</div>
+              <h3>Unsold Slots Improve the Foundry</h3>
+              <p>
+                Never delay a shuttle waiting for 100% paid fill. Every unsold tile automatically runs AI-selected PDK model extraction, process-window sweeps, and open process forks at near-zero marginal silicon cost.
+              </p>
+            </div>
+            <a class="pillar-link" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/experiments.md" target="_blank" rel="noopener">docs/experiments.md →</a>
+          </article>
+
+          <article class="pillar-card">
+            <div>
+              <div class="pillar-num">03 · Lean Heterogeneous Fab</div>
+              <h3>Donated Tools, Full Cassettes &amp; KGD</h3>
+              <p>
+                Accept 501(c)(3)-donated odd-lot 200 mm tools without $20M–$50M of rigid OHT cassette rails. Standardize on 1 full 25-wafer cassette (1,050 raw dies/tile) and automated KGD sorting — profitable down to 10%–35% raw yield, with cleanroom humanoids as a Year 3–5 tending path.
+              </p>
+            </div>
+            <a class="pillar-link" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/lean-fab-strategy.md" target="_blank" rel="noopener">docs/lean-fab-strategy.md →</a>
+          </article>
+
+          <article class="pillar-card">
+            <div>
+              <div class="pillar-num">04 · Photomask TCO</div>
+              <h3>Automated Captive 180/130 nm Mask Shop</h3>
+              <p>
+                Masks drive shuttle cost. Start with merchant 4× MLM (~$16.8k/shuttle), then cross over at ~1,300–1,750 plates/yr to a 1-shift Mycronic SLX + AI Automatic Defect Classification + scrap-and-rewrite + frozen layers + quartz blank reclamation.
+              </p>
+            </div>
+            <a class="pillar-link" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/mask-shop.md" target="_blank" rel="noopener">docs/mask-shop.md →</a>
+          </article>
+
+          <article class="pillar-card">
+            <div>
+              <div class="pillar-num">05 · AI Control Plane</div>
+              <h3>Strangler-Fig Instrumentation &amp; Safety</h3>
+              <p>
+                Keep legacy MES intact on Day 1 while streaming OES, RF V/I, RGA, and pump-vibration data via SEMI E187 edge gateways into an on-prem Unified Namespace (+10–15% utility savings, Bayesian open-track recipe tuning, hardwired SEMI S2 safety interlocks).
+              </p>
+            </div>
+            <a class="pillar-link" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/ai-instrumentation.md" target="_blank" rel="noopener">docs/ai-instrumentation.md →</a>
+          </article>
+
+          <article class="pillar-card">
+            <div>
+              <div class="pillar-num">06 · Governance &amp; Capital Stack</div>
+              <h3>Nonprofit Parent + Taxable Subsidiary</h3>
+              <p>
+                Serve for-profit MPW and graduation customers cleanly through a wholly owned taxable operating subsidiary while the nonprofit parent stewards open PDKs, equipment donations, community board seats, and overseas/sovereign R&amp;D partnerships.
+              </p>
+            </div>
+            <a class="pillar-link" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/governance.md" target="_blank" rel="noopener">docs/governance.md →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quantitative Economics Snapshot -->
+    <section class="band" id="economics">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Open, Auditable Numbers</div>
+          <h2>Grounded in SEC filings — fork the models and poke holes</h2>
+          <p>
+            All figures below come straight from our zero-dependency Python models (<code>models/mpw_model.py</code> and <code>models/foundry_model.py</code>), calibrated against FY24–FY25 filings from SkyWater, X-FAB, Tower, VIS, Hua Hong, and Polar Semiconductor.
+          </p>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="mpw">Shuttle Unit Economics</button>
+          <button type="button" class="tab-btn" data-tab="masks">Mask-Shop TCO Crossover</button>
+          <button type="button" class="tab-btn" data-tab="kgd">KGD Yield Tolerance</button>
+          <button type="button" class="tab-btn" data-tab="fabs">200 mm Fab Archetypes</button>
+        </div>
+
+        <div class="tab-panel active" id="tab-mpw">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Per-Shuttle Metric (25w Cassette, 20 Paid + 10 Exp Tiles @ $4,500)</th>
+                <th class="num">Merchant Full Set</th>
+                <th class="num">Merchant 4× MLM</th>
+                <th class="num">In-House SLX (Full)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Mask turnaround time</td><td class="num">21 days</td><td class="num">10 days</td><td class="num">2 days</td></tr>
+              <tr><td>Shuttle gross revenue</td><td class="num">$90,000</td><td class="num">$90,000</td><td class="num">$90,000</td></tr>
+              <tr><td>Photomask cost / shuttle</td><td class="num">$75,000</td><td class="num">$16,800</td><td class="num">$9,200</td></tr>
+              <tr><td>Internal wafer cost (25w) + tape-out/probe/metrology</td><td class="num">$31,750</td><td class="num">$31,750</td><td class="num">$31,750</td></tr>
+              <tr class="highlight"><td><strong>Direct shuttle contribution (margin)</strong></td><td class="num">-$16,750 (-18.6%)</td><td class="num"><strong>$41,450 (46.1%)</strong></td><td class="num"><strong>$49,050 (54.5%)</strong></td></tr>
+              <tr><td>Breakeven paid tiles (out of 28 slots)</td><td class="num">25</td><td class="num">10</td><td class="num">8</td></tr>
+              <tr><td>Free self-improvement R&amp;D shadow value</td><td class="num">$35,000</td><td class="num">$35,000</td><td class="num">$35,000</td></tr>
+            </tbody>
+          </table>
+          <p class="table-note">Source: <code>python3 models/mpw_model.py --scale</code>. Illustrative baseline assumptions; open a PR against <code>models/mpw_assumptions.json</code> to challenge any input.</p>
+        </div>
+
+        <div class="tab-panel" id="tab-masks">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Demand Tier (180 nm Binary 6025 Plates)</th>
+                <th class="num">Plates / yr</th>
+                <th class="num">Merchant Std</th>
+                <th class="num">Merchant Rush</th>
+                <th class="num">Used ALTA Cell</th>
+                <th class="num">Hybrid New SLX</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>12 shuttles/yr (4× MLM)</td><td class="num">84</td><td class="num">$1,600</td><td class="num">$2,400</td><td class="num">$23,407</td><td class="num">$32,653</td></tr>
+              <tr><td>52 shuttles/yr (4× MLM)</td><td class="num">364</td><td class="num">$1,600</td><td class="num">$2,400</td><td class="num">$5,825</td><td class="num">$7,928</td></tr>
+              <tr class="highlight"><td><strong>52 shuttles/yr (Full set) — Crossover</strong></td><td class="num">1,300</td><td class="num">$1,600</td><td class="num">$2,400</td><td class="num">$2,581 (24/7)</td><td class="num"><strong>$2,587 (1-shift)</strong></td></tr>
+              <tr class="highlight"><td><strong>250 shuttles/yr (4× MLM)</strong></td><td class="num">1,750</td><td class="num">$1,600</td><td class="num">$2,400</td><td class="num">$2,059 (24/7)</td><td class="num"><strong>$2,053 (1-shift)</strong></td></tr>
+              <tr><td>250 shuttles/yr (Full set)</td><td class="num">6,250</td><td class="num">$1,600</td><td class="num">$2,400</td><td class="num">$1,166 (2–3 ALTAs)</td><td class="num"><strong>$1,049 (1 SLX)</strong></td></tr>
+            </tbody>
+          </table>
+          <p class="table-note">Because one Mycronic SLX is ~2.2× faster than a legacy ALTA, it handles up to 1,850 plates/yr on 1 shift (4 FTEs) where ALTA needs 24/7 staffing (7 FTEs) + scarce Ar-ion tube rebuilds.</p>
+        </div>
+
+        <div class="tab-panel" id="tab-kgd">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Raw Electrical Yield</th>
+                <th class="num">1 Cassette (25w, 1,050 raw)</th>
+                <th class="num">2 Cassettes (50w, 2,100 raw)</th>
+                <th class="num">Min Wafers (50-die order)</th>
+                <th class="num">Surplus (25w)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>5% (extreme experimental floor)</td><td class="num">52 good dies</td><td class="num">105 good dies</td><td class="num">24</td><td class="num">1.0×</td></tr>
+              <tr class="highlight"><td><strong>10% (early bring-up floor)</strong></td><td class="num"><strong>105 good dies</strong></td><td class="num"><strong>210 good dies</strong></td><td class="num">12</td><td class="num"><strong>2.1×</strong></td></tr>
+              <tr><td>20% (aggressive R&amp;D ramp)</td><td class="num">210 good dies</td><td class="num">420 good dies</td><td class="num">6</td><td class="num">4.2×</td></tr>
+              <tr><td>35% (donated heterogeneous tools)</td><td class="num">368 good dies</td><td class="num">735 good dies</td><td class="num">4</td><td class="num">7.4×</td></tr>
+              <tr><td>50% (mature lean bay)</td><td class="num">525 good dies</td><td class="num">1,050 good dies</td><td class="num">3</td><td class="num">10.5×</td></tr>
+              <tr><td>80% (volume foundry target)</td><td class="num">840 good dies</td><td class="num">1,680 good dies</td><td class="num">2</td><td class="num">16.8×</td></tr>
+            </tbody>
+          </table>
+          <p class="table-note">Assumes 4×4 mm standard tile on a 22×26 mm reticle (42 shots/wafer) with automated standardized-padring wafer probe &amp; KGD die sorting.</p>
+        </div>
+
+        <div class="tab-panel" id="tab-fabs">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Capacity Archetype (Baseline Pre-AI)</th>
+                <th class="num">Upfront Capital (Non-Gov)</th>
+                <th class="num">Annual Cost</th>
+                <th class="num">Open Lots / yr (12w eq)</th>
+                <th class="num">Breakeven Util</th>
+                <th class="num">Phase 1–2 AI Uplift</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Hosted / Partner-Lab Shared Runs</td><td class="num">$500k ($500k)</td><td class="num">$1.63M</td><td class="num">4</td><td class="num">n/a</td><td class="num">n/a</td></tr>
+              <tr><td>US Acquired 200 mm (20k WSPM, 15% open)</td><td class="num">$113M ($113M)</td><td class="num">$187.1M</td><td class="num">2,250</td><td class="num">65.4%</td><td class="num"><strong>+$7.94M/yr (-4.3 pp)</strong></td></tr>
+              <tr class="highlight"><td><strong>Overseas Sovereign 200 mm (30k WSPM, 40% open)</strong></td><td class="num">$108M (<strong>$21.6M</strong>)</td><td class="num">$147.6M</td><td class="num"><strong>8,400</strong></td><td class="num"><strong>35.7%</strong></td><td class="num"><strong>+$6.25M/yr (-3.7 pp)</strong></td></tr>
+            </tbody>
+          </table>
+          <p class="table-note">Source: <code>python3 models/foundry_model.py --sensitivity</code>. SkyWater/Infineon Fab 25 ($86.5M net cash + $120M off-market WSA) is cited as a public transaction precedent, not a quote.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Whitepaper PDF & GitHub Primary Source -->
+    <section class="band" id="resources">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Primary Sources</div>
+          <h2>Read the full technical whitepaper or fork the repo</h2>
+          <p>
+            The GitHub repository is the living primary source for every memo, M&amp;A precedent table, and Python model. Our PDF whitepaper is compiled automatically from the repository so both stay in sync.
+          </p>
+        </div>
+
+        <div class="resources-grid">
+          <div class="resource-box featured">
+            <div>
+              <div class="eyebrow">Auto-Compiled From GitHub</div>
+              <h3>Universal Foundries Whitepaper (PDF)</h3>
+              <p>
+                Complete 40-page technical &amp; economic dossier covering the standardized-tile MPW model, donated heterogeneous fab operations, captive 180/130 nm mask-shop physics &amp; TCO, AI control-plane modernization, live late-2026 fab acquisition targets, and live Python model appendices.
+              </p>
+            </div>
+            <div>
+              <div class="resource-meta" style="margin-bottom:14px;">
+                <span>40 pages · Letter PDF</span>
+                <span>·</span>
+                <span>CC-BY-4.0 / Apache-2.0</span>
+                <span>·</span>
+                <span>Draft / Exploratory</span>
+              </div>
+              <a class="btn btn-gold" href="./downloads/Universal-Foundries-Whitepaper.pdf" target="_blank" rel="noopener">
+                Download Whitepaper PDF
+              </a>
+            </div>
+          </div>
+
+          <div class="resource-box">
+            <div>
+              <div class="eyebrow">Living Source of Truth</div>
+              <h3>GitHub Repository &amp; Reproducible Models</h3>
+              <p>
+                Inspect every citation, run <code>foundry_model.py</code> and <code>mpw_model.py</code> locally with zero external dependencies, challenge staffing or mask-shop assumptions via Pull Requests, or join discussions on governance and first experiments.
+              </p>
+            </div>
+            <div>
+              <div class="resource-meta" style="margin-bottom:14px;">
+                <span>github.com/universalfoundries/universalfoundries</span>
+                <span>·</span>
+                <span>Python 3.11+ stdlib</span>
+              </div>
+              <a class="btn btn-primary" href="https://github.com/universalfoundries/universalfoundries" target="_blank" rel="noopener">
+                Open on GitHub →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collaborator Interest Form -->
+    <section class="band" id="collaborate">
+      <div class="container">
+        <div class="form-layout">
+          <div>
+            <div class="eyebrow">Working Group &amp; Early Interest</div>
+            <h2 style="margin:0 0 12px; font-size:clamp(24px,3vw,34px); letter-spacing:-0.025em; line-height:1.15;">
+              Help build an open, agent-native foundry
+            </h2>
+            <p style="color:var(--muted); margin:0;">
+              Universal Foundries is brand-neutral and in active exploration. We're gathering people who can stress-test the economics, design the standardized tile &amp; test harness, donate or maintain 200 mm tools, or co-fund a first run.
+            </p>
+            <ul class="role-list">
+              <li><strong>Chip Designers &amp; Shuttle Coordinators</strong>Demand signals for standardized 4×4 mm tiles, open PDKs, and KGD packaging tiers.</li>
+              <li><strong>Fab, Process &amp; Mask Engineers</strong>Ground-truth critique on legacy 200 mm operations, SECS/GEM retrofits, and captive mask shops.</li>
+              <li><strong>Equipment &amp; Facility Donors</strong>IDMs or labs retiring 200 mm tools, mask writers, probers, or cleanroom shells.</li>
+              <li><strong>AI / EDA / Robotics Builders</strong>Open tape-out CI/CD, Unified Namespace telemetry, AI ADC, and future cleanroom tending.</li>
+              <li><strong>Philanthropy, Sovereign &amp; Policy Partners</strong>Nonprofit grants, overseas public R&amp;D co-funding (EU FOAK, Korea, Malaysia), and anchor capacity.</li>
+            </ul>
+          </div>
+
+          <form class="interest-form" id="interest-form">
+            <div class="form-grid">
+              <div class="field">
+                <label for="f-name">Name *</label>
+                <input id="f-name" name="name" type="text" required placeholder="Ada Lovelace" />
+              </div>
+              <div class="field">
+                <label for="f-email">Email *</label>
+                <input id="f-email" name="email" type="email" required placeholder="you@example.org" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="f-org">Affiliation / Organization (optional)</label>
+              <input id="f-org" name="organization" type="text" placeholder="University, independent, foundry, fund, etc." />
+            </div>
+
+            <div class="field">
+              <label>How are you interested in collaborating?</label>
+              <div class="chip-group">
+                <span class="chip">Chip Designer / MPW User</span>
+                <span class="chip">Fab / Process / Mask Engineer</span>
+                <span class="chip">Equipment / Facility Donor</span>
+                <span class="chip">AI / EDA / Automation</span>
+                <span class="chip">University / Open Research</span>
+                <span class="chip">Philanthropy / Gov / Investor</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="f-note">What would you like to explore or contribute?</label>
+              <textarea id="f-note" name="message" rows="4" placeholder="Tell us about your background, potential tile/shuttle demand, available 200 mm tools, or assumptions you'd like to stress-test..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%;">Submit Interest</button>
+            <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>Universal Foundries</strong> · <code>universalfoundries.org</code> · Exploratory open-infrastructure initiative.
+      </div>
+      <div>
+        Licensed under <a href="https://github.com/universalfoundries/universalfoundries/blob/main/LICENSE" target="_blank" rel="noopener">CC-BY-4.0 (docs) &amp; Apache-2.0 (code)</a> ·
+        <a href="https://github.com/universalfoundries/universalfoundries/blob/main/SCOPE.md" target="_blank" rel="noopener">Public Scope &amp; NDA Boundary</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

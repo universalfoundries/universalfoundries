@@ -20,3 +20,9 @@ jobs:
         run: |
           python3 models/foundry_model.py --sensitivity
           python3 models/mpw_model.py --scale
+      - name: Verify website & whitepaper artifacts
+        run: |
+          python3 -m py_compile whitepaper/build_pdf.py
+          test -s site/index.html
+          test -s site/js/explainer.js
+          test -s site/downloads/Universal-Foundries-Whitepaper.pdf

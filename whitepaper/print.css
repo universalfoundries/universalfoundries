@@ -1,0 +1,312 @@
+@page {
+  size: letter;
+  margin: 0.85in 0.8in 0.85in 0.8in;
+  @top-left {
+    content: "UNIVERSAL FOUNDRIES — TECHNICAL & ECONOMIC WHITEPAPER";
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    font-size: 7.5pt;
+    letter-spacing: 0.08em;
+    color: #64748b;
+  }
+  @top-right {
+    content: "DRAFT · EXPLORATORY";
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    font-size: 7.5pt;
+    letter-spacing: 0.08em;
+    color: #b45309;
+    font-weight: 600;
+  }
+  @bottom-left {
+    content: "github.com/universalfoundries/universalfoundries · CC-BY-4.0 / Apache-2.0";
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    font-size: 7.5pt;
+    color: #64748b;
+  }
+  @bottom-right {
+    content: "Page " counter(page) " of " counter(pages);
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    font-size: 7.5pt;
+    color: #334155;
+    font-weight: 600;
+  }
+}
+
+@page :first {
+  margin: 0;
+  @top-left { content: none; }
+  @top-right { content: none; }
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 9.6pt;
+  line-height: 1.52;
+  color: #1e293b;
+  margin: 0;
+  padding: 0;
+}
+
+/* Cover page */
+.cover {
+  page-break-after: always;
+  width: 8.5in;
+  height: 11in;
+  background: linear-gradient(155deg, #070b14 0%, #0f1b2e 58%, #0a1424 100%);
+  color: #f8fafc;
+  padding: 1.1in 0.9in 0.9in 0.9in;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+}
+
+.cover-eyebrow {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9pt;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #fbbf24;
+  margin-bottom: 18pt;
+}
+
+.cover h1 {
+  font-size: 34pt;
+  line-height: 1.08;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  margin: 0 0 18pt 0;
+  border: none;
+  padding: 0;
+}
+
+.cover-sub {
+  font-size: 13.5pt;
+  line-height: 1.48;
+  color: #cbd5e1;
+  max-width: 5.8in;
+  margin: 0 0 28pt 0;
+}
+
+.cover-metrics {
+  display: table;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 10pt 0;
+  margin: 12pt -10pt 24pt -10pt;
+}
+
+.cover-metric {
+  display: table-cell;
+  width: 25%;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(79, 209, 255, 0.25);
+  border-radius: 6pt;
+  padding: 12pt 10pt;
+  vertical-align: top;
+}
+
+.cover-metric .val {
+  font-size: 15pt;
+  font-weight: 800;
+  color: #38bdf8;
+  display: block;
+  margin-bottom: 4pt;
+}
+
+.cover-metric .lbl {
+  font-size: 7.8pt;
+  line-height: 1.35;
+  color: #cbd5e1;
+}
+
+.cover-pillars {
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  padding-top: 18pt;
+  margin-top: 8pt;
+}
+
+.cover-pillars h3 {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 8.5pt;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #34d399;
+  margin: 0 0 10pt 0;
+}
+
+.cover-pillars ul {
+  margin: 0;
+  padding-left: 16pt;
+  color: #e2e8f0;
+  font-size: 9.5pt;
+  line-height: 1.55;
+}
+
+.cover-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  padding-top: 14pt;
+  font-size: 8.5pt;
+  color: #94a3b8;
+  line-height: 1.5;
+}
+
+.cover-footer strong {
+  color: #f8fafc;
+}
+
+.cover code {
+  background: rgba(255, 255, 255, 0.12);
+  color: #e2e8f0;
+  padding: 1pt 4pt;
+}
+
+/* Chapter & headings */
+.chapter-break {
+  page-break-before: always;
+}
+
+h1 {
+  font-size: 18pt;
+  line-height: 1.2;
+  color: #0f172a;
+  border-bottom: 2px solid #0284c7;
+  padding-bottom: 5pt;
+  margin: 0 0 12pt 0;
+  page-break-after: avoid;
+}
+
+h2 {
+  font-size: 12.5pt;
+  line-height: 1.25;
+  color: #0f172a;
+  margin: 16pt 0 7pt 0;
+  page-break-after: avoid;
+}
+
+h3 {
+  font-size: 10.5pt;
+  line-height: 1.3;
+  color: #1e3a5f;
+  margin: 12pt 0 5pt 0;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 8pt 0;
+}
+
+ul, ol {
+  margin: 0 0 9pt 0;
+  padding-left: 18pt;
+}
+
+li {
+  margin-bottom: 3.5pt;
+}
+
+blockquote {
+  margin: 10pt 0;
+  padding: 8pt 12pt;
+  background: #f8fafc;
+  border-left: 3pt solid #f59e0b;
+  color: #334155;
+  font-size: 9pt;
+}
+
+a {
+  color: #0369a1;
+  text-decoration: none;
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10pt 0 12pt 0;
+  font-size: 7.8pt;
+  line-height: 1.35;
+  page-break-inside: auto;
+}
+
+thead {
+  display: table-header-group;
+}
+
+tr {
+  page-break-inside: avoid;
+}
+
+th {
+  background: #0f172a;
+  color: #f8fafc;
+  font-weight: 600;
+  text-align: left;
+  padding: 5pt 6pt;
+  border: 1px solid #0f172a;
+}
+
+td {
+  padding: 4.5pt 6pt;
+  border: 1px solid #cbd5e1;
+  vertical-align: top;
+}
+
+tbody tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 8.3pt;
+  background: #f1f5f9;
+  padding: 1pt 3pt;
+  border-radius: 2pt;
+  color: #0f172a;
+}
+
+pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 7.2pt;
+  line-height: 1.35;
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 9pt 10pt;
+  border-radius: 4pt;
+  overflow: hidden;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  page-break-inside: avoid;
+}
+
+pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: inherit;
+}
+
+.toc-box {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 5pt;
+  padding: 14pt 16pt;
+  margin-bottom: 16pt;
+}
+
+.toc-box h2 {
+  margin-top: 0;
+  color: #0f172a;
+}
+
+.toc-box ol {
+  margin-bottom: 0;
+  font-size: 9.5pt;
+  line-height: 1.65;
+}
