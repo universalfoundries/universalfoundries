@@ -1,0 +1,912 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Alternative visual themes for universalfoundries.org.
+   Activated via <html data-theme="..."> or ?theme=<id>. */
+
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Space+Grotesk:wght@500;600;700&display=swap");
+
+/* ==========================================================================
+   SHARED STRUCTURAL OVERRIDES FOR ALL NON-ORIGINAL THEMES
+   (Removes generic "vibe-coded" neon gradients, glowing dots, heavy shadows)
+   ========================================================================== */
+:root[data-theme]:not([data-theme="original"]) {
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root[data-theme]:not([data-theme="original"]) .eyebrow .dot {
+  display: none;
+}
+
+:root[data-theme]:not([data-theme="original"]) .eyebrow {
+  letter-spacing: 0.14em;
+  gap: 0;
+}
+
+:root[data-theme]:not([data-theme="original"]) .gradient-text {
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  color: var(--accent-display, var(--cyan));
+}
+
+:root[data-theme]:not([data-theme="original"]) .explainer-shell {
+  box-shadow: none;
+}
+
+:root[data-theme]:not([data-theme="original"]) .pillar-card:hover {
+  transform: none;
+}
+
+:root[data-theme]:not([data-theme="original"]) .btn:hover {
+  transform: none;
+}
+
+/* ==========================================================================
+   THEME 1: LITHO-EDITORIAL ("Photomask & Spec Sheet")
+   Warm archival paper + obsidian ink + 589nm photolitho orange + serif display
+   ========================================================================== */
+:root[data-theme="litho-editorial"] {
+  --bg: #f4f0e8;
+  --bg-elev: #ede7dc;
+  --card: #fcfbf8;
+  --card-soft: #fcfbf8;
+  --border: #d7d0c3;
+  --border-strong: #141311;
+  --ink: #141311;
+  --muted: #555047;
+  --dim: #7a7367;
+  --cyan: #d9480f;
+  --gold: #9a3412;
+  --emerald: #0f766e;
+  --rose: #b91c1c;
+  --accent-display: #d9480f;
+  --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+:root[data-theme="litho-editorial"] body {
+  background: var(--bg);
+}
+
+:root[data-theme="litho-editorial"] .topbar {
+  background: rgba(244, 240, 232, 0.92);
+  border-bottom: 1px solid #c9c1b2;
+}
+
+:root[data-theme="litho-editorial"] .nav a.active::after {
+  background: #d9480f;
+}
+
+:root[data-theme="litho-editorial"] h1,
+:root[data-theme="litho-editorial"] .section-head h2 {
+  font-family: "Newsreader", Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.06;
+}
+
+:root[data-theme="litho-editorial"] h1 {
+  font-size: clamp(36px, 5vw, 58px);
+}
+
+:root[data-theme="litho-editorial"] .gradient-text {
+  font-style: italic;
+}
+
+:root[data-theme="litho-editorial"] .eyebrow {
+  color: #8f330d;
+  border-left: 2px solid #d9480f;
+  padding-left: 9px;
+}
+
+:root[data-theme="litho-editorial"] .pillar-card,
+:root[data-theme="litho-editorial"] .viz-card,
+:root[data-theme="litho-editorial"] .panel-box,
+:root[data-theme="litho-editorial"] .trade-controls,
+:root[data-theme="litho-editorial"] .explainer-shell,
+:root[data-theme="litho-editorial"] .stage-card,
+:root[data-theme="litho-editorial"] .sliders-card,
+:root[data-theme="litho-editorial"] .tab-panel,
+:root[data-theme="litho-editorial"] .resource-box,
+:root[data-theme="litho-editorial"] .roadmap-card,
+:root[data-theme="litho-editorial"] .interest-form,
+:root[data-theme="litho-editorial"] .kpi,
+:root[data-theme="litho-editorial"] .btn,
+:root[data-theme="litho-editorial"] .tab-btn,
+:root[data-theme="litho-editorial"] .preset-btn,
+:root[data-theme="litho-editorial"] .stage-pill {
+  border-radius: 2px;
+}
+
+:root[data-theme="litho-editorial"] .resource-box,
+:root[data-theme="litho-editorial"] .roadmap-card.featured {
+  background: #fcfbf8;
+  border-color: #b8afa0;
+}
+
+:root[data-theme="litho-editorial"] .resource-box.featured {
+  border-color: #d9480f;
+}
+
+:root[data-theme="litho-editorial"] .kpi {
+  background: #f4f0e8;
+  border-color: #d7d0c3;
+}
+
+:root[data-theme="litho-editorial"] .btn-primary,
+:root[data-theme="litho-editorial"] .nav a.btn-primary {
+  background: #141311;
+  color: #fcfbf8;
+  border-color: #141311;
+}
+
+:root[data-theme="litho-editorial"] .btn-gold {
+  background: #d9480f;
+  color: #ffffff;
+  border-color: #d9480f;
+}
+
+:root[data-theme="litho-editorial"] .btn-outline {
+  background: transparent;
+  color: #141311;
+  border-color: #141311;
+}
+
+:root[data-theme="litho-editorial"] .btn-outline:hover {
+  background: #eae4d8;
+}
+
+:root[data-theme="litho-editorial"] .viewport-wrap {
+  background: #141311;
+  border: 1px solid #141311;
+  border-radius: 2px;
+}
+
+:root[data-theme="litho-editorial"] .viewport-badge,
+:root[data-theme="litho-editorial"] .viewport-hint,
+:root[data-theme="litho-editorial"] .viewport-legend {
+  background: rgba(20, 19, 17, 0.88);
+  color: #f4f0e8;
+  border-color: rgba(244, 240, 232, 0.2);
+}
+
+:root[data-theme="litho-editorial"] .stage-pill {
+  background: #f4f0e8;
+  color: #555047;
+}
+
+:root[data-theme="litho-editorial"] .stage-pill.active,
+:root[data-theme="litho-editorial"] .tab-btn.active,
+:root[data-theme="litho-editorial"] .preset-btn.active {
+  background: #141311;
+  border-color: #141311;
+  color: #fcfbf8;
+}
+
+:root[data-theme="litho-editorial"] .mode-toggle {
+  background: #ede7dc;
+}
+
+:root[data-theme="litho-editorial"] .mode-btn.active {
+  background: #141311;
+  color: #fcfbf8;
+}
+
+:root[data-theme="litho-editorial"] table.data-table tr.highlight td {
+  background: rgba(217, 72, 15, 0.08);
+}
+
+:root[data-theme="litho-editorial"] .field input,
+:root[data-theme="litho-editorial"] .field textarea,
+:root[data-theme="litho-editorial"] .chip {
+  background: #f4f0e8;
+  color: #141311;
+  border-color: #c9c1b2;
+}
+
+:root[data-theme="litho-editorial"] .chip.selected {
+  background: #141311;
+  color: #fcfbf8;
+  border-color: #141311;
+}
+
+:root[data-theme="litho-editorial"] .nav {
+  background: transparent;
+}
+
+@media (max-width: 980px) {
+  :root[data-theme="litho-editorial"] .nav {
+    background: #f4f0e8;
+  }
+  :root[data-theme="litho-editorial"] .nav-toggle {
+    background: #fcfbf8;
+    color: #141311;
+    border-color: #141311;
+  }
+}
+
+/* ==========================================================================
+   THEME 2: YELLOW-ROOM ("Cleanroom 589 nm Amber")
+   Real photolithography bay dark aesthetic — matte carbon + sodium amber + bone
+   ========================================================================== */
+:root[data-theme="yellow-room"] {
+  --bg: #11100e;
+  --bg-elev: #181613;
+  --card: #1a1814;
+  --card-soft: #1a1814;
+  --border: #2f2a22;
+  --border-strong: #f59e0b;
+  --ink: #f3ede2;
+  --muted: #a69d8e;
+  --dim: #736b5e;
+  --cyan: #f59e0b;
+  --gold: #fbbf24;
+  --emerald: #84cc16;
+  --rose: #ef4444;
+  --accent-display: #f59e0b;
+  --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+:root[data-theme="yellow-room"] body {
+  background:
+    linear-gradient(180deg, rgba(245, 158, 11, 0.045) 0%, transparent 420px),
+    var(--bg);
+}
+
+:root[data-theme="yellow-room"] .topbar {
+  background: rgba(17, 16, 14, 0.94);
+  border-bottom: 1px solid #2f2a22;
+}
+
+:root[data-theme="yellow-room"] h1,
+:root[data-theme="yellow-room"] .section-head h2,
+:root[data-theme="yellow-room"] .pillar-card h3 {
+  font-family: "Space Grotesk", var(--sans);
+  letter-spacing: -0.03em;
+}
+
+:root[data-theme="yellow-room"] .eyebrow {
+  color: #f59e0b;
+  padding: 3px 8px;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  background: rgba(245, 158, 11, 0.07);
+}
+
+:root[data-theme="yellow-room"] .pillar-card,
+:root[data-theme="yellow-room"] .viz-card,
+:root[data-theme="yellow-room"] .panel-box,
+:root[data-theme="yellow-room"] .trade-controls,
+:root[data-theme="yellow-room"] .explainer-shell,
+:root[data-theme="yellow-room"] .stage-card,
+:root[data-theme="yellow-room"] .sliders-card,
+:root[data-theme="yellow-room"] .tab-panel,
+:root[data-theme="yellow-room"] .resource-box,
+:root[data-theme="yellow-room"] .roadmap-card,
+:root[data-theme="yellow-room"] .interest-form,
+:root[data-theme="yellow-room"] .kpi,
+:root[data-theme="yellow-room"] .btn,
+:root[data-theme="yellow-room"] .tab-btn,
+:root[data-theme="yellow-room"] .preset-btn,
+:root[data-theme="yellow-room"] .stage-pill {
+  border-radius: 3px;
+}
+
+:root[data-theme="yellow-room"] .btn-primary,
+:root[data-theme="yellow-room"] .nav a.btn-primary {
+  background: #f59e0b;
+  color: #11100e;
+  border-color: #f59e0b;
+}
+
+:root[data-theme="yellow-room"] .btn-gold {
+  background: #f3ede2;
+  color: #11100e;
+  border-color: #f3ede2;
+}
+
+:root[data-theme="yellow-room"] .btn-outline {
+  background: transparent;
+  color: #f3ede2;
+  border-color: #4a4236;
+}
+
+:root[data-theme="yellow-room"] .resource-box,
+:root[data-theme="yellow-room"] .roadmap-card.featured {
+  background: #1a1814;
+  border-color: #4a4236;
+}
+
+:root[data-theme="yellow-room"] .resource-box.featured,
+:root[data-theme="yellow-room"] .roadmap-card.featured {
+  border-color: rgba(245, 158, 11, 0.55);
+}
+
+:root[data-theme="yellow-room"] .kpi {
+  background: #11100e;
+  border-color: #2f2a22;
+}
+
+:root[data-theme="yellow-room"] .viewport-wrap {
+  background: #0c0b09;
+  border-color: #2f2a22;
+  border-radius: 3px;
+}
+
+:root[data-theme="yellow-room"] .stage-pill.active,
+:root[data-theme="yellow-room"] .tab-btn.active,
+:root[data-theme="yellow-room"] .preset-btn.active {
+  background: rgba(245, 158, 11, 0.18);
+  border-color: #f59e0b;
+  color: #fef3c7;
+}
+
+:root[data-theme="yellow-room"] .mode-btn.active {
+  background: #f59e0b;
+  color: #11100e;
+}
+
+:root[data-theme="yellow-room"] table.data-table tr.highlight td {
+  background: rgba(245, 158, 11, 0.08);
+}
+
+@media (max-width: 980px) {
+  :root[data-theme="yellow-room"] .nav {
+    background: #11100e;
+  }
+}
+
+/* ==========================================================================
+   THEME 3: SWISS-FAB ("Swiss Reticle Blueprint")
+   Gallery white + 0px exposed architectural grid + International Cobalt
+   ========================================================================== */
+:root[data-theme="swiss-fab"] {
+  --bg: #ffffff;
+  --bg-elev: #f7f8fa;
+  --card: #ffffff;
+  --card-soft: #ffffff;
+  --border: #d5dae2;
+  --border-strong: #09090b;
+  --ink: #09090b;
+  --muted: #4b5563;
+  --dim: #6b7280;
+  --cyan: #0044ff;
+  --gold: #0044ff;
+  --emerald: #047857;
+  --rose: #dc2626;
+  --accent-display: #0044ff;
+  --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+:root[data-theme="swiss-fab"] body {
+  background: var(--bg);
+}
+
+:root[data-theme="swiss-fab"] .topbar {
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid #09090b;
+}
+
+:root[data-theme="swiss-fab"] h1,
+:root[data-theme="swiss-fab"] .section-head h2,
+:root[data-theme="swiss-fab"] .pillar-card h3 {
+  font-family: "Space Grotesk", var(--sans);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+:root[data-theme="swiss-fab"] .eyebrow {
+  color: #0044ff;
+  font-weight: 700;
+}
+
+:root[data-theme="swiss-fab"] .pillars-grid {
+  gap: 0;
+  border-top: 1px solid #09090b;
+  border-left: 1px solid #09090b;
+}
+
+:root[data-theme="swiss-fab"] .pillar-card {
+  border: 0;
+  border-right: 1px solid #09090b;
+  border-bottom: 1px solid #09090b;
+  border-radius: 0;
+  background: #ffffff;
+}
+
+:root[data-theme="swiss-fab"] .pillar-card:hover {
+  background: #f7f8fa;
+}
+
+:root[data-theme="swiss-fab"] .viz-card,
+:root[data-theme="swiss-fab"] .panel-box,
+:root[data-theme="swiss-fab"] .trade-controls,
+:root[data-theme="swiss-fab"] .explainer-shell,
+:root[data-theme="swiss-fab"] .stage-card,
+:root[data-theme="swiss-fab"] .sliders-card,
+:root[data-theme="swiss-fab"] .tab-panel,
+:root[data-theme="swiss-fab"] .resource-box,
+:root[data-theme="swiss-fab"] .roadmap-card,
+:root[data-theme="swiss-fab"] .interest-form,
+:root[data-theme="swiss-fab"] .kpi,
+:root[data-theme="swiss-fab"] .btn,
+:root[data-theme="swiss-fab"] .tab-btn,
+:root[data-theme="swiss-fab"] .preset-btn,
+:root[data-theme="swiss-fab"] .stage-pill,
+:root[data-theme="swiss-fab"] .viewport-wrap {
+  border-radius: 0;
+}
+
+:root[data-theme="swiss-fab"] .btn-primary,
+:root[data-theme="swiss-fab"] .nav a.btn-primary {
+  background: #0044ff;
+  color: #ffffff;
+  border-color: #0044ff;
+}
+
+:root[data-theme="swiss-fab"] .btn-gold {
+  background: #09090b;
+  color: #ffffff;
+  border-color: #09090b;
+}
+
+:root[data-theme="swiss-fab"] .btn-outline {
+  background: #ffffff;
+  color: #09090b;
+  border-color: #09090b;
+}
+
+:root[data-theme="swiss-fab"] .resource-box,
+:root[data-theme="swiss-fab"] .roadmap-card.featured {
+  background: #f7f8fa;
+  border-color: #09090b;
+}
+
+:root[data-theme="swiss-fab"] .kpi {
+  background: #f7f8fa;
+  border-color: #d5dae2;
+}
+
+:root[data-theme="swiss-fab"] .viewport-wrap {
+  background: #09090b;
+  border-color: #09090b;
+}
+
+:root[data-theme="swiss-fab"] .viewport-badge,
+:root[data-theme="swiss-fab"] .viewport-hint,
+:root[data-theme="swiss-fab"] .viewport-legend {
+  background: rgba(9, 9, 11, 0.88);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+:root[data-theme="swiss-fab"] .stage-pill {
+  background: #f7f8fa;
+  color: #4b5563;
+}
+
+:root[data-theme="swiss-fab"] .stage-pill.active,
+:root[data-theme="swiss-fab"] .tab-btn.active,
+:root[data-theme="swiss-fab"] .preset-btn.active {
+  background: #0044ff;
+  border-color: #0044ff;
+  color: #ffffff;
+}
+
+:root[data-theme="swiss-fab"] .mode-toggle {
+  background: #f1f3f7;
+}
+
+:root[data-theme="swiss-fab"] .mode-btn.active {
+  background: #09090b;
+  color: #ffffff;
+}
+
+:root[data-theme="swiss-fab"] table.data-table tr.highlight td {
+  background: rgba(0, 68, 255, 0.06);
+}
+
+:root[data-theme="swiss-fab"] .field input,
+:root[data-theme="swiss-fab"] .field textarea,
+:root[data-theme="swiss-fab"] .chip {
+  background: #f7f8fa;
+  color: #09090b;
+  border-color: #cbd2dc;
+}
+
+:root[data-theme="swiss-fab"] .chip.selected {
+  background: #0044ff;
+  color: #ffffff;
+  border-color: #0044ff;
+}
+
+@media (max-width: 980px) {
+  :root[data-theme="swiss-fab"] .nav {
+    background: #ffffff;
+  }
+  :root[data-theme="swiss-fab"] .nav-toggle {
+    background: #ffffff;
+    color: #09090b;
+    border-color: #09090b;
+  }
+}
+
+/* ==========================================================================
+   THEME 4: BARE-SILICON ("Wafer & Titanium Hardware Lab")
+   Machined cool aluminum light + anodized charcoal header + laser metrology green
+   ========================================================================== */
+:root[data-theme="bare-silicon"] {
+  --bg: #e7ebf0;
+  --bg-elev: #dce2ea;
+  --card: #f6f8fa;
+  --card-soft: #f6f8fa;
+  --border: #c4cdd8;
+  --border-strong: #151921;
+  --ink: #12161e;
+  --muted: #475569;
+  --dim: #64748b;
+  --cyan: #0f766e;
+  --gold: #12161e;
+  --emerald: #047857;
+  --rose: #be123c;
+  --accent-display: #0f766e;
+  --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+:root[data-theme="bare-silicon"] body {
+  background: var(--bg);
+}
+
+:root[data-theme="bare-silicon"] .topbar {
+  background: #12161e;
+  border-bottom: 1px solid #262e3d;
+}
+
+:root[data-theme="bare-silicon"] .brand {
+  color: #f8fafc;
+}
+
+:root[data-theme="bare-silicon"] .topbar .nav a {
+  color: #94a3b8;
+}
+
+:root[data-theme="bare-silicon"] .topbar .nav a:hover,
+:root[data-theme="bare-silicon"] .topbar .nav a.active {
+  color: #ffffff;
+}
+
+:root[data-theme="bare-silicon"] .topbar .nav a.active::after {
+  background: #14b8a6;
+}
+
+:root[data-theme="bare-silicon"] .topbar .nav a.btn-primary {
+  background: #14b8a6;
+  color: #06211e;
+  border-color: #14b8a6;
+}
+
+:root[data-theme="bare-silicon"] h1,
+:root[data-theme="bare-silicon"] .section-head h2,
+:root[data-theme="bare-silicon"] .pillar-card h3 {
+  font-family: "Space Grotesk", var(--sans);
+  letter-spacing: -0.03em;
+}
+
+:root[data-theme="bare-silicon"] .pillar-card,
+:root[data-theme="bare-silicon"] .viz-card,
+:root[data-theme="bare-silicon"] .panel-box,
+:root[data-theme="bare-silicon"] .trade-controls,
+:root[data-theme="bare-silicon"] .explainer-shell,
+:root[data-theme="bare-silicon"] .stage-card,
+:root[data-theme="bare-silicon"] .sliders-card,
+:root[data-theme="bare-silicon"] .tab-panel,
+:root[data-theme="bare-silicon"] .resource-box,
+:root[data-theme="bare-silicon"] .roadmap-card,
+:root[data-theme="bare-silicon"] .interest-form,
+:root[data-theme="bare-silicon"] .kpi,
+:root[data-theme="bare-silicon"] .btn,
+:root[data-theme="bare-silicon"] .tab-btn,
+:root[data-theme="bare-silicon"] .preset-btn,
+:root[data-theme="bare-silicon"] .stage-pill {
+  border-radius: 6px;
+}
+
+:root[data-theme="bare-silicon"] .btn-primary {
+  background: #12161e;
+  color: #f8fafc;
+  border-color: #12161e;
+}
+
+:root[data-theme="bare-silicon"] .btn-gold {
+  background: #0f766e;
+  color: #ffffff;
+  border-color: #0f766e;
+}
+
+:root[data-theme="bare-silicon"] .btn-outline {
+  background: #f6f8fa;
+  color: #12161e;
+  border-color: #9aa6b5;
+}
+
+:root[data-theme="bare-silicon"] .resource-box,
+:root[data-theme="bare-silicon"] .roadmap-card.featured {
+  background: #f6f8fa;
+  border-color: #94a3b8;
+}
+
+:root[data-theme="bare-silicon"] .kpi {
+  background: #e7ebf0;
+  border-color: #c4cdd8;
+}
+
+:root[data-theme="bare-silicon"] .viewport-wrap {
+  background: #12161e;
+  border-color: #12161e;
+  border-radius: 6px;
+}
+
+:root[data-theme="bare-silicon"] .viewport-badge,
+:root[data-theme="bare-silicon"] .viewport-hint,
+:root[data-theme="bare-silicon"] .viewport-legend {
+  background: rgba(18, 22, 30, 0.88);
+  color: #f1f5f9;
+  border-color: rgba(241, 245, 249, 0.18);
+}
+
+:root[data-theme="bare-silicon"] .stage-pill {
+  background: #e7ebf0;
+  color: #475569;
+}
+
+:root[data-theme="bare-silicon"] .stage-pill.active,
+:root[data-theme="bare-silicon"] .tab-btn.active,
+:root[data-theme="bare-silicon"] .preset-btn.active {
+  background: #12161e;
+  border-color: #12161e;
+  color: #f8fafc;
+}
+
+:root[data-theme="bare-silicon"] .mode-toggle {
+  background: #dce2ea;
+}
+
+:root[data-theme="bare-silicon"] .mode-btn.active {
+  background: #12161e;
+  color: #ffffff;
+}
+
+:root[data-theme="bare-silicon"] table.data-table tr.highlight td {
+  background: rgba(15, 118, 110, 0.08);
+}
+
+:root[data-theme="bare-silicon"] .field input,
+:root[data-theme="bare-silicon"] .field textarea,
+:root[data-theme="bare-silicon"] .chip {
+  background: #e7ebf0;
+  color: #12161e;
+  border-color: #b7c2d0;
+}
+
+:root[data-theme="bare-silicon"] .chip.selected {
+  background: #12161e;
+  color: #ffffff;
+  border-color: #12161e;
+}
+
+@media (max-width: 980px) {
+  :root[data-theme="bare-silicon"] .nav {
+    background: #12161e;
+  }
+}
+
+/* ==========================================================================
+   THEME 5: MIDNIGHT-TERMINAL ("EDA / Silicon Terminal Dark")
+   True neutral obsidian + razor zinc hairlines + stark white + vermilion signal
+   ========================================================================== */
+:root[data-theme="midnight-terminal"] {
+  --bg: #09090b;
+  --bg-elev: #111113;
+  --card: #121215;
+  --card-soft: #121215;
+  --border: #27272a;
+  --border-strong: #52525b;
+  --ink: #fafafa;
+  --muted: #a1a1aa;
+  --dim: #71717a;
+  --cyan: #e4e4e7;
+  --gold: #f97316;
+  --emerald: #22c55e;
+  --rose: #ef4444;
+  --accent-display: #f97316;
+  --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+:root[data-theme="midnight-terminal"] body {
+  background: var(--bg);
+}
+
+:root[data-theme="midnight-terminal"] .topbar {
+  background: rgba(9, 9, 11, 0.92);
+  border-bottom: 1px solid #27272a;
+}
+
+:root[data-theme="midnight-terminal"] .nav a.active::after {
+  background: #f97316;
+}
+
+:root[data-theme="midnight-terminal"] h1,
+:root[data-theme="midnight-terminal"] .section-head h2,
+:root[data-theme="midnight-terminal"] .pillar-card h3 {
+  font-family: "Space Grotesk", var(--sans);
+  letter-spacing: -0.035em;
+}
+
+:root[data-theme="midnight-terminal"] .pillar-card,
+:root[data-theme="midnight-terminal"] .viz-card,
+:root[data-theme="midnight-terminal"] .panel-box,
+:root[data-theme="midnight-terminal"] .trade-controls,
+:root[data-theme="midnight-terminal"] .explainer-shell,
+:root[data-theme="midnight-terminal"] .stage-card,
+:root[data-theme="midnight-terminal"] .sliders-card,
+:root[data-theme="midnight-terminal"] .tab-panel,
+:root[data-theme="midnight-terminal"] .resource-box,
+:root[data-theme="midnight-terminal"] .roadmap-card,
+:root[data-theme="midnight-terminal"] .interest-form,
+:root[data-theme="midnight-terminal"] .kpi,
+:root[data-theme="midnight-terminal"] .btn,
+:root[data-theme="midnight-terminal"] .tab-btn,
+:root[data-theme="midnight-terminal"] .preset-btn,
+:root[data-theme="midnight-terminal"] .stage-pill,
+:root[data-theme="midnight-terminal"] .viewport-wrap {
+  border-radius: 4px;
+}
+
+:root[data-theme="midnight-terminal"] .btn-primary,
+:root[data-theme="midnight-terminal"] .nav a.btn-primary {
+  background: #fafafa;
+  color: #09090b;
+  border-color: #fafafa;
+}
+
+:root[data-theme="midnight-terminal"] .btn-gold {
+  background: #f97316;
+  color: #09090b;
+  border-color: #f97316;
+}
+
+:root[data-theme="midnight-terminal"] .btn-outline {
+  background: transparent;
+  color: #fafafa;
+  border-color: #3f3f46;
+}
+
+:root[data-theme="midnight-terminal"] .resource-box,
+:root[data-theme="midnight-terminal"] .roadmap-card.featured {
+  background: #121215;
+  border-color: #3f3f46;
+}
+
+:root[data-theme="midnight-terminal"] .resource-box.featured {
+  border-color: #f97316;
+}
+
+:root[data-theme="midnight-terminal"] .kpi {
+  background: #09090b;
+  border-color: #27272a;
+}
+
+:root[data-theme="midnight-terminal"] .viewport-wrap {
+  background: #050506;
+  border-color: #27272a;
+}
+
+:root[data-theme="midnight-terminal"] .stage-pill.active,
+:root[data-theme="midnight-terminal"] .tab-btn.active,
+:root[data-theme="midnight-terminal"] .preset-btn.active {
+  background: #fafafa;
+  border-color: #fafafa;
+  color: #09090b;
+}
+
+:root[data-theme="midnight-terminal"] .mode-btn.active {
+  background: #fafafa;
+  color: #09090b;
+}
+
+:root[data-theme="midnight-terminal"] table.data-table tr.highlight td {
+  background: rgba(249, 115, 22, 0.08);
+}
+
+:root[data-theme="midnight-terminal"] .pillar-link {
+  color: #f97316;
+}
+
+@media (max-width: 980px) {
+  :root[data-theme="midnight-terminal"] .nav {
+    background: #09090b;
+  }
+}
+
+/* Shared legibility polish for light themes on /die-size and /gtm subpages */
+:root[data-theme="litho-editorial"] .badge-good,
+:root[data-theme="swiss-fab"] .badge-good,
+:root[data-theme="bare-silicon"] .badge-good {
+  background: rgba(15, 118, 110, 0.12);
+  color: #0f766e;
+  border-color: rgba(15, 118, 110, 0.35);
+}
+
+:root[data-theme="litho-editorial"] .badge-warn,
+:root[data-theme="swiss-fab"] .badge-warn,
+:root[data-theme="bare-silicon"] .badge-warn {
+  background: rgba(180, 83, 9, 0.12);
+  color: #9a3412;
+  border-color: rgba(180, 83, 9, 0.35);
+}
+
+:root[data-theme="litho-editorial"] .badge-bad,
+:root[data-theme="swiss-fab"] .badge-bad,
+:root[data-theme="bare-silicon"] .badge-bad {
+  background: rgba(185, 28, 28, 0.1);
+  color: #b91c1c;
+  border-color: rgba(185, 28, 28, 0.3);
+}
+
+:root[data-theme="litho-editorial"] .star-tag,
+:root[data-theme="swiss-fab"] .star-tag,
+:root[data-theme="bare-silicon"] .star-tag {
+  color: #0f766e;
+  background: rgba(15, 118, 110, 0.12);
+}
+
+:root[data-theme="litho-editorial"] tr.row-selected td,
+:root[data-theme="swiss-fab"] tr.row-selected td,
+:root[data-theme="bare-silicon"] tr.row-selected td {
+  background: rgba(15, 23, 42, 0.08) !important;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   FLOATING THEME PICKER WIDGET (bottom-right, unobtrusive, hideable)
+   ========================================================================== */
+.theme-dock {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(15, 17, 22, 0.92);
+  color: #f1f5f9;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  backdrop-filter: blur(12px);
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 11.5px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+
+.theme-dock label {
+  color: #94a3b8;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.theme-dock select {
+  background: #1e2430;
+  color: #f8fafc;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-family: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+@media print {
+  .theme-dock {
+    display: none !important;
+  }
+}

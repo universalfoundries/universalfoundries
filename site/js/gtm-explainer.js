@@ -281,12 +281,12 @@ function drawTimelineSVG(container, targetChips, trickleTier, burstTier) {
       <line x1="${padL}" y1="${yOf(targetChips).toFixed(1)}" x2="${W - padR}" y2="${yOf(targetChips).toFixed(1)}" stroke="rgba(148,163,184,0.2)" stroke-dasharray="3 3"/>
       <text x="${padL - 8}" y="${(yOf(targetChips) + 4).toFixed(1)}" fill="#94a3b8" font-size="10.5" text-anchor="end" font-family="ui-monospace,monospace">${(targetChips / 1000).toFixed(0)}k</text>
       <text x="${padL - 8}" y="${(yOf(0) + 4).toFixed(1)}" fill="#94a3b8" font-size="10.5" text-anchor="end" font-family="ui-monospace,monospace">0</text>
-      <path d="${legacyD}" fill="none" stroke="#fb7185" stroke-width="2" stroke-dasharray="5 4" opacity="0.8"/>
-      <path d="${burstD}" fill="none" stroke="#38bdf8" stroke-width="2.4"/>
-      <path d="${trickleD}" fill="none" stroke="#fbbf24" stroke-width="2.6"/>
-      <text x="${(xOf(3.7) + 10).toFixed(1)}" y="${(padT + 12).toFixed(1)}" fill="#38bdf8" font-size="10.5" font-family="ui-monospace,monospace">Tier 3/4 Burst (~26d)</text>
-      <text x="${(xOf(Math.min(trickleTier.weeks, maxWks - 5)) + 8).toFixed(1)}" y="${(padT + 30).toFixed(1)}" fill="#fbbf24" font-size="10.5" font-family="ui-monospace,monospace">Trickle-Fill (${Math.ceil(trickleTier.weeks)}w)</text>
-      <text x="${(xOf(legacyWk) - 6).toFixed(1)}" y="${(H - padB - 8).toFixed(1)}" fill="#fb7185" font-size="10.5" text-anchor="end" font-family="ui-monospace,monospace">Legacy MPW/ASIC (20+ wks)</text>
+      <path d="${legacyD}" fill="none" stroke="var(--rose, #fb7185)" stroke-width="2" stroke-dasharray="5 4" opacity="0.85"/>
+      <path d="${burstD}" fill="none" stroke="var(--emerald, #38bdf8)" stroke-width="2.4"/>
+      <path d="${trickleD}" fill="none" stroke="var(--cyan, #fbbf24)" stroke-width="2.6"/>
+      <text x="${(xOf(3.7) + 10).toFixed(1)}" y="${(padT + 12).toFixed(1)}" fill="var(--emerald, #38bdf8)" font-size="10.5" font-family="ui-monospace,monospace">Tier 3/4 Burst (~26d)</text>
+      <text x="${(xOf(Math.min(trickleTier.weeks, maxWks - 5)) + 8).toFixed(1)}" y="${(padT + 30).toFixed(1)}" fill="var(--cyan, #fbbf24)" font-size="10.5" font-family="ui-monospace,monospace">Trickle-Fill (${Math.ceil(trickleTier.weeks)}w)</text>
+      <text x="${(xOf(legacyWk) - 6).toFixed(1)}" y="${(H - padB - 8).toFixed(1)}" fill="var(--rose, #fb7185)" font-size="10.5" text-anchor="end" font-family="ui-monospace,monospace">Legacy MPW/ASIC (20+ wks)</text>
     </svg>
   `;
 }
