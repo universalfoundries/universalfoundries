@@ -1,0 +1,282 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Go-To-Market Small-Volume Silicon — Universal Foundries</title>
+  <meta name="description" content="How long-tail hardware startups scale from $20/chip prototyping to $3-$4/chip small-volume custom silicon via Trickle-Fill MPW slots, shared production reticles, and full-cassette re-orders." />
+  <link rel="stylesheet" href="./css/styles.css" />
+  <style>
+    .panel-box {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .preset-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .preset-btn:hover { border-color: var(--border-strong); color: var(--ink); }
+    .preset-btn.active { background: rgba(251,191,36,0.16); border-color: var(--gold); color: #fef3c7; font-weight: 700; }
+    .controls-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      align-items: end;
+    }
+    .reticle-trio {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .viz-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .viz-card.featured {
+      border-color: rgba(251,191,36,0.45);
+    }
+    .reticle-svg {
+      width: 100%;
+      max-width: 195px;
+      display: block;
+      margin: 12px auto 10px;
+    }
+    .mode-sub {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--cyan);
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+    .split-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+    .kpi-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    @media (max-width: 980px) {
+      .controls-4, .reticle-trio, .split-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="./index.html">
+        <svg viewBox="0 0 36 36" width="30" height="30" fill="none" aria-hidden="true">
+          <circle cx="18" cy="18" r="15.5" stroke="#38bdf8" stroke-width="1.8" />
+          <rect x="9.5" y="9.5" width="7" height="7" rx="1.2" fill="#38bdf8" fill-opacity="0.32" stroke="#38bdf8" stroke-width="1.2" />
+          <rect x="19.5" y="9.5" width="7" height="7" rx="1.2" fill="#34d399" fill-opacity="0.35" stroke="#34d399" stroke-width="1.2" />
+          <rect x="9.5" y="19.5" width="7" height="7" rx="1.2" fill="#fbbf24" fill-opacity="0.32" stroke="#fbbf24" stroke-width="1.2" />
+          <rect x="19.5" y="19.5" width="7" height="7" rx="1.2" fill="#38bdf8" fill-opacity="0.32" stroke="#38bdf8" stroke-width="1.2" />
+        </svg>
+        <span>Universal Foundries</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="./index.html#explainer">3D Explainer</a>
+        <a href="./die-size.html">Die Trade Study</a>
+        <a href="./gtm.html" style="color:var(--ink);">Go-To-Market</a>
+        <a href="./downloads/Universal-Foundries-Whitepaper.pdf" target="_blank" rel="noopener">Whitepaper PDF</a>
+        <a href="./index.html#collaborate" class="btn btn-primary btn-sm">Get Involved</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-header">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="dot"></span> Interactive Go-To-Market Explainer</div>
+            <h1>From $20 Prototype to <span class="gradient-text">$3–$4 Production Silicon</span></h1>
+            <p class="hero-lead">
+              Prototyping at $20/chip gets you working hardware — but shipping <strong>10,000 drones at a $100 BOM</strong> requires custom silicon at <strong>$3–$5/chip</strong> with zero fab migration. By letting validated tiles hitchhike in <strong>unsold MPW shuttle slots ("Trickle-Fill")</strong> and graduate into full-cassette runs, startups ship real products on the exact same <code>3.48×3.48 mm</code> QFN-48 chip.
+            </p>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-outline" href="./die-size.html">← Die Trade Study</a>
+            <a class="btn btn-primary" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/gtm-production-ladder.md" target="_blank" rel="noopener">Read Memo on GitHub</a>
+          </div>
+        </div>
+
+        <!-- Scenario Controls -->
+        <div class="panel-box">
+          <div class="presets" role="group" aria-label="Customer product presets">
+            <button type="button" class="preset-btn active" data-chips="10000" data-bom="100">10k Drones · $100 BOM</button>
+            <button type="button" class="preset-btn" data-chips="5000" data-bom="250">5k Robotics · $250 BOM</button>
+            <button type="button" class="preset-btn" data-chips="25000" data-bom="45">25k IoT/Med Sensors · $45 BOM</button>
+            <button type="button" class="preset-btn" data-chips="2000" data-bom="500">2k RF/Test Instruments · $500 BOM</button>
+          </div>
+
+          <div class="controls-4">
+            <div class="slider-row" style="margin:0;">
+              <div class="slider-label">
+                <span>Production Volume</span>
+                <strong id="out-chips">10,000 QFN-48 chips</strong>
+              </div>
+              <input id="sl-chips" type="range" min="1000" max="50000" step="1000" value="10000" />
+            </div>
+
+            <div class="slider-row" style="margin:0;">
+              <div class="slider-label">
+                <span>Target Product BOM</span>
+                <strong id="out-bom">$100 product BOM</strong>
+              </div>
+              <input id="sl-bom" type="range" min="25" max="500" step="5" value="100" />
+            </div>
+
+            <div class="slider-row" style="margin:0;">
+              <div class="slider-label">
+                <span>Raw Fab Yield</span>
+                <strong id="out-yield">50% raw fab yield</strong>
+              </div>
+              <input id="sl-yield" type="range" min="15" max="80" step="5" value="50" />
+            </div>
+
+            <div class="slider-row" style="margin:0;">
+              <div class="slider-label">
+                <span>Trickle Slots / Shuttle</span>
+                <strong id="out-slots">4/sh (17 R&amp;D)</strong>
+              </div>
+              <input id="sl-slots" type="range" min="1" max="10" step="1" value="4" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Side-by-Side 63-Tile Reticle Modes -->
+        <div class="reticle-trio">
+          <div class="viz-card featured">
+            <div class="pillar-num">Tier 2 · Zero Extra Wafers</div>
+            <h3 style="margin:0 0 4px; font-size:17px;">Trickle-Fill in Unsold MPW Slots</h3>
+            <p style="margin:0; font-size:13px; color:var(--muted);">
+              Your frozen tile (gold) fills unsold slots alongside paid prototypes (cyan) &amp; foundry experiments (emerald). <strong>$0 extra masks or wafers.</strong>
+            </p>
+            <svg id="svg-trickle" class="reticle-svg" aria-label="Trickle-Fill 63-tile reticle"></svg>
+            <div class="mode-sub" id="sub-trickle"></div>
+          </div>
+
+          <div class="viz-card">
+            <div class="pillar-num">Tier 3 · Fast &lt;30-Day Burst</div>
+            <h3 style="margin:0 0 4px; font-size:17px;">Shared Production Reticle (4 Grads)</h3>
+            <p style="margin:0; font-size:13px; color:var(--muted);">
+              Four graduated startups split one captive SLX mask set (15 copies each, $2,300 mask share) to pull 5k–10k chips in ~26 days.
+            </p>
+            <svg id="svg-shared" class="reticle-svg" aria-label="Shared 4-graduate production reticle"></svg>
+            <div class="mode-sub" id="sub-shared"></div>
+          </div>
+
+          <div class="viz-card">
+            <div class="pillar-num">Tier 4 · Scale &amp; $0-Mask Re-Orders</div>
+            <h3 style="margin:0 0 4px; font-size:17px;">Dedicated 63-Tile Full Cassette</h3>
+            <p style="margin:0; font-size:13px; color:var(--muted);">
+              All 63 tiles = your ASIC (40,950 raw dies per single 25-wafer cassette). Masks stay in our stocker → <strong>$0 mask cost on every re-order</strong>.
+            </p>
+            <svg id="svg-dedicated" class="reticle-svg" aria-label="Dedicated 63-tile reticle"></svg>
+            <div class="mode-sub" id="sub-dedicated"></div>
+          </div>
+        </div>
+
+        <!-- Delivery Timeline + Foundry P&L Flywheel -->
+        <div class="split-2">
+          <div class="viz-card">
+            <div class="eyebrow">Cumulative QFN-48 Chips Shipped</div>
+            <h3 style="margin:0 0 6px; font-size:18px;">Steady Trickle-Fill Reels vs. &lt;30-Day Burst vs. Legacy Wait</h3>
+            <p style="margin:0 0 10px; font-size:13px; color:var(--muted);">
+              Trickle-Fill ships steady weekly reels matched to your assembly line — zero $150k mask NRE and zero massive upfront inventory cash crunch.
+            </p>
+            <div id="timeline-viz"></div>
+          </div>
+
+          <div class="viz-card">
+            <div class="eyebrow">Foundry Economic Flywheel</div>
+            <h3 style="margin:0 0 6px; font-size:18px;">Monetizing Unsold Slots (250 Shuttles/yr)</h3>
+            <p style="margin:0; font-size:13px; color:var(--muted);">
+              Allocating 10 of 21 unsold shuttle slots to committed Trickle-Fill startups turns empty reticle space into pure margin while keeping 11 slots/shuttle for foundry R&amp;D:
+            </p>
+            <div class="kpi-2x2">
+              <div class="kpi">
+                <div class="kpi-lbl">Annual GTM Chips (0 Extra Wafers)</div>
+                <div class="kpi-val accent" id="fi-chips">771,875 / yr</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-lbl">Annual Trickle Revenue (@ $4)</div>
+                <div class="kpi-val" id="fi-rev">$3.09M / yr</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-lbl">Pure Incremental Profit</div>
+                <div class="kpi-val good" id="fi-gp">+$2.03M / yr</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-lbl">Remaining Free R&amp;D Slots</div>
+                <div class="kpi-val warn" id="fi-rd">2,750 tiles / yr</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Comparison Table -->
+        <div class="viz-card" style="overflow-x:auto;">
+          <div class="eyebrow">Synced Live With models/gtm_ladder.py</div>
+          <h3 style="margin:0 0 12px; font-size:18px;">Go-To-Market Tier Economics for Your Selected Volume &amp; BOM</h3>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Fulfillment Tier</th>
+                <th>Turnaround</th>
+                <th class="num">Direct / Chip</th>
+                <th class="num">Loaded / Chip</th>
+                <th class="num">Target Price</th>
+                <th class="num">% of BOM</th>
+                <th class="num">Foundry GP</th>
+              </tr>
+            </thead>
+            <tbody id="gtm-tbody"></tbody>
+          </table>
+          <p class="table-note">
+            Every tier uses the identical <code>3.48 × 3.48 mm</code> die, fixed 48-pad universal probe card, and zero-NRE QFN-48 package — zero redesign and zero re-qualification as customers scale from 50 prototypes to 50,000+ production units. Source: <a href="https://github.com/universalfoundries/universalfoundries/blob/main/models/gtm_ladder.py" target="_blank" rel="noopener">models/gtm_ladder.py</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>Universal Foundries</strong> · <code>universalfoundries.org/gtm</code></div>
+      <div>
+        <a href="./index.html">Home</a> ·
+        <a href="./die-size.html">Die Trade Study</a> ·
+        <a href="./downloads/Universal-Foundries-Whitepaper.pdf" target="_blank" rel="noopener">Whitepaper PDF</a> ·
+        <a href="https://github.com/universalfoundries/universalfoundries" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/gtm-explainer.js"></script>
+</body>
+</html>
