@@ -1,0 +1,81 @@
+# The "JLCPCB of Semiconductors": Standardized-Tile MPW & Self-Improving Foundry Model
+
+> **Status: Draft / Core Business Model Hypothesis**
+
+## The Core Thesis
+
+Most independent 200 mm fab acquisitions fail because they try to sell **commodity wafers** ($600–$1,200/wafer) into a market dominated by scaled Asian foundries and suffer catastrophic losses if utilization dips below ~65% (see [`docs/fab-deals-and-targets.md`](fab-deals-and-targets.md)).
+
+**Universal Foundries explores a fundamentally different business model:** optimize the entire foundry — PDK, tooling, mask-making, wafer flow, probe, dicing, and packaging — for **high-frequency, standardized-tile Multi-Project Wafer (MPW) shuttles** serving long-tail semiconductor demand, while **filling every unused reticle slot with automated experiments that continuously improve the foundry.**
+
+Just as JLCPCB turned custom PCBs from a slow, human-brokered, high-NRE ordeal into a fast, standardized, clockwork automated pipeline, an open-PDK standardized-tile foundry can turn custom silicon prototyping and small-batch production into a high-margin, self-service utility.
+
+---
+
+## 1. How Standardized Tiles Unlock Long-Tail Silicon Demand
+
+Traditional foundries dislike small MPW customers because every custom tape-out requires manual CAD review, custom floorplanning, bespoke scribe/dicing maps, custom probe cards, and custom packaging — making sub-$20k orders uneconomic to service.
+
+Standardization collapses per-customer onboarding cost toward zero:
+
+1. **Fixed Tile Grid & Multi-Tile Spanning:** Define a canonical base tile (e.g., **4 mm × 4 mm = 16 mm²** gross, plus **2 mm × 2 mm** mini-tiles and **2×1 / 2×2** stitched tiles for larger designs) packed deterministically onto a single 200 mm stepper reticle (e.g., 22 mm × 26 mm = 572 mm² → ~32–36 standard tiles per reticle, or 100+ mini-tiles).
+2. **Standardized Physical & Test Harness:** Every tile inherits a validated seal ring, ESD clamp library, power-grid template, and standard padring / scan-chain footprint. That allows **one shared automated probe card** and **one shared dicing/packaging template** (e.g., bare-die waffle pack or standard QFN/QFP/BGA) across thousands of distinct customer designs.
+3. **Zero-Touch Open-PDK Tape-Out Pipeline:** Customers run open-source EDA flows against the published open PDK (DRC, LVS, antenna, density fill, electrical rule checks). Validated GDSII/OASIS uploads automatically flow into reticle tiling, mask data prep (MDP), and scheduling with no human NRE quote cycle.
+4. **Clockwork Cadence (Never Wait to Fill a Shuttle):** Speed and predictability are the primary moat. Shuttles launch on a fixed schedule (monthly → weekly → daily) regardless of whether paid customer bookings are at 50% or 95%.
+
+---
+
+## 2. The Zero-Idle-Silicon Flywheel: Unsold Slots Improve the Foundry
+
+When a shuttle launches at 70% paid fill (say 25 paid tiles out of 36 slots on a reticle), the remaining **11 slots are free marginal-cost silicon** — the masks and wafers are already paid for and running.
+
+Instead of filling empty space with dummy metal or delaying customer shipments, the foundry's **AI Experiment Planner** automatically allocates every unsold slot to the highest-information-gain foundry improvement experiment:
+
+- **Open-PDK Model Calibration:** Device arrays closing missing SPICE/BSIM corners, mismatch statistics, RF/noise parameters, and temperature drift (e.g., unmodeled thin-oxide or native transistor variants).
+- **Process-Window & Yield Learning:** Focus-exposure matrices (FEM), CD uniformity monitors, via/contact chain arrays, and defectivity monitors linked directly to wafer-level tool sensor traces (OES, RF V/I, RGA).
+- **Chamber Matching & Drift Detection:** Standardized calibration macros tracking tool-to-tool and lot-to-lot drift across the fab's AI Unified Namespace.
+- **Open Process R&D Forks:** Reserved tiles for community-proposed process variations (thin-film resistors, antifuse OTP memory, photonic/MEMS post-processing layers) validated by independent replication.
+
+**Why this flywheel is structurally asymmetric:**
+- **When commercial demand is still ramping (e.g., 40%–60% paid fill):** The foundry gets massive free experimental bandwidth, rapidly driving up yield, PDK accuracy, and process capability.
+- **When commercial demand is high (80%–95% paid fill):** Unit economics throw off high gross margin, funding dedicated R&D wafer splits and additional shuttle cadence.
+
+---
+
+## 3. Solving the Three Real Bottlenecks of a "JLCPCB of Chips"
+
+Running the actual physics and accounting (see [`models/mpw_model.py`](../models/mpw_model.py)) exposes three hard engineering constraints that must be solved deliberately:
+
+### Bottleneck 1: Photomask Cost & Lead Time (The #1 Unit-Economics Lever)
+- An external commercial 180 nm / 130 nm 25-layer mask set costs **$110k–$250k** and takes **3–6 weeks**. Paying external mask shops $110k per shuttle makes low-cost, weekly MPW shuttles impossible unless every shuttle grosses >$150k.
+- **Engineering solution (phased):**
+  1. **Phase 1 — 4-in-1 Multi-Layer Masks (MLM):** Pack four mask layers per 6" reticle plate (standard 180/130 nm stepper technique), cutting plate count and external mask cost by ~3× (to ~$35k/shuttle).
+  2. **Phase 2 — Captive In-House Laser Mask Writer + MLM:** At 130–180 nm (4×/5× reticle feature sizes of 0.5–0.9 µm on the mask plate!), a single captive laser pattern generator (e.g., Heidelberg / Mycronic class, ~$4M–$8M CapEx) produces masks internally at **$300–$800 marginal blank/process cost per plate** → **~$8k–$15k per shuttle** with **24–48 hour mask turnaround**.
+  3. **Optional Fast-Track — Frozen-FEOL / Metal-Programmable Base Wafers:** Pre-fabricate standardized transistor/gate-array base wafers in bulk and customize only the top 3–6 metal/via layers per shuttle — collapsing both mask count and wafer cycle time to ~1–2 weeks.
+
+### Bottleneck 2: Back-End Singulation, Test & Packaging per Customer
+- Front-end wafer processing is amortized across all 36 tiles on a shuttle, but **back-end fulfillment scales per customer**: dicing, die sorting/pick-and-place, standard package assembly (or bare-die waffle packing), automated probe test, and shipping.
+- Standardizing on **1–2 fixed package/padring options** + bare-die delivery keeps per-customer fulfillment to ~$400–$1,200/tile rather than tens of thousands in custom assembly NRE.
+
+### Bottleneck 3: The Fab Sizing & Utilization Paradox
+- **The arithmetic reality:** One 12-wafer MPW shuttle with 36 tiles at $4,500/tile grosses **$162k** on just **12 wafers (~$13,500/wafer)** — more than **10×** commodity wafer ASP!
+- **However**, even **250 shuttles/year** (one every business day — ~7,000+ paid customer tape-outs/year!) consumes only **3,000 wafers/year (~250 WSPM)** — just **1.25%** of a 20,000 WSPM fab's physical wafer throughput!
+- This leads to two concrete ways to close the fab P&L:
+  1. **The JLCPCB Graduation Ladder (Small-Batch Reorders):** Just as JLCPCB makes its core profit when prototype customers click "reorder 500–10,000 boards + assembly," MPW customers whose silicon works can click **"Re-run 500 / 5,000 / 50,000 chips"** — initially re-running the *exact same already-written shuttle reticle* (zero new mask cost!), or graduating to dedicated 1–25 wafer mini-lots at $2,000–$3,500/wafer.
+  2. **Right-Sized Fab + Anchor Capacity Bridge:**
+     - **Path A (Hybrid Anchor + MPW Engine):** Acquire a warm 15k–20k WSPM fab with a multi-year commercial anchor WSA covering baseline fixed opex, while dedicating 5%–15% of capacity (plus an in-house mask shop) to the high-margin MPW + graduation + self-improvement engine. As MPW + graduation revenue scales past $80M–$150M/yr, it progressively replaces tapering anchor volume (solving the "Year 2–3 WSA taper cliff").
+     - **Path B (Dedicated Right-Sized Overseas / Sovereign MPW Fab):** Run a smaller 3k–6k WSPM dedicated MPW/prototyping/mini-batch fab in a lower-opex or sovereign-subsidized jurisdiction (where ~250–300 FTE fixed opex is ~$25M–$45M/yr rather than $115M/yr in the US), reachable by MPW + graduations + ATS alone at ~100–250 shuttles/year.
+
+---
+
+## Quantitative Exploration
+
+Run the dedicated standardized-tile MPW model to inspect shuttle unit economics, mask-strategy comparison, self-improvement slot value, and scale-up curves:
+
+```bash
+python3 models/mpw_model.py
+python3 models/mpw_model.py --scale
+python3 models/mpw_model.py --json
+```
+
+See [`models/mpw_assumptions.json`](../models/mpw_assumptions.json) to edit tile size, reticle packing, pricing, mask-shop economics, graduation conversion rates, or fab fixed-cost floors.

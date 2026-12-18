@@ -2,9 +2,10 @@
 
 > **Status: Draft / Exploratory (Recalibrated December 2026 against public SEC/exchange filings).** Default values in [`assumptions.json`](assumptions.json) are grounded in [`docs/economics-benchmarks.md`](../docs/economics-benchmarks.md) and [`docs/fab-deals-and-targets.md`](../docs/fab-deals-and-targets.md), and remain transparent starting hypotheses for open critique — not quotes, budgets, or commitments.
 
-## What This Model Compares
+## Models Included
 
-[`foundry_model.py`](foundry_model.py) evaluates three capacity archetypes on a consistent annual accounting basis:
+### 1. Fab-Level Capacity Archetypes (`foundry_model.py` + `assumptions.json`)
+Evaluates three capacity archetypes on a consistent annual accounting basis:
 
 1. **Hosted / Partner-Lab Shared Runs (`hosted_shuttle`)**
    - No fab ownership; pools multiple teams onto shared process-variation reticles at partner prototyping labs/shuttles.
@@ -15,10 +16,13 @@
 3. **Overseas Sovereign-Backed 200 mm Fab (`sovereign_public_fab`, 30k WSPM)**
    - Models an overseas government-backed 30k WSPM 200 mm facility (baseline calibrated to SE Asia / X-FAB Kuching / SilTerra / VIS cost levels, with regional sensitivity sweeps for Taiwan, Japan, and Western Europe) where public grants cover 80% of upfront capex and provide a multi-year operating subsidy, enabling a 40% open-research capacity share.
 
-## Running the Model
+### 2. Standardized-Tile MPW ("JLCPCB of Semiconductors") Model (`mpw_model.py` + `mpw_assumptions.json`)
+Models reticle tile geometry, three photomask strategies (external full set vs. external 4× MLM vs. captive in-house laser mask writer), the zero-idle-silicon self-improvement flywheel (unsold tiles → foundry experiments), and scale-up ramps from 12 to 500 shuttles/year including small-batch graduation reorders. See [`docs/mpw-business-model.md`](../docs/mpw-business-model.md).
+
+## Running the Models
 
 ```bash
-# Default side-by-side comparison (pre-AI baseline)
+# Fab archetype comparison (pre-AI baseline)
 python3 models/foundry_model.py
 
 # Apply Phase 1-2 AI instrumentation & control-plane retrofit uplift
@@ -27,8 +31,12 @@ python3 models/foundry_model.py --ai-uplift
 # Include utilization, ASP, regional labor, AI retrofit, and shuttle-pooling sensitivity tables
 python3 models/foundry_model.py --sensitivity
 
+# Standardized-tile MPW unit economics & 12 -> 500 shuttles/yr scale-up ramp
+python3 models/mpw_model.py --scale
+
 # Output JSON for plotting or notebooks
 python3 models/foundry_model.py --json
+python3 models/mpw_model.py --json
 
 # Test a private local scenario (gitignored via *.local.json)
 cp models/assumptions.json models/my-scenario.local.json

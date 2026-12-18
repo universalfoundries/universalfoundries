@@ -1,0 +1,62 @@
+{
+  "_meta": {
+    "status": "DRAFT — Standardized-tile MPW ('JLCPCB of Semiconductors') unit-economics & scale-up model",
+    "currency": "USD",
+    "notes": "All parameters are transparent exploratory hypotheses grounded in 200 mm 180/130 nm stepper geometry and SEC-benchmarked foundry opex."
+  },
+  "reticle_and_tile": {
+    "reticle_width_mm": 22.0,
+    "reticle_height_mm": 26.0,
+    "tile_pitch_mm": 4.0,
+    "reserved_pcm_tiles_per_reticle": 2,
+    "reticle_shots_per_200mm_wafer": 42,
+    "wafers_per_shuttle": 12,
+    "electrical_die_yield": 0.80
+  },
+  "shuttle_economics": {
+    "paid_fill_rate": 0.70,
+    "tile_price_usd": 4500,
+    "internal_marginal_wafer_cost_usd": 450,
+    "automated_tapeout_fixed_cost_per_shuttle_usd": 1500,
+    "automated_tapeout_var_cost_per_paid_tile_usd": 150,
+    "backend_dice_probe_pack_per_paid_tile_usd": 650,
+    "experiment_metrology_cost_per_exp_tile_usd": 300,
+    "self_improvement_tile_shadow_value_usd": 3500
+  },
+  "mask_strategies": {
+    "external_full": {
+      "label": "External Mask Shop (Full 25-layer set)",
+      "short_label": "External Full Set",
+      "marginal_mask_cost_per_shuttle_usd": 110000,
+      "annual_fixed_mask_shop_cost_usd": 0,
+      "mask_lead_time_days": 35
+    },
+    "external_mlm": {
+      "label": "External Mask Shop (4-in-1 MLM)",
+      "short_label": "External 4x MLM",
+      "marginal_mask_cost_per_shuttle_usd": 35000,
+      "annual_fixed_mask_shop_cost_usd": 0,
+      "mask_lead_time_days": 21
+    },
+    "inhouse_mask_writer": {
+      "label": "In-House Laser Mask Writer + 4x MLM",
+      "short_label": "In-House Writer+MLM",
+      "marginal_mask_cost_per_shuttle_usd": 9500,
+      "annual_fixed_mask_shop_cost_usd": 1800000,
+      "mask_lead_time_days": 2
+    }
+  },
+  "graduation_ladder": {
+    "description": "Share of paid MPW tiles that graduate within 12 months into small-batch production reorders (reticle re-runs or dedicated 1-25 wafer mini-lots).",
+    "conversion_rate": 0.12,
+    "avg_wafers_per_graduated_design": 15,
+    "graduation_wafer_asp_usd": 2400,
+    "graduation_marginal_wafer_cost_usd": 450,
+    "graduation_backend_and_test_per_wafer_usd": 350
+  },
+  "fab_fixed_cost_benchmarks": {
+    "overseas_dedicated_mpw_fab_5k_wspm_annual_fixed_usd": 28000000,
+    "us_dedicated_mpw_fab_5k_wspm_annual_fixed_usd": 65000000,
+    "us_hybrid_anchor_fab_20k_wspm_wsa_gap_target_usd": 35000000
+  }
+}

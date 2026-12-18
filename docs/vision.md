@@ -17,10 +17,10 @@ Today:
 
 Universal Foundries explores an open-access, public-interest foundry model built around four principles:
 
-1. **Shared process-variation runs.** Just as MPW shuttles pool designers onto one reticle, a collective can pool teams who want to test the same fabrication step variation (e.g., an added thin-film layer, a modified implant, or a post-CMOS device) across split wafers with common calibration structures.
-2. **Forkable, open process recipes.** Collective experiments publish process flows, site-by-site metrology, and statistical variation under open licenses so the next researcher can fork a working baseline, change one step, and submit a follow-on run.
-3. **Agent-native experiment execution.** Researchers submit versioned, machine-readable experiment plans. AI agents assist with DoE (design of experiments), pre-run prediction, bounded tool execution through fab-enforced APIs, and post-run analysis — while process engineers approve limits, hardware interlocks stay independent, and operators retain halt authority.
-4. **Independent replication before release.** Key claims (such as fitted device models or novel thin-film electrical properties) are verified on held-out dies or by an independent partner team before being promoted to shared baselines.
+1. **Standardized-tile MPW aggregation ("the JLCPCB of semiconductors").** Optimize the open PDK, automated tape-out pipeline, reticle tiling, probe, and packaging around fixed die tiles so thousands of long-tail customers can tape out affordably on a predictable clockwork cadence — and graduate into small-batch production reorders. See [`docs/mpw-business-model.md`](mpw-business-model.md).
+2. **Zero-idle-silicon flywheel (unsold slots improve the foundry).** Never delay a shuttle waiting for 100% paid fill: automatically populate every unused reticle slot with AI-selected foundry self-improvement experiments (PDK compact-model extraction, process-window monitors, chamber calibration, and shared process-variation splits).
+3. **Forkable, open process recipes.** Collective experiments publish process flows, site-by-site metrology, and statistical variation under open licenses so the next researcher can fork a working baseline, change one step, and submit a follow-on run.
+4. **Agent-native experiment execution & independent replication.** Researchers submit versioned, machine-readable experiment plans. AI agents assist with DoE, pre-run prediction, bounded tool execution through fab-enforced APIs, and post-run analysis — while process engineers approve limits, hardware interlocks stay independent, operators retain halt authority, and independent teams verify key claims on held-out dies before baseline release.
 
 ## Three Paths to Physical Capacity
 
