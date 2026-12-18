@@ -30,7 +30,7 @@
         <span>Universal Foundries</span>
       </a>
       <nav class="nav" aria-label="Primary">
-        <a href="./#explainer" class="active" aria-current="page">3D Explainer</a>
+        <a href="./#explainer">3D Explainer</a>
         <a href="./die-size.html">Die Trade Study</a>
         <a href="./die-size.html#cost-per-die">Cost / Die</a>
         <a href="./gtm.html">Go-To-Market</a>
@@ -42,10 +42,10 @@
   </header>
 
   <main>
-    <!-- Hero & Interactive 3D Explainer -->
-    <section class="hero" id="explainer">
+    <!-- Hero -->
+    <section class="hero" id="top" style="padding-bottom: 24px;">
       <div class="container">
-        <div class="hero-header">
+        <div class="hero-header" style="margin-bottom: 0;">
           <div class="hero-copy">
             <div class="eyebrow"><span class="dot"></span> AI Is Democratizing Silicon Engineering · universalfoundries.org</div>
             <h1>The <span class="gradient-text">JLCPCB of Semiconductors</span>, Built in the Open</h1>
@@ -63,93 +63,11 @@
             <a class="btn btn-outline" href="#collaborate">Register Interest</a>
           </div>
         </div>
-
-        <div class="explainer-shell">
-          <div class="viewport-wrap">
-            <canvas id="scene-canvas" aria-label="Interactive 3D explainer of Universal Foundries reticle, 25-wafer cassette, AI instrumentation, and KGD sorting"></canvas>
-            <div class="viewport-badge"><span id="viewport-badge-text">Stage 01 · Standardized-Tile Reticle</span></div>
-            <div class="viewport-hint">Drag to orbit · Scroll to zoom · ← / → keys switch stages</div>
-            <div class="viewport-legend">
-              <span class="legend-item"><span class="swatch" style="background:#38bdf8"></span>Paid Customer Tile</span>
-              <span class="legend-item"><span class="swatch" style="background:#34d399"></span>Self-Improvement Exp / KGD</span>
-              <span class="legend-item"><span class="swatch" style="background:#fbbf24"></span>PCM / Hardwired Safety</span>
-            </div>
-          </div>
-
-          <div class="hud-panel">
-            <div>
-              <div class="stage-pills" role="tablist" aria-label="Explainer stages">
-                <button type="button" class="stage-pill active" data-stage="0">01 Reticle</button>
-                <button type="button" class="stage-pill" data-stage="1">02 Cassette</button>
-                <button type="button" class="stage-pill" data-stage="2">03 AI Fab</button>
-                <button type="button" class="stage-pill" data-stage="3">04 KGD</button>
-                <button type="button" class="stage-pill" data-stage="4">05 Loop</button>
-              </div>
-            </div>
-
-            <div class="stage-card">
-              <div class="stage-tag" id="stage-tag">Stage 01 · Standardized-Tile Reticle</div>
-              <h2 id="stage-title">30 Standard Tiles — Unsold Slots Run Foundry Experiments</h2>
-              <p id="stage-body">
-                A single 6025 photomask packs 30 standardized 4×4 mm tiles (28 customer slots + 2 PCM). Paid customer tiles glow cyan; every unsold slot automatically fills in emerald with AI-scheduled self-improvement experiments.
-              </p>
-              <div class="stage-nav">
-                <button type="button" class="btn btn-outline btn-sm" id="btn-prev-stage">← Previous</button>
-                <button type="button" class="btn btn-primary btn-sm" id="btn-next-stage">Next Stage →</button>
-              </div>
-            </div>
-
-            <div class="sliders-card">
-              <div class="sliders-head">
-                <span>Live Shuttle Simulator</span>
-                <div class="mode-toggle" role="group" aria-label="Photomask strategy">
-                  <button type="button" class="mode-btn active" data-mode="slx">In-House SLX</button>
-                  <button type="button" class="mode-btn" data-mode="mlm">Merchant 4× MLM</button>
-                </div>
-              </div>
-
-              <div class="slider-row">
-                <div class="slider-label">
-                  <span>Paid Shuttle Fill</span>
-                  <strong id="fill-readout">70% (20 paid · 10 exp)</strong>
-                </div>
-                <input id="slider-fill" type="range" min="25" max="95" step="5" value="70" />
-              </div>
-
-              <div class="slider-row">
-                <div class="slider-label">
-                  <span>Raw Fab Electrical Yield</span>
-                  <strong id="yield-readout">35% raw yield</strong>
-                </div>
-                <input id="slider-yield" type="range" min="5" max="85" step="5" value="35" />
-              </div>
-
-              <div class="telemetry-grid">
-                <div class="kpi">
-                  <div class="kpi-lbl">Target Turnaround</div>
-                  <div class="kpi-val accent" id="kpi-tat">~26 days (&lt;1 mo)</div>
-                </div>
-                <div class="kpi">
-                  <div class="kpi-lbl">Direct Shuttle Margin</div>
-                  <div class="kpi-val accent" id="kpi-margin">54.5% ($49,050)</div>
-                </div>
-                <div class="kpi">
-                  <div class="kpi-lbl">Good Dies / Tile (25w)</div>
-                  <div class="kpi-val good" id="kpi-kgd">368 dies (7.4×)</div>
-                </div>
-                <div class="kpi">
-                  <div class="kpi-lbl">Free R&amp;D Slot Value</div>
-                  <div class="kpi-val warn" id="kpi-rd">$35,000 / shuttle</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
 
-    <!-- Six Core Pillars -->
-    <section class="band" id="pillars">
+    <!-- Six Core Pillars (Architecture & Strategy) -->
+    <section class="band" id="pillars" style="padding-top: 36px; border-top: none;">
       <div class="container">
         <div class="section-head">
           <div class="eyebrow">Architecture &amp; Strategy</div>
@@ -228,6 +146,101 @@
             </div>
             <a class="pillar-link" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/governance.md" target="_blank" rel="noopener">docs/governance.md →</a>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 3D Explainer -->
+    <section class="band" id="explainer">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Interactive 3D Fab &amp; Shuttle Explainer</div>
+          <h2>Walk the 5-stage Reticle-to-KGD pipeline</h2>
+          <p>
+            Step through standardized reticle tiling, full 25-wafer cassettes, donated-tool AI instrumentation, and automated KGD sorting — and drag the fill and yield sliders to stress-test shuttle unit economics live.
+          </p>
+        </div>
+
+        <div class="explainer-shell">
+          <div class="viewport-wrap">
+            <canvas id="scene-canvas" aria-label="Interactive 3D explainer of Universal Foundries reticle, 25-wafer cassette, AI instrumentation, and KGD sorting"></canvas>
+            <div class="viewport-badge"><span id="viewport-badge-text">Stage 01 · Standardized-Tile Reticle</span></div>
+            <div class="viewport-hint">Drag to orbit · Scroll to zoom · ← / → keys switch stages</div>
+            <div class="viewport-legend">
+              <span class="legend-item"><span class="swatch" style="background:#38bdf8"></span>Paid Customer Tile</span>
+              <span class="legend-item"><span class="swatch" style="background:#34d399"></span>Self-Improvement Exp / KGD</span>
+              <span class="legend-item"><span class="swatch" style="background:#fbbf24"></span>PCM / Hardwired Safety</span>
+            </div>
+          </div>
+
+          <div class="hud-panel">
+            <div>
+              <div class="stage-pills" role="tablist" aria-label="Explainer stages">
+                <button type="button" class="stage-pill active" data-stage="0">01 Reticle</button>
+                <button type="button" class="stage-pill" data-stage="1">02 Cassette</button>
+                <button type="button" class="stage-pill" data-stage="2">03 AI Fab</button>
+                <button type="button" class="stage-pill" data-stage="3">04 KGD</button>
+                <button type="button" class="stage-pill" data-stage="4">05 Loop</button>
+              </div>
+            </div>
+
+            <div class="stage-card">
+              <div class="stage-tag" id="stage-tag">Stage 01 · Standardized-Tile Reticle</div>
+              <h2 id="stage-title">Standardized Tiles — Unsold Slots Improve the Fab &amp; Build Free IP</h2>
+              <p id="stage-body">
+                A single 6025 photomask packs standardized tiles on a clockwork cadence. Paid customer tiles glow cyan; every unsold slot automatically fills in emerald with AI-scheduled PDK sweeps, process experiments, and free silicon-proven open IP test chips (PLLs, ADCs, LDOs, SRAMs, PHYs).
+              </p>
+              <div class="stage-nav">
+                <button type="button" class="btn btn-outline btn-sm" id="btn-prev-stage">← Previous</button>
+                <button type="button" class="btn btn-primary btn-sm" id="btn-next-stage">Next Stage →</button>
+              </div>
+            </div>
+
+            <div class="sliders-card">
+              <div class="sliders-head">
+                <span>Live Shuttle Simulator</span>
+                <div class="mode-toggle" role="group" aria-label="Photomask strategy">
+                  <button type="button" class="mode-btn active" data-mode="slx">In-House SLX</button>
+                  <button type="button" class="mode-btn" data-mode="mlm">Merchant 4× MLM</button>
+                </div>
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-label">
+                  <span>Paid Shuttle Fill</span>
+                  <strong id="fill-readout">70% (20 paid · 10 exp)</strong>
+                </div>
+                <input id="slider-fill" type="range" min="25" max="95" step="5" value="70" />
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-label">
+                  <span>Raw Fab Electrical Yield</span>
+                  <strong id="yield-readout">35% raw yield</strong>
+                </div>
+                <input id="slider-yield" type="range" min="5" max="85" step="5" value="35" />
+              </div>
+
+              <div class="telemetry-grid">
+                <div class="kpi">
+                  <div class="kpi-lbl">Target Turnaround</div>
+                  <div class="kpi-val accent" id="kpi-tat">~26 days (&lt;1 mo)</div>
+                </div>
+                <div class="kpi">
+                  <div class="kpi-lbl">Direct Shuttle Margin</div>
+                  <div class="kpi-val accent" id="kpi-margin">54.5% ($49,050)</div>
+                </div>
+                <div class="kpi">
+                  <div class="kpi-lbl">Good Dies / Tile (25w)</div>
+                  <div class="kpi-val good" id="kpi-kgd">368 dies (7.4×)</div>
+                </div>
+                <div class="kpi">
+                  <div class="kpi-lbl">Free R&amp;D Slot Value</div>
+                  <div class="kpi-val warn" id="kpi-rd">$35,000 / shuttle</div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

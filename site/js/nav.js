@@ -23,7 +23,7 @@ function updateActiveNav() {
   if (!matched) {
     for (const a of links) {
       const u = new URL(a.getAttribute("href"), window.location.href);
-      if (normPath(u.pathname) === curPath && (!u.hash || u.hash === "#explainer")) {
+      if (normPath(u.pathname) === curPath && !u.hash) {
         matched = a;
         break;
       }
