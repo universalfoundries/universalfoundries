@@ -33,16 +33,17 @@ In a low-wafer-volume, high-mix MPW fab (e.g., 200–2,000 WSPM rather than 30,0
 Why do commodity fabs spend tens of millions chasing the last 20–30 percentage points of wafer yield? Because at $0.50/die and 10M-unit orders, 40% yield destroys unit cost and violates automotive zero-defect reliability tails.
 
 **Long-tail MPW flips the math completely:**
-- On a standard **12-wafer MPW shuttle** (42 reticle shots/wafer on a 200 mm wafer), every 4×4 mm customer tile is printed **504 times** across the lot.
-- Most long-tail prototype, academic, startup, and low-volume specialty customers need **10 to 100 working chips** — not 500.
+- Because 200 mm furnaces, wet benches, and batch tools are physically designed around **25-wafer cassettes** (half-cassettes just force dummy filler wafers anyway), standardizing on **one full 25-wafer cassette per shuttle** — or **two cassettes (50 wafers)** for early ramp / aggressive process splits — costs very little extra in marginal silicon (~$11.2k internal marginal wafer cost for 25 wafers; photomasks drive the dominant shuttle cost) while printing **1,050 raw dies per 4×4 mm tile** (2,100 on 50 wafers).
+- Most long-tail prototype, academic, startup, and low-volume specialty customers need **10 to 100 working chips** — not 1,000.
 
-| Electrical Yield | Good Dies / Tile (12w Shuttle, 504 raw) | Good Dies / Tile (6w Half-Shuttle, 252 raw) | Fulfills 50-Chip Order? | Fulfills 100-Chip Order? |
+| Electrical Yield | 1 Full Cassette (25w, 1,050 raw) | 2 Cassettes (50w, 2,100 raw) | Fulfills 50-Chip Order? | Fulfills 100-Chip Order? |
 |---:|---:|---:|---|---|
-| **80%** *(mature volume fab)* | 403 | 202 | Yes (8× surplus) | Yes (4× surplus) |
-| **50%** *(lean heterogeneous fab)* | 252 | 126 | Yes (5× surplus) | Yes (2.5× surplus) |
-| **35%** *(early ramp / donated tools)* | 176 | 88 | Yes (3.5× surplus) | Yes (1.8× surplus) |
-| **25%** *(aggressive R&D / novel layer)* | 126 | 63 | Yes (2.5× surplus) | Yes (1.3× surplus) |
-| **15%** *(experimental floor)* | 76 | 38 | Yes (1.5× surplus) | Marginal (needs 16–20w) |
+| **80%** *(mature volume fab)* | 840 | 1,680 | Yes (16.8× surplus) | Yes (8.4× surplus) |
+| **50%** *(lean heterogeneous fab)* | 525 | 1,050 | Yes (10.5× surplus) | Yes (5.3× surplus) |
+| **35%** *(early ramp / donated tools)* | 368 | 735 | Yes (7.4× surplus) | Yes (3.7× surplus) |
+| **20%** *(aggressive R&D / early bring-up)* | 210 | 420 | Yes (4.2× surplus) | Yes (2.1× surplus) |
+| **10%** *(experimental floor)* | 105 | 210 | Yes (2.1× surplus) | Yes (1.1× on 1 cass; 2.1× on 2 cass) |
+| **5%** *(extreme novel process)* | 53 | 105 | Yes (1.1× on 1 cass; 2.1× on 2 cass) | Yes on 2 cassettes (50w) |
 
 ### Turning Lower Yield Into a Strength via Automated KGD Selection
 Living comfortably at **30%–60% yield** while still delighting customers requires shifting investment from *heroic zero-particle fab perfection* to **world-class automated wafer probe & Known-Good-Die (KGD) selection**:

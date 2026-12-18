@@ -10,8 +10,8 @@
     "tile_pitch_mm": 4.0,
     "reserved_pcm_tiles_per_reticle": 2,
     "reticle_shots_per_200mm_wafer": 42,
-    "wafers_per_shuttle": 12,
-    "electrical_die_yield": 0.80
+    "wafers_per_shuttle": 25,
+    "electrical_die_yield": 0.50
   },
   "shuttle_economics": {
     "paid_fill_rate": 0.70,

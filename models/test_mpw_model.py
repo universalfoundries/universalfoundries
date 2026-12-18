@@ -27,8 +27,8 @@ class MpwModelTests(unittest.TestCase):
         g = compute_geometry(self.data["reticle_and_tile"])
         self.assertEqual(g.total_tiles_per_reticle, 30)
         self.assertEqual(g.allocatable_tiles, 28)
-        self.assertEqual(g.gross_dies_per_tile_per_shuttle, 504)
-        self.assertEqual(g.good_dies_per_tile_per_shuttle, 403)
+        self.assertEqual(g.gross_dies_per_tile_per_shuttle, 1050)
+        self.assertEqual(g.good_dies_per_tile_per_shuttle, 525)
 
     def test_inhouse_mask_writer_beats_external_mask_shops(self) -> None:
         ext_full = evaluate_shuttle(self.data, "external_full")
@@ -78,10 +78,11 @@ class MpwModelTests(unittest.TestCase):
     def test_kgd_yield_tolerance_fulfills_long_tail_orders(self) -> None:
         rows = kgd_yield_sensitivity(self.data["reticle_and_tile"], delivered_kgd_target=50)
         by_y = {r["yield_rate"]: r for r in rows}
-        # Even at 25% yield, a 12-wafer shuttle produces >2x the 50-die KGD target
-        self.assertGreaterEqual(by_y[0.25]["good_dies_full_shuttle"], 100)
-        self.assertGreater(by_y[0.80]["good_dies_full_shuttle"], by_y[0.25]["good_dies_full_shuttle"])
-        self.assertLessEqual(by_y[0.35]["min_wafers_for_target"], 4)
+        # Even at 10% yield, one full 25-wafer cassette delivers >2x a 50-die KGD order
+        self.assertGreaterEqual(by_y[0.10]["good_dies_one_cassette"], 100)
+        # Even at 5% yield, a 2-cassette (50-wafer) batch delivers >2x a 50-die order
+        self.assertGreaterEqual(by_y[0.05]["good_dies_two_cassettes"], 100)
+        self.assertGreater(by_y[0.80]["good_dies_one_cassette"], by_y[0.10]["good_dies_one_cassette"])
 
     def test_cli_runs_cleanly(self) -> None:
         script = Path(__file__).with_name("mpw_model.py")

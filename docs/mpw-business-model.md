@@ -54,11 +54,11 @@ Running the actual physics and accounting (see [`models/mpw_model.py`](../models
 
 ### Bottleneck 2: Back-End Singulation, Test, KGD Selection & Packaging per Customer
 - Front-end wafer processing is amortized across all 30 tiles on a shuttle, but **back-end fulfillment scales per customer**: dicing, automated wafer probe, Known-Good-Die (KGD) sorting, standard package assembly (or bare-die waffle packing), and shipping.
-- Standardizing on **1–2 fixed package/padring options + a shared test/BIST harness** keeps per-customer fulfillment low (~$650/tile) **and** unlocks a major CapEx lever: because 12 wafers print 504 raw dies/tile while most long-tail customers only need 25–100 chips, strong automated KGD testing lets the fab run profitably at **30%–50% raw yield** on donated heterogeneous tools without heavy cassette automation (see [`docs/lean-fab-strategy.md`](lean-fab-strategy.md)).
+- Standardizing on **1–2 fixed package/padring options + a shared test/BIST harness** keeps per-customer fulfillment low (~$650/tile) **and** unlocks a major CapEx lever: because one full 25-wafer cassette prints **1,050 raw dies/tile** (2,100 on 50 wafers) while most long-tail customers only need 25–100 chips, strong automated KGD testing lets the fab launch profitably even at **10%–35% raw yield** on donated heterogeneous tools while striving to climb toward 50%–80%+ over time (see [`docs/lean-fab-strategy.md`](lean-fab-strategy.md)).
 
 ### Bottleneck 3: The Fab Sizing & Utilization Paradox
-- **The arithmetic reality:** One 12-wafer MPW shuttle with 36 tiles at $4,500/tile grosses **$162k** on just **12 wafers (~$13,500/wafer)** — more than **10×** commodity wafer ASP!
-- **However**, even **250 shuttles/year** (one every business day — ~7,000+ paid customer tape-outs/year!) consumes only **3,000 wafers/year (~250 WSPM)** — just **1.25%** of a 20,000 WSPM fab's physical wafer throughput!
+- **The arithmetic reality:** One full **25-wafer cassette** MPW shuttle with 20 paid tiles at $4,500/tile grosses **$90k (~$3,600/wafer)** — >3× commodity wafer ASP — while mask production drives the dominant per-shuttle cost.
+- **However**, even **250 shuttles/year** (one every business day — 5,000 paid customer tape-outs/year!) consumes only **6,250 MPW wafers/year (~520 WSPM; ~1,270 WSPM including graduation reorders)** — still just **~6%** of a 20,000 WSPM fab's physical wafer throughput!
 - This leads to two concrete ways to close the fab P&L:
   1. **The JLCPCB Graduation Ladder (Small-Batch Reorders):** Just as JLCPCB makes its core profit when prototype customers click "reorder 500–10,000 boards + assembly," MPW customers whose silicon works can click **"Re-run 500 / 5,000 / 50,000 chips"** — initially re-running the *exact same already-written shuttle reticle* (zero new mask cost!), or graduating to dedicated 1–25 wafer mini-lots at $2,000–$3,500/wafer.
   2. **Right-Sized Fab + Anchor Capacity Bridge:**

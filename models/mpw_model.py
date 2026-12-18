@@ -258,7 +258,7 @@ def print_shuttle_comparison(data: dict[str, Any]) -> None:
         ("Shuttle gross revenue", [fmt_usd(r.shuttle_revenue_usd) for r in results]),
         ("Effective revenue / wafer", [fmt_usd(r.revenue_per_wafer_usd) for r in results]),
         ("Photomask cost / shuttle", [fmt_usd(r.mask_cost_usd) for r in results]),
-        ("Internal wafer cost (12w)", [fmt_usd(r.wafer_cost_usd) for r in results]),
+        (f"Internal wafer cost ({wafers}w)", [fmt_usd(r.wafer_cost_usd) for r in results]),
         ("Tape-out + probe/pack cost", [fmt_usd(r.tapeout_and_backend_cost_usd) for r in results]),
         ("Experiment metrology cost", [fmt_usd(r.experiment_metrology_cost_usd) for r in results]),
         ("Total direct shuttle cost", [fmt_usd(r.total_direct_cost_usd) for r in results]),
@@ -326,25 +326,25 @@ def print_mask_tco_table(data: dict[str, Any]) -> None:
 
 def kgd_yield_sensitivity(
     geom_cfg: dict[str, Any],
-    yields: tuple[float, ...] = (0.15, 0.25, 0.35, 0.50, 0.80),
+    yields: tuple[float, ...] = (0.05, 0.10, 0.20, 0.35, 0.50, 0.80),
     delivered_kgd_target: int = 50,
 ) -> list[dict[str, Any]]:
-    """Compute Known-Good-Die (KGD) fulfillment across lower-yield heterogeneous-fab regimes."""
+    """Compute Known-Good-Die (KGD) fulfillment across 1-cassette (25w) and 2-cassette (50w) runs."""
     shots = int(geom_cfg["reticle_shots_per_200mm_wafer"])
-    full_wafers = int(geom_cfg["wafers_per_shuttle"])
-    half_wafers = max(1, full_wafers // 2)
+    one_cassette = int(geom_cfg["wafers_per_shuttle"])
+    two_cassettes = one_cassette * 2
     rows: list[dict[str, Any]] = []
     for y in yields:
-        good_full = int(round(shots * full_wafers * y))
-        good_half = int(round(shots * half_wafers * y))
+        good_1c = int(round(shots * one_cassette * y))
+        good_2c = int(round(shots * two_cassettes * y))
         min_wafers = math.ceil(delivered_kgd_target / (shots * y)) if (shots * y) > 0 else 9999
         rows.append(
             {
                 "yield_rate": y,
-                "good_dies_full_shuttle": good_full,
-                "good_dies_half_shuttle": good_half,
+                "good_dies_one_cassette": good_1c,
+                "good_dies_two_cassettes": good_2c,
                 "min_wafers_for_target": min_wafers,
-                "surplus_ratio_full": good_full / delivered_kgd_target if delivered_kgd_target > 0 else 0.0,
+                "surplus_ratio_one_cassette": good_1c / delivered_kgd_target if delivered_kgd_target > 0 else 0.0,
             }
         )
     return rows
@@ -352,21 +352,21 @@ def kgd_yield_sensitivity(
 
 def print_kgd_table(data: dict[str, Any]) -> None:
     geom_cfg = data["reticle_and_tile"]
-    full_w = int(geom_cfg["wafers_per_shuttle"])
-    half_w = max(1, full_w // 2)
+    one_c = int(geom_cfg["wafers_per_shuttle"])
+    two_c = one_c * 2
     target = 50
     print(f"\n--- KGD Yield Tolerance (4x4 mm Tile, Target = {target} Tested Known-Good Dies/Customer) ---")
-    print("Shows why a lean heterogeneous fab can operate profitably at 25%-50% electrical yield:\n")
-    hdr = f"{'Yield':>8s}{f'Good ({full_w}w)':>14s}{f'Good ({half_w}w)':>14s}{'Min Wafers':>13s}{f'Surplus ({full_w}w)':>15s}"
+    print(f"Standardized on 1 full 200 mm cassette ({one_c} wafers) or 2 cassettes ({two_c} wafers) per shuttle:\n")
+    hdr = f"{'Yield':>8s}{f'1 Cass ({one_c}w)':>15s}{f'2 Cass ({two_c}w)':>15s}{'Min Wafers':>13s}{f'Surplus ({one_c}w)':>15s}"
     print(hdr)
     print("-" * len(hdr))
     for r in kgd_yield_sensitivity(geom_cfg, delivered_kgd_target=target):
         print(
             f"{r['yield_rate']*100:>7.0f}%"
-            f"{r['good_dies_full_shuttle']:>14,d}"
-            f"{r['good_dies_half_shuttle']:>14,d}"
+            f"{r['good_dies_one_cassette']:>15,d}"
+            f"{r['good_dies_two_cassettes']:>15,d}"
             f"{r['min_wafers_for_target']:>13d}"
-            f"{r['surplus_ratio_full']:>14.1f}x"
+            f"{r['surplus_ratio_one_cassette']:>14.1f}x"
         )
 
 
