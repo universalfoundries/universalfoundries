@@ -7,7 +7,6 @@
   <title>Die-Size &amp; Packaging Trade Study — Universal Foundries</title>
   <meta name="description" content="Interactive engineering trade study for selecting one standardized MPW die size across vintage 200 mm steppers/scanners, JEDEC QFN wire-bonding, wafer saw dicing, and bring-up yield." />
   <link rel="stylesheet" href="./css/styles.css" />
-  <link rel="stylesheet" href="./css/themes.css" />
   <script type="module" src="./js/themes.js"></script>
   <style>
     .trade-controls {
@@ -167,6 +166,7 @@
       .badge-good, .badge-warn, .badge-bad { white-space: normal; font-size: 10px; }
     }
   </style>
+  <link rel="stylesheet" href="./css/themes.css" />
 </head>
 <body>
   <header class="topbar">
@@ -181,14 +181,6 @@
         </svg>
         <span>Universal Foundries</span>
       </a>
-      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <line x1="3" y1="6" x2="21" y2="6" />
-          <line x1="3" y1="12" x2="21" y2="12" />
-          <line x1="3" y1="18" x2="21" y2="18" />
-        </svg>
-        <span>Menu</span>
-      </button>
       <nav class="nav" id="primary-nav" aria-label="Primary">
         <a href="./#explainer">3D Explainer</a>
         <a href="./die-size.html" class="active" aria-current="page">Die Trade Study</a>
@@ -198,6 +190,25 @@
         <a href="./#resources">Whitepaper &amp; GitHub</a>
         <a href="./#collaborate" class="btn btn-primary btn-sm">Get Involved</a>
       </nav>
+      <div class="header-controls">
+        <button type="button" class="mode-switch" id="mode-switch" aria-label="Toggle color mode" title="Toggle light/dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+          <span>Menu</span>
+        </button>
+      </div>
     </div>
   </header>
 
