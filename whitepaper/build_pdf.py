@@ -26,14 +26,15 @@ OUT_PDF = ROOT / "site" / "downloads" / "Universal-Foundries-Whitepaper.pdf"
 CHAPTERS: list[tuple[str, str]] = [
     ("1. Vision & Thesis", "vision.md"),
     ("2. The 'JLCPCB of Semiconductors' MPW Business Model", "mpw-business-model.md"),
-    ("3. Lean Heterogeneous Fab Strategy & KGD Yield Math", "lean-fab-strategy.md"),
-    ("4. Captive Automated 180/130 nm Photomask Shop", "mask-shop.md"),
-    ("5. Agent-Native Fab Control Plane Architecture", "agent-architecture.md"),
-    ("6. AI Instrumentation & Control-Plane Modernization", "ai-instrumentation.md"),
-    ("7. Governance, Nonprofit + Subsidiary & Sovereign Funding", "governance.md"),
-    ("8. Starter Process-Experiment Archetypes", "experiments.md"),
-    ("9. 200 mm Fab M&A Precedents & Acquisition Targets", "fab-deals-and-targets.md"),
-    ("10. Primary-Source 200 mm Operating Economics", "economics-benchmarks.md"),
+    ("3. Standardized MPW Die-Size & Packaging Trade Study", "die-size-trade-study.md"),
+    ("4. Lean Heterogeneous Fab Strategy & KGD Yield Math", "lean-fab-strategy.md"),
+    ("5. Captive Automated 180/130 nm Photomask Shop", "mask-shop.md"),
+    ("6. Agent-Native Fab Control Plane Architecture", "agent-architecture.md"),
+    ("7. AI Instrumentation & Control-Plane Modernization", "ai-instrumentation.md"),
+    ("8. Governance, Nonprofit + Subsidiary & Sovereign Funding", "governance.md"),
+    ("9. Starter Process-Experiment Archetypes", "experiments.md"),
+    ("10. 200 mm Fab M&A Precedents & Acquisition Targets", "fab-deals-and-targets.md"),
+    ("11. Primary-Source 200 mm Operating Economics", "economics-benchmarks.md"),
 ]
 
 
@@ -81,6 +82,7 @@ def build_html() -> str:
     rev = git_short_rev()
 
     mpw_out = run_capture([sys.executable, "models/mpw_model.py", "--scale"])
+    die_out = run_capture([sys.executable, "models/die_size_trade.py"])
     foundry_out = run_capture([sys.executable, "models/foundry_model.py", "--sensitivity"])
     foundry_ai_out = run_capture([sys.executable, "models/foundry_model.py", "--ai-uplift"])
 
@@ -101,10 +103,13 @@ def build_html() -> str:
   <h2>A. Standardized-Tile MPW Unit Economics, Scale Ramp &amp; KGD Yield Tolerance</h2>
   <pre><code>{html.escape(mpw_out)}</code></pre>
 
-  <h2>B. 200 mm Fab Archetype Comparison &amp; Sensitivity Sweeps</h2>
+  <h2>B. Standardized Square Die-Size &amp; QFN Packaging Trade Study</h2>
+  <pre><code>{html.escape(die_out)}</code></pre>
+
+  <h2>C. 200 mm Fab Archetype Comparison &amp; Sensitivity Sweeps</h2>
   <pre><code>{html.escape(foundry_out)}</code></pre>
 
-  <h2>C. Phase 1–2 AI Instrumentation &amp; Control-Plane Uplift</h2>
+  <h2>D. Phase 1–2 AI Instrumentation &amp; Control-Plane Uplift</h2>
   <pre><code>{html.escape(foundry_ai_out)}</code></pre>
 </section>
 """

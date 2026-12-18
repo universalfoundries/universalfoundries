@@ -19,6 +19,9 @@ Evaluates three capacity archetypes on a consistent annual accounting basis:
 ### 2. Standardized-Tile MPW ("JLCPCB of Semiconductors") Model (`mpw_model.py` + `mpw_assumptions.json`)
 Models reticle tile geometry, three photomask strategies (external full set vs. external 4× MLM vs. captive in-house laser mask writer), the zero-idle-silicon self-improvement flywheel (unsold tiles → foundry experiments), and scale-up ramps from 12 to 500 shuttles/year including small-batch graduation reorders. See [`docs/mpw-business-model.md`](../docs/mpw-business-model.md).
 
+### 3. Standardized Die-Size & Packaging Trade Study (`die_size_trade.py`)
+Evaluates 2.0–6.0 mm square die candidates across 22×22 steppers, 25×33 Nikon scanners, and 26×33 ASML/Canon scanners (with 80 µm saw street), JEDEC QFN-32/48/64/88 exposed-pad & wire-bond geometry, Stapper Negative Binomial yield, and 25-wafer KGD economics. See [`docs/die-size-trade-study.md`](../docs/die-size-trade-study.md).
+
 ## Running the Models
 
 ```bash

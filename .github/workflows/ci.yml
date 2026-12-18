@@ -20,6 +20,7 @@ jobs:
         run: |
           python3 models/foundry_model.py --sensitivity
           python3 models/mpw_model.py --scale
+          python3 models/die_size_trade.py
       - name: Verify website & whitepaper artifacts
         run: |
           python3 -m py_compile whitepaper/build_pdf.py
