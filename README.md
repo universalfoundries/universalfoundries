@@ -4,7 +4,7 @@
 
 **Universal Foundries** is an open exploration of what an **agent-native, open-access semiconductor foundry** could look like — technically, operationally, economically, and legally.
 
-Open-source silicon has shown that independent teams can design chips and share reticle space on multi-project shuttles. What still does not exist is open-access **process innovation**: a foundry model where anyone can propose a fabrication step change, run bounded experiments through versioned equipment APIs, verify results independently, and publish forkable process recipes.
+**Why now:** AI is democratizing silicon engineering. As AI tools collapse the cost and team size required to design real chips, a massive **long tail of hardware creativity** is emerging — from indie builders and domain scientists to specialized startups. To potentiate that creativity, physical fabrication has to evolve from slow, high-volume commercial queues into fast (<30-day), affordable, 25-wafer standardized-tile MPW runs — built on an open PDK, forkable process recipes, and a self-improving AI-instrumented fab.
 
 ## Repository Map
 

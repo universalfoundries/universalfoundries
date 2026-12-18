@@ -121,7 +121,7 @@ def build_html() -> str:
       <div class="cover-eyebrow">Universal Foundries · Exploratory Whitepaper · {html.escape(today)}</div>
       <h1>An Open, Agent-Native Semiconductor Foundry</h1>
       <p class="cover-sub">
-        Aggregating long-tail silicon demand on standardized-tile MPW shuttles, filling unused reticle slots with self-improving foundry experiments, and operating a lean, AI-instrumented 200 mm fab under public-interest governance.
+        AI is democratizing silicon engineering and unleashing a long tail of hardware creativity. Universal Foundries explores how to potentiate it with a 100% open, agent-native 200 mm foundry optimized for &lt;30-day, 25-wafer standardized-tile MPW runs — where automated KGD selection embraces lower initial yield and every unused reticle slot runs experiments that improve the fab.
       </p>
 
       <div class="cover-metrics">
