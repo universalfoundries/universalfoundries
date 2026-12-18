@@ -1,0 +1,310 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Complete end-to-end cost-per-die model for <30-day, 25-wafer, 3.48 mm QFN-48 MPW runs.
+
+Breaks down every cost bucket from GDS intake to tested, QFN-48 packaged silicon
+in the customer's hand (~26 days with captive Mycronic SLX mask shop):
+1. Automated intake, open-PDK DRC/LVS & MDP fracturing
+2. Photomask production (20 custom plates w/ frozen layers + blank reclamation)
+3. Front-end 25-wafer full-cassette hot-lot processing (+ 2nd cassette if yield < qty floor)
+4. Automated universal-padring wafer probing & KGD sorting
+5. Mechanical diamond-blade wafer saw singulation
+6. Zero-NRE QFN-48 (7x7 mm, 0.5 mm pitch) assembly, wire-bond, mold, mark, final test & shipping
+7. Allocated captive mask-shop & fab fixed OpEx across three operating structures:
+   - Hybrid Anchor-WSA Fab (MPW pays pro-rata capacity share)
+   - Standalone Overseas Lean 5k WSPM Fab ($28M/yr fixed)
+   - Standalone US Lean 5k WSPM Fab ($65M/yr fixed)
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+from dataclasses import asdict, dataclass
+
+
+@dataclass(frozen=True)
+class CostConfig:
+    # Standardized 3.48 x 3.48 mm tile on 26x33 mm scanner (or 22x22 stepper)
+    fleet: str = "scanner_26x33"
+    total_tiles_per_reticle: int = 63
+    pcm_tiles: int = 3
+    shots_per_200mm_wafer: int = 26
+    wafers_per_cassette: int = 25
+    paid_fill_rate: float = 0.70
+
+    # Front-end direct shuttle costs (USD)
+    intake_mdp_fixed_per_shuttle_usd: float = 1500.0
+    intake_mdp_per_paid_tile_usd: float = 100.0
+    mask_cost_per_shuttle_usd: float = 9200.0  # In-house SLX, 20 custom plates w/ reclaim
+    wafer_marginal_cost_usd: float = 450.0  # 25w = $11,250 / cassette
+    exp_tile_metrology_usd: float = 250.0
+
+    # Automated wafer probe & mechanical dicing (USD)
+    probe_setup_per_shuttle_usd: float = 1800.0
+    probe_cost_per_die_tested_usd: float = 0.08  # amortized $12k universal cantilever card + prober time
+    saw_dicing_per_wafer_usd: float = 45.0  # 25w = $1,125 / cassette
+
+    # Zero-NRE automated QFN-48 (7x7 mm, 0.50 mm pitch) packaging & final test (USD)
+    qfn_job_setup_and_ship_per_slot_usd: float = 165.0  # job load, laser mark string, ESD tray, express ship
+    qfn_leadframe_per_die_usd: float = 0.25
+    qfn_die_attach_and_wirebond_per_die_usd: float = 0.55
+    qfn_mold_trim_mark_per_die_usd: float = 0.35
+    qfn_final_test_and_inspect_per_die_usd: float = 0.65
+    packaging_yield: float = 0.95  # 5% back-end assembly/test loss
+
+    # Fixed OpEx pools (USD/yr)
+    slx_fixed_1shift_usd: float = 2_700_000.0  # up to 1,850 plates/yr (~92 shuttles/yr)
+    slx_fixed_24x7_usd: float = 3_370_000.0  # up to 7,500 plates/yr (~375 shuttles/yr)
+    slx_fixed_2tool_usd: float = 6_200_000.0  # >375 shuttles/yr
+    custom_plates_per_shuttle: int = 20
+
+    overseas_5k_fab_fixed_usd: float = 28_000_000.0
+    us_5k_fab_fixed_usd: float = 65_000_000.0
+    hybrid_anchor_fab_fixed_per_wafer_usd: float = 550.0  # pro-rata fixed overhead per MPW wafer in 20k WSPM anchor fab
+
+
+STEPPER_22X22_OVERRIDES = {
+    "fleet": "stepper_22x22",
+    "total_tiles_per_reticle": 36,
+    "pcm_tiles": 2,
+    "shots_per_200mm_wafer": 52,
+}
+
+
+@dataclass(frozen=True)
+class DieCostBreakdown:
+    fleet: str
+    order_qty_chips: int
+    raw_yield: float
+    shuttles_per_year: int
+    paid_tiles_per_shuttle: int
+    exp_tiles_per_shuttle: int
+    cassettes_needed: int
+    wafers_run: int
+    available_kgd_per_tile: int
+    # Per-slot direct cost buckets (USD)
+    slot_masks_and_mdp_usd: float
+    slot_wafer_fab_usd: float
+    slot_exp_subsidy_usd: float
+    slot_probe_and_saw_usd: float
+    slot_qfn_packaging_and_ship_usd: float
+    slot_direct_total_usd: float
+    direct_cost_per_die_usd: float
+    # Fixed OpEx allocations per slot (USD)
+    slot_mask_shop_fixed_usd: float
+    slot_hybrid_fab_fixed_usd: float
+    slot_overseas_standalone_fixed_usd: float
+    slot_us_standalone_fixed_usd: float
+    # Fully loaded cost per delivered, tested QFN-48 die (USD)
+    loaded_per_die_hybrid_anchor_usd: float
+    loaded_per_die_overseas_standalone_usd: float
+    loaded_per_die_us_standalone_usd: float
+
+
+def compute_cost_per_die(
+    order_qty_chips: int,
+    raw_yield: float,
+    shuttles_per_year: int = 250,
+    cfg: CostConfig = CostConfig(),
+) -> DieCostBreakdown:
+    if order_qty_chips <= 0:
+        raise ValueError("order_qty_chips must be positive")
+    if not (0.01 <= raw_yield <= 1.0):
+        raise ValueError("raw_yield must be in [0.01, 1.0]")
+
+    allocatable = cfg.total_tiles_per_reticle - cfg.pcm_tiles
+    paid_tiles = max(1, round(allocatable * cfg.paid_fill_rate))
+    exp_tiles = allocatable - paid_tiles + cfg.pcm_tiles
+
+    # Need enough KGD to survive back-end packaging yield (95%)
+    kgd_needed = math.ceil(order_qty_chips / cfg.packaging_yield)
+    kgd_per_cassette = cfg.shots_per_200mm_wafer * cfg.wafers_per_cassette * raw_yield
+    cassettes_needed = max(1, math.ceil(kgd_needed / kgd_per_cassette))
+    wafers_run = cassettes_needed * cfg.wafers_per_cassette
+    available_kgd = int(round(cassettes_needed * kgd_per_cassette))
+
+    # 1. Masks & Automated Intake/MDP
+    slot_masks_mdp = (
+        (cfg.mask_cost_per_shuttle_usd + cfg.intake_mdp_fixed_per_shuttle_usd) / paid_tiles
+        + cfg.intake_mdp_per_paid_tile_usd
+    )
+
+    # 2. Front-end wafer processing (25w per cassette)
+    slot_wafer_fab = (wafers_run * cfg.wafer_marginal_cost_usd) / paid_tiles
+
+    # 3. Unsold self-improvement experiment metrology carried by shuttle
+    slot_exp_subsidy = (exp_tiles * cfg.exp_tile_metrology_usd) / paid_tiles
+
+    # 4. Smart KGD probing (probe until kgd_needed found, capped at raw dies run) + mechanical blade saw
+    raw_dies_per_tile = wafers_run * cfg.shots_per_200mm_wafer
+    dies_probed_per_tile = min(raw_dies_per_tile, math.ceil(kgd_needed / raw_yield))
+    slot_probe_saw = (
+        (cfg.probe_setup_per_shuttle_usd + wafers_run * cfg.saw_dicing_per_wafer_usd) / paid_tiles
+        + dies_probed_per_tile * cfg.probe_cost_per_die_tested_usd
+    )
+
+    # 5. Zero-NRE QFN-48 packaging, final test & shipping
+    var_qfn_per_input_kgd = (
+        cfg.qfn_leadframe_per_die_usd
+        + cfg.qfn_die_attach_and_wirebond_per_die_usd
+        + cfg.qfn_mold_trim_mark_per_die_usd
+        + cfg.qfn_final_test_and_inspect_per_die_usd
+    )
+    slot_qfn_pack = cfg.qfn_job_setup_and_ship_per_slot_usd + kgd_needed * var_qfn_per_input_kgd
+
+    slot_direct_total = (
+        slot_masks_mdp + slot_wafer_fab + slot_exp_subsidy + slot_probe_saw + slot_qfn_pack
+    )
+    direct_per_die = slot_direct_total / order_qty_chips
+
+    # 6. Fixed OpEx allocations per paid slot
+    annual_plates = shuttles_per_year * cfg.custom_plates_per_shuttle
+    if annual_plates <= 1850:
+        mask_shop_fixed = cfg.slx_fixed_1shift_usd
+    elif annual_plates <= 7500:
+        mask_shop_fixed = cfg.slx_fixed_24x7_usd
+    else:
+        mask_shop_fixed = cfg.slx_fixed_2tool_usd
+
+    annual_paid_slots = shuttles_per_year * paid_tiles
+    slot_mask_fixed = mask_shop_fixed / annual_paid_slots
+    slot_hybrid_fab_fixed = (wafers_run * cfg.hybrid_anchor_fab_fixed_per_wafer_usd) / paid_tiles
+    slot_overseas_fixed = cfg.overseas_5k_fab_fixed_usd / annual_paid_slots
+    slot_us_fixed = cfg.us_5k_fab_fixed_usd / annual_paid_slots
+
+    loaded_hybrid = (slot_direct_total + slot_mask_fixed + slot_hybrid_fab_fixed) / order_qty_chips
+    loaded_overseas = (slot_direct_total + slot_mask_fixed + slot_overseas_fixed) / order_qty_chips
+    loaded_us = (slot_direct_total + slot_mask_fixed + slot_us_fixed) / order_qty_chips
+
+    return DieCostBreakdown(
+        fleet=cfg.fleet,
+        order_qty_chips=order_qty_chips,
+        raw_yield=raw_yield,
+        shuttles_per_year=shuttles_per_year,
+        paid_tiles_per_shuttle=paid_tiles,
+        exp_tiles_per_shuttle=exp_tiles,
+        cassettes_needed=cassettes_needed,
+        wafers_run=wafers_run,
+        available_kgd_per_tile=available_kgd,
+        slot_masks_and_mdp_usd=slot_masks_mdp,
+        slot_wafer_fab_usd=slot_wafer_fab,
+        slot_exp_subsidy_usd=slot_exp_subsidy,
+        slot_probe_and_saw_usd=slot_probe_saw,
+        slot_qfn_packaging_and_ship_usd=slot_qfn_pack,
+        slot_direct_total_usd=slot_direct_total,
+        direct_cost_per_die_usd=direct_per_die,
+        slot_mask_shop_fixed_usd=slot_mask_fixed,
+        slot_hybrid_fab_fixed_usd=slot_hybrid_fab_fixed,
+        slot_overseas_standalone_fixed_usd=slot_overseas_fixed,
+        slot_us_standalone_fixed_usd=slot_us_fixed,
+        loaded_per_die_hybrid_anchor_usd=loaded_hybrid,
+        loaded_per_die_overseas_standalone_usd=loaded_overseas,
+        loaded_per_die_us_standalone_usd=loaded_us,
+    )
+
+
+def print_report(cfg: CostConfig, shuttles_per_year: int, raw_yield: float) -> None:
+    print(
+        f"Universal Foundries — Complete Cost per Delivered QFN-48 Die (<30-Day Turn, 3.48x3.48 mm)\n"
+        f"Fleet: {cfg.fleet} ({cfg.total_tiles_per_reticle} tiles/reticle, {cfg.shots_per_200mm_wafer} shots/w) | "
+        f"Cadence: {shuttles_per_year} shuttles/yr | Raw Yield: {raw_yield*100:.0f}% | 70% Paid Fill\n"
+    )
+
+    print("--- 1. Cost per Delivered QFN-48 Chip by Customer Order Quantity ---")
+    hdr = (
+        f"{'Order Qty':>10s}"
+        f"{'Cass':>6s}"
+        f"{'Direct/Slot':>13s}"
+        f"{'Direct/Die':>12s}"
+        f"{'Hybrid/Die':>12s}"
+        f"{'OS 5k/Die':>12s}"
+        f"{'US 5k/Die':>12s}"
+    )
+    print(hdr)
+    print("-" * len(hdr))
+    for qty in (10, 25, 50, 100, 250, 350, 500):
+        b = compute_cost_per_die(qty, raw_yield, shuttles_per_year, cfg)
+        print(
+            f"{qty:>10d}"
+            f"{b.cassettes_needed:>6d}"
+            f"{f'${b.slot_direct_total_usd:,.0f}':>13s}"
+            f"{f'${b.direct_cost_per_die_usd:,.2f}':>12s}"
+            f"{f'${b.loaded_per_die_hybrid_anchor_usd:,.2f}':>12s}"
+            f"{f'${b.loaded_per_die_overseas_standalone_usd:,.2f}':>12s}"
+            f"{f'${b.loaded_per_die_us_standalone_usd:,.2f}':>12s}"
+        )
+
+    b50 = compute_cost_per_die(50, raw_yield, shuttles_per_year, cfg)
+    b100 = compute_cost_per_die(100, raw_yield, shuttles_per_year, cfg)
+    print("\n--- 2. Itemized Per-Slot Cost Breakdown (50 vs. 100 Packaged QFN-48 Chips) ---")
+    items = [
+        ("Masks (SLX) + automated MDP", b50.slot_masks_and_mdp_usd, b100.slot_masks_and_mdp_usd),
+        (f"Front-end wafer fab ({b50.wafers_run}w)", b50.slot_wafer_fab_usd, b100.slot_wafer_fab_usd),
+        ("Self-improvement exp. metrology", b50.slot_exp_subsidy_usd, b100.slot_exp_subsidy_usd),
+        ("Universal probe (KGD) + blade saw", b50.slot_probe_and_saw_usd, b100.slot_probe_and_saw_usd),
+        ("Zero-NRE QFN-48 pack, test & ship", b50.slot_qfn_packaging_and_ship_usd, b100.slot_qfn_packaging_and_ship_usd),
+        ("TOTAL DIRECT COST / SLOT", b50.slot_direct_total_usd, b100.slot_direct_total_usd),
+        ("  + Captive SLX fixed OpEx", b50.slot_mask_shop_fixed_usd, b100.slot_mask_shop_fixed_usd),
+        ("  + Hybrid anchor fab fixed (pro-rata)", b50.slot_hybrid_fab_fixed_usd, b100.slot_hybrid_fab_fixed_usd),
+        ("FULLY LOADED (HYBRID) / SLOT", b50.loaded_per_die_hybrid_anchor_usd * 50, b100.loaded_per_die_hybrid_anchor_usd * 100),
+        ("FULLY LOADED (OVERSEAS 5k) / SLOT", b50.loaded_per_die_overseas_standalone_usd * 50, b100.loaded_per_die_overseas_standalone_usd * 100),
+    ]
+    print(f"{'Cost Bucket':<40s}{'50 Chips':>14s}{'100 Chips':>14s}")
+    print("-" * 68)
+    for name, v50, v100 in items:
+        print(f"{name:<40s}{f'${v50:,.0f}':>14s}{f'${v100:,.0f}':>14s}")
+
+    print("\n--- 3. Yield Sensitivity (100 Packaged QFN-48 Chips, 250 Shuttles/yr) ---")
+    hdr3 = f"{'Raw Yield':>10s}{'Cassettes':>11s}{'KGD Avail':>11s}{'Direct/Die':>13s}{'Hybrid/Die':>13s}{'OS 5k/Die':>13s}"
+    print(hdr3)
+    print("-" * len(hdr3))
+    for y in (0.10, 0.20, 0.35, 0.50, 0.59, 0.80):
+        b = compute_cost_per_die(100, y, shuttles_per_year, cfg)
+        print(
+            f"{y*100:>9.0f}%"
+            f"{b.cassettes_needed:>11d}"
+            f"{b.available_kgd_per_tile:>11,d}"
+            f"{f'${b.direct_cost_per_die_usd:,.2f}':>13s}"
+            f"{f'${b.loaded_per_die_hybrid_anchor_usd:,.2f}':>13s}"
+            f"{f'${b.loaded_per_die_overseas_standalone_usd:,.2f}':>13s}"
+        )
+
+    print("\n--- 4. Scale Sensitivity (50 Packaged QFN-48 Chips, 50% Raw Yield) ---")
+    hdr4 = f"{'Shuttles/yr':>12s}{'Slots/yr':>11s}{'Direct/Die':>13s}{'Hybrid/Die':>13s}{'OS 5k/Die':>13s}{'US 5k/Die':>13s}"
+    print(hdr4)
+    print("-" * len(hdr4))
+    for n in (52, 100, 150, 250, 375, 500):
+        b = compute_cost_per_die(50, raw_yield, n, cfg)
+        print(
+            f"{n:>12d}"
+            f"{n * b.paid_tiles_per_shuttle:>11,d}"
+            f"{f'${b.direct_cost_per_die_usd:,.2f}':>13s}"
+            f"{f'${b.loaded_per_die_hybrid_anchor_usd:,.2f}':>13s}"
+            f"{f'${b.loaded_per_die_overseas_standalone_usd:,.2f}':>13s}"
+            f"{f'${b.loaded_per_die_us_standalone_usd:,.2f}':>13s}"
+        )
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Complete cost-per-die model for <30-day QFN-48 MPW runs.")
+    parser.add_argument("--fleet", choices=("scanner", "stepper"), default="scanner")
+    parser.add_argument("--shuttles", type=int, default=250, help="Annual shuttles/yr (default: 250)")
+    parser.add_argument("--yield", dest="raw_yield", type=float, default=0.50, help="Raw die yield (default: 0.50)")
+    parser.add_argument("--json", action="store_true", dest="as_json")
+    args = parser.parse_args()
+
+    cfg = CostConfig(**STEPPER_22X22_OVERRIDES) if args.fleet == "stepper" else CostConfig()
+
+    if args.as_json:
+        out = [asdict(compute_cost_per_die(q, args.raw_yield, args.shuttles, cfg)) for q in (10, 25, 50, 100, 250, 500)]
+        print(json.dumps(out, indent=2))
+        return 0
+
+    print_report(cfg, args.shuttles, args.raw_yield)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

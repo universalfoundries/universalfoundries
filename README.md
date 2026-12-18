@@ -14,6 +14,7 @@
 | [`docs/vision.md`](docs/vision.md) | Core thesis: shared process-variation shuttles, forkable recipes, and independent replication |
 | [`docs/mpw-business-model.md`](docs/mpw-business-model.md) | **"JLCPCB of Semiconductors" model:** standardized-tile MPW aggregation, zero-idle-silicon self-improvement flywheel, mask-writer economics, and graduation ladder |
 | [`docs/die-size-trade-study.md`](docs/die-size-trade-study.md) | **Die-size & packaging trade study:** cross-fleet 200 mm stepper/scanner packing, JEDEC QFN-48 wire-bond geometry, saw kerf, gate/SRAM density, and yield (`3.48 × 3.48 mm` optimum) |
+| [`docs/cost-per-die.md`](docs/cost-per-die.md) | **Complete cost per QFN-48 die (<30-day turn):** itemized GDS-to-packaged-chip cost stack across order qty, yield, and shuttle scale |
 | [`docs/lean-fab-strategy.md`](docs/lean-fab-strategy.md) | **Lean heterogeneous fab strategy:** donated vintage tools, low cassette automation, KGD-tolerant yield math, and Year 3–5 cleanroom humanoid tending |
 | [`docs/mask-shop.md`](docs/mask-shop.md) | Captive 180/130 nm photomask shop physics, BOM, AI ADC / scrap-and-rewrite automation, template-mask analysis, and Merchant vs. ALTA vs. Mycronic SLX TCO crossover |
 | [`docs/agent-architecture.md`](docs/agent-architecture.md) | Agent-native fab control plane: versioned experiment plans, bounded equipment APIs, independent safety interlocks, and wafer-lineage metrology |
@@ -46,6 +47,9 @@ python3 models/mpw_model.py --scale
 
 # Run standardized square die-size & QFN packaging trade study
 python3 models/die_size_trade.py
+
+# Run complete end-to-end cost-per-die breakdown for <30-day QFN-48 shuttles
+python3 models/cost_per_die.py
 
 # Output machine-readable JSON
 python3 models/foundry_model.py --json

@@ -27,14 +27,15 @@ CHAPTERS: list[tuple[str, str]] = [
     ("1. Vision & Thesis", "vision.md"),
     ("2. The 'JLCPCB of Semiconductors' MPW Business Model", "mpw-business-model.md"),
     ("3. Standardized MPW Die-Size & Packaging Trade Study", "die-size-trade-study.md"),
-    ("4. Lean Heterogeneous Fab Strategy & KGD Yield Math", "lean-fab-strategy.md"),
-    ("5. Captive Automated 180/130 nm Photomask Shop", "mask-shop.md"),
-    ("6. Agent-Native Fab Control Plane Architecture", "agent-architecture.md"),
-    ("7. AI Instrumentation & Control-Plane Modernization", "ai-instrumentation.md"),
-    ("8. Governance, Nonprofit + Subsidiary & Sovereign Funding", "governance.md"),
-    ("9. Starter Process-Experiment Archetypes", "experiments.md"),
-    ("10. 200 mm Fab M&A Precedents & Acquisition Targets", "fab-deals-and-targets.md"),
-    ("11. Primary-Source 200 mm Operating Economics", "economics-benchmarks.md"),
+    ("4. Complete Cost per Delivered QFN-48 Die (<30-Day Turn)", "cost-per-die.md"),
+    ("5. Lean Heterogeneous Fab Strategy & KGD Yield Math", "lean-fab-strategy.md"),
+    ("6. Captive Automated 180/130 nm Photomask Shop", "mask-shop.md"),
+    ("7. Agent-Native Fab Control Plane Architecture", "agent-architecture.md"),
+    ("8. AI Instrumentation & Control-Plane Modernization", "ai-instrumentation.md"),
+    ("9. Governance, Nonprofit + Subsidiary & Sovereign Funding", "governance.md"),
+    ("10. Starter Process-Experiment Archetypes", "experiments.md"),
+    ("11. 200 mm Fab M&A Precedents & Acquisition Targets", "fab-deals-and-targets.md"),
+    ("12. Primary-Source 200 mm Operating Economics", "economics-benchmarks.md"),
 ]
 
 
@@ -83,6 +84,7 @@ def build_html() -> str:
 
     mpw_out = run_capture([sys.executable, "models/mpw_model.py", "--scale"])
     die_out = run_capture([sys.executable, "models/die_size_trade.py"])
+    cost_die_out = run_capture([sys.executable, "models/cost_per_die.py"])
     foundry_out = run_capture([sys.executable, "models/foundry_model.py", "--sensitivity"])
     foundry_ai_out = run_capture([sys.executable, "models/foundry_model.py", "--ai-uplift"])
 
@@ -106,10 +108,13 @@ def build_html() -> str:
   <h2>B. Standardized Square Die-Size &amp; QFN Packaging Trade Study</h2>
   <pre><code>{html.escape(die_out)}</code></pre>
 
-  <h2>C. 200 mm Fab Archetype Comparison &amp; Sensitivity Sweeps</h2>
+  <h2>C. Complete Cost per Delivered QFN-48 Die (&lt;30-Day Turn)</h2>
+  <pre><code>{html.escape(cost_die_out)}</code></pre>
+
+  <h2>D. 200 mm Fab Archetype Comparison &amp; Sensitivity Sweeps</h2>
   <pre><code>{html.escape(foundry_out)}</code></pre>
 
-  <h2>D. Phase 1–2 AI Instrumentation &amp; Control-Plane Uplift</h2>
+  <h2>E. Phase 1–2 AI Instrumentation &amp; Control-Plane Uplift</h2>
   <pre><code>{html.escape(foundry_ai_out)}</code></pre>
 </section>
 """

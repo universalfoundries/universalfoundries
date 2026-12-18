@@ -22,6 +22,9 @@ Models reticle tile geometry, three photomask strategies (external full set vs. 
 ### 3. Standardized Die-Size & Packaging Trade Study (`die_size_trade.py`)
 Evaluates 2.0–6.0 mm square die candidates across 22×22 steppers, 25×33 Nikon scanners, and 26×33 ASML/Canon scanners (with 80 µm saw street), JEDEC QFN-32/48/64/88 exposed-pad & wire-bond geometry, Stapper Negative Binomial yield, and 25-wafer KGD economics. See [`docs/die-size-trade-study.md`](../docs/die-size-trade-study.md).
 
+### 4. Complete End-to-End Cost per Delivered QFN-48 Die (`cost_per_die.py`)
+Models every cost bucket from GDS intake through captive SLX masks, 25-wafer cassette processing, universal KGD probing, mechanical blade dicing, zero-NRE QFN-48 packaging/final test, and fixed fab/mask-shop allocations across order qty, raw yield, and shuttle cadence. See [`docs/cost-per-die.md`](../docs/cost-per-die.md).
+
 ## Running the Models
 
 ```bash

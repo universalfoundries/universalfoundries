@@ -277,6 +277,75 @@ document.addEventListener("DOMContentLoaded", () => {
   const slDie = document.getElementById("sl-die");
   const slStreet = document.getElementById("sl-street");
   const slD0 = document.getElementById("sl-d0");
+  const slQty = document.getElementById("sl-qty");
+  const slShuttles = document.getElementById("sl-shuttles");
+
+  function updateCostPerDie(r) {
+    if (!slQty || !slShuttles) return;
+    const qty = Number(slQty.value);
+    const shuttlesYr = Number(slShuttles.value);
+    const pcm = r.packs.asml.n >= 50 ? 3 : 2;
+    const alloc = Math.max(1, r.packs.asml.n - pcm);
+    const paidTiles = Math.max(1, Math.round(alloc * 0.7));
+    const expTiles = alloc - paidTiles + pcm;
+    const rawYield = Math.max(0.05, r.y);
+
+    const kgdNeeded = Math.ceil(qty / 0.95);
+    const kgdPerCass = 26 * 25 * rawYield;
+    const cassettes = Math.max(1, Math.ceil(kgdNeeded / kgdPerCass));
+    const wafers = cassettes * 25;
+
+    const masksMdp = (9200 + 1500) / paidTiles + 100;
+    const waferFab = (wafers * 450) / paidTiles;
+    const expSub = (expTiles * 250) / paidTiles;
+    const rawDiesTile = wafers * 26;
+    const probed = Math.min(rawDiesTile, Math.ceil(kgdNeeded / rawYield));
+    const probeSaw = (1800 + wafers * 45) / paidTiles + probed * 0.08;
+    const qfnPack = 165 + kgdNeeded * (0.25 + 0.55 + 0.35 + 0.65);
+
+    const directSlot = masksMdp + waferFab + expSub + probeSaw + qfnPack;
+    const annualPlates = shuttlesYr * 20;
+    const maskFixedYr = annualPlates <= 1850 ? 2_700_000 : annualPlates <= 7500 ? 3_370_000 : 6_200_000;
+    const annualSlots = shuttlesYr * paidTiles;
+    const slotMaskFixed = maskFixedYr / annualSlots;
+    const slotHybridFixed = (wafers * 550) / paidTiles;
+    const slotOsFixed = 28_000_000 / annualSlots;
+
+    const directDie = directSlot / qty;
+    const hybridDie = (directSlot + slotMaskFixed + slotHybridFixed) / qty;
+    const osDie = (directSlot + slotMaskFixed + slotOsFixed) / qty;
+
+    document.getElementById("out-qty").textContent = `${qty} chips (${cassettes} cassette${cassettes > 1 ? "s" : ""} · ${wafers}w)`;
+    document.getElementById("out-shuttles").textContent = `${shuttlesYr} shuttles/yr (${annualSlots.toLocaleString()} slots/yr)`;
+    document.getElementById("c-direct").textContent = `$${directDie.toFixed(2)} / chip`;
+    document.getElementById("c-hybrid").textContent = `$${hybridDie.toFixed(2)} / chip`;
+    document.getElementById("c-os").textContent = `$${osDie.toFixed(2)} / chip`;
+    document.getElementById("c-slot").textContent = `$${Math.round(directSlot).toLocaleString()} / slot`;
+
+    const buckets = [
+      { name: "Masks + MDP", val: masksMdp, color: "#38bdf8" },
+      { name: `Wafer Fab (${wafers}w)`, val: waferFab, color: "#6366f1" },
+      { name: "Free Exp. Met.", val: expSub, color: "#34d399" },
+      { name: "Probe + Saw", val: probeSaw, color: "#a78bfa" },
+      { name: "QFN-48 + Ship", val: qfnPack, color: "#fbbf24" },
+    ];
+    const bar = document.getElementById("cost-stacked-bar");
+    const leg = document.getElementById("cost-legend");
+    if (bar && leg) {
+      bar.innerHTML = buckets
+        .map((b) => `<div class="bar-seg" style="width:${((b.val / directSlot) * 100).toFixed(1)}%;background:${b.color};" title="${b.name}: $${Math.round(b.val)}"></div>`)
+        .join("");
+      leg.innerHTML = buckets
+        .map(
+          (b) => `
+          <div class="cost-legend-item">
+            <div class="lbl"><span class="swatch" style="background:${b.color}"></span>${b.name}</div>
+            <strong>$${Math.round(b.val)} <span style="font-size:11px;color:var(--dim);font-weight:400">($${(b.val / qty).toFixed(2)}/d)</span></strong>
+          </div>`
+        )
+        .join("");
+    }
+  }
 
   function updateAll() {
     const dieMm = Number(slDie.value);
@@ -305,11 +374,14 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     renderComparisonTable(streetUm, d0, dieMm);
+    updateCostPerDie(r);
   }
 
   slDie?.addEventListener("input", updateAll);
   slStreet?.addEventListener("input", updateAll);
   slD0?.addEventListener("input", updateAll);
+  slQty?.addEventListener("input", updateAll);
+  slShuttles?.addEventListener("input", updateAll);
 
   document.querySelectorAll(".preset-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
