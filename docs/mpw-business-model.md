@@ -41,6 +41,7 @@ When a shuttle launches at 70% paid fill (say 25 paid tiles out of 36 slots on a
 
 Instead of filling empty space with dummy metal or delaying customer shipments, the foundry's **AI Experiment Planner** automatically allocates every unsold slot to the highest-information-gain foundry improvement experiment:
 
+- **Free, Silicon-Proven Open IP Blocks:** Tape out and PVT-characterize royalty-free, drop-in hard macros (PLLs, ADCs/DACs, bandgaps/LDOs, SRAM/ROM compilers, USB/SPI/CAN PHYs, ESD/I/O cells) directly on our fab's wafers, publishing measured lab data and GDS/LEF/LIB views into the open PDK so both human designers and AI EDA agents avoid commercial IP NRE and first-silicon analog risk.
 - **Open-PDK Model Calibration:** Device arrays closing missing SPICE/BSIM corners, mismatch statistics, RF/noise parameters, and temperature drift (e.g., unmodeled thin-oxide or native transistor variants).
 - **Process-Window & Yield Learning:** Focus-exposure matrices (FEM), CD uniformity monitors, via/contact chain arrays, and defectivity monitors linked directly to wafer-level tool sensor traces (OES, RF V/I, RGA).
 - **Chamber Matching & Drift Detection:** Standardized calibration macros tracking tool-to-tool and lot-to-lot drift across the fab's AI Unified Namespace.
