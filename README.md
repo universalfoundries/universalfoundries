@@ -13,6 +13,9 @@ Open-source silicon has shown that independent teams can design chips and share 
 | [`SCOPE.md`](SCOPE.md) | Public vs. confidential/NDA boundary, citation discipline, and what never enters this repo |
 | [`docs/vision.md`](docs/vision.md) | Core thesis: shared process-variation shuttles, forkable recipes, and independent replication |
 | [`docs/agent-architecture.md`](docs/agent-architecture.md) | Agent-native fab control plane: versioned experiment plans, bounded equipment APIs, independent safety interlocks, and wafer-lineage metrology |
+| [`docs/ai-instrumentation.md`](docs/ai-instrumentation.md) | Deep research memo: retrofitting legacy 200 mm fabs with sensors/edge gateways, strangler-fig MES/APC modernization, and SEMI S2/E187/IATF 16949 rules |
+| [`docs/fab-deals-and-targets.md`](docs/fab-deals-and-targets.md) | Research memo: 2017–2026 SEC-verified fab M&A precedents, live late-2026 acquisition targets, sovereign co-funding landscape, and cold-fab/PFAS risks |
+| [`docs/economics-benchmarks.md`](docs/economics-benchmarks.md) | Primary-source 200 mm foundry opex benchmarks (SkyWater, X-FAB, Tower, VIS, Hua Hong, Polar, regional labor/utility/ASP/mask tables) |
 | [`docs/governance.md`](docs/governance.md) | Public-interest governance, publication rights, sponsor non-veto, and sovereign / overseas government-funded options |
 | [`docs/experiments.md`](docs/experiments.md) | Concrete starter process-experiment archetypes (transistor model gaps, post-CMOS thin-film layers, antifuse memory, optical sensing) |
 | [`models/`](models/README.md) | Parameterized Python operating & business models comparing hosted runs, acquired 200 mm legacy fabs, and government-backed public R&D fabs |
@@ -23,10 +26,13 @@ Open-source silicon has shown that independent teams can design chips and share 
 Requires Python 3.11+ (standard library only, no external dependencies):
 
 ```bash
-# Compare all three foundry archetypes side-by-side
+# Compare all three foundry archetypes side-by-side (baseline)
 python3 models/foundry_model.py
 
-# Run utilization and subsidy sensitivity sweeps
+# Compare with Phase 1-2 AI instrumentation & control-plane retrofit uplift
+python3 models/foundry_model.py --ai-uplift
+
+# Run utilization, ASP, regional labor, AI retrofit, and shuttle sensitivity sweeps
 python3 models/foundry_model.py --sensitivity
 
 # Output machine-readable JSON

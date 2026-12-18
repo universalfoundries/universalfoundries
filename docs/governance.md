@@ -36,7 +36,10 @@ Because sovereign or multilateral public funding (e.g., national chips programs,
    An open foundry that combines **reserved local/commercial utility** with **globally open process R&D** can serve both mandates simultaneously.
 4. **Sponsor non-veto covenant:** Even when a host government funds capex, the charter should define clear, pre-agreed boundaries (e.g., export-law compliance is mandatory; arbitrary commercial or political censorship of published open-track science is prohibited).
 
-## Open Questions
+## Open Questions & Related Research
 
-- Which jurisdictions currently have both (a) available 200 mm mature-node fab assets or cleanroom shells with experienced staff and (b) public R&D funding programs aligned with open semiconductor infrastructure?
+See [`docs/fab-deals-and-targets.md`](fab-deals-and-targets.md) for the late-2026 jurisdictional breakdown (including EU Chips Act Pillar 2 **First-of-a-Kind (FOAK)** State aid rules, South Korea's proposed $3.1B public-private mature-node foundry initiative, Malaysia's NSS/MIMOS ecosystem, Gulf sovereign LP co-investment + CFIUS friction, and CERCLA/PFAS liability ring-fencing).
+
+Remaining governance design questions:
 - What legal structure best allows a single governance framework to start with **hosted multi-lab shuttles** in Year 1 and later hold or partner with a **sovereign-backed or acquired physical fab** without a painful reorganization?
+- How should an **ATS / sponsored-R&D revenue tier** (modeled on SkyWater's TaaS business) be governed alongside the open-research track so industrial NRE revenue cross-subsidizes open runs without compromising sponsor non-veto rules?

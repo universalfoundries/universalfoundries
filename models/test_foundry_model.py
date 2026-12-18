@@ -35,14 +35,16 @@ class FoundryModelTests(unittest.TestCase):
             self.assertGreater(s.annual_open_lots, 0)
 
     def test_cashflow_identity(self) -> None:
-        for s in evaluate_all(self.data):
-            expected_net = (
-                s.annual_commercial_revenue_usd
-                + s.annual_open_user_revenue_usd
-                + s.annual_public_and_grant_funding_usd
-                - s.annual_total_cost_usd
-            )
-            self.assertAlmostEqual(s.annual_net_surplus_usd, expected_net, places=6)
+        for ai_flag in (False, True):
+            for s in evaluate_all(self.data, apply_ai_uplift=ai_flag):
+                expected_net = (
+                    s.annual_commercial_revenue_usd
+                    + s.annual_ats_nre_revenue_usd
+                    + s.annual_open_user_revenue_usd
+                    + s.annual_public_and_grant_funding_usd
+                    - s.annual_total_cost_usd
+                )
+                self.assertAlmostEqual(s.annual_net_surplus_usd, expected_net, places=6)
 
     def test_higher_utilization_improves_200mm_economics(self) -> None:
         low_cfg = dict(self.data["acquired_200mm_fab"], utilization_rate=0.45)
@@ -51,20 +53,31 @@ class FoundryModelTests(unittest.TestCase):
         high = evaluate_200mm_fab("acquired_200mm_fab", high_cfg, self.wafers_per_lot)
 
         self.assertGreater(high.annual_net_surplus_usd, low.annual_net_surplus_usd)
-        self.assertLess(high.full_cost_per_total_wafer_usd, low.full_cost_per_total_wafer_usd)
+        self.assertLess(high.cash_cogs_per_total_wafer_usd, low.cash_cogs_per_total_wafer_usd)
 
     def test_breakeven_utilization_yields_zero_surplus(self) -> None:
-        cfg = dict(self.data["acquired_200mm_fab"])
-        baseline = evaluate_200mm_fab("acquired_200mm_fab", cfg, self.wafers_per_lot)
-        self.assertIsNotNone(baseline.commercial_breakeven_utilization)
-        assert baseline.commercial_breakeven_utilization is not None
+        for key in ("acquired_200mm_fab", "sovereign_public_fab"):
+            cfg = dict(self.data[key])
+            baseline = evaluate_200mm_fab(key, cfg, self.wafers_per_lot)
+            self.assertIsNotNone(baseline.commercial_breakeven_utilization)
+            assert baseline.commercial_breakeven_utilization is not None
 
-        at_be = evaluate_200mm_fab(
-            "acquired_200mm_fab",
-            dict(cfg, utilization_rate=baseline.commercial_breakeven_utilization),
-            self.wafers_per_lot,
-        )
-        self.assertAlmostEqual(at_be.annual_net_surplus_usd, 0.0, places=2)
+            at_be = evaluate_200mm_fab(
+                key,
+                dict(cfg, utilization_rate=baseline.commercial_breakeven_utilization),
+                self.wafers_per_lot,
+            )
+            self.assertAlmostEqual(at_be.annual_net_surplus_usd, 0.0, places=2)
+
+    def test_ai_uplift_improves_net_and_lowers_breakeven(self) -> None:
+        for key in ("acquired_200mm_fab", "sovereign_public_fab"):
+            base = evaluate_200mm_fab(key, self.data[key], self.wafers_per_lot, apply_ai_uplift=False)
+            ai = evaluate_200mm_fab(key, self.data[key], self.wafers_per_lot, apply_ai_uplift=True)
+            self.assertGreater(ai.annual_net_surplus_usd, base.annual_net_surplus_usd)
+            self.assertLess(ai.annual_fixed_opex_usd, base.annual_fixed_opex_usd)
+            assert base.commercial_breakeven_utilization is not None
+            assert ai.commercial_breakeven_utilization is not None
+            self.assertLess(ai.commercial_breakeven_utilization, base.commercial_breakeven_utilization)
 
     def test_sovereign_capex_grant_reduces_non_public_capital(self) -> None:
         sov = evaluate_200mm_fab("sovereign_public_fab", self.data["sovereign_public_fab"], self.wafers_per_lot)
@@ -85,7 +98,7 @@ class FoundryModelTests(unittest.TestCase):
 
     def test_cli_runs_cleanly(self) -> None:
         script = Path(__file__).with_name("foundry_model.py")
-        for extra in ([], ["--sensitivity"], ["--json"]):
+        for extra in ([], ["--ai-uplift"], ["--sensitivity"], ["--json"]):
             proc = subprocess.run(
                 [sys.executable, str(script), *extra],
                 capture_output=True,

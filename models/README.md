@@ -1,6 +1,6 @@
 # Operating & Business Models
 
-> **Status: Draft / Exploratory.** Default values in [`assumptions.json`](assumptions.json) are transparent starting hypotheses designed to be challenged and refined via PRs — not quotes, budgets, or commitments.
+> **Status: Draft / Exploratory (Recalibrated December 2026 against public SEC/exchange filings).** Default values in [`assumptions.json`](assumptions.json) are grounded in [`docs/economics-benchmarks.md`](../docs/economics-benchmarks.md) and [`docs/fab-deals-and-targets.md`](../docs/fab-deals-and-targets.md), and remain transparent starting hypotheses for open critique — not quotes, budgets, or commitments.
 
 ## What This Model Compares
 
@@ -8,20 +8,23 @@
 
 1. **Hosted / Partner-Lab Shared Runs (`hosted_shuttle`)**
    - No fab ownership; pools multiple teams onto shared process-variation reticles at partner prototyping labs/shuttles.
-   - Tests the workflow, data schema, and independent replication at ~$1M–$2M/year scale.
-2. **Acquired 200 mm Legacy Fab (`acquired_200mm_fab`)**
-   - Acquires an operating ~100–180 nm planar CMOS 200 mm line with existing staff and anchor commercial wafer contracts, reserving a fixed slice (default 15%) of active capacity for open process experiments.
-   - Uses **SkyWater Technology's June 2025 Infineon Austin Fab 25 acquisition announcement** ($73M closing + ~$20M working capital + long-term supply agreement) as a **public transaction precedent** for order-of-magnitude capital sizing — *not* a cost estimate for any target fab.
-3. **Overseas / Sovereign Public R&D Fab (`sovereign_public_fab`)**
-   - Models a government-backed public R&D 200 mm facility outside the US where public grants cover most upfront capex (default 90%) and provide a multi-year operating subsidy, allowing a much higher open-research capacity share (default 45%) alongside regional industrial anchor orders.
+   - Tests the workflow, data schema, and independent replication at ~$1.6M/year scale.
+2. **US / Western Acquired 200 mm Legacy Fab (`acquired_200mm_fab`, 20k WSPM)**
+   - Acquires an operating ~130–180 nm planar CMOS/BCD 200 mm line with existing staff (600 FTEs @ $135k loaded), anchor commercial wafer contracts ($1,050/w ASP), and an ATS/NRE process-development tier ($20M/yr), reserving 15% of active capacity for open process experiments.
+   - Grounded in SkyWater Fab 25 (FY25 10-K), Polar Semiconductor (MN), X-FAB, and Tower benchmarks.
+3. **Overseas Sovereign-Backed 200 mm Fab (`sovereign_public_fab`, 30k WSPM)**
+   - Models an overseas government-backed 30k WSPM 200 mm facility (baseline calibrated to SE Asia / X-FAB Kuching / SilTerra / VIS cost levels, with regional sensitivity sweeps for Taiwan, Japan, and Western Europe) where public grants cover 80% of upfront capex and provide a multi-year operating subsidy, enabling a 40% open-research capacity share.
 
 ## Running the Model
 
 ```bash
-# Default side-by-side comparison
+# Default side-by-side comparison (pre-AI baseline)
 python3 models/foundry_model.py
 
-# Include utilization, ASP, government subsidy, and shuttle-pooling sensitivity tables
+# Apply Phase 1-2 AI instrumentation & control-plane retrofit uplift
+python3 models/foundry_model.py --ai-uplift
+
+# Include utilization, ASP, regional labor, AI retrofit, and shuttle-pooling sensitivity tables
 python3 models/foundry_model.py --sensitivity
 
 # Output JSON for plotting or notebooks

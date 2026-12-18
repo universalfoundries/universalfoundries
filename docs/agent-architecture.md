@@ -39,9 +39,10 @@ A safe agent-native fab splits responsibility across four distinct layers:
 - Analysis agents compare measured distributions against pre-run predictions, flag wafer-edge or chamber-drift anomalies, and draft candidate follow-on splits.
 - Before a fitted model or new process module is published as a verified baseline, an **independent team** validates predictions on held-out dies or repeated wafers.
 
-## Practical Reality Check (Open Questions)
+## Practical Reality Check & Retrofit Roadmap
 
-Legacy 200 mm tools (1990s–2000s vintage) vary widely in automation maturity:
-- **SECS/GEM coverage:** Which tools in a typical 100–180 nm line expose recipe selection and sensor streaming over SECS/GEM vs. requiring manual operator loading and recipe confirmation?
-- **Data capture first, autonomous actuation second:** A realistic Phase 1 "agent-native" fab may start with **agent-assisted planning + automated wafer-history ingestion + human-in-the-loop recipe execution**, progressively automating closed-loop APC adjustments only on well-characterized, low-risk metrology/process steps.
-- **Standardizing the experiment schema:** Defining an open JSON/YAML schema for `ExperimentPlan`, `WaferSplit`, `SafetyEnvelope`, and `WaferProvenance` is a concrete near-term artifact that works even on hosted university/partner runs.
+For a deep technical dive into retrofitting an acquired legacy 200 mm fab — including legacy MES monoliths (PROMIS, WorkStream, FactoryWorks), SECS-I/HSMS/EDA Freeze 3 edge bridging, aftermarket tool sensors (OES, RF V/I probes, RGAs, vacuum-pump PdM), facility HVAC/UPW optimization, SEMI S2/E187 safety/cybersecurity, IATF 16949 / JEDEC JESD46 customer change control, and a 48-month **strangler-fig** modernization roadmap — see [`docs/ai-instrumentation.md`](ai-instrumentation.md).
+
+Open architecture questions still to specify:
+- **Standardizing the experiment schema:** Defining an open JSON/YAML schema for `ExperimentPlan`, `WaferSplit`, `SafetyEnvelope`, and `WaferProvenance` that works identically across hosted partner labs and an acquired 200 mm fab's Unified Namespace.
+- **Asymmetric track isolation:** Formalizing how the commercial anchor track (IATF 16949 change-controlled) and the open-research track (Bayesian recipe tuning + high-Hz side-channel telemetry) share tools safely without triggering commercial PCNs.
