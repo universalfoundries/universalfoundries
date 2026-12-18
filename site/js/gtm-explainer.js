@@ -334,7 +334,6 @@ document.addEventListener("DOMContentLoaded", () => {
           <td class="num">$${t.directPerChip.toFixed(2)}</td>
           <td class="num">$${t.loadedPerChip.toFixed(2)}</td>
           <td class="num"><strong>$${t.price.toFixed(2)}</strong></td>
-          <td class="num">${t.bomPct.toFixed(1)}%</td>
           <td class="num">+$${Math.round(t.gp).toLocaleString()}</td>
         </tr>`
       )

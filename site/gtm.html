@@ -87,7 +87,7 @@
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
-      <a class="brand" href="./index.html">
+      <a class="brand" href="./">
         <svg viewBox="0 0 36 36" width="30" height="30" fill="none" aria-hidden="true">
           <circle cx="18" cy="18" r="15.5" stroke="#38bdf8" stroke-width="1.8" />
           <rect x="9.5" y="9.5" width="7" height="7" rx="1.2" fill="#38bdf8" fill-opacity="0.32" stroke="#38bdf8" stroke-width="1.2" />
@@ -98,11 +98,13 @@
         <span>Universal Foundries</span>
       </a>
       <nav class="nav" aria-label="Primary">
-        <a href="./index.html#explainer">3D Explainer</a>
+        <a href="./#explainer">3D Explainer</a>
         <a href="./die-size.html">Die Trade Study</a>
-        <a href="./gtm.html" style="color:var(--ink);">Go-To-Market</a>
-        <a href="./downloads/Universal-Foundries-Whitepaper.pdf" target="_blank" rel="noopener">Whitepaper PDF</a>
-        <a href="./index.html#collaborate" class="btn btn-primary btn-sm">Get Involved</a>
+        <a href="./die-size.html#cost-per-die">Cost / Die</a>
+        <a href="./gtm.html" class="active" aria-current="page">Go-To-Market</a>
+        <a href="./#economics">Economics</a>
+        <a href="./#resources">Whitepaper &amp; GitHub</a>
+        <a href="./#collaborate" class="btn btn-primary btn-sm">Get Involved</a>
       </nav>
     </div>
   </header>
@@ -251,7 +253,6 @@
                 <th class="num">Direct / Chip</th>
                 <th class="num">Loaded / Chip</th>
                 <th class="num">Target Price</th>
-                <th class="num">% of BOM</th>
                 <th class="num">Foundry GP</th>
               </tr>
             </thead>
@@ -269,7 +270,7 @@
     <div class="container footer-inner">
       <div><strong>Universal Foundries</strong> · <code>universalfoundries.org/gtm</code></div>
       <div>
-        <a href="./index.html">Home</a> ·
+        <a href="./">Home</a> ·
         <a href="./die-size.html">Die Trade Study</a> ·
         <a href="./downloads/Universal-Foundries-Whitepaper.pdf" target="_blank" rel="noopener">Whitepaper PDF</a> ·
         <a href="https://github.com/universalfoundries/universalfoundries" target="_blank" rel="noopener">GitHub</a>
@@ -277,6 +278,7 @@
     </div>
   </footer>
 
+  <script type="module" src="./js/nav.js"></script>
   <script type="module" src="./js/gtm-explainer.js"></script>
 </body>
 </html>

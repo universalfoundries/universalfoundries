@@ -115,6 +115,7 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 18px;
       margin-bottom: 16px;
+      align-items: end;
     }
     .stacked-bar {
       display: flex;
@@ -161,7 +162,7 @@
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
-      <a class="brand" href="./index.html">
+      <a class="brand" href="./">
         <svg viewBox="0 0 36 36" width="30" height="30" fill="none" aria-hidden="true">
           <circle cx="18" cy="18" r="15.5" stroke="#38bdf8" stroke-width="1.8" />
           <rect x="9.5" y="9.5" width="7" height="7" rx="1.2" fill="#38bdf8" fill-opacity="0.32" stroke="#38bdf8" stroke-width="1.2" />
@@ -172,11 +173,13 @@
         <span>Universal Foundries</span>
       </a>
       <nav class="nav" aria-label="Primary">
-        <a href="./index.html#explainer">3D Explainer</a>
-        <a href="./die-size.html" style="color:var(--ink);">Die Trade Study</a>
+        <a href="./#explainer">3D Explainer</a>
+        <a href="./die-size.html" class="active" aria-current="page">Die Trade Study</a>
+        <a href="./die-size.html#cost-per-die">Cost / Die</a>
         <a href="./gtm.html">Go-To-Market</a>
-        <a href="./downloads/Universal-Foundries-Whitepaper.pdf" target="_blank" rel="noopener">Whitepaper PDF</a>
-        <a href="./index.html#collaborate" class="btn btn-primary btn-sm">Get Involved</a>
+        <a href="./#economics">Economics</a>
+        <a href="./#resources">Whitepaper &amp; GitHub</a>
+        <a href="./#collaborate" class="btn btn-primary btn-sm">Get Involved</a>
       </nav>
     </div>
   </header>
@@ -347,7 +350,6 @@
                 <th class="num">Direct / Chip</th>
                 <th class="num">Loaded / Chip</th>
                 <th class="num">Target Price</th>
-                <th class="num">% of $100 BOM</th>
                 <th class="num">Foundry GP</th>
               </tr>
             </thead>
@@ -358,7 +360,6 @@
                 <td class="num">$11.90–$21.72</td>
                 <td class="num">$18.38–$34.69</td>
                 <td class="num">$25–$50</td>
-                <td class="num">R&amp;D</td>
                 <td class="num">$1.4k–$2.4k</td>
               </tr>
               <tr class="highlight">
@@ -367,7 +368,6 @@
                 <td class="num"><strong>$1.38</strong></td>
                 <td class="num"><strong>$1.73</strong></td>
                 <td class="num"><strong>$4.00</strong></td>
-                <td class="num"><strong>4.0%</strong></td>
                 <td class="num"><strong>+$26,182</strong></td>
               </tr>
               <tr>
@@ -376,7 +376,6 @@
                 <td class="num">$2.53</td>
                 <td class="num">$3.90</td>
                 <td class="num">$4.50</td>
-                <td class="num">4.5%</td>
                 <td class="num">+$19,731</td>
               </tr>
               <tr>
@@ -385,7 +384,6 @@
                 <td class="num">$3.66</td>
                 <td class="num">$6.38</td>
                 <td class="num">$5.50</td>
-                <td class="num">5.5%</td>
                 <td class="num">+$18,387</td>
               </tr>
               <tr class="highlight">
@@ -394,13 +392,12 @@
                 <td class="num"><strong>$2.03</strong></td>
                 <td class="num"><strong>$2.74</strong></td>
                 <td class="num"><strong>$3.25</strong></td>
-                <td class="num"><strong>3.2%</strong></td>
                 <td class="num"><strong>+$23,766</strong></td>
               </tr>
             </tbody>
           </table>
           <p class="table-note">
-            At 250 shuttles/yr, allocating 10 of 21 unsold shuttle slots to committed Trickle-Fill customers ships <strong>~772,000 packaged QFN-48 chips/yr</strong> on zero extra wafers (<strong>+$2.03M/yr pure incremental profit</strong>) while still reserving <strong>2,750 free self-improvement experiment tiles/yr</strong>. Source: <a href="https://github.com/universalfoundries/universalfoundries/blob/main/models/gtm_ladder.py" target="_blank" rel="noopener">models/gtm_ladder.py</a> &amp; <a href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/gtm-production-ladder.md" target="_blank" rel="noopener">docs/gtm-production-ladder.md</a>.
+            At 250 shuttles/yr, allocating 10 of 21 unsold shuttle slots to committed Trickle-Fill customers ships <strong>~772,000 packaged QFN-48 chips/yr</strong> on zero extra wafers (<strong>+$2.03M/yr pure incremental profit</strong>) while still reserving <strong>2,750 free self-improvement experiment tiles/yr</strong>. <a href="./gtm.html">Explore the interactive Go-To-Market explainer →</a> · Source: <a href="https://github.com/universalfoundries/universalfoundries/blob/main/models/gtm_ladder.py" target="_blank" rel="noopener">models/gtm_ladder.py</a>.
           </p>
         </div>
 
@@ -435,15 +432,17 @@
 
   <footer>
     <div class="container footer-inner">
-      <div><strong>Universal Foundries</strong> · <code>universalfoundries.org/die-size.html</code></div>
+      <div><strong>Universal Foundries</strong> · <code>universalfoundries.org/die-size</code></div>
       <div>
-        <a href="./index.html">Home</a> ·
+        <a href="./">Home</a> ·
+        <a href="./gtm.html">Go-To-Market</a> ·
         <a href="./downloads/Universal-Foundries-Whitepaper.pdf" target="_blank" rel="noopener">Whitepaper PDF</a> ·
         <a href="https://github.com/universalfoundries/universalfoundries" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
   </footer>
 
+  <script type="module" src="./js/nav.js"></script>
   <script type="module" src="./js/die-trade.js"></script>
 </body>
 </html>
