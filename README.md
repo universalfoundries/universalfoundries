@@ -1,0 +1,54 @@
+# Universal Foundries
+
+> **Status: Draft / Exploratory.** Nothing in this repository is a commercial quote, legal/tax advice, or a commitment by any organization. All economic figures are parameterized assumptions or cited public precedents intended for open critique.
+
+**Universal Foundries** is an open exploration of what an **agent-native, open-access semiconductor foundry** could look like — technically, operationally, economically, and legally.
+
+Open-source silicon has shown that independent teams can design chips and share reticle space on multi-project shuttles. What still does not exist is open-access **process innovation**: a foundry model where anyone can propose a fabrication step change, run bounded experiments through versioned equipment APIs, verify results independently, and publish forkable process recipes.
+
+## Repository Map
+
+| Path | What's inside |
+|---|---|
+| [`SCOPE.md`](SCOPE.md) | Public vs. confidential/NDA boundary, citation discipline, and what never enters this repo |
+| [`docs/vision.md`](docs/vision.md) | Core thesis: shared process-variation shuttles, forkable recipes, and independent replication |
+| [`docs/agent-architecture.md`](docs/agent-architecture.md) | Agent-native fab control plane: versioned experiment plans, bounded equipment APIs, independent safety interlocks, and wafer-lineage metrology |
+| [`docs/governance.md`](docs/governance.md) | Public-interest governance, publication rights, sponsor non-veto, and sovereign / overseas government-funded options |
+| [`docs/experiments.md`](docs/experiments.md) | Concrete starter process-experiment archetypes (transistor model gaps, post-CMOS thin-film layers, antifuse memory, optical sensing) |
+| [`models/`](models/README.md) | Parameterized Python operating & business models comparing hosted runs, acquired 200 mm legacy fabs, and government-backed public R&D fabs |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | How fab engineers, shuttle operators, researchers, and policy/funding contributors can challenge assumptions or propose RFCs |
+
+## Quickstart: Run the Operating Models
+
+Requires Python 3.11+ (standard library only, no external dependencies):
+
+```bash
+# Compare all three foundry archetypes side-by-side
+python3 models/foundry_model.py
+
+# Run utilization and subsidy sensitivity sweeps
+python3 models/foundry_model.py --sensitivity
+
+# Output machine-readable JSON
+python3 models/foundry_model.py --json
+
+# Run model unit tests
+python3 -m unittest discover -s models
+```
+
+## Open Questions We Want Help Stress-Testing
+
+1. **Utilization & fixed opex floor:** At ~100–180 nm planar CMOS on 200 mm wafers, what minimum steady-state anchor utilization keeps an acquired legacy fab cash-flow neutral while reserving meaningful capacity for open process experiments?
+2. **Sovereign / overseas public funding:** How can a government-funded or multilateral public R&D facility guarantee open publication and international researcher access while staying compliant with export controls and host-country industrial policy?
+3. **Agent safety boundaries:** What is the minimal, auditable equipment-API / SECS-GEM sandbox that gives AI agents closed-loop experiment velocity without weakening hardware interlocks or operator authority?
+4. **First 90-day validation:** What single shared process experiment on a partner nanofab or shuttle proves the model end-to-end (shared reticle, split wafers, independent replication, public recipe)?
+
+Open an issue or PR if you have real-world fab engineering, process integration, metrology, shuttle operations, or public-R&D experience to bring to the table.
+
+## Licensing
+
+This repository is dual-licensed:
+- **Documentation, specifications, and prose (`docs/`, `*.md`, `models/assumptions.json`):** [CC-BY-4.0](LICENSE-CC-BY-4.0)
+- **Software and model code (`models/*.py`, scripts, workflows):** [Apache-2.0](LICENSE-APACHE)
+
+See [`LICENSE`](LICENSE) for details.

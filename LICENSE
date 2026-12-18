@@ -1,0 +1,15 @@
+# Licensing
+
+This repository is dual-licensed by content type:
+
+1. **Documentation, specifications, figures, and parameter datasets**
+   (`README.md`, `SCOPE.md`, `CONTRIBUTING.md`, `docs/**`, `models/README.md`, `models/assumptions.json`)
+   are licensed under the **Creative Commons Attribution 4.0 International License (CC-BY-4.0)**.
+   See [`LICENSE-CC-BY-4.0`](LICENSE-CC-BY-4.0).
+
+2. **Source code, simulation/modeling scripts, tests, and CI workflows**
+   (`models/*.py`, `.github/workflows/**`, and any future source code)
+   are licensed under the **Apache License, Version 2.0 (Apache-2.0)**.
+   See [`LICENSE-APACHE`](LICENSE-APACHE).
+
+Individual files may also include `SPDX-License-Identifier` headers for clarity.
