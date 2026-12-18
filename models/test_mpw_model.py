@@ -14,6 +14,7 @@ from mpw_model import (
     compute_geometry,
     evaluate_scale,
     evaluate_shuttle,
+    kgd_yield_sensitivity,
     mask_tco_per_plate,
 )
 
@@ -73,6 +74,14 @@ class MpwModelTests(unittest.TestCase):
         # High volume: single SLX beats multi-ALTA and standard merchant
         self.assertLess(high["new_slx_per_plate"], high["used_alta_per_plate"])
         self.assertLess(high["new_slx_per_plate"], high["merchant_180_std"])
+
+    def test_kgd_yield_tolerance_fulfills_long_tail_orders(self) -> None:
+        rows = kgd_yield_sensitivity(self.data["reticle_and_tile"], delivered_kgd_target=50)
+        by_y = {r["yield_rate"]: r for r in rows}
+        # Even at 25% yield, a 12-wafer shuttle produces >2x the 50-die KGD target
+        self.assertGreaterEqual(by_y[0.25]["good_dies_full_shuttle"], 100)
+        self.assertGreater(by_y[0.80]["good_dies_full_shuttle"], by_y[0.25]["good_dies_full_shuttle"])
+        self.assertLessEqual(by_y[0.35]["min_wafers_for_target"], 4)
 
     def test_cli_runs_cleanly(self) -> None:
         script = Path(__file__).with_name("mpw_model.py")

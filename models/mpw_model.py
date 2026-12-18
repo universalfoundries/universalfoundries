@@ -324,6 +324,52 @@ def print_mask_tco_table(data: dict[str, Any]) -> None:
         )
 
 
+def kgd_yield_sensitivity(
+    geom_cfg: dict[str, Any],
+    yields: tuple[float, ...] = (0.15, 0.25, 0.35, 0.50, 0.80),
+    delivered_kgd_target: int = 50,
+) -> list[dict[str, Any]]:
+    """Compute Known-Good-Die (KGD) fulfillment across lower-yield heterogeneous-fab regimes."""
+    shots = int(geom_cfg["reticle_shots_per_200mm_wafer"])
+    full_wafers = int(geom_cfg["wafers_per_shuttle"])
+    half_wafers = max(1, full_wafers // 2)
+    rows: list[dict[str, Any]] = []
+    for y in yields:
+        good_full = int(round(shots * full_wafers * y))
+        good_half = int(round(shots * half_wafers * y))
+        min_wafers = math.ceil(delivered_kgd_target / (shots * y)) if (shots * y) > 0 else 9999
+        rows.append(
+            {
+                "yield_rate": y,
+                "good_dies_full_shuttle": good_full,
+                "good_dies_half_shuttle": good_half,
+                "min_wafers_for_target": min_wafers,
+                "surplus_ratio_full": good_full / delivered_kgd_target if delivered_kgd_target > 0 else 0.0,
+            }
+        )
+    return rows
+
+
+def print_kgd_table(data: dict[str, Any]) -> None:
+    geom_cfg = data["reticle_and_tile"]
+    full_w = int(geom_cfg["wafers_per_shuttle"])
+    half_w = max(1, full_w // 2)
+    target = 50
+    print(f"\n--- KGD Yield Tolerance (4x4 mm Tile, Target = {target} Tested Known-Good Dies/Customer) ---")
+    print("Shows why a lean heterogeneous fab can operate profitably at 25%-50% electrical yield:\n")
+    hdr = f"{'Yield':>8s}{f'Good ({full_w}w)':>14s}{f'Good ({half_w}w)':>14s}{'Min Wafers':>13s}{f'Surplus ({full_w}w)':>15s}"
+    print(hdr)
+    print("-" * len(hdr))
+    for r in kgd_yield_sensitivity(geom_cfg, delivered_kgd_target=target):
+        print(
+            f"{r['yield_rate']*100:>7.0f}%"
+            f"{r['good_dies_full_shuttle']:>14,d}"
+            f"{r['good_dies_half_shuttle']:>14,d}"
+            f"{r['min_wafers_for_target']:>13d}"
+            f"{r['surplus_ratio_full']:>14.1f}x"
+        )
+
+
 def print_scale_table(data: dict[str, Any]) -> None:
     print("\n--- Scale-Up Ramp (In-House Laser Mask Writer + 4x MLM + Small-Batch Graduation Reorders) ---")
     print("Shows physical WSPM consumed vs. contribution margin against right-sized 5k WSPM fab fixed-opex floors:\n")
@@ -395,6 +441,7 @@ def main() -> int:
     if args.scale:
         print_scale_table(data)
         print_mask_tco_table(data)
+        print_kgd_table(data)
     return 0
 
 
