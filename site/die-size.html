@@ -332,6 +332,78 @@
           </p>
         </div>
 
+        <!-- Go-To-Market Small-Volume Production Ladder (10k Drone Benchmark) -->
+        <div class="viz-card" id="gtm-ladder" style="margin-bottom:20px; overflow-x:auto;">
+          <div class="eyebrow">Go-To-Market Story · Example: 10,000 Drones @ $100 BOM Target</div>
+          <h2 style="margin:0 0 8px; font-size:22px;">Scaling From $20 Prototype to $3–$4 Production Silicon</h2>
+          <p style="margin:0 0 16px; color:var(--muted); font-size:14px;">
+            Once a customer's standardized <code>3.48 × 3.48 mm</code> QFN-48 tile is validated on a &lt;30-day prototype shuttle, they don't need to migrate fabs or spend $150k on commercial masks. By filling part of our unsold MPW shuttle slots with committed <strong>Trickle-Fill Production</strong> (while keeping 11+ slots/shuttle for foundry R&amp;D), or graduating to a shared/dedicated SLX reticle, startups hit <strong>3%–5% of a $100 product BOM</strong>:
+          </p>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Go-To-Market Fulfillment Tier (50% Raw Yield)</th>
+                <th>Turnaround</th>
+                <th class="num">Direct / Chip</th>
+                <th class="num">Loaded / Chip</th>
+                <th class="num">Target Price</th>
+                <th class="num">% of $100 BOM</th>
+                <th class="num">Foundry GP</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tier 1: Prototype MPW</strong> (50–100 chips)</td>
+                <td>~26 days</td>
+                <td class="num">$11.90–$21.72</td>
+                <td class="num">$18.38–$34.69</td>
+                <td class="num">$25–$50</td>
+                <td class="num">R&amp;D</td>
+                <td class="num">$1.4k–$2.4k</td>
+              </tr>
+              <tr class="highlight">
+                <td><strong>Tier 2: Trickle-Fill (Unsold MPW Slots)</strong> ★ <em>$0 extra mask/wafer!</em></td>
+                <td>~6 wks (9 shuttles)</td>
+                <td class="num"><strong>$1.38</strong></td>
+                <td class="num"><strong>$1.73</strong></td>
+                <td class="num"><strong>$4.00</strong></td>
+                <td class="num"><strong>4.0%</strong></td>
+                <td class="num"><strong>+$26,182</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Tier 3: Shared Prod Reticle</strong> (4 grads × 15 copies, 2 cass)</td>
+                <td>~26 days (&lt;1 mo)</td>
+                <td class="num">$2.53</td>
+                <td class="num">$3.90</td>
+                <td class="num">$4.50</td>
+                <td class="num">4.5%</td>
+                <td class="num">+$19,731</td>
+              </tr>
+              <tr>
+                <td><strong>Tier 4a: Dedicated Reticle</strong> (all 63 tiles = ASIC, 1st 10k)</td>
+                <td>~26 days (&lt;1 mo)</td>
+                <td class="num">$3.66</td>
+                <td class="num">$6.38</td>
+                <td class="num">$5.50</td>
+                <td class="num">5.5%</td>
+                <td class="num">+$18,387</td>
+              </tr>
+              <tr class="highlight">
+                <td><strong>Tier 4b: Re-Order Full Cassette</strong> (~19,450 chips, <em>$0 masks!</em>)</td>
+                <td>~23 days</td>
+                <td class="num"><strong>$2.03</strong></td>
+                <td class="num"><strong>$2.74</strong></td>
+                <td class="num"><strong>$3.25</strong></td>
+                <td class="num"><strong>3.2%</strong></td>
+                <td class="num"><strong>+$23,766</strong></td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="table-note">
+            At 250 shuttles/yr, allocating 10 of 21 unsold shuttle slots to committed Trickle-Fill customers ships <strong>~772,000 packaged QFN-48 chips/yr</strong> on zero extra wafers (<strong>+$2.03M/yr pure incremental profit</strong>) while still reserving <strong>2,750 free self-improvement experiment tiles/yr</strong>. Source: <a href="https://github.com/universalfoundries/universalfoundries/blob/main/models/gtm_ladder.py" target="_blank" rel="noopener">models/gtm_ladder.py</a> &amp; <a href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/gtm-production-ladder.md" target="_blank" rel="noopener">docs/gtm-production-ladder.md</a>.
+          </p>
+        </div>
+
         <!-- Full Side-by-Side Comparison Table -->
         <div class="viz-card" style="overflow-x:auto;">
           <div class="eyebrow">Click Any Row to Inspect Above</div>

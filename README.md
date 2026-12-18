@@ -15,6 +15,7 @@
 | [`docs/mpw-business-model.md`](docs/mpw-business-model.md) | **"JLCPCB of Semiconductors" model:** standardized-tile MPW aggregation, zero-idle-silicon self-improvement flywheel, mask-writer economics, and graduation ladder |
 | [`docs/die-size-trade-study.md`](docs/die-size-trade-study.md) | **Die-size & packaging trade study:** cross-fleet 200 mm stepper/scanner packing, JEDEC QFN-48 wire-bond geometry, saw kerf, gate/SRAM density, and yield (`3.48 × 3.48 mm` optimum) |
 | [`docs/cost-per-die.md`](docs/cost-per-die.md) | **Complete cost per QFN-48 die (<30-day turn):** itemized GDS-to-packaged-chip cost stack across order qty, yield, and shuttle scale |
+| [`docs/gtm-production-ladder.md`](docs/gtm-production-ladder.md) | **Go-To-Market production ladder (10k-drone example):** Trickle-Fill in unsold shuttle slots ($1.38 direct / $4/chip price) → shared production reticles → dedicated full-cassette re-orders ($2.03 direct) |
 | [`docs/lean-fab-strategy.md`](docs/lean-fab-strategy.md) | **Lean heterogeneous fab strategy:** donated vintage tools, low cassette automation, KGD-tolerant yield math, and Year 3–5 cleanroom humanoid tending |
 | [`docs/mask-shop.md`](docs/mask-shop.md) | Captive 180/130 nm photomask shop physics, BOM, AI ADC / scrap-and-rewrite automation, template-mask analysis, and Merchant vs. ALTA vs. Mycronic SLX TCO crossover |
 | [`docs/agent-architecture.md`](docs/agent-architecture.md) | Agent-native fab control plane: versioned experiment plans, bounded equipment APIs, independent safety interlocks, and wafer-lineage metrology |
@@ -50,6 +51,9 @@ python3 models/die_size_trade.py
 
 # Run complete end-to-end cost-per-die breakdown for <30-day QFN-48 shuttles
 python3 models/cost_per_die.py
+
+# Run 10k-unit Go-To-Market production ladder (Trickle-Fill -> Shared -> Dedicated)
+python3 models/gtm_ladder.py
 
 # Output machine-readable JSON
 python3 models/foundry_model.py --json

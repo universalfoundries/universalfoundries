@@ -25,6 +25,9 @@ Evaluates 2.0–6.0 mm square die candidates across 22×22 steppers, 25×33 Niko
 ### 4. Complete End-to-End Cost per Delivered QFN-48 Die (`cost_per_die.py`)
 Models every cost bucket from GDS intake through captive SLX masks, 25-wafer cassette processing, universal KGD probing, mechanical blade dicing, zero-NRE QFN-48 packaging/final test, and fixed fab/mask-shop allocations across order qty, raw yield, and shuttle cadence. See [`docs/cost-per-die.md`](../docs/cost-per-die.md).
 
+### 5. Go-To-Market Small-Volume Production Ladder (`gtm_ladder.py`)
+Models the transition from $20–$35/chip prototyping to **$3–$5/chip small-volume production** (benchmarked on a 10,000-unit drone maker at a $100 BOM) via Trickle-Fill in unsold MPW shuttle slots, 4-customer shared production reticles, and dedicated 63-tile full-cassette re-orders. See [`docs/gtm-production-ladder.md`](../docs/gtm-production-ladder.md).
+
 ## Running the Models
 
 ```bash

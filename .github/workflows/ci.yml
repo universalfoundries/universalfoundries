@@ -22,6 +22,7 @@ jobs:
           python3 models/mpw_model.py --scale
           python3 models/die_size_trade.py
           python3 models/cost_per_die.py
+          python3 models/gtm_ladder.py
       - name: Verify website & whitepaper artifacts
         run: |
           python3 -m py_compile whitepaper/build_pdf.py
