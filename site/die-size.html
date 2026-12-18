@@ -1,0 +1,283 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Die-Size &amp; Packaging Trade Study — Universal Foundries</title>
+  <meta name="description" content="Interactive engineering trade study for selecting one standardized MPW die size across vintage 200 mm steppers/scanners, JEDEC QFN wire-bonding, wafer saw dicing, and bring-up yield." />
+  <link rel="stylesheet" href="./css/styles.css" />
+  <style>
+    .trade-controls {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .preset-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .preset-btn:hover { border-color: var(--border-strong); color: var(--ink); }
+    .preset-btn.active { background: rgba(56,189,248,0.18); border-color: var(--cyan); color: #e0f2fe; font-weight: 700; }
+    .preset-btn.opt { border-color: rgba(52,211,153,0.45); }
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .kpi-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .viz-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .viz-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .reticle-head, .qfn-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .reticle-title { font-weight: 700; font-size: 14px; color: var(--ink); }
+    .reticle-sub { font-size: 11.5px; color: var(--dim); font-family: var(--mono); margin-top: 2px; }
+    .reticle-stat { text-align: right; font-family: var(--mono); font-size: 12px; }
+    .reticle-stat strong { display: block; font-size: 14px; }
+    .reticle-svg { width: 100%; max-height: 230px; display: block; margin: 0 auto; }
+    .qfn-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .qfn-svg { width: 100%; max-width: 350px; display: block; margin: 12px auto 0; }
+    .badge-good, .badge-warn, .badge-bad {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .badge-good { background: rgba(52,211,153,0.16); color: #6ee7b7; border: 1px solid rgba(52,211,153,0.4); }
+    .badge-warn { background: rgba(251,191,36,0.16); color: #fde68a; border: 1px solid rgba(251,191,36,0.4); }
+    .badge-bad { background: rgba(251,113,133,0.16); color: #fda4af; border: 1px solid rgba(251,113,133,0.4); }
+    .star-tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: #6ee7b7;
+      background: rgba(52,211,153,0.14);
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-left: 4px;
+    }
+    tr.row-selected td {
+      background: rgba(56,189,248,0.15) !important;
+      color: #ffffff;
+    }
+    .callout-list {
+      margin: 12px 0 0;
+      padding-left: 18px;
+      font-size: 13.8px;
+      color: var(--muted);
+    }
+    .callout-list li { margin-bottom: 8px; }
+    .callout-list strong { color: var(--ink); }
+    @media (max-width: 980px) {
+      .controls-grid, .viz-grid, .qfn-split { grid-template-columns: 1fr; }
+      .kpi-bar { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="./index.html">
+        <svg viewBox="0 0 36 36" width="30" height="30" fill="none" aria-hidden="true">
+          <circle cx="18" cy="18" r="15.5" stroke="#38bdf8" stroke-width="1.8" />
+          <rect x="9.5" y="9.5" width="7" height="7" rx="1.2" fill="#38bdf8" fill-opacity="0.32" stroke="#38bdf8" stroke-width="1.2" />
+          <rect x="19.5" y="9.5" width="7" height="7" rx="1.2" fill="#34d399" fill-opacity="0.35" stroke="#34d399" stroke-width="1.2" />
+          <rect x="9.5" y="19.5" width="7" height="7" rx="1.2" fill="#fbbf24" fill-opacity="0.32" stroke="#fbbf24" stroke-width="1.2" />
+          <rect x="19.5" y="19.5" width="7" height="7" rx="1.2" fill="#38bdf8" fill-opacity="0.32" stroke="#38bdf8" stroke-width="1.2" />
+        </svg>
+        <span>Universal Foundries</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="./index.html#explainer">3D Explainer</a>
+        <a href="./die-size.html" style="color:var(--ink);">Die Trade Study</a>
+        <a href="./index.html#economics">Economics</a>
+        <a href="./downloads/Universal-Foundries-Whitepaper.pdf" target="_blank" rel="noopener">Whitepaper PDF</a>
+        <a href="./index.html#collaborate" class="btn btn-primary btn-sm">Get Involved</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-header">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="dot"></span> Interactive Engineering Trade Study</div>
+            <h1>Finding the <span class="gradient-text">Ideal Standardized Die Size</span></h1>
+            <p class="hero-lead">
+              Standardizing on <strong>one uniform die size and fixed bond-pad coordinates</strong> eliminates mechanical saw conflicts, custom OSAT leadframe NRE, wire-bond reprogramming, and custom probe cards. Drag the sliders below to see why <strong>3.48 × 3.48 mm in QFN-48 (7×7 mm)</strong> is the cross-fleet optimum.
+            </p>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-outline" href="./index.html">← Back to Main Site</a>
+            <a class="btn btn-primary" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/die-size-trade-study.md" target="_blank" rel="noopener">Read Full Memo on GitHub</a>
+          </div>
+        </div>
+
+        <!-- Interactive Controls -->
+        <div class="trade-controls">
+          <div class="presets" role="group" aria-label="Preset die sizes">
+            <button type="button" class="preset-btn" data-die="2.00">2.00 mm</button>
+            <button type="button" class="preset-btn" data-die="2.50">2.50 mm</button>
+            <button type="button" class="preset-btn" data-die="3.00">3.00 mm</button>
+            <button type="button" class="preset-btn opt active" data-die="3.48">3.48 mm ★ Optimum</button>
+            <button type="button" class="preset-btn" data-die="3.50">3.50 mm (Nikon cliff!)</button>
+            <button type="button" class="preset-btn" data-die="4.00">4.00 mm (Runner-up)</button>
+            <button type="button" class="preset-btn" data-die="4.50">4.50 mm</button>
+            <button type="button" class="preset-btn" data-die="5.00">5.00 mm</button>
+            <button type="button" class="preset-btn" data-die="6.00">6.00 mm</button>
+          </div>
+
+          <div class="controls-grid">
+            <div class="slider-row" style="margin:0;">
+              <div class="slider-label">
+                <span>Square Die Size</span>
+                <strong id="out-die">3.48 × 3.48 mm</strong>
+              </div>
+              <input id="sl-die" type="range" min="2.00" max="6.00" step="0.02" value="3.48" />
+            </div>
+
+            <div class="slider-row" style="margin:0;">
+              <div class="slider-label">
+                <span>Mechanical Saw Street</span>
+                <strong id="out-street">80 µm (pitch 3.560 mm)</strong>
+              </div>
+              <input id="sl-street" type="range" min="50" max="120" step="10" value="80" />
+            </div>
+
+            <div class="slider-row" style="margin:0;">
+              <div class="slider-label">
+                <span>Fab Defect Density (D₀)</span>
+                <strong id="out-d0">5.0 defects/cm²</strong>
+              </div>
+              <input id="sl-d0" type="range" min="0.3" max="15.0" step="0.1" value="5.0" />
+            </div>
+          </div>
+
+          <div class="kpi-bar">
+            <div class="kpi">
+              <div class="kpi-lbl">Usable Core Area</div>
+              <div class="kpi-val accent" id="k-core">8.53 mm² (70%)</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-lbl">Logic Capacity (Est.)</div>
+              <div class="kpi-val" id="k-gates">~358k GF180 · ~1.45M SKY130</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-lbl">Bring-Up Yield &amp; 25w KGD</div>
+              <div class="kpi-val good" id="k-yield">58.9% → 383 KGD (25w)</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-lbl">Direct Breakeven / Tile</div>
+              <div class="kpi-val warn" id="k-be">$1,450 / tile (SLX)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-Fleet Reticle Packing Visualizers -->
+        <div class="viz-grid">
+          <div class="viz-card" id="reticle-stepper"></div>
+          <div class="viz-card" id="reticle-nikon"></div>
+          <div class="viz-card" id="reticle-asml"></div>
+        </div>
+
+        <!-- QFN Wire-Bond Visualizer + Why 3.48 mm Wins -->
+        <div class="qfn-split">
+          <div class="viz-card" id="qfn-viz"></div>
+          <div class="viz-card">
+            <div class="eyebrow">Key Engineering Findings</div>
+            <h2 style="margin:0 0 10px; font-size:21px;">Why 3.48 × 3.48 mm + QFN-48 beats every neighbor</h2>
+            <ul class="callout-list">
+              <li><strong>The 60 µm Nikon cliff (try clicking 3.48 vs 3.50 mm!):</strong> With an 80 µm mechanical saw street, <code>3.50 mm</code> yields a <code>3.58 mm</code> step pitch — <code>7 × 3.58 = 25.06 mm</code> misses Nikon's 25.0 mm scanner slit by 60 µm and loses an entire 9-tile column (63 → 54). Trimming 20 µm to <strong>3.48 mm</strong> achieves <strong>89%–92.5% packing across all three vintage 200 mm litho fleets</strong>.</li>
+              <li><strong>Zero-NRE QFN-48 (7×7 mm, 0.50 mm pitch):</strong> Short <strong>1.92 mm</strong> corner wire bonds (well inside the 2.5 mm overmold sweep limit), 0.86 mm/side exposed-pad clearance, JLCPCB-friendly 0.50 mm PCB pitch, and fixed 48-pad coordinates (~220 µm pitch) so one $10k cantilever probe card, one wire-bond program, and one test socket serve every customer.</li>
+              <li><strong>Uniform guillotine blade dicing:</strong> Mechanical diamond saws ($100k–$250k) make straight edge-to-edge cuts. Mixed die sizes slice neighboring dies unless you pay 1.5×–5× more for stealth/plasma dicing. Tiny student blocks (&lt;1 mm²) simply multiplex 8–16 designs inside one standard 3.48 mm tile.</li>
+              <li><strong>Bring-up yield resilience:</strong> At early donated-fab defect density (D₀ = 5–10 /cm²), 3.48 mm delivers <strong>39%–59% yield</strong> (~250–380 KGD on a 25-wafer scanner cassette), whereas 6.0 mm dies collapse to 13%–28%.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Full Side-by-Side Comparison Table -->
+        <div class="viz-card" style="overflow-x:auto;">
+          <div class="eyebrow">Click Any Row to Inspect Above</div>
+          <h3 style="margin:0 0 12px; font-size:18px;">Candidate Square Die Comparison (Synced with <code>models/die_size_trade.py</code>)</h3>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Square Die</th>
+                <th class="num">Core Area</th>
+                <th class="num">100 µm Pads</th>
+                <th class="num">22×22 Step</th>
+                <th class="num">25×33 Nikon</th>
+                <th class="num">26×33 ASML</th>
+                <th>Best JEDEC QFN · Corner WB</th>
+                <th class="num">Yield (D₀)</th>
+                <th class="num">25w KGD</th>
+                <th class="num">Direct BE</th>
+              </tr>
+            </thead>
+            <tbody id="trade-table-body"></tbody>
+          </table>
+          <p class="table-note">
+            Legend on reticle diagrams: <span style="color:#38bdf8;">Cyan</span> = paid customer tiles (70% fill), <span style="color:#34d399;">Emerald</span> = auto-filled foundry self-improvement experiments, <span style="color:#fbbf24;">Gold</span> = permanent PCM calibration tiles. Reproducible Python source: <a href="https://github.com/universalfoundries/universalfoundries/blob/main/models/die_size_trade.py" target="_blank" rel="noopener">models/die_size_trade.py</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>Universal Foundries</strong> · <code>universalfoundries.org/die-size.html</code></div>
+      <div>
+        <a href="./index.html">Home</a> ·
+        <a href="./downloads/Universal-Foundries-Whitepaper.pdf" target="_blank" rel="noopener">Whitepaper PDF</a> ·
+        <a href="https://github.com/universalfoundries/universalfoundries" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/die-trade.js"></script>
+</body>
+</html>
