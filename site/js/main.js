@@ -48,6 +48,7 @@ function initInterestForm() {
       organization: org || "(not specified)",
       roles: roles.length ? roles : ["General Collaboration"],
       message: note,
+      website: document.getElementById("f-website")?.value || "",
       source: "universalfoundries.org",
     };
 

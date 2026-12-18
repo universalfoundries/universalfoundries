@@ -19,17 +19,16 @@ python3 whitepaper/build_pdf.py
 
 Requires `pandoc` and `weasyprint`.
 
-## Activate Direct Form Submissions
+## Form Submissions (`/api/interest` + Cloudflare D1)
 
-Out of the box, the collaborator form uses a zero-backend fallback (pre-filled GitHub Issue with email stripped per `SCOPE.md`, plus one-click clipboard copy).
+[`functions/api/interest.js`](../functions/api/interest.js) handles `POST /api/interest` on Cloudflare Pages and stores collaborator submissions privately in a bound Cloudflare D1 database (`DB`, schema in [`functions/schema.sql`](../functions/schema.sql)). No public `GET` endpoint is exposed so submitted emails remain private.
 
-To collect submissions directly via Formspree, Tally, or a Cloudflare Pages Function:
-1. Edit [`site/js/config.js`](js/config.js) and set `FORM_ENDPOINT` to your endpoint URL.
-2. Push to `main`.
+If you deploy purely as static files without Cloudflare Pages Functions, set `FORM_ENDPOINT: ""` in [`site/js/config.js`](js/config.js) to fall back to a pre-filled GitHub Issue (email stripped per `SCOPE.md`) + clipboard copy.
 
-## Deployment Options
+## Deploy to Cloudflare Pages
 
-- **Cloudflare Pages (Recommended with custom domain + optional serverless form):**
-  - Connect `universalfoundries/universalfoundries`, set **Build output directory** to `site`, leave **Build command** empty, and bind `universalfoundries.org` (plus redirect `universalfoundry.org` → `universalfoundries.org`).
-- **GitHub Pages:**
-  - In **Repo Settings → Pages**, publish from a Pages workflow or branch targeting `site/` (`site/CNAME` is pre-populated with `universalfoundries.org`).
+```bash
+wrangler pages deploy site --project-name=universalfoundries --branch=main
+```
+
+Wrangler automatically bundles `../functions/api/interest.js` alongside `site/`. Bind your D1 database as `DB` in the Cloudflare Pages project settings (no account or database IDs are committed to this repo).
