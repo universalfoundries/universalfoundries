@@ -29,7 +29,15 @@
         </svg>
         <span>Universal Foundries</span>
       </a>
-      <nav class="nav" aria-label="Primary">
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+        <span>Menu</span>
+      </button>
+      <nav class="nav" id="primary-nav" aria-label="Primary">
         <a href="./#explainer">3D Explainer</a>
         <a href="./die-size.html">Die Trade Study</a>
         <a href="./die-size.html#cost-per-die">Cost / Die</a>
@@ -264,6 +272,7 @@
         </div>
 
         <div class="tab-panel active" id="tab-mpw">
+          <div class="table-scroll">
           <table class="data-table">
             <thead>
               <tr>
@@ -283,10 +292,12 @@
               <tr><td>Free self-improvement R&amp;D shadow value</td><td class="num">$35,000</td><td class="num">$35,000</td><td class="num">$35,000</td></tr>
             </tbody>
           </table>
+          </div>
           <p class="table-note">Source: <code>python3 models/mpw_model.py --scale</code>. Illustrative baseline assumptions; open a PR against <code>models/mpw_assumptions.json</code> to challenge any input.</p>
         </div>
 
         <div class="tab-panel" id="tab-masks">
+          <div class="table-scroll">
           <table class="data-table">
             <thead>
               <tr>
@@ -306,10 +317,12 @@
               <tr><td>250 shuttles/yr (Full set)</td><td class="num">6,250</td><td class="num">$1,600</td><td class="num">$2,400</td><td class="num">$1,166 (2–3 ALTAs)</td><td class="num"><strong>$1,049 (1 SLX)</strong></td></tr>
             </tbody>
           </table>
+          </div>
           <p class="table-note">Because one Mycronic SLX is ~2.2× faster than a legacy ALTA, it handles up to 1,850 plates/yr on 1 shift (4 FTEs) where ALTA needs 24/7 staffing (7 FTEs) + scarce Ar-ion tube rebuilds.</p>
         </div>
 
         <div class="tab-panel" id="tab-kgd">
+          <div class="table-scroll">
           <table class="data-table">
             <thead>
               <tr>
@@ -329,10 +342,12 @@
               <tr><td>80% (volume foundry target)</td><td class="num">840 good dies</td><td class="num">1,680 good dies</td><td class="num">2</td><td class="num">16.8×</td></tr>
             </tbody>
           </table>
+          </div>
           <p class="table-note">Assumes 4×4 mm standard tile on a 22×26 mm reticle (42 shots/wafer) with automated standardized-padring wafer probe &amp; KGD die sorting.</p>
         </div>
 
         <div class="tab-panel" id="tab-fabs">
+          <div class="table-scroll">
           <table class="data-table">
             <thead>
               <tr>
@@ -350,6 +365,7 @@
               <tr class="highlight"><td><strong>Overseas Sovereign 200 mm (30k WSPM, 40% open)</strong></td><td class="num">$108M (<strong>$21.6M</strong>)</td><td class="num">$147.6M</td><td class="num"><strong>8,400</strong></td><td class="num"><strong>35.7%</strong></td><td class="num"><strong>+$6.25M/yr (-3.7 pp)</strong></td></tr>
             </tbody>
           </table>
+          </div>
           <p class="table-note">Source: <code>python3 models/foundry_model.py --sensitivity</code>. SkyWater/Infineon Fab 25 ($86.5M net cash + $120M off-market WSA) is cited as a public transaction precedent, not a quote.</p>
         </div>
       </div>

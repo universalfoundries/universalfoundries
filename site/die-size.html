@@ -58,12 +58,14 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px;
+      min-width: 0;
     }
     .reticle-head, .qfn-head {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 10px;
+      gap: 8px 10px;
       margin-bottom: 10px;
     }
     .reticle-title { font-weight: 700; font-size: 14px; color: var(--ink); }
@@ -155,7 +157,12 @@
     }
     @media (max-width: 980px) {
       .controls-grid, .viz-grid, .qfn-split, .cost-calc-grid { grid-template-columns: 1fr; }
-      .kpi-bar, .cost-legend { grid-template-columns: repeat(2, 1fr); }
+      .kpi-bar, .cost-legend { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .trade-controls { padding: 14px; }
+      .preset-btn { font-size: 11px; padding: 6px 9px; }
+      .badge-good, .badge-warn, .badge-bad { white-space: normal; font-size: 10px; }
     }
   </style>
 </head>
@@ -172,7 +179,15 @@
         </svg>
         <span>Universal Foundries</span>
       </a>
-      <nav class="nav" aria-label="Primary">
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+        <span>Menu</span>
+      </button>
+      <nav class="nav" id="primary-nav" aria-label="Primary">
         <a href="./#explainer">3D Explainer</a>
         <a href="./die-size.html" class="active" aria-current="page">Die Trade Study</a>
         <a href="./die-size.html#cost-per-die">Cost / Die</a>
@@ -336,12 +351,13 @@
         </div>
 
         <!-- Go-To-Market Small-Volume Production Ladder (10k Drone Benchmark) -->
-        <div class="viz-card" id="gtm-ladder" style="margin-bottom:20px; overflow-x:auto;">
+        <div class="viz-card" id="gtm-ladder" style="margin-bottom:20px;">
           <div class="eyebrow">Go-To-Market Story · Example: 10,000 Drones @ $100 BOM Target</div>
           <h2 style="margin:0 0 8px; font-size:22px;">Scaling From $20 Prototype to $3–$4 Production Silicon</h2>
           <p style="margin:0 0 16px; color:var(--muted); font-size:14px;">
             Once a customer's standardized <code>3.48 × 3.48 mm</code> QFN-48 tile is validated on a &lt;30-day prototype shuttle, they don't need to migrate fabs or spend $150k on commercial masks. By filling part of our unsold MPW shuttle slots with committed <strong>Trickle-Fill Production</strong> (while keeping 11+ slots/shuttle for foundry R&amp;D), or graduating to a shared/dedicated SLX reticle, startups hit <strong>3%–5% of a $100 product BOM</strong>:
           </p>
+          <div class="table-scroll">
           <table class="data-table">
             <thead>
               <tr>
@@ -396,15 +412,17 @@
               </tr>
             </tbody>
           </table>
+          </div>
           <p class="table-note">
             At 250 shuttles/yr, allocating 10 of 21 unsold shuttle slots to committed Trickle-Fill customers ships <strong>~772,000 packaged QFN-48 chips/yr</strong> on zero extra wafers (<strong>+$2.03M/yr pure incremental profit</strong>) while still reserving <strong>2,750 free self-improvement experiment tiles/yr</strong>. <a href="./gtm.html">Explore the interactive Go-To-Market explainer →</a> · Source: <a href="https://github.com/universalfoundries/universalfoundries/blob/main/models/gtm_ladder.py" target="_blank" rel="noopener">models/gtm_ladder.py</a>.
           </p>
         </div>
 
         <!-- Full Side-by-Side Comparison Table -->
-        <div class="viz-card" style="overflow-x:auto;">
+        <div class="viz-card">
           <div class="eyebrow">Click Any Row to Inspect Above</div>
           <h3 style="margin:0 0 12px; font-size:18px;">Candidate Square Die Comparison (Synced with <code>models/die_size_trade.py</code>)</h3>
+          <div class="table-scroll">
           <table class="data-table">
             <thead>
               <tr>
@@ -422,6 +440,7 @@
             </thead>
             <tbody id="trade-table-body"></tbody>
           </table>
+          </div>
           <p class="table-note">
             Legend on reticle diagrams: <span style="color:#38bdf8;">Cyan</span> = paid customer tiles (70% fill), <span style="color:#34d399;">Emerald</span> = auto-filled foundry self-improvement experiments, <span style="color:#fbbf24;">Gold</span> = permanent PCM calibration tiles. Reproducible Python source: <a href="https://github.com/universalfoundries/universalfoundries/blob/main/models/die_size_trade.py" target="_blank" rel="noopener">models/die_size_trade.py</a>.
           </p>

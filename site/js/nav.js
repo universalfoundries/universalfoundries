@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Shared navbar active-state and clean-URL same-page anchor handler.
+// Shared navbar active-state, mobile drawer toggle, and clean-URL same-page anchor handler.
 
 function normPath(pathname) {
   let p = pathname.replace(/\/index\.html$/i, "/").replace(/\.html$/i, "");
@@ -41,6 +41,35 @@ function updateActiveNav() {
 document.addEventListener("DOMContentLoaded", () => {
   updateActiveNav();
   window.addEventListener("hashchange", updateActiveNav);
+
+  const topbar = document.querySelector(".topbar");
+  const toggleBtn = document.querySelector(".nav-toggle");
+
+  function setMenuOpen(open) {
+    if (!topbar || !toggleBtn) return;
+    topbar.classList.toggle("nav-open", open);
+    toggleBtn.setAttribute("aria-expanded", String(open));
+  }
+
+  if (toggleBtn && topbar) {
+    toggleBtn.addEventListener("click", () => {
+      setMenuOpen(!topbar.classList.contains("nav-open"));
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    });
+
+    document.addEventListener("click", (e) => {
+      if (topbar.classList.contains("nav-open") && !topbar.contains(e.target)) {
+        setMenuOpen(false);
+      }
+    });
+
+    document.querySelectorAll(".nav a").forEach((a) => {
+      a.addEventListener("click", () => setMenuOpen(false));
+    });
+  }
 
   document.querySelectorAll(".topbar a[href*='#']").forEach((a) => {
     a.addEventListener("click", (e) => {
