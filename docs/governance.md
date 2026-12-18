@@ -34,6 +34,18 @@ Beyond governance alignment, a credible public-interest nonprofit mission create
 2. **Open-Source & Veteran-Engineer Talent Leverage:** Attracts open-source software, AI, and EDA engineers motivated by open silicon — alongside senior/late-career fab process and equipment engineers who want to publish, modernize legacy tools, and mentor rather than work inside a closed corporate IDM — plus university visiting researchers and fellowships.
 3. **Grant, Tax & Software Leverage:** Unlocks philanthropic science funding, public R&D grants, academic/nonprofit software and metrology licensing tiers, tax-exempt facility financing, and (for exempt educational/research real estate) local property-tax relief.
 
+### Exploratory Capital Roadmap ($2M → $150M–$300M)
+
+Unlike leading-edge greenfield fabs ($10B+), acquiring and modernizing an existing mature-node 200 mm facility with a captive automated mask shop and AI control plane fits inside a realistic **few-hundred-million-dollar** public-interest capital envelope:
+
+| Phase | Indicative Envelope | Primary Uses of Funds | Natural Capital Sources |
+|---|---:|---|---|
+| **Phase 0–1: Launch & Proof** | **$2M – $5M** | Nonprofit + taxable subsidiary formation, standardized 4×4 mm tile & BIST spec, automated open-PDK tape-out CI/CD, first hosted 25-wafer MPW + process-experiment runs | Seed philanthropic grants, founding donors, shuttle participant fees |
+| **Phase 2: Dedicated 200 mm Fab** | **$120M – $180M** | Existing 200 mm fab acquisition & environmental ring-fencing (~$70M–$100M precedent range), captive Mycronic SLX mask cell (~$12M), Phase 1–2 AI sensor/edge instrumentation (~$10M–$15M), 24-month operating & working-capital runway | Major philanthropy, sovereign / Chips Act FOAK R&D grants, 501(c)(3) equipment donations, anchor wafer supply contracts |
+| **Phase 3: Sub-30-Day Scale & Network** | **$200M – $300M** *(cumulative)* | Weekly/daily 25-wafer shuttles (<30-day turnaround), automated KGD probe/sort & standard packaging lines, open process-fork library, overseas sovereign sister sites | Earned MPW/graduation cash flow (via taxable subsidiary) + multilateral/sovereign co-funding |
+
+*(Exploratory nonprofit/public-infrastructure capital sizing for open discussion — not a securities offering or binding budget.)*
+
 *(All entity, tax-exemption, UBIT, and transfer-pricing boundaries require review by qualified nonprofit tax counsel before incorporation.)*
 
 ## Entity & Funding Archetypes
