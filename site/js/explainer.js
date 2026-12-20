@@ -10,15 +10,15 @@ const STAGES = [
     id: 0,
     tag: "Stage 01 · Standardized-Tile Reticle",
     title: "Standardized Tiles — Unsold Slots Improve the Fab & Build Free IP",
-    body: "A single 6025 photomask packs standardized tiles on a clockwork cadence. Paid customer tiles glow cyan; every unsold slot automatically fills in emerald with AI-scheduled PDK sweeps, process experiments, and free silicon-proven open IP test chips (PLLs, ADCs, LDOs, SRAMs, PHYs).",
+    body: "A single 6025 photomask packs 63 standardized 3.48 mm tiles (7 × 9) on a clockwork cadence. Paid customer tiles glow cyan; every unsold slot automatically fills in emerald with AI-scheduled PDK sweeps, process experiments, and free silicon-proven open IP test chips (PLLs, ADCs, LDOs, SRAMs, PHYs).",
     camPos: [0.0, 3.6, 5.2],
     camTarget: [0.0, 1.35, 0.0],
   },
   {
     id: 1,
     tag: "Stage 02 · Full 25-Wafer Cassette",
-    title: "One Full 25-Wafer Cassette = 1,050 Raw Dies per Tile",
-    body: "200 mm furnaces and wet benches are built around 25-wafer cassettes. Running one full cassette per shuttle avoids dummy-wafer waste and prints 1,050 raw dies per customer tile — while photomasks (not silicon wafers) drive shuttle cost.",
+    title: "One Full 25-Wafer Cassette = 650 Raw Dies per Tile",
+    body: "200 mm furnaces and wet benches are built around 25-wafer cassettes. Running one full cassette per shuttle avoids dummy-wafer waste and prints 650 raw dies per customer tile — while photomasks (not silicon wafers) drive shuttle cost.",
     camPos: [4.6, 3.1, 4.9],
     camTarget: [0.0, 0.1, 0.0],
   },
@@ -34,7 +34,7 @@ const STAGES = [
     id: 3,
     tag: "Stage 04 · Automated Wafer Probe & KGD Sorting",
     title: "Live at 20%–50% Raw Yield, Ship 100% Tested Known Good Dies",
-    body: "Because every tile shares a standard padring & BIST harness, one automated wafer prober tests all 30 designs and picks only verified emerald Known Good Dies into customer waffle trays. Drag the Yield slider below to see the surplus live.",
+    body: "Because every tile shares a standard padring & BIST harness, one automated wafer prober tests every design on the 63-tile reticle and picks only verified emerald Known Good Dies into customer waffle trays. Drag the Yield slider below to see the surplus live.",
     camPos: [3.2, 4.2, 4.8],
     camTarget: [0.9, 0.1, 0.0],
   },
@@ -56,24 +56,24 @@ function dieHash(ix, iz) {
 
 // Mirrors models/mpw_model.py + models/mpw_assumptions.json exactly
 function computeMpwMetrics(paidFillPct, yieldPct, maskMode) {
-  const allocatable = 28;
-  const pcm = 2;
+  const allocatable = 60; // 7 x 9 = 63 tiles of 3.48 x 3.48 mm, less 3 PCM
+  const pcm = 3;
   const wafers = 25;
-  const shots = 42;
-  const tilePrice = 4500;
+  const shots = 26;
+  const tilePrice = 2500;
   const waferCost = wafers * 450; // $11,250
   const maskCost = maskMode === "slx" ? 9200 : 16800;
 
   const paidTiles = Math.round(allocatable * (paidFillPct / 100));
   const expTiles = allocatable - paidTiles + pcm;
   const shuttleRev = paidTiles * tilePrice;
-  const tapeoutBackend = 1500 + paidTiles * (150 + 650);
-  const expMetrology = expTiles * 300;
+  const tapeoutBackend = 1500 + paidTiles * (100 + 440);
+  const expMetrology = expTiles * 250;
   const totalDirect = maskCost + waferCost + tapeoutBackend + expMetrology;
   const contrib = shuttleRev - totalDirect;
   const marginPct = shuttleRev > 0 ? (contrib / shuttleRev) * 100 : 0;
   const goodDiesPerTile = Math.round(shots * wafers * (yieldPct / 100));
-  const freeRdShadow = expTiles * 3500;
+  const freeRdShadow = expTiles * 2000;
 
     const leadDays = maskMode === "slx" ? 2 : 10;
     const totalTatDays = 1 + leadDays + 18 + 5; // 1d MDP + masks + 18d hot-lot fab + 5d KGD probe/pack
@@ -216,7 +216,7 @@ export function initExplainer() {
   waferGroup.add(dieMesh);
 
   // =========================================================================
-  // 2. Floating 6025 Chrome-on-Quartz Reticle (5x6 = 30 Standardized Tiles)
+  // 2. Floating 6025 Chrome-on-Quartz Reticle (7x9 = 63 Standardized 3.48 mm Tiles)
   // =========================================================================
   const reticleGroup = new THREE.Group();
   reticleGroup.position.set(0, 1.75, 0);
@@ -243,9 +243,11 @@ export function initExplainer() {
   reticleGroup.add(reticleBorder);
 
   const reticleTiles = [];
-  const cols = 5;
-  const rows = 6;
-  const tileGeo = new THREE.BoxGeometry(0.39, 0.03, 0.37);
+  const cols = 7;
+  const rows = 9;
+  const tilePitch = 0.31;
+  const pcmIdx = [0, 31, 62]; // two corners + centre
+  const tileGeo = new THREE.BoxGeometry(0.26, 0.03, 0.26);
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
       const idx = r * cols + c;
@@ -257,7 +259,7 @@ export function initExplainer() {
         roughness: 0.25,
       });
       const tile = new THREE.Mesh(tileGeo, mat);
-      tile.position.set((c - (cols - 1) / 2) * 0.46, 0.055, (r - (rows - 1) / 2) * 0.43);
+      tile.position.set((c - (cols - 1) / 2) * tilePitch, 0.055, (r - (rows - 1) / 2) * tilePitch);
       reticleGroup.add(tile);
       reticleTiles.push({ mesh: tile, mat, idx });
     }
@@ -497,14 +499,14 @@ export function initExplainer() {
   function updateVisualsFromSliders() {
     const m = computeMpwMetrics(state.paidFillPct, state.yieldPct, state.maskMode);
 
-    // Update reticle tiles: first 2 = PCM (gold), next paidTiles = Customer (cyan), rest = Experiment (emerald)
+    // Update reticle tiles: 3 PCM tiles (gold), next paidTiles = Customer (cyan), rest = Experiment (emerald)
     reticleTiles.forEach(({ mat, idx }) => {
-      if (idx === 0 || idx === 29) {
+      if (pcmIdx.includes(idx)) {
         mat.color.copy(colPcm);
         mat.emissive.setHex(0xd97706);
         mat.emissiveIntensity = 0.55;
       } else {
-        const slotIndex = idx - 1; // 0..27
+        const slotIndex = idx - pcmIdx.filter((p) => p < idx).length; // 0..59
         if (slotIndex < m.paidTiles) {
           mat.color.copy(colPaid);
           mat.emissive.setHex(0x0284c7);

@@ -11,7 +11,7 @@ python3 -m http.server 8000 -d site
 
 ## Rebuild the Whitepaper PDF
 
-`site/downloads/Universal-Foundries-Whitepaper.pdf` is generated directly from `docs/*.md` and live outputs of `models/foundry_model.py` and `models/mpw_model.py`:
+`site/downloads/Universal-Foundries-Whitepaper.pdf` and the single-file `Universal-Foundries-Whitepaper.md` edition (for LLM-assisted review) are generated directly from `docs/*.md` and live outputs of `models/foundry_model.py` and `models/mpw_model.py`:
 
 ```bash
 python3 whitepaper/build_pdf.py

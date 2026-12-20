@@ -25,10 +25,32 @@ class MpwModelTests(unittest.TestCase):
 
     def test_geometry_packing_and_yield(self) -> None:
         g = compute_geometry(self.data["reticle_and_tile"])
-        self.assertEqual(g.total_tiles_per_reticle, 30)
-        self.assertEqual(g.allocatable_tiles, 28)
-        self.assertEqual(g.gross_dies_per_tile_per_shuttle, 1050)
-        self.assertEqual(g.good_dies_per_tile_per_shuttle, 525)
+        self.assertEqual(g.total_tiles_per_reticle, 63)
+        self.assertEqual(g.allocatable_tiles, 60)
+        self.assertEqual(g.gross_dies_per_tile_per_shuttle, 650)
+        self.assertEqual(g.good_dies_per_tile_per_shuttle, 325)
+
+    def test_geometry_and_slot_cost_match_cost_per_die_model(self) -> None:
+        """mpw_model, cost_per_die and gtm_ladder must describe the same 63-tile shuttle."""
+        from cost_per_die import CostConfig, compute_cost_per_die
+        from gtm_ladder import GtmConfig
+
+        g = compute_geometry(self.data["reticle_and_tile"])
+        cfg, gtm = CostConfig(), GtmConfig()
+        self.assertEqual(g.total_tiles_per_reticle, cfg.total_tiles_per_reticle)
+        self.assertEqual(g.total_tiles_per_reticle, gtm.tiles_per_reticle)
+        self.assertEqual(g.reserved_pcm_tiles, cfg.pcm_tiles)
+        self.assertEqual(g.reserved_pcm_tiles, gtm.pcm_tiles)
+        shots = self.data["reticle_and_tile"]["reticle_shots_per_200mm_wafer"]
+        self.assertEqual(shots, cfg.shots_per_200mm_wafer)
+        self.assertEqual(shots, gtm.shots_per_wafer)
+
+        shuttle = evaluate_shuttle(self.data, "inhouse_mask_writer")
+        slot = compute_cost_per_die(order_qty_chips=100, raw_yield=0.50)
+        self.assertEqual(shuttle.paid_tiles, slot.paid_tiles_per_shuttle)
+        self.assertEqual(shuttle.experiment_tiles, slot.exp_tiles_per_shuttle)
+        per_paid_tile = shuttle.total_direct_cost_usd / shuttle.paid_tiles
+        self.assertAlmostEqual(per_paid_tile, slot.slot_direct_total_usd, delta=0.02 * slot.slot_direct_total_usd)
 
     def test_inhouse_mask_writer_beats_external_mask_shops(self) -> None:
         ext_full = evaluate_shuttle(self.data, "external_full")
@@ -42,8 +64,8 @@ class MpwModelTests(unittest.TestCase):
     def test_unsold_tiles_become_self_improvement_experiments(self) -> None:
         low_fill = evaluate_shuttle(self.data, "inhouse_mask_writer", paid_fill_rate_override=0.25)
         high_fill = evaluate_shuttle(self.data, "inhouse_mask_writer", paid_fill_rate_override=0.90)
-        self.assertEqual(low_fill.paid_tiles + low_fill.experiment_tiles, 30)
-        self.assertEqual(high_fill.paid_tiles + high_fill.experiment_tiles, 30)
+        self.assertEqual(low_fill.paid_tiles + low_fill.experiment_tiles, 63)
+        self.assertEqual(high_fill.paid_tiles + high_fill.experiment_tiles, 63)
         self.assertGreater(low_fill.experiment_tiles, high_fill.experiment_tiles)
         self.assertGreater(high_fill.shuttle_contribution_usd, low_fill.shuttle_contribution_usd)
 
@@ -78,10 +100,11 @@ class MpwModelTests(unittest.TestCase):
     def test_kgd_yield_tolerance_fulfills_long_tail_orders(self) -> None:
         rows = kgd_yield_sensitivity(self.data["reticle_and_tile"], delivered_kgd_target=50)
         by_y = {r["yield_rate"]: r for r in rows}
-        # Even at 10% yield, one full 25-wafer cassette delivers >2x a 50-die KGD order
-        self.assertGreaterEqual(by_y[0.10]["good_dies_one_cassette"], 100)
-        # Even at 5% yield, a 2-cassette (50-wafer) batch delivers >2x a 50-die order
-        self.assertGreaterEqual(by_y[0.05]["good_dies_two_cassettes"], 100)
+        # At 10% yield, one full 25-wafer cassette still covers a 50-die KGD order
+        self.assertGreaterEqual(by_y[0.10]["good_dies_one_cassette"], 50)
+        # At 5% yield it takes a 2-cassette (50-wafer) batch
+        self.assertLess(by_y[0.05]["good_dies_one_cassette"], 50)
+        self.assertGreaterEqual(by_y[0.05]["good_dies_two_cassettes"], 50)
         self.assertGreater(by_y[0.80]["good_dies_one_cassette"], by_y[0.10]["good_dies_one_cassette"])
 
     def test_cli_runs_cleanly(self) -> None:

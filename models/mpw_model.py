@@ -3,7 +3,8 @@
 """Standardized-tile MPW ('JLCPCB of Semiconductors') unit-economics & scale model.
 
 Models:
-1. Reticle geometry & standardized tile packing on a 200 mm stepper field
+1. Reticle geometry & standardized 3.48 x 3.48 mm tile packing (63 tiles on a
+   25x33 mm scanner field; see die_size_trade.py and cost_per_die.py)
 2. Per-shuttle unit economics across three photomask strategies:
    - External mask shop (full 25-layer 180 nm set)
    - External mask shop (4-in-1 Multi-Layer Mask)
@@ -235,11 +236,11 @@ def print_shuttle_comparison(data: dict[str, Any]) -> None:
     geom = compute_geometry(data["reticle_and_tile"])
     econ = data["shuttle_economics"]
     wafers = data["reticle_and_tile"]["wafers_per_shuttle"]
-    pitch = data["reticle_and_tile"]["tile_pitch_mm"]
+    die = data["reticle_and_tile"]["die_size_mm"]
 
     print("Universal Foundries — Standardized-Tile MPW ('JLCPCB of Semiconductors') Unit Economics")
     print(
-        f"Reticle: {geom.total_tiles_per_reticle} tiles ({pitch:.0f}x{pitch:.0f} mm) | "
+        f"Reticle: {geom.total_tiles_per_reticle} tiles ({die:.2f}x{die:.2f} mm) | "
         f"{geom.allocatable_tiles} customer slots + {geom.reserved_pcm_tiles} PCM | "
         f"{wafers} wafers/shuttle → ~{geom.good_dies_per_tile_per_shuttle} good dies/tile @ "
         f"${econ['tile_price_usd']:,}/tile ({econ['paid_fill_rate']*100:.0f}% paid fill)\n"
@@ -264,7 +265,7 @@ def print_shuttle_comparison(data: dict[str, Any]) -> None:
         ("Total direct shuttle cost", [fmt_usd(r.total_direct_cost_usd) for r in results]),
         ("Shuttle contribution", [fmt_usd(r.shuttle_contribution_usd) for r in results]),
         ("Direct contribution margin", [f"{r.contribution_margin_pct*100:.1f}%" for r in results]),
-        ("Breakeven paid tiles (of 28)", [f"{r.breakeven_paid_tiles}" for r in results]),
+        (f"Breakeven paid tiles (of {geom.allocatable_tiles})", [f"{r.breakeven_paid_tiles}" for r in results]),
         ("Free R&D shadow value / shuttle", [fmt_usd(r.self_improvement_shadow_value_usd) for r in results]),
     ]
     for metric, vals in rows:
@@ -355,7 +356,8 @@ def print_kgd_table(data: dict[str, Any]) -> None:
     one_c = int(geom_cfg["wafers_per_shuttle"])
     two_c = one_c * 2
     target = 50
-    print(f"\n--- KGD Yield Tolerance (4x4 mm Tile, Target = {target} Tested Known-Good Dies/Customer) ---")
+    die = geom_cfg["die_size_mm"]
+    print(f"\n--- KGD Yield Tolerance ({die:.2f}x{die:.2f} mm Tile, Target = {target} Tested Known-Good Dies/Customer) ---")
     print(f"Standardized on 1 full 200 mm cassette ({one_c} wafers) or 2 cassettes ({two_c} wafers) per shuttle:\n")
     hdr = f"{'Yield':>8s}{f'1 Cass ({one_c}w)':>15s}{f'2 Cass ({two_c}w)':>15s}{'Min Wafers':>13s}{f'Surplus ({one_c}w)':>15s}"
     print(hdr)

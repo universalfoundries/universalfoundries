@@ -17,6 +17,8 @@ A foundry that accepts external money — whether from commercial wafer buyers, 
 
 ## Preferred Structure: Nonprofit Parent + Wholly Owned Taxable Subsidiary
 
+> Reviewers of v1 proposed three alternatives: a joint venture with a separate operating company, a member consortium, and a for-profit purchase. [`ownership-and-early-loading.md`](ownership-and-early-loading.md) compares all four, explains why this draft still prefers the structure below, and says what would change that.
+
 To serve **for-profit commercial customers** (proprietary MPW tiles, small-batch graduation reorders, anchor wafer supply agreements, and commercial ATS/NRE) *without* jeopardizing charitable tax-exempt status or triggering excessive Unrelated Business Income Tax (UBIT), a clean two-entity architecture (analogous to public-interest foundation + operating-subsidiary structures) separates mission from commercial commerce:
 
 - **Nonprofit Parent (e.g., 501(c)(3) Scientific/Educational Foundation or European Equivalent):**
@@ -40,7 +42,7 @@ Unlike leading-edge greenfield fabs ($10B+), acquiring and modernizing an existi
 
 | Phase | Indicative Envelope | Primary Uses of Funds | Natural Capital Sources |
 |---|---:|---|---|
-| **Phase 0–1: Launch & Proof** | **$2M – $5M** | Nonprofit + taxable subsidiary formation, standardized 4×4 mm tile & BIST spec, automated open-PDK tape-out CI/CD, first hosted 25-wafer MPW + process-experiment runs | Seed philanthropic grants, founding donors, shuttle participant fees |
+| **Phase 0–1: Launch & Proof** | **$2M – $5M** | Nonprofit + taxable subsidiary formation, standardized 3.48×3.48 mm QFN-48 tile & BIST spec, automated open-PDK tape-out CI/CD, first hosted 25-wafer MPW + process-experiment runs | Seed philanthropic grants, founding donors, shuttle participant fees |
 | **Phase 2: Dedicated 200 mm Fab** | **$120M – $180M** | Existing 200 mm fab acquisition & environmental ring-fencing (~$70M–$100M precedent range), captive Mycronic SLX mask cell (~$12M), Phase 1–2 AI sensor/edge instrumentation (~$10M–$15M), 24-month operating & working-capital runway | Major philanthropy, sovereign / Chips Act FOAK R&D grants, 501(c)(3) equipment donations, anchor wafer supply contracts |
 | **Phase 3: Sub-30-Day Scale & Network** | **$200M – $300M** *(cumulative)* | Weekly/daily 25-wafer shuttles (<30-day turnaround), automated KGD probe/sort & standard packaging lines, open process-fork library, overseas sovereign sister sites | Earned MPW/graduation cash flow (via taxable subsidiary) + multilateral/sovereign co-funding |
 
@@ -74,5 +76,6 @@ Because sovereign or multilateral public funding (e.g., national chips programs,
 See [`docs/fab-deals-and-targets.md`](fab-deals-and-targets.md) for the late-2026 jurisdictional breakdown (including EU Chips Act Pillar 2 **First-of-a-Kind (FOAK)** State aid rules, South Korea's proposed $3.1B public-private mature-node foundry initiative, Malaysia's NSS/MIMOS ecosystem, Gulf sovereign LP co-investment + CFIUS friction, and CERCLA/PFAS liability ring-fencing).
 
 Remaining governance design questions:
+- Which ownership structure, and what founding-member purchase commitments, carry the fab through its loss-making years? See [`ownership-and-early-loading.md`](ownership-and-early-loading.md).
 - What legal structure best allows a single governance framework to start with **hosted multi-lab shuttles** in Year 1 and later hold or partner with a **sovereign-backed or acquired physical fab** without a painful reorganization?
 - How should an **ATS / sponsored-R&D revenue tier** (modeled on SkyWater's TaaS business) be governed alongside the open-research track so industrial NRE revenue cross-subsidizes open runs without compromising sponsor non-veto rules?

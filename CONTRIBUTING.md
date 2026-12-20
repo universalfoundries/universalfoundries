@@ -4,6 +4,7 @@ Universal Foundries is vendor-neutral and open to contributors across semiconduc
 
 ## Ways to Contribute
 
+- **Review v1 and send a feedback memo:** Follow [`docs/review-guide.md`](docs/review-guide.md) and open a *v2 feedback* issue. This is the most useful contribution right now.
 - **Challenge the operating models:** Open an issue or PR against [`models/assumptions.json`](models/assumptions.json) or [`models/foundry_model.py`](models/foundry_model.py) if a staffing ratio, mask cost, utility rate, yield assumption, or capital structure is off. Include your reasoning or a public citation.
 - **Propose or critique an experiment:** Suggest a concrete shared process experiment in [`docs/experiments.md`](docs/experiments.md) with clear metrology and independent replication criteria.
 - **Refine the agent safety envelope:** Help ground [`docs/agent-architecture.md`](docs/agent-architecture.md) in real SECS/GEM, MES, APC, and cleanroom operational constraints.

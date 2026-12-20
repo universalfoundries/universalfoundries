@@ -129,7 +129,7 @@
               <div class="pillar-num">03 · Lean Heterogeneous Fab</div>
               <h3>Donated Tools, Full Cassettes &amp; KGD</h3>
               <p>
-                Accept 501(c)(3)-donated odd-lot 200 mm tools without $20M–$50M of rigid OHT cassette rails. Standardize on 1 full 25-wafer cassette (1,050 raw dies/tile) and automated KGD sorting — profitable down to 10%–35% raw yield, with cleanroom humanoids as a Year 3–5 tending path.
+                Accept 501(c)(3)-donated odd-lot 200 mm tools without $20M–$50M of rigid OHT cassette rails. Standardize on 1 full 25-wafer cassette (650 raw dies/tile) and automated KGD sorting — workable down to 10%–35% raw yield, with cleanroom humanoids as a Year 3–5 tending path.
               </p>
             </div>
             <a class="pillar-link" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/lean-fab-strategy.md" target="_blank" rel="noopener">docs/lean-fab-strategy.md →</a>
@@ -166,6 +166,7 @@
               </p>
             </div>
             <a class="pillar-link" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/governance.md" target="_blank" rel="noopener">docs/governance.md →</a>
+            <a class="pillar-link" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/ownership-and-early-loading.md" target="_blank" rel="noopener">Four ownership structures compared →</a>
           </article>
         </div>
       </div>
@@ -229,7 +230,7 @@
               <div class="slider-row">
                 <div class="slider-label">
                   <span>Paid Shuttle Fill</span>
-                  <strong id="fill-readout">70% (20 paid · 10 exp)</strong>
+                  <strong id="fill-readout">70% (42 paid · 21 exp)</strong>
                 </div>
                 <input id="slider-fill" type="range" min="25" max="95" step="5" value="70" />
               </div>
@@ -249,15 +250,15 @@
                 </div>
                 <div class="kpi">
                   <div class="kpi-lbl">Direct Shuttle Margin</div>
-                  <div class="kpi-val accent" id="kpi-margin">54.5% ($49,050)</div>
+                  <div class="kpi-val accent" id="kpi-margin">52.5% ($55,120)</div>
                 </div>
                 <div class="kpi">
                   <div class="kpi-lbl">Good Dies / Tile (25w)</div>
-                  <div class="kpi-val good" id="kpi-kgd">368 dies (7.4×)</div>
+                  <div class="kpi-val good" id="kpi-kgd">227 dies (4.5×)</div>
                 </div>
                 <div class="kpi">
                   <div class="kpi-lbl">Free R&amp;D Slot Value</div>
-                  <div class="kpi-val warn" id="kpi-rd">$35,000 / shuttle</div>
+                  <div class="kpi-val warn" id="kpi-rd">$42,000 / shuttle</div>
                 </div>
               </div>
             </div>
@@ -289,7 +290,7 @@
           <table class="data-table">
             <thead>
               <tr>
-                <th>Per-Shuttle Metric (25w Cassette, 20 Paid + 10 Exp Tiles @ $4,500)</th>
+                <th>Per-Shuttle Metric (25w Cassette, 63-Tile Reticle: 42 Paid + 21 Exp Tiles @ $2,500)</th>
                 <th class="num">Merchant Full Set</th>
                 <th class="num">Merchant 4× MLM</th>
                 <th class="num">In-House SLX (Full)</th>
@@ -297,12 +298,12 @@
             </thead>
             <tbody>
               <tr><td>Mask turnaround time</td><td class="num">21 days</td><td class="num">10 days</td><td class="num">2 days</td></tr>
-              <tr><td>Shuttle gross revenue</td><td class="num">$90,000</td><td class="num">$90,000</td><td class="num">$90,000</td></tr>
+              <tr><td>Shuttle gross revenue</td><td class="num">$105,000</td><td class="num">$105,000</td><td class="num">$105,000</td></tr>
               <tr><td>Photomask cost / shuttle</td><td class="num">$75,000</td><td class="num">$16,800</td><td class="num">$9,200</td></tr>
-              <tr><td>Internal wafer cost (25w) + tape-out/probe/metrology</td><td class="num">$31,750</td><td class="num">$31,750</td><td class="num">$31,750</td></tr>
-              <tr class="highlight"><td><strong>Direct shuttle contribution (margin)</strong></td><td class="num">-$16,750 (-18.6%)</td><td class="num"><strong>$41,450 (46.1%)</strong></td><td class="num"><strong>$49,050 (54.5%)</strong></td></tr>
-              <tr><td>Breakeven paid tiles (out of 28 slots)</td><td class="num">25</td><td class="num">10</td><td class="num">8</td></tr>
-              <tr><td>Free self-improvement R&amp;D shadow value</td><td class="num">$35,000</td><td class="num">$35,000</td><td class="num">$35,000</td></tr>
+              <tr><td>Internal wafer cost (25w) + tape-out/probe/metrology</td><td class="num">$40,680</td><td class="num">$40,680</td><td class="num">$40,680</td></tr>
+              <tr class="highlight"><td><strong>Direct shuttle contribution (margin)</strong></td><td class="num">-$10,680 (-10.2%)</td><td class="num"><strong>$47,520 (45.3%)</strong></td><td class="num"><strong>$55,120 (52.5%)</strong></td></tr>
+              <tr><td>Breakeven paid tiles (out of 60 slots)</td><td class="num">47</td><td class="num">21</td><td class="num">18</td></tr>
+              <tr><td>Free self-improvement R&amp;D shadow value</td><td class="num">$42,000</td><td class="num">$42,000</td><td class="num">$42,000</td></tr>
             </tbody>
           </table>
           </div>
@@ -340,23 +341,23 @@
             <thead>
               <tr>
                 <th>Raw Electrical Yield</th>
-                <th class="num">1 Cassette (25w, 1,050 raw)</th>
-                <th class="num">2 Cassettes (50w, 2,100 raw)</th>
+                <th class="num">1 Cassette (25w, 650 raw)</th>
+                <th class="num">2 Cassettes (50w, 1,300 raw)</th>
                 <th class="num">Min Wafers (50-die order)</th>
                 <th class="num">Surplus (25w)</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td>5% (extreme experimental floor)</td><td class="num">52 good dies</td><td class="num">105 good dies</td><td class="num">24</td><td class="num">1.0×</td></tr>
-              <tr class="highlight"><td><strong>10% (early bring-up floor)</strong></td><td class="num"><strong>105 good dies</strong></td><td class="num"><strong>210 good dies</strong></td><td class="num">12</td><td class="num"><strong>2.1×</strong></td></tr>
-              <tr><td>20% (aggressive R&amp;D ramp)</td><td class="num">210 good dies</td><td class="num">420 good dies</td><td class="num">6</td><td class="num">4.2×</td></tr>
-              <tr><td>35% (donated heterogeneous tools)</td><td class="num">368 good dies</td><td class="num">735 good dies</td><td class="num">4</td><td class="num">7.4×</td></tr>
-              <tr><td>50% (mature lean bay)</td><td class="num">525 good dies</td><td class="num">1,050 good dies</td><td class="num">3</td><td class="num">10.5×</td></tr>
-              <tr><td>80% (volume foundry target)</td><td class="num">840 good dies</td><td class="num">1,680 good dies</td><td class="num">2</td><td class="num">16.8×</td></tr>
+              <tr><td>5% (needs 2 cassettes)</td><td class="num">32 good dies</td><td class="num">65 good dies</td><td class="num">39</td><td class="num">0.6×</td></tr>
+              <tr class="highlight"><td><strong>10% (early bring-up floor)</strong></td><td class="num"><strong>65 good dies</strong></td><td class="num"><strong>130 good dies</strong></td><td class="num">20</td><td class="num"><strong>1.3×</strong></td></tr>
+              <tr><td>20% (aggressive R&amp;D ramp)</td><td class="num">130 good dies</td><td class="num">260 good dies</td><td class="num">10</td><td class="num">2.6×</td></tr>
+              <tr><td>35% (donated heterogeneous tools)</td><td class="num">227 good dies</td><td class="num">455 good dies</td><td class="num">6</td><td class="num">4.5×</td></tr>
+              <tr><td>50% (mature lean bay)</td><td class="num">325 good dies</td><td class="num">650 good dies</td><td class="num">4</td><td class="num">6.5×</td></tr>
+              <tr><td>80% (volume foundry target)</td><td class="num">520 good dies</td><td class="num">1,040 good dies</td><td class="num">3</td><td class="num">10.4×</td></tr>
             </tbody>
           </table>
           </div>
-          <p class="table-note">Assumes 4×4 mm standard tile on a 22×26 mm reticle (42 shots/wafer) with automated standardized-padring wafer probe &amp; KGD die sorting.</p>
+          <p class="table-note">Assumes the 3.48×3.48 mm standard tile, 63 per 25×33 mm scanner field (26 shots/wafer), with automated standardized-padring wafer probe &amp; KGD die sorting.</p>
         </div>
 
         <div class="tab-panel" id="tab-fabs">
@@ -401,12 +402,12 @@
               <div class="eyebrow">Auto-Compiled From GitHub</div>
               <h3>Universal Foundries Whitepaper (PDF)</h3>
               <p>
-                Complete 40-page technical &amp; economic dossier covering the standardized-tile MPW model, donated heterogeneous fab operations, captive 180/130 nm mask-shop physics &amp; TCO, AI control-plane modernization, live late-2026 fab acquisition targets, and live Python model appendices.
+                Complete 64-page technical &amp; economic dossier covering the standardized-tile MPW model, donated heterogeneous fab operations, captive 180/130 nm mask-shop physics &amp; TCO, AI control-plane modernization, live late-2026 fab acquisition targets, and live Python model appendices.
               </p>
             </div>
             <div>
               <div class="resource-meta" style="margin-bottom:14px;">
-                <span>40 pages · Letter PDF</span>
+                <span>64 pages · Letter PDF</span>
                 <span>·</span>
                 <span>CC-BY-4.0 / Apache-2.0</span>
                 <span>·</span>
@@ -441,6 +442,57 @@
       </div>
     </section>
 
+    <!-- Open decisions for v2 -->
+    <section class="band" id="v2">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">First Reviewer Feedback · Toward v2</div>
+          <h2>Two open decisions, and new evidence on where the profit is</h2>
+          <p>
+            Early reviewers agreed on the goal and pushed on two things the first draft answered too briefly: who should own the fab, and what pays its fixed cost while the long tail ramps. We have written up both, and we want your position before v2.
+          </p>
+        </div>
+
+        <div class="roadmap-grid">
+          <div class="roadmap-card">
+            <div class="pillar-num">Decision 1 · Ownership</div>
+            <div class="roadmap-amount">4 structures</div>
+            <h3>Who should own the fab?</h3>
+            <p>
+              Nonprofit parent with a taxable subsidiary, a joint venture with a separate operator, a member consortium, or a for-profit vehicle that raises about $100M and buys a fab. We compare control, the money each can take, and how each tends to fail, and say what would change our recommendation.
+            </p>
+          </div>
+
+          <div class="roadmap-card featured">
+            <div class="pillar-num">Decision 2 · Early Loading</div>
+            <div class="roadmap-amount">$59M – $194M</div>
+            <h3>What pays for the loss-making years?</h3>
+            <p>
+              Experiments in unsold slots keep shuttles on schedule but earn no cash. Under an illustrative five-year ramp the fixed-cost gap is $59M for a right-sized overseas fab and $194M for a US one. We size the founding-member purchase commitments that would cover it, on the model of the studios that keep Kodak's film line running.
+            </p>
+          </div>
+
+          <div class="roadmap-card">
+            <div class="pillar-num">Evidence · JLC Prospectus</div>
+            <div class="roadmap-amount">36.24% vs 2.76%</div>
+            <h3>Small orders carry the margin</h3>
+            <p>
+              JLC's 2026 draft IPO prospectus reports a 36.24% gross margin on sample and small-batch PCB orders and 2.76% on medium and large batches. Its largest customer is 0.28% of revenue. Figures are quoted from Tim Ansell's <a href="https://github.com/mithro/foundry.api" target="_blank" rel="noopener">foundry.api</a> evidence collection; PCBs are not chips, and the caveats are in the write-up.
+            </p>
+          </div>
+        </div>
+
+        <div class="hero-actions" style="margin-top:22px;">
+          <a class="btn btn-primary" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/ownership-and-early-loading.md" target="_blank" rel="noopener">Read the ownership &amp; loading memo</a>
+          <a class="btn btn-gold" href="./downloads/Universal-Foundries-Whitepaper.md" target="_blank" rel="noopener">Whitepaper as one Markdown file</a>
+          <a class="btn btn-outline" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/review-guide.md" target="_blank" rel="noopener">How to review it with an LLM</a>
+        </div>
+        <p class="table-note" style="margin-top:16px;">
+          <em>Gap and commitment figures: <code>python3 models/loading_model.py</code>. The ramp and commitment terms are illustrative assumptions for discussion, not forecasts or offers.</em>
+        </p>
+      </div>
+    </section>
+
     <!-- Capital Roadmap -->
     <section class="band" id="funding">
       <div class="container">
@@ -458,7 +510,7 @@
             <div class="roadmap-amount">$2M – $5M</div>
             <h3>Nonprofit, Tile Spec &amp; First Shuttles</h3>
             <p>
-              Incorporate the nonprofit parent + taxable operating subsidiary, publish the standardized 4×4 mm tile &amp; BIST harness spec, build automated open-PDK tape-out CI/CD, and run initial hosted 25-wafer MPW + process-experiment shuttles.
+              Incorporate the nonprofit parent + taxable operating subsidiary, publish the standardized 3.48×3.48 mm QFN-48 tile &amp; BIST harness spec, build automated open-PDK tape-out CI/CD, and run initial hosted 25-wafer MPW + process-experiment shuttles.
             </p>
           </div>
 
@@ -499,7 +551,7 @@
               Universal Foundries is brand-neutral and in active exploration. We're gathering people who can stress-test the economics, design the standardized tile &amp; test harness, donate or maintain 200 mm tools, or co-fund a first run.
             </p>
             <ul class="role-list">
-              <li><strong>Chip Designers &amp; Shuttle Coordinators</strong>Demand signals for standardized 4×4 mm tiles, open PDKs, and KGD packaging tiers.</li>
+              <li><strong>Chip Designers &amp; Shuttle Coordinators</strong>Demand signals for standardized 3.48×3.48 mm tiles, open PDKs, and KGD packaging tiers.</li>
               <li><strong>Fab, Process &amp; Mask Engineers</strong>Ground-truth critique on legacy 200 mm operations, SECS/GEM retrofits, and captive mask shops.</li>
               <li><strong>Equipment &amp; Facility Donors</strong>IDMs or labs retiring 200 mm tools, mask writers, probers, or cleanroom shells.</li>
               <li><strong>AI / EDA / Robotics Builders</strong>Open tape-out CI/CD, Unified Namespace telemetry, AI ADC, and future cleanroom tending.</li>
@@ -567,6 +619,6 @@
   </footer>
 
   <script type="module" src="./js/nav.js?v=20261218b"></script>
-  <script type="module" src="./js/main.js"></script>
+  <script type="module" src="./js/main.js?v=20261220a"></script>
 </body>
 </html>

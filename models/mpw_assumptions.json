@@ -1,27 +1,28 @@
 {
   "_meta": {
-    "status": "DRAFT — Standardized-tile MPW ('JLCPCB of Semiconductors') unit-economics & mask-shop TCO model",
+    "status": "DRAFT \u2014 Standardized-tile MPW ('JLCPCB of Semiconductors') unit-economics & mask-shop TCO model",
     "currency": "USD",
-    "notes": "Grounded in 200 mm 180/130 nm stepper geometry, SEC-benchmarked foundry opex, and primary captive mask-shop specs (docs/mask-shop.md)."
+    "notes": "Canonical geometry is the 3.48 x 3.48 mm QFN-48 tile (3.56 mm step pitch) from docs/die-size-trade-study.md: 7x9 = 63 tiles on the binding 25x33 mm scanner field, 26 shots per 200 mm wafer. Per-tile costs match models/cost_per_die.py (100-chip QFN-48 slot). SEC-benchmarked foundry opex and captive mask-shop specs per docs/mask-shop.md."
   },
   "reticle_and_tile": {
-    "reticle_width_mm": 22.0,
-    "reticle_height_mm": 26.0,
-    "tile_pitch_mm": 4.0,
-    "reserved_pcm_tiles_per_reticle": 2,
-    "reticle_shots_per_200mm_wafer": 42,
+    "die_size_mm": 3.48,
+    "tile_pitch_mm": 3.56,
+    "reticle_width_mm": 25.0,
+    "reticle_height_mm": 33.0,
+    "reserved_pcm_tiles_per_reticle": 3,
+    "reticle_shots_per_200mm_wafer": 26,
     "wafers_per_shuttle": 25,
-    "electrical_die_yield": 0.50
+    "electrical_die_yield": 0.5
   },
   "shuttle_economics": {
-    "paid_fill_rate": 0.70,
-    "tile_price_usd": 4500,
+    "paid_fill_rate": 0.7,
+    "tile_price_usd": 2500,
     "internal_marginal_wafer_cost_usd": 450,
     "automated_tapeout_fixed_cost_per_shuttle_usd": 1500,
-    "automated_tapeout_var_cost_per_paid_tile_usd": 150,
-    "backend_dice_probe_pack_per_paid_tile_usd": 650,
-    "experiment_metrology_cost_per_exp_tile_usd": 300,
-    "self_improvement_tile_shadow_value_usd": 3500
+    "automated_tapeout_var_cost_per_paid_tile_usd": 100,
+    "backend_dice_probe_pack_per_paid_tile_usd": 440,
+    "experiment_metrology_cost_per_exp_tile_usd": 250,
+    "self_improvement_tile_shadow_value_usd": 2000
   },
   "mask_strategies": {
     "external_full": {
@@ -86,5 +87,35 @@
     "overseas_dedicated_mpw_fab_5k_wspm_annual_fixed_usd": 28000000,
     "us_dedicated_mpw_fab_5k_wspm_annual_fixed_usd": 65000000,
     "us_hybrid_anchor_fab_20k_wspm_wsa_gap_target_usd": 35000000
+  },
+  "early_loading": {
+    "description": "Illustrative 5-year ramp and founding-member minimum-purchase commitments (docs/ownership-and-early-loading.md). Every value here is an assumption, not a forecast or an offer.",
+    "ramp_shuttles_per_year": [
+      12,
+      52,
+      150,
+      250,
+      500
+    ],
+    "ramp_organic_paid_fill_rate": [
+      0.4,
+      0.55,
+      0.7,
+      0.7,
+      0.7
+    ],
+    "member_wafer_asp_usd": 2400,
+    "member_marginal_wafer_cost_usd": 450,
+    "member_backend_and_test_per_wafer_usd": 350,
+    "member_counts": [
+      5,
+      10,
+      20
+    ],
+    "fab_capacity_wspm": {
+      "overseas_dedicated_mpw_fab_5k_wspm_annual_fixed_usd": 5000,
+      "us_dedicated_mpw_fab_5k_wspm_annual_fixed_usd": 5000,
+      "us_hybrid_anchor_fab_20k_wspm_wsa_gap_target_usd": 20000
+    }
   }
 }

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Build Universal-Foundries-Whitepaper.pdf directly from repo docs + live models.
+"""Build Universal-Foundries-Whitepaper.pdf (and a single-file .md edition) from repo docs + live models.
 
 Single source of truth: reads Markdown memos from docs/ and executes
 models/foundry_model.py and models/mpw_model.py live so every number in the PDF
@@ -34,9 +34,24 @@ CHAPTERS: list[tuple[str, str]] = [
     ("8. Agent-Native Fab Control Plane Architecture", "agent-architecture.md"),
     ("9. AI Instrumentation & Control-Plane Modernization", "ai-instrumentation.md"),
     ("10. Governance, Nonprofit + Subsidiary & Sovereign Funding", "governance.md"),
-    ("11. Starter Process-Experiment Archetypes", "experiments.md"),
-    ("12. 200 mm Fab M&A Precedents & Acquisition Targets", "fab-deals-and-targets.md"),
-    ("13. Primary-Source 200 mm Operating Economics", "economics-benchmarks.md"),
+    ("11. Ownership Structure & Early-Loading Commitments (Open Decisions for v2)", "ownership-and-early-loading.md"),
+    ("12. Starter Process-Experiment Archetypes", "experiments.md"),
+    ("13. 200 mm Fab M&A Precedents & Acquisition Targets", "fab-deals-and-targets.md"),
+    ("14. Primary-Source 200 mm Operating Economics", "economics-benchmarks.md"),
+    ("15. Reviewing This Whitepaper with an LLM", "review-guide.md"),
+]
+
+OUT_MD = ROOT / "site" / "downloads" / "Universal-Foundries-Whitepaper.md"
+REPO_URL = "https://github.com/universalfoundries/universalfoundries"
+
+MODEL_RUNS: list[tuple[str, list[str]]] = [
+    ("A. Standardized-Tile MPW Unit Economics, Scale Ramp & KGD Yield Tolerance", ["models/mpw_model.py", "--scale"]),
+    ("B. Standardized Square Die-Size & QFN Packaging Trade Study", ["models/die_size_trade.py"]),
+    ("C. Complete Cost per Delivered QFN-48 Die (<30-Day Turn)", ["models/cost_per_die.py"]),
+    ("D. Go-To-Market Small-Volume Production Ladder (10k-Drone Benchmark)", ["models/gtm_ladder.py"]),
+    ("E. Early-Loading Gap & Member Minimum-Purchase Commitments", ["models/loading_model.py"]),
+    ("F. 200 mm Fab Archetype Comparison & Sensitivity Sweeps", ["models/foundry_model.py", "--sensitivity"]),
+    ("G. Phase 1–2 AI Instrumentation & Control-Plane Uplift", ["models/foundry_model.py", "--ai-uplift"]),
 ]
 
 
@@ -79,16 +94,37 @@ def git_short_rev() -> str:
         return "draft"
 
 
-def build_html() -> str:
+def run_models() -> list[tuple[str, str]]:
+    return [(title, run_capture([sys.executable, *cmd])) for title, cmd in MODEL_RUNS]
+
+
+def build_markdown(model_outputs: list[tuple[str, str]]) -> str:
+    """Single-file Markdown edition: every chapter plus live model outputs, for LLM-assisted review."""
+    today = dt.date.today().isoformat()
+    parts = [
+        "# Universal Foundries — Technical & Economic Whitepaper (Markdown edition)\n",
+        f"> Generated {today} from {REPO_URL} (rev `{git_short_rev()}`). "
+        "Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, "
+        "or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).\n",
+        "> Reviewing this with an LLM? Start at the last chapter, \"Reviewing This Whitepaper with an LLM\".\n",
+        "## Contents\n",
+        "\n".join(f"- {title}" for title, _ in CHAPTERS) + "\n- Appendix: Live Python Model Outputs\n",
+    ]
+    for title, fname in CHAPTERS:
+        md_text = (DOCS / fname).read_text(encoding="utf-8")
+        # Point relative links at the repository so they resolve outside the repo tree
+        md_text = re.sub(r"\]\(\.\./([^)]+)\)", rf"]({REPO_URL}/blob/main/\1)", md_text)
+        md_text = re.sub(r"\]\((?!https?://|#|<)([^)]+\.md(?:#[^)]*)?)\)", rf"]({REPO_URL}/blob/main/docs/\1)", md_text)
+        parts.append(f"\n---\n\n<!-- Chapter {title} — docs/{fname} -->\n\n{md_text.strip()}\n")
+    parts.append("\n---\n\n# Appendix: Live Python Model Outputs\n")
+    for title, out in model_outputs:
+        parts.append(f"## {title}\n\n```text\n{out}\n```\n")
+    return "\n".join(parts)
+
+
+def build_html(model_outputs: list[tuple[str, str]]) -> str:
     today = dt.date.today().strftime("%B %d, %Y")
     rev = git_short_rev()
-
-    mpw_out = run_capture([sys.executable, "models/mpw_model.py", "--scale"])
-    die_out = run_capture([sys.executable, "models/die_size_trade.py"])
-    cost_die_out = run_capture([sys.executable, "models/cost_per_die.py"])
-    gtm_out = run_capture([sys.executable, "models/gtm_ladder.py"])
-    foundry_out = run_capture([sys.executable, "models/foundry_model.py", "--sensitivity"])
-    foundry_ai_out = run_capture([sys.executable, "models/foundry_model.py", "--ai-uplift"])
 
     toc_items = "\n".join(f"<li><strong>{html.escape(title)}</strong></li>" for title, _ in CHAPTERS)
     toc_items += "\n<li><strong>Appendix: Live Python Operating &amp; MPW Model Outputs</strong></li>"
@@ -99,28 +135,15 @@ def build_html() -> str:
         body_html = md_to_html(md_text)
         chapter_sections.append(f'<section class="chapter-break">\n{body_html}\n</section>')
 
+    appendix_blocks = "\n".join(
+        f"  <h2>{html.escape(title)}</h2>\n  <pre><code>{html.escape(out)}</code></pre>" for title, out in model_outputs
+    )
     appendix_html = f"""
 <section class="chapter-break">
   <h1>Appendix: Live Python Model Outputs</h1>
-  <p>Generated automatically at PDF build time from <code>models/mpw_model.py</code> and <code>models/foundry_model.py</code> (commit <code>{html.escape(rev)}</code>). Fork the repository to edit <code>models/assumptions.json</code> or <code>models/mpw_assumptions.json</code> and re-run.</p>
+  <p>Generated automatically at PDF build time from the scripts in <code>models/</code> (commit <code>{html.escape(rev)}</code>). Fork the repository to edit <code>models/assumptions.json</code> or <code>models/mpw_assumptions.json</code> and re-run.</p>
 
-  <h2>A. Standardized-Tile MPW Unit Economics, Scale Ramp &amp; KGD Yield Tolerance</h2>
-  <pre><code>{html.escape(mpw_out)}</code></pre>
-
-  <h2>B. Standardized Square Die-Size &amp; QFN Packaging Trade Study</h2>
-  <pre><code>{html.escape(die_out)}</code></pre>
-
-  <h2>C. Complete Cost per Delivered QFN-48 Die (&lt;30-Day Turn)</h2>
-  <pre><code>{html.escape(cost_die_out)}</code></pre>
-
-  <h2>D. Go-To-Market Small-Volume Production Ladder (10k-Drone Benchmark)</h2>
-  <pre><code>{html.escape(gtm_out)}</code></pre>
-
-  <h2>E. 200 mm Fab Archetype Comparison &amp; Sensitivity Sweeps</h2>
-  <pre><code>{html.escape(foundry_out)}</code></pre>
-
-  <h2>F. Phase 1–2 AI Instrumentation &amp; Control-Plane Uplift</h2>
-  <pre><code>{html.escape(foundry_ai_out)}</code></pre>
+{appendix_blocks}
 </section>
 """
 
@@ -146,11 +169,11 @@ def build_html() -> str:
         </div>
         <div class="cover-metric">
           <span class="val">25 Wafers</span>
-          <span class="lbl">1 full cassette/shuttle = 1,050 raw dies/tile; KGD-viable down to 10% yield</span>
+          <span class="lbl">1 full cassette/shuttle = 650 raw dies/tile; a 50-chip order still ships at 10% yield</span>
         </div>
         <div class="cover-metric">
-          <span class="val">30 Tiles</span>
-          <span class="lbl">Standard 4×4 mm open-PDK grid; unsold slots auto-fill with fab experiments</span>
+          <span class="val">63 Tiles</span>
+          <span class="lbl">Standard 3.48×3.48 mm QFN-48 tile, 7×9 per reticle; unsold slots auto-fill with fab experiments</span>
         </div>
         <div class="cover-metric">
           <span class="val">100% Open</span>
@@ -165,6 +188,7 @@ def build_html() -> str:
           <li><strong>Lean heterogeneous fab operations:</strong> 501(c)(3) donated vintage 200 mm tools, low cassette automation, KGD probe sorting, and Year 3–5 cleanroom humanoids.</li>
           <li><strong>Captive 180/130 nm photomask shop:</strong> real physics of template masks vs. frozen reusable layers + 4× MLM + Mycronic SLX shift-math TCO crossover.</li>
           <li><strong>AI control-plane modernization:</strong> strangler-fig overlay on legacy MES, aftermarket sensors, SEMI S2/E187 safety, and IATF 16949 boundaries.</li>
+          <li><strong>Open decisions for v2:</strong> four ownership structures compared, the early-loading cash gap, and founding-member purchase commitments.</li>
           <li><strong>SEC-grounded M&amp;A precedents, live 2026 fab targets &amp; sovereign funding:</strong> SkyWater/Fab 25, onsemi divestitures, Tempe Fab 2, NXP, EU FOAK, Korea &amp; Malaysia.</li>
         </ul>
       </div>
@@ -196,7 +220,10 @@ def build_html() -> str:
 
 def main() -> int:
     OUT_PDF.parent.mkdir(parents=True, exist_ok=True)
-    html_content = build_html()
+    model_outputs = run_models()
+    OUT_MD.write_text(build_markdown(model_outputs), encoding="utf-8")
+    print(f"Built {OUT_MD.relative_to(ROOT)} ({OUT_MD.stat().st_size / 1024:.1f} KiB)")
+    html_content = build_html(model_outputs)
     tmp_html = WHITEPAPER_DIR / ".whitepaper.tmp.html"
     tmp_html.write_text(html_content, encoding="utf-8")
     try:

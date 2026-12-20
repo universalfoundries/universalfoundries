@@ -1,0 +1,1632 @@
+# Universal Foundries — Technical & Economic Whitepaper (Markdown edition)
+
+> Generated 2026-12-20 from https://github.com/universalfoundries/universalfoundries (rev `9c8d895`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
+
+> Reviewing this with an LLM? Start at the last chapter, "Reviewing This Whitepaper with an LLM".
+
+## Contents
+
+- 1. Vision & Thesis
+- 2. The 'JLCPCB of Semiconductors' MPW Business Model
+- 3. Standardized MPW Die-Size & Packaging Trade Study
+- 4. Complete Cost per Delivered QFN-48 Die (<30-Day Turn)
+- 5. Go-To-Market Small-Volume Production Ladder (10k-Unit Example)
+- 6. Lean Heterogeneous Fab Strategy & KGD Yield Math
+- 7. Captive Automated 180/130 nm Photomask Shop
+- 8. Agent-Native Fab Control Plane Architecture
+- 9. AI Instrumentation & Control-Plane Modernization
+- 10. Governance, Nonprofit + Subsidiary & Sovereign Funding
+- 11. Ownership Structure & Early-Loading Commitments (Open Decisions for v2)
+- 12. Starter Process-Experiment Archetypes
+- 13. 200 mm Fab M&A Precedents & Acquisition Targets
+- 14. Primary-Source 200 mm Operating Economics
+- 15. Reviewing This Whitepaper with an LLM
+- Appendix: Live Python Model Outputs
+
+
+---
+
+<!-- Chapter 1. Vision & Thesis — docs/vision.md -->
+
+# Vision: An Agent-Native Open Foundry
+
+> **Status: Draft / Exploratory**
+
+## Why Now: AI Is Democratizing Silicon Engineering
+
+For four decades, semiconductor engineering was too expensive and specialized for anyone outside large chip companies, so foundries evolved to serve a small number of massive-volume customers on 4–9 month turnaround cycles.
+
+**AI is inverting that constraint.** As AI-assisted EDA, verification, and layout tools collapse the barrier to designing real analog, mixed-signal, digital, and sensor chips, a huge **long tail of silicon creativity** is emerging — small teams, domain scientists, universities, and independent builders who can design custom silicon in days rather than years.
+
+When design becomes abundant, **physical fabrication becomes the bottleneck**. Potentiating this long tail requires two missing pieces:
+- **Fast, affordable, standardized-tile silicon (<30-day turnaround):** Full 25-wafer cassette MPW shuttles on an open PDK so designers can actually iterate and optimize on real hardware 10+ times per year.
+- **Open-access process innovation:** The ability not only to tape out fixed baseline designs, but to propose fabrication step changes, run bounded experiments through versioned equipment APIs, verify results independently, and publish forkable process recipes.
+
+Meanwhile, the same wave of AI that democratizes chip *design* on the outside also transforms *operating the fab* on the inside — letting a lean, donated-tool 200 mm facility instrument legacy equipment, automate defect classification and KGD selection, and fill every unsold shuttle slot with self-improvement experiments.
+
+## What Universal Foundries Explores
+
+Universal Foundries explores an open-access, public-interest foundry model built around four principles:
+
+1. **Standardized-tile MPW aggregation ("the JLCPCB of semiconductors").** Optimize the open PDK, automated tape-out pipeline, reticle tiling, probe, and packaging around fixed die tiles so thousands of long-tail customers can tape out affordably on a predictable clockwork cadence — and graduate into small-batch production reorders. See [`docs/mpw-business-model.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/mpw-business-model.md).
+2. **Zero-idle-silicon flywheel (unsold slots improve the fab & build free open IP).** Never delay a shuttle waiting for 100% paid fill: automatically populate every unused reticle slot with AI-selected foundry self-improvement experiments (PDK compact-model extraction, process-window monitors, chamber calibration, shared process-variation splits) **and free, silicon-proven open IP blocks** (PLLs, ADCs, LDOs, SRAMs, I/O PHYs) that customers and AI EDA agents can drop straight into future tape-outs with zero IP royalties.
+3. **Forkable, open process recipes.** Collective experiments publish process flows, site-by-site metrology, and statistical variation under open licenses so the next researcher can fork a working baseline, change one step, and submit a follow-on run.
+4. **Agent-native experiment execution & independent replication.** Researchers submit versioned, machine-readable experiment plans. AI agents assist with DoE, pre-run prediction, bounded tool execution through fab-enforced APIs, and post-run analysis — while process engineers approve limits, hardware interlocks stay independent, operators retain halt authority, and independent teams verify key claims on held-out dies before baseline release.
+
+## Three Paths to Physical Capacity
+
+Owning a 200 mm fab is a multi-year capital undertaking, not a prerequisite for proving the workflow. This repository models three progressive (and potentially complementary) capacity archetypes:
+
+1. **Hosted / Shuttle Process Runs (Near-term, 90-day validation):** Partner with existing open-silicon shuttle coordinators and academic/commercial prototyping labs to run bounded shared process experiments with public metrology and replication.
+2. **Acquired 200 mm Legacy Fab (~100–180 nm planar CMOS):** Acquire an operating mature-node line with its existing staff and anchor commercial wafer contracts, reserving a defined share of wafer starts for open process research.
+3. **Sovereign / Overseas Government-Backed Public R&D Facility:** Partner with a national or multilateral public R&D initiative willing to fund capital acquisition and baseline operating subsidies in exchange for open scientific infrastructure, workforce training, and domestic/international researcher access.
+
+See [`models/README.md`](https://github.com/universalfoundries/universalfoundries/blob/main/models/README.md) for the quantitative comparison across all three paths, and [`docs/governance.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/governance.md) for the governance and publication trade-offs of each.
+
+
+---
+
+<!-- Chapter 2. The 'JLCPCB of Semiconductors' MPW Business Model — docs/mpw-business-model.md -->
+
+# The "JLCPCB of Semiconductors": Standardized-Tile MPW & Self-Improving Foundry Model
+
+> **Status: Draft / Core Business Model Hypothesis**
+
+## The Core Thesis
+
+Most independent 200 mm fab acquisitions fail because they try to sell **commodity wafers** ($600–$1,200/wafer) into a market dominated by scaled Asian foundries and suffer catastrophic losses if utilization dips below ~65% (see [`docs/fab-deals-and-targets.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-deals-and-targets.md)).
+
+**Universal Foundries explores a fundamentally different business model:** optimize the entire foundry — PDK, tooling, mask-making, wafer flow, probe, dicing, and packaging — for **high-frequency, standardized-tile Multi-Project Wafer (MPW) shuttles** serving long-tail semiconductor demand, while **filling every unused reticle slot with automated experiments that continuously improve the foundry.**
+
+Just as JLCPCB turned custom PCBs from a slow, human-brokered, high-NRE ordeal into a fast, standardized, clockwork automated pipeline, an open-PDK standardized-tile foundry can turn custom silicon prototyping and small-batch production into a high-margin, self-service utility.
+
+---
+
+## 1. How Standardized Tiles Unlock Long-Tail Silicon Demand
+
+Traditional foundries dislike small MPW customers because every custom tape-out requires manual CAD review, custom floorplanning, bespoke scribe/dicing maps, custom probe cards, and custom packaging — making sub-$20k orders uneconomic to service.
+
+Standardization collapses per-customer onboarding cost toward zero:
+
+1. **Fixed Tile Grid & Multi-Tile Spanning:** One canonical tile, **`3.48 × 3.48 mm`** (3.56 mm step pitch with the saw street), packed deterministically **7 × 9 = 63 to a reticle** on 25×33 mm and 26×33 mm scanner fields (36 on a 22×22 mm stepper). Sub-mm² projects share a carrier tile, and larger designs span 2×1 or 2×2 adjacent tiles. [`die-size-trade-study.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/die-size-trade-study.md) shows why this size is the optimum across the tool fleet.
+2. **Standardized Physical & Test Harness:** Every tile inherits a validated seal ring, ESD clamp library, power-grid template, and standard padring / scan-chain footprint. That allows **one shared automated probe card** and **one shared dicing/packaging template** (e.g., bare-die waffle pack or standard QFN/QFP/BGA) across thousands of distinct customer designs.
+3. **Zero-Touch Open-PDK Tape-Out Pipeline:** Customers run open-source EDA flows against the published open PDK (DRC, LVS, antenna, density fill, electrical rule checks). Validated GDSII/OASIS uploads automatically flow into reticle tiling, mask data prep (MDP), and scheduling with no human NRE quote cycle.
+4. **Clockwork Cadence & Sub-30-Day Turnaround (Enable Real Silicon Iteration):** Conventional MPW shuttles take **4–9 months** from tape-out to packaged silicon (waiting for shuttle windows to fill, external mask queues, commercial fab priority queues, and bespoke packaging). Optimizing an MPW-first fab around standardized 25-wafer cassettes and zero queue contention unlocks **< 30-day tape-out-to-silicon turnaround** — letting teams iterate on real silicon 10+ times per year:
+
+| Stage | Conventional MPW | Universal Foundries Target (In-House SLX) | How the Time Is Saved |
+|---|---:|---:|---|
+| **Shuttle wait + intake / MDP** | 30–90 days | **1 day** | Clockwork launch (unsold slots auto-fill with foundry experiments); automated open-PDK DRC/LVS/tiling/fracturing |
+| **Photomasks** | 21–42 days | **2 days** *(~10 d w/ Phase 1 merchant 4× MLM)* | Captive Mycronic SLX + frozen reusable passivation/pad layers + AI ADC + scrap-and-rewrite |
+| **25-Wafer Fab Cycle Time** | 60–110 days | **18 days** *(~0.75 d/mask hot lot)* | Every MPW cassette runs as a priority hot lot with zero commercial queue contention (~7–10 d for optional frozen-FEOL metal-only tier) |
+| **Automated KGD Probe, Dice & Ship** | 21–45 days | **5 days** | Standardized tile padring/BIST probe card + automated KGD waffle-pack / standard QFN sort |
+| **Total Tape-Out → Tested Silicon** | **4–9 months** | **~26 days (< 1 month)** | Enables rapid design-fab-test-optimize loops |
+
+5. **Everything Open:** The PDK, process recipes, wafer metrology and yield maps, standardized tile/test-harness specs, and AI fab control software stay open under permissive/attribution licenses — turning the foundry itself into shared public infrastructure while serving both open-source/academic teams and for-profit customers.
+
+---
+
+## 2. The Zero-Idle-Silicon Flywheel: Unsold Slots Improve the Foundry
+
+When a shuttle launches at 70% paid fill (42 paid tiles out of 60 customer slots, plus 3 process-monitor tiles), the remaining **18 slots are free marginal-cost silicon** — the masks and wafers are already paid for and running.
+
+Instead of filling empty space with dummy metal or delaying customer shipments, the foundry's **AI Experiment Planner** automatically allocates every unsold slot to the highest-information-gain foundry improvement experiment:
+
+- **Free, Silicon-Proven Open IP Blocks:** Tape out and PVT-characterize royalty-free, drop-in hard macros (PLLs, ADCs/DACs, bandgaps/LDOs, SRAM/ROM compilers, USB/SPI/CAN PHYs, ESD/I/O cells) directly on our fab's wafers, publishing measured lab data and GDS/LEF/LIB views into the open PDK so both human designers and AI EDA agents avoid commercial IP NRE and first-silicon analog risk.
+- **Open-PDK Model Calibration:** Device arrays closing missing SPICE/BSIM corners, mismatch statistics, RF/noise parameters, and temperature drift (e.g., unmodeled thin-oxide or native transistor variants).
+- **Process-Window & Yield Learning:** Focus-exposure matrices (FEM), CD uniformity monitors, via/contact chain arrays, and defectivity monitors linked directly to wafer-level tool sensor traces (OES, RF V/I, RGA).
+- **Chamber Matching & Drift Detection:** Standardized calibration macros tracking tool-to-tool and lot-to-lot drift across the fab's AI Unified Namespace.
+- **Open Process R&D Forks:** Reserved tiles for community-proposed process variations (thin-film resistors, antifuse OTP memory, photonic/MEMS post-processing layers) validated by independent replication.
+
+**Why this flywheel is structurally asymmetric:**
+- **When commercial demand is still ramping (e.g., 40%–60% paid fill):** The foundry gets massive free experimental bandwidth, rapidly driving up yield, PDK accuracy, and process capability.
+- **When commercial demand is high (80%–95% paid fill):** Unit economics throw off high gross margin, funding dedicated R&D wafer splits and additional shuttle cadence.
+
+---
+
+## 3. Solving the Three Real Bottlenecks of a "JLCPCB of Chips"
+
+Running the actual physics and accounting (see [`models/mpw_model.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/mpw_model.py)) exposes three hard engineering constraints that must be solved deliberately:
+
+### Bottleneck 1: Photomask Cost & Lead Time (The #1 Unit-Economics Lever)
+- An external commercial 180 nm / 130 nm 25-layer mask set costs **$40k–$110k+** and takes **1–5 weeks**. Paying full external rush prices on every shuttle breaks low-cost weekly MPW economics.
+- **Engineering solution (phased — full technical & TCO analysis in [`docs/mask-shop.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/mask-shop.md)):**
+  1. **Phase 1 (<1,000 plates/yr) — Merchant 4-in-1 Multi-Layer Masks (MLM) + Frozen Layers:** Pack four mask layers per 6" reticle plate (25 layers → 7 plates, ~$11k–$17k/shuttle from merchant mask houses) and reuse permanent frozen-layer masks for standardized passivation/pad/seal-ring layers (saving 15–25% of plates; up to 50–70% on an optional structured-ASIC frozen-FEOL tier). *Note:* physical two-pass "template" masks fail on raster laser writers (0% write-time savings + resist/overlay penalties); use **software pre-fractured templates + frozen reusable layers + quartz blank reclamation** instead.
+  2. **Phase 2 (>1,200–1,750 plates/yr) — Captive Automated Mycronic SLX Mask Cell:** At ~1,300–1,750 plates/yr, a **single new Mycronic SLX running 1 shift (4 FTEs)** ties a **24/7 used ALTA (7 FTEs)** on full TCO (~$2,055/plate) without Ar-ion gas-laser obsolescence, and scales to 7,500+ plates/yr at **~$1,050/plate** (marginal ~$385–$535/plate with quartz blank reclamation, AI Automatic Defect Classification, and scrap-and-rewrite instead of FIB repair).
+
+### Bottleneck 2: Back-End Singulation, Test, KGD Selection & Packaging per Customer
+- Front-end wafer processing is amortized across all 63 tiles on a shuttle, but **back-end fulfillment scales per customer**: dicing, automated wafer probe, Known-Good-Die (KGD) sorting, standard package assembly (or bare-die waffle packing), and shipping.
+- Standardizing on **1–2 fixed package/padring options + a shared test/BIST harness** keeps per-customer fulfillment low (~$440/tile for a 100-chip QFN-48 order) **and** unlocks a major CapEx lever: because one full 25-wafer cassette prints **650 raw dies/tile** (1,300 on 50 wafers) while most long-tail customers only need 25–100 chips, strong automated KGD testing lets the fab launch at **20%–35% raw yield** (a 50-chip order still ships from one cassette at 10%) on donated heterogeneous tools while striving to climb toward 50%–80%+ over time (see [`docs/lean-fab-strategy.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/lean-fab-strategy.md)).
+
+### Bottleneck 3: The Fab Sizing & Utilization Paradox
+- **The arithmetic reality:** One full **25-wafer cassette** MPW shuttle with 42 paid tiles at $2,500/tile grosses **$105k (~$4,200/wafer)** — about 4× commodity wafer ASP — while mask production drives the dominant per-shuttle cost.
+- **However**, even **250 shuttles/year** (one every business day — 10,500 paid customer tape-outs/year!) consumes only **6,250 MPW wafers/year (~520 WSPM; ~2,100 WSPM including graduation reorders)** — still just **~10%** of a 20,000 WSPM fab's physical wafer throughput!
+- This leads to two concrete ways to close the fab P&L:
+  1. **The Graduation Ladder (Small-Batch Reorders):** JLC's filings put its profit in sample and small-batch orders, not large ones (Section 4), so the ladder is priced to keep graduates in small-batch territory rather than to chase commodity volume. MPW customers whose silicon works can click **"Re-run 500 / 5,000 / 50,000 chips"** — initially re-running the *exact same already-written shuttle reticle* (zero new mask cost!), or graduating to dedicated 1–25 wafer mini-lots at $2,000–$3,500/wafer.
+  2. **Right-Sized Fab + Anchor Capacity Bridge:**
+     - **Path A (Hybrid Anchor + MPW Engine):** Acquire a warm 15k–20k WSPM fab with a multi-year commercial anchor WSA covering baseline fixed opex, while dedicating 5%–15% of capacity (plus an in-house mask shop) to the high-margin MPW + graduation + self-improvement engine. As MPW + graduation revenue scales past $80M–$150M/yr, it progressively replaces tapering anchor volume (solving the "Year 2–3 WSA taper cliff").
+     - **Path B (Dedicated Right-Sized Overseas / Sovereign MPW Fab):** Run a smaller 3k–6k WSPM dedicated MPW/prototyping/mini-batch fab in a lower-opex or sovereign-subsidized jurisdiction (where ~250–300 FTE fixed opex is ~$25M–$45M/yr rather than $115M/yr in the US), reachable by MPW + graduations alone at ~150–250 shuttles/year.
+
+---
+
+## 4. Evidence: Where JLC Actually Makes Its Money
+
+The "JLCPCB of semiconductors" label was an analogy in v1. Tim Ansell's [`foundry.api`](https://github.com/mithro/foundry.api) project (Apache-2.0) has since collected the filings that let it be checked, in [`resources/PCB-EVIDENCE.md`](https://github.com/mithro/foundry.api/blob/main/resources/PCB-EVIDENCE.md). The figures below are quoted from that collection as of its September 2026 revision; the primary document is Shenzhen JLC Technology Group's draft IPO prospectus, filed with the Shenzhen Stock Exchange in April 2026 ([PDF](http://reportdocs.static.szse.cn/UpFiles/rasinfodisc1/202604/RAS_202604_22164565DA37A2A6A74520902DB3E1B3350542.pdf), in Chinese; draft figures can change before listing).
+
+**Printed in the prospectus (FY2025):**
+
+| | |
+|---|---:|
+| Paying users | 1,358,700 |
+| Orders | 21.3 million |
+| Largest customer, share of revenue | 0.28% |
+| Top five customers, share of revenue | 1.16% |
+| Sample and small-batch PCB: share of PCB revenue | 75.57% |
+| Sample and small-batch PCB: gross margin | **36.24%** |
+| Medium and large-batch PCB: gross margin | **2.76%** |
+| Offline large-batch channel: gross margin | −6.71% |
+
+The blended PCB gross margin of 28.06% already includes the large-batch segment and should not be read as the small-batch margin.
+
+**Derived by `foundry.api` from those figures:**
+
+- Small orders were about three-quarters of PCB revenue and **97.6% of PCB gross profit** in 2025 (91.3% in 2023, 93.8% in 2024). Customer-acquisition cost is not broken out in the filing, so this is an upper bound on the long tail's share of profit.
+- The average order is at most about US$67, and a paying user places about 16 orders a year. These are small repeat buyers, not one-time buyers.
+- JLC took a CNY 131M fixed-asset impairment because its medium and large-batch lines were under-loaded, while its long-tail plant ran at 76.78% utilization.
+
+Four other Chinese PCB makers' filings show the same margin ordering by order size, and one (Xunjiexing) shows a sample-board specialist losing money after growing into large batches at negative margin.
+
+**What this changes in our model:**
+
+1. **The long tail is the profit engine, not the loss leader.** v1 treated MPW as the high-margin sliver and assumed an anchor wafer contract carries the fab. JLC's numbers say the large-batch business barely pays for itself. An anchor agreement is still needed to cover fixed cost in the early years ([`ownership-and-early-loading.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/ownership-and-early-loading.md)), but it should be treated as a bridge that tapers, not as the business.
+2. **Graduation should stay small-batch.** v1 said JLC earns its core profit when prototype customers reorder in volume. The filing does not support that. The ladder in [`gtm-production-ladder.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/gtm-production-ladder.md) tops out at one or two cassettes per order, which is the right side of the line; pushing graduates toward commodity-priced volume would move them into the 2.76% segment.
+3. **Customer concentration is a design target.** JLC's largest customer is 0.28% of revenue. TSMC's ten largest are about 78% of its revenue, per the same collection. An open-access fab wants the first shape, and member commitments should be written so that no member becomes the second.
+
+**Where the analogy stops**, per `foundry.api`'s own caveats:
+
+- PCBs are not chips. The evidence is about the shape of the margin curve across order sizes, not a measurement of any foundry.
+- The same collection finds two contract drug manufacturers where the small end loses. The difference is whether a small order repeats a frozen process or is new development each time. A shuttle on which every design needs process work resembles the losing case. This is the strongest argument for the fixed tile, fixed pad ring, fixed package, and frozen baseline flow: they are what make a small silicon order a repeat of a frozen process.
+- A long tail is necessary, not sufficient. Whether US$70 tape-out participants become US$300,000-a-year wafer customers is, in that project's words, "the load-bearing unknown". Our graduation conversion rate (12% in [`mpw_assumptions.json`](https://github.com/universalfoundries/universalfoundries/blob/main/models/mpw_assumptions.json)) is the same unknown and has no measured basis yet.
+
+`foundry.api` also explores selling every machine-hour by open auction through a public API. That is a different allocation mechanism from the fixed-price shuttle here and is worth a separate comparison.
+
+---
+
+## Quantitative Exploration
+
+Run the dedicated standardized-tile MPW model to inspect shuttle unit economics, mask-strategy comparison, self-improvement slot value, and scale-up curves:
+
+```bash
+python3 models/mpw_model.py
+python3 models/mpw_model.py --scale
+python3 models/mpw_model.py --json
+```
+
+See [`models/mpw_assumptions.json`](https://github.com/universalfoundries/universalfoundries/blob/main/models/mpw_assumptions.json) to edit tile size, reticle packing, pricing, mask-shop economics, graduation conversion rates, or fab fixed-cost floors.
+
+
+---
+
+<!-- Chapter 3. Standardized MPW Die-Size & Packaging Trade Study — docs/die-size-trade-study.md -->
+
+# Standardized MPW Die-Size & Packaging Trade Study
+
+> **Status: Engineering Trade Study (December 2026).** Grounded in vintage 200 mm lithography field specs (ASML, Nikon, Canon), JEDEC MO-220/MS-026 package outlines, mechanical diamond-blade dicing constraints, open-PDK cell/SRAM densities (GF180MCU, SKY130, IHP SG13G2), and Stapper Negative Binomial yield modeling.
+
+## Executive Recommendation
+
+Standardize Universal Foundries on **one uniform die size and fixed bond-pad footprint**:
+
+- **Recommended Standard Die:** **`3.48 × 3.48 mm`** (gross silicon; **`3.56 × 3.56 mm` step pitch** including an 80 µm mechanical saw street)
+- **Recommended Standard Package:** **JEDEC QFN-48 (7×7 mm body, 0.50 mm pitch, 5.2×5.2 mm exposed pad)** *(with optional bare-die waffle pack or 7×7 mm QFN-64 @ 0.40 mm pitch for pin-heavy designs)*
+- **Sub-mm² / Student Projects:** Multiplex 4–16 micro-projects inside one standard `3.48 × 3.48 mm` carrier tile in RTL/software (Tiny Tapeout style) rather than introducing mixed physical die sizes that break mechanical blade dicing and universal packaging.
+- **Runner-Up (Scanner-Only / Larger-Core Option):** **`4.00 × 4.00 mm`** (4.08 mm step pitch, 48 tiles on 25/26×33 mm scanners, 25 tiles on 22×22 mm steppers, fits QFN-48 and borderline QFN-64).
+
+---
+
+## 1. Why One Uniform Die Size + Fixed Bond Pads Unlocks "JLCPCB Automation"
+
+Offering arbitrary mixed tile sizes on a single reticle is tempting, but breaks four physical automation bottlenecks:
+
+1. **Mechanical Diamond-Blade Dicing ($100k–$250k tool vs. $1M–$4M laser/plasma):** A mechanical wafer saw makes **straight, edge-to-edge guillotine cuts** across the entire 200 mm wafer. Non-uniform tile pitches create T-junction streets where cutting one customer's die slices right through the neighbor's silicon — forcing either wasted dummy buffers, sacrificial wafers, or 1.5×–5× costlier stealth/plasma dicing. One uniform step pitch guarantees 100% continuous orthogonal streets.
+2. **Zero-NRE Automated Packaging:** Low-volume OSAT packaging for bespoke dies costs **$1,500–$5,000** in open-tool NRE ($5,000–$15,000+ if a custom leadframe is required). Fixing the die dimensions and `(X, Y)` bond-pad coordinates means every customer chip uses the **exact same leadframe, mold chase, die-attach collet, and wire-bond program** — collapsing per-design packaging NRE to **$0** and unit assembly toward **$1–$5/chip** at automated strip scale.
+3. **One Universal Wafer Probe Card for KGD Sorting:** A rugged 48–64 pin tungsten cantilever probe card costs **$8,000–$15,000** — prohibitive per customer, but **<$50/design** when amortized across 200–300 standardized shuttles. That makes automated wafer-level **Known-Good-Die (KGD)** sorting economically viable for every long-tail customer.
+4. **One Universal Test Socket & Bring-Up Board:** Catalog QFN-48 clamshell sockets ($100–$150) and a shared open-source USB-C carrier PCB (with fixed power/ground/JTAG/BIST pins) work across every chip the foundry produces.
+
+---
+
+## 2. Constraint 1: Cross-Fleet Vintage 200 mm Lithography Packing
+
+A lean, donated-tool 200 mm fab may run **22×22 mm 5× i-line steppers** (ASML PAS 5500/100/200/250/300, Nikon NSR-2205i, Canon FPA-3000i5), **25×33 mm Nikon KrF scanners** (NSR-S203/S204), **26×33 mm ASML/Canon KrF scanners** (PAS 5500/500/700/750, FPA-5000ES2), or mix-and-match fleets constrained to their intersection.
+
+Including an **80 µm mechanical saw street** (`pitch = die + 0.080 mm`), notice the sharp packing cliff edges:
+
+| Square Die (mm) | Step Pitch (mm) | 22×22 mm Stepper (5×) | 25×33 mm Nikon Scanner | 26×33 mm ASML/Canon Scanner | Packing Verdict |
+| :---: | :---: | :---: | :---: | :---: | :--- |
+| 2.00 × 2.00 | 2.08 | 10×10 = **100** (82.6%) | 12×15 = **180** (87.3%) | 12×15 = **180** (83.9%) | Street costs a full col on 22×22; tiny core |
+| 3.00 × 3.00 | 3.08 | 7×7 = **49** (91.1%) | 8×10 = **80** (87.3%) | 8×10 = **80** (83.9%) | Strong packing; smaller core (5.95 mm²) |
+| **3.48 × 3.48** | **3.56** | **6×6 = 36 (90.1%)** | **7×9 = 63 (92.5%)** | **7×9 = 63 (88.9%)** | **Global optimum across ALL 3 fleets!** |
+| 3.50 × 3.50 | 3.58 | 6×6 = **36** (91.1%) | 6×9 = **54** (80.2%) | 7×9 = **63** (89.9%) | **Cliff!** `7×3.58 = 25.06 mm` misses Nikon by 60 µm! |
+| **4.00 × 4.00** | **4.08** | 5×5 = **25** (82.6%) | **6×8 = 48 (93.1%)** | **6×8 = 48 (89.5%)** | Best pure-scanner option; modest 22×22 loss |
+| 4.50 × 4.50 | 4.58 | 4×4 = **16** (**66.9%**) | 5×7 = **35** (85.9%) | 5×7 = **35** (82.6%) | **Dead zone** on 22×22 steppers |
+| 5.00 × 5.00 | 5.08 | 4×4 = **16** (82.6%) | 4×6 = **24** (**72.7%**) | 5×6 = **30** (87.4%) | **Cliff** on Nikon 25×33 (`5×5.08 = 25.40 mm`) |
+| 6.00 × 6.00 | 6.08 | 3×3 = **9** (**66.9%**) | 4×5 = **20** (87.3%) | 4×5 = **20** (83.9%) | Too few slots on 22×22 + poor bring-up yield |
+
+**Why trimming 20 µm (`3.50` → `3.48 mm`) matters:** `7 × 3.56 mm = 24.92 mm ≤ 25.0 mm`, recovering an entire 9-tile column on Nikon 25×33 scanners (+16.7% shuttle capacity!) while keeping `6 × 3.56 = 21.36 mm` comfortably inside 22×22 mm steppers.
+
+---
+
+## 3. Constraint 2: JEDEC Packaging, Wire-Bond Span & PCB Accessibility
+
+In standard overmolded QFNs, two hard geometric bounds bracket the die size:
+- **Max die size:** Must leave ≥ **0.15–0.20 mm/side** epoxy fillet clearance inside the exposed die pad (DAP).
+- **Min die size:** Corner wire-bond length from die corner pad to leadframe finger should stay **≤ 2.5 mm** (hard overmold sweep ceiling ~2.8–3.0 mm) to prevent wire sag/shorts during epoxy molding.
+
+| Package (JEDEC MO-220) | Body & Lead Pitch | Std Exposed Pad (EP) | Valid Square Die Range | Corner Wire Bond @ `3.48 mm` | Corner Wire Bond @ `4.00 mm` | PCB / Ecosystem Fit |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| **QFN-32** | 5×5 mm · 0.50 mm | 3.3×3.3 mm | 1.2 – 2.9 mm | Exceeds EP | Exceeds EP | Too pin-limited for SoCs |
+| **QFN-48** | **7×7 mm · 0.50 mm** | **5.2×5.2 mm** | **2.5 – 4.5 mm** | **1.88 mm (Ideal)** | **1.52 mm (Ideal)** | **Best overall:** 0.5 mm pitch works on cheap 2/4-layer JLCPCB boards |
+| **QFN-64 (9×9)** | 9×9 mm · 0.50 mm | 7.1×7.1 mm | 4.2 – 6.2 mm | 3.30 mm *(too long)* | 2.93 mm *(borderline)* | Requires ≥4.5 mm die (or rectangular Caravel 3.6×5.2 mm) |
+| **QFN-88 (10×10)** | 10×10 mm · 0.40 mm | 7.5×7.5 mm | 5.0 – 6.8 mm | 3.98 mm *(too long)* | 3.61 mm *(too long)* | Finer 0.4 mm PCB pitch; oversized for lean-yield dies |
+
+**Key packaging insight:** **QFN-48 (7×7 mm, 0.50 mm pitch)** hits the sweet spot for `3.48 × 3.48 mm`:
+- Short, ultra-reliable **1.88 mm** corner wire bonds (zero mold sweep),
+- Generous **0.86 mm/side** EP clearance (plenty of room for ground down-bonds onto the exposed pad),
+- **0.50 mm** external lead pitch (standard low-cost PCB assembly, no microvias), and
+- On a `3.48 × 3.48 mm` perimeter, 48 inline pads (12/side) sit at a huge **~220–240 µm pad pitch** (or 64 pads at ~165 µm if offering a 7×7 mm QFN-64 option) — making universal cantilever wafer probing and automated wire bonding extraordinarily forgiving.
+
+---
+
+## 4. Constraint 3: Core Silicon Capacity & Padring Overhead
+
+Accounting for a ~30 µm seal ring + ~250 µm IO/ESD padring (~280 µm per side):
+
+| Square Die (mm) | Gross Area | Usable Core Area | Core Efficiency | GF180MCU 5V Gates (~42 kG/mm²) | SKY130 HD Gates (~170 kG/mm²) | IHP SG13G2 1P SRAM (~30 KiB/mm²) | Max Inline Pads (@ 100 µm) |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 2.00 × 2.00 | 4.00 mm² | 2.07 mm² | 51.8% | ~87 kG | ~350 kG | ~62 KiB | 56 |
+| 3.00 × 3.00 | 9.00 mm² | 5.95 mm² | 66.2% | ~250 kG | ~1.01 MG | ~178 KiB | 96 |
+| **3.48 × 3.48** | **12.11 mm²** | **8.53 mm²** | **70.4%** | **~360 kG** | **~1.45 MG** | **~256 KiB** | **112** |
+| 4.00 × 4.00 | 16.00 mm² | 11.83 mm² | 74.0% | ~500 kG | ~2.01 MG | ~355 KiB | 136 |
+| 5.00 × 5.00 | 25.00 mm² | 19.71 mm² | 78.9% | ~830 kG | ~3.35 MG | ~590 KiB | 176 |
+| 6.00 × 6.00 | 36.00 mm² | 29.59 mm² | 82.2% | ~1.24 MG | ~5.03 MG | ~888 KiB | 216 |
+
+For context, Efabless Caravel's `user_project_wrapper` (both SKY130 and GF180MCU) provided **10.28 mm²** (`2.92 × 3.52 mm`) with 38 user GPIOs in a 64-pin QFN — `3.48 × 3.48 mm` delivers **83% of Caravel's user core area** (8.53 mm²) in **65% of the gross die area** (12.11 vs. 18.61 mm²) because it doesn't dedicate 8+ mm² to a fixed management SoC, while giving designers ~36–40 user GPIOs in a smaller, cheaper QFN-48!
+
+---
+
+## 5. Constraint 4: Lean-Fab Defect Yield ($D_0$) & 25-Wafer KGD Economics
+
+Using Stapper's Negative Binomial yield model $Y = (1 + A \cdot D_0 / \alpha)^{-\alpha}$ ($\alpha = 2.0$) on a **1-cassette (25-wafer)** shuttle:
+
+| Square Die (mm) | Yield @ $D_0 = 0.3$ *(Mature)* | Yield @ $D_0 = 5.0$ *(Early Bring-Up)* | Yield @ $D_0 = 10.0$ *(Harsh / Univ.)* | Good Dies / Tile (25w, 26×33 Scanner @ $D_0 = 5$) | Implied Breakeven Tile Price (SLX, 70% Fill, Scanner)* |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| 2.00 × 2.00 | 98.8% | 82.6% | 69.4% | 537 | ~$1,110 |
+| 3.00 × 3.00 | 97.4% | 66.6% | 47.6% | 433 | ~$1,340 |
+| **3.48 × 3.48** | **96.5%** | **58.9%** | **38.8%** | **383** | **~$1,450** |
+| 4.00 × 4.00 | 95.4% | 51.0% | 30.9% | 332 | ~$1,640 |
+| 5.00 × 5.00 | 92.9% | 37.9% | 19.8% | 246 | ~$2,050 |
+| 6.00 × 6.00 | 90.0% | 27.7% | 12.8% | 180 | ~$2,650 |
+
+*\*Direct per-shuttle breakeven price per paid tile (before fab fixed opex) using In-House SLX ($9.2k masks + $11.25k 25w wafers + automated probe/pack) across 26 reticle shots/wafer on a 26×33 scanner (650 raw dies/tile on 25w) and 70% paid fill. Run `python3 models/die_size_trade.py` to inspect exact figures for 22×22 steppers vs. 25×33 / 26×33 scanners.*
+
+**Why smaller wins doubly during early bring-up:** At $D_0 = 5\text{–}10\text{ /cm}^2$, a **`3.48 × 3.48 mm`** die achieves **39%–59% yield** (delivering **250–380+ KGD/tile** on a 25-wafer cassette — or **500–770 KGD/tile** on a 22×22 stepper where 50+ shots fit per wafer!), while packing **63 tiles** on a scanner reticle (36 on a stepper) so customer tile prices can sit in the **$2,000–$3,500** sweet spot with healthy margins.
+
+---
+
+## 6. Handling Outliers Without Breaking Standardization
+
+1. **Tiny / Student / Hobby Designs (< 1 mm²):** Offer a **"Sub-Tile Shuttle"** where 8–16 micro-designs share one standardized `3.48 × 3.48 mm` multiplexed wrapper tile (e.g., $250–$500/slot) — preserving 100% uniform dicing, probing, and QFN-48 packaging.
+2. **Large / High-Pin-Count Designs (Future Tier):** Only if sustained demand justifies a second standard footprint, add **one** exact integer super-tile (`2×2` = `7.04 × 7.04 mm` in QFN-88/LQFP-100) run on dedicated large-die shuttles (never mixed on the same wafer as single-tile mechanical-saw runs).
+
+Run [`models/die_size_trade.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/die_size_trade.py) to explore any die size, street width, defect density, or scanner fleet interactively.
+
+
+---
+
+<!-- Chapter 4. Complete Cost per Delivered QFN-48 Die (<30-Day Turn) — docs/cost-per-die.md -->
+
+# Complete End-to-End Cost per Delivered QFN-48 Die (<30-Day Turn)
+
+> **Status: Quantitative Unit-Economics Analysis (December 2026).** Computed from [`models/cost_per_die.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/cost_per_die.py), grounded in our standardized `3.48 × 3.48 mm` QFN-48 trade study ([`docs/die-size-trade-study.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/die-size-trade-study.md)), captive Mycronic SLX mask-shop model ([`docs/mask-shop.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/mask-shop.md)), and SEC-benchmarked 200 mm fab opex ([`docs/economics-benchmarks.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/economics-benchmarks.md)).
+
+## Baseline Configuration
+
+- **Standardized Die & Package:** `3.48 × 3.48 mm` die (`3.56 mm` step pitch w/ 80 µm saw street) in JEDEC **QFN-48 (7×7 mm, 0.50 mm pitch)** with fixed 48-pad coordinates
+- **Lithography Fleet:** 25/26×33 mm KrF scanner (**63 tiles/reticle** = 60 customer slots + 3 PCM; **42 paid customer tiles** + **21 self-improvement experiment tiles** at 70% fill; 26 shots/wafer × 25 wafers = **650 raw dies/tile**) *(run `python3 models/cost_per_die.py --fleet stepper` for the 36-tile 22×22 mm stepper variant)*
+- **Turnaround Budget:** **~26 days (<1 month)** — 1d automated intake/MDP + 2d captive SLX masks + 18d hot-lot 25-wafer cassette + 5d universal KGD wafer probe, diamond saw, zero-NRE QFN-48 assembly/final test & express ship
+
+---
+
+## 1. Cost per Delivered, Tested QFN-48 Chip (250 Shuttles/yr, 50% Raw Yield)
+
+| Order Qty (Packaged QFN-48 Chips) | 25w Cassettes | Direct Cost / Slot | **Direct Cost / Die** | **Fully Loaded / Die (Hybrid Anchor Fab)** | **Fully Loaded / Die (Standalone Overseas 5k Fab)** | **Fully Loaded / Die (Standalone US 5k Fab)** |
+|---:|---:|---:|---:|---:|---:|---:|
+| **10 chips** | 1 | $1,004 | **$100.38** | **$165.22** | $399.14 | $751.53 |
+| **25 chips** | 1 | $1,035 | **$41.41** | **$67.34** | $160.91 | $301.86 |
+| **50 chips** | 1 | $1,086 | **$21.72** | **$34.69** | **$81.48** | $151.95 |
+| **100 chips** | 1 | $1,190 | **$11.90** | **$18.38** | **$41.78** | $77.01 |
+| **250 chips** | 1 | $1,500 | **$6.00** | **$8.59** | **$17.95** | $32.04 |
+| **350 chips** | 2 | $2,000 | **$5.71** | **$8.50** | **$14.25** | $24.32 |
+| **500 chips** | 2 | $2,310 | **$4.62** | **$6.57** | **$10.59** | $17.64 |
+
+*For comparison, traditional commercial MPW + low-volume unstandardized OSAT QFN-48 packaging runs **$15,000–$45,000+** for 50–100 chips (**$250–$600+/chip**) with a **4–9 month** wait.*
+
+---
+
+## 2. Itemized Per-Customer Slot Cost Breakdown (50 vs. 100 QFN-48 Chips)
+
+| Cost Bucket | 50 Chips / Slot | 100 Chips / Slot | Notes |
+|---|---:|---:|---|
+| **Captive SLX Masks + Automated MDP** | $355 | $355 | 20 custom plates ($9.2k/shuttle w/ frozen layers + reclaim) + $1.5k MDP ÷ 42 paid tiles + $100 intake |
+| **Front-End Wafer Fab (25-Wafer Cassette)** | $268 | $268 | $11,250 marginal silicon/chem/maint ÷ 42 paid tiles |
+| **Self-Improvement Exp. Metrology** | $125 | $125 | Carries 21 free foundry-improvement tiles ($250 each) per shuttle |
+| **Universal KGD Probe + Diamond Saw** | $78 | $87 | Shared $12k cantilever probe card + smart early-stop probing + $45/w mechanical saw |
+| **Zero-NRE QFN-48 Pack, Final Test & Ship** | $260 | $356 | $165 batch load/laser mark/express ship + $1.80/input-KGD leadframe/WB/mold/test @ 95% pack yield |
+| **TOTAL DIRECT COST / SLOT** | **$1,086** | **$1,190** | **$21.72 / chip (50)** · **$11.90 / chip (100)** |
+| `+ Captive SLX fixed OpEx (24/7, 250/yr)` | +$321 | +$321 | $3.37M/yr ÷ 10,500 paid slots/yr |
+| `+ Hybrid anchor fab fixed (pro-rata)` | +$327 | +$327 | $550/wafer fixed overhead share in an anchor-loaded 20k WSPM fab |
+| **FULLY LOADED (HYBRID ANCHOR) / SLOT** | **$1,734** | **$1,838** | **$34.69 / chip (50)** · **$18.38 / chip (100)** |
+| **FULLY LOADED (STANDALONE OVERSEAS 5k) / SLOT** | **$4,074** | **$4,178** | Carries 100% of a $28M/yr standalone fab with zero anchor customers |
+
+---
+
+## 3. Why Raw Yield Barely Moves Cost per Delivered Chip
+
+Because the full 25-wafer cassette is already running and automated wafer probe stops once a customer's KGD quota is harvested, **cost per delivered QFN-48 chip is almost flat across a 4× swing in raw fab yield** (80% down to 20%):
+
+| Raw Fab Yield | Cassettes (100-Chip Order) | KGD Available / Tile | Direct Cost / Die | Fully Loaded / Die (Hybrid) | Fully Loaded / Die (OS 5k) |
+|---:|---:|---:|---:|---:|---:|
+| **80%** | 1 | 520 | **$11.84** | $18.32 | $41.71 |
+| **59%** *(D₀=5)* | 1 | 384 | **$11.87** | $18.36 | $41.75 |
+| **50%** | 1 | 325 | **$11.90** | $18.38 | $41.78 |
+| **35%** | 1 | 227 | **$11.97** | $18.46 | $41.85 |
+| **20%** | 1 | 130 | **$12.15** | $18.64 | $42.03 |
+| **10%** | **2** *(50w)* | 130 | **$15.53** | $25.28 | $45.40 |
+
+**Strategic implication:** From **80% down to 20% raw yield**, a 100-chip QFN-48 order only changes by **+$0.31/chip**! Even at an extreme **10% bring-up yield** requiring a 2nd 25-wafer cassette, direct cost only rises to **$15.53/chip**.
+
+---
+
+## 4. Shuttle Cadence Scale Sensitivity (50 Packaged QFN-48 Chips, 50% Yield)
+
+| Shuttles / yr | Paid Slots / yr | Direct / Die | Hybrid Anchor / Die | Overseas 5k Standalone / Die | US 5k Standalone / Die |
+|---:|---:|---:|---:|---:|---:|
+| **52** *(weekly)* | 2,184 | $21.72 | **$53.00** | $302.86 | $641.69 |
+| **150** *(3×/wk)* | 6,300 | $21.72 | **$38.97** | $121.31 | $238.77 |
+| **250** *(daily)* | 10,500 | $21.72 | **$34.69** | **$81.48** | $151.95 |
+| **375** | 15,750 | $21.72 | **$32.55** | **$61.56** | $108.54 |
+| **500** *(2×/day)* | 21,000 | $21.72 | **$34.18** | **$54.29** | **$89.53** |
+
+*Note:* Pricing a standard 50-chip QFN-48 slot at **$2,500–$3,500** ($50–$70/chip, ~5–10× cheaper and ~6× faster than legacy MPW) is immediately cash-flow positive on a **Hybrid Anchor Fab** from weekly cadence (52/yr) onward, and breaks even on a **standalone $28M/yr Overseas 5k WSPM fab** around ~300–375 shuttles/year (even before counting small-batch graduation reorders or ATS/NRE revenue).
+
+
+---
+
+<!-- Chapter 5. Go-To-Market Small-Volume Production Ladder (10k-Unit Example) — docs/gtm-production-ladder.md -->
+
+# Go-To-Market Production Ladder: From $25 Prototype to $3–$4 Small-Volume Silicon
+
+> **Status: Business Model & Customer GTM Analysis (December 2026).** Grounded in [`models/gtm_ladder.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/gtm_ladder.py), [`docs/cost-per-die.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/cost-per-die.md), and the standardized `3.48 × 3.48 mm` QFN-48 tile ([`docs/die-size-trade-study.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/die-size-trade-study.md)).
+
+## The Problem: Prototyping Alone Is Not a Go-To-Market Story
+
+At **$12–$35 per packaged QFN-48 chip** (50–100 units in <30 days), Universal Foundries is dramatically faster and cheaper than traditional MPW shuttles for **design iteration and prototyping**.
+
+However, once a hardware startup validates its custom silicon, it faces the classic hardware chasm:
+
+> **Benchmark customer:** A startup building **10,000 drones** at a **$100 total BOM target**. Their custom ASIC (flight controller + sensor fusion / motor-control / RF co-processor) must land at **~$3–$5 per packaged chip** (3%–5% of BOM) — *not* $20/chip — without writing a $150k commercial mask check or re-qualifying on a different foundry.
+
+Because every tile shares the exact same `3.48 × 3.48 mm` footprint, fixed 48-pad test harness, and zero-NRE QFN-48 package, customers can graduate smoothly across **four fulfillment tiers** with **zero redesign and zero re-qualification**.
+
+---
+
+## 1. The Four-Tier Go-To-Market Ladder (10,000-Unit Drone Example, 50% Raw Yield)
+
+| GTM Tier | Target Volume | Delivery Window | Direct Cost / QFN-48 Chip | Fully Loaded / Chip (Hybrid Fab) | Target Price / Chip | Share of $100 Drone BOM | Foundry Gross Profit / Customer |
+|---|---:|---|---:|---:|---:|---:|---:|
+| **Tier 1: Prototype MPW** | 50–100 chips | ~26 days | $11.90–$21.72 | $18.38–$34.69 | $25–$50 | R&D phase | ~$1,400–$2,400 |
+| **Tier 2: Trickle-Fill *(Unsold MPW Slots)*** | **1,000–10,000 chips** | **~6 wks** *(9 shuttles @ 4 slots/sh)* | **$1.38** | **$1.73** | **$4.00** | **4.0%** | **+$26,182** |
+| **Tier 3: Shared Prod Reticle *(4 Graduates)*** | **5,000–10,000 chips** | **~26 days (<1 mo)** | **$2.53** | **$3.90** | **$4.50** | **4.5%** | **+$19,731** |
+| **Tier 4a: Dedicated Reticle *(1st 10k)*** | **10,000 chips** | **~26 days (<1 mo)** | **$3.66** | **$6.38** | **$5.50** | **5.5%** | **+$18,387** |
+| **Tier 4b: Dedicated Re-Order *(Full Cassette, $0 Mask)*** | **~19,450 chips** | **~23 days** | **$2.03** | **$2.74** | **$3.25** | **3.2%** | **+$23,766** |
+
+*(Even at **35% early bring-up yield**, Tier 2 Trickle-Fill stays at **$1.49/chip direct** / **$1.84 loaded**, Tier 3 at **$2.91/chip direct**, and Tier 4b re-order at **$2.42/chip direct** for 13,615 chips from 1 full cassette!)*
+
+---
+
+## 2. How "Trickle-Fill Production" Works (Monetizing Unsold Shuttle Slots)
+
+On our clockwork 63-tile scanner shuttles (70% paid prototype fill = 42 prototype tiles + **21 unsold/PCM slots**):
+1. **Reserve 11 slots/shuttle permanently for foundry R&D & PCM** — still delivering **2,750 free self-improvement experiment tiles/year** at 250 shuttles/yr.
+2. **Allocate up to 10 unsold slots/shuttle to committed Trickle-Fill Production customers** whose tile is already frozen and verified from Tier 1 prototyping.
+3. **Zero marginal masks, zero marginal wafers, zero marginal saw cost:** The prototype customers already paid for the shuttle's SLX mask set and 25-wafer cassette! The foundry only pays marginal KGD probing (~$0.16/chip) and automated volume QFN-48 strip packaging + final test (~$1.11/chip) → **~$1.38/chip direct cost**.
+4. **Customer win:** The drone company signs a simple 10,000-unit commitment at **$4.00/chip ($40,000 total — $0 mask NRE!)** and receives steady weekly/biweekly reels of 1,200+ tested QFN-48 chips matched to their actual drone assembly ramp (avoiding upfront inventory risk).
+5. **Foundry win:** At 250 shuttles/year, selling 10 Trickle-Fill slots/shuttle ships **~772,000 packaged production chips/year** on **zero extra wafers**, generating **$3.09M/yr in revenue** and **+$2.03M/yr in pure incremental profit** straight to the bottom line.
+
+---
+
+## 3. Seamless Graduation to Full-Cassette Production (Tiers 3 & 4)
+
+Once a startup's demand outgrows trickle-fill delivery speed (e.g., needing 10,000–50,000 chips in a single <30-day burst):
+- **Tier 3 (Shared Production Reticle):** Four graduated startups share one captive SLX mask set (15 copies each + 3 PCM = 63 tiles), paying only 25% of the $9.2k mask cost ($2,300 each) to receive 10,000 QFN-48 chips in ~26 days at **$2.53/chip direct** (~$4.50/chip price).
+- **Tier 4 (Dedicated 63-Tile Reticle):** All 63 tiles on the reticle are stamped with the customer's ASIC → **1,638 raw dies/wafer = 40,950 raw dies per single 25-wafer cassette** (~19,450 packaged chips @ 50% yield; ~13,615 @ 35% yield). Because the SLX mask set is saved in the stocker, **every subsequent re-order pays $0 mask cost**, dropping direct cost to **$2.03/chip** (**$2.74/chip fully loaded**, priced at **~$3.25/chip**).
+- **Solves the fab utilization curve:** Tiers 3 & 4 turn graduated long-tail startups into repeat wafer buyers at **$2,500–$4,000/wafer equivalent** — filling the fab's remaining wafer capacity at 3× commodity foundry ASP.
+
+Run `python3 models/gtm_ladder.py --chips 10000 --yield 0.50 --bom 100` to explore any customer volume, BOM, or yield scenario.
+
+
+---
+
+<!-- Chapter 6. Lean Heterogeneous Fab Strategy & KGD Yield Math — docs/lean-fab-strategy.md -->
+
+# Lean Heterogeneous Fab Strategy: Donated Tools, KGD-Tolerant MPW & Future Humanoid Tending
+
+> **Status: Draft / Strategic Architecture Memo**
+
+Conventional semiconductor foundries optimize for **95%+ wafer yield** and **high-volume uniformity** (100,000+ wafers/month). That forces them into uniform, matched OEM tool fleets and $20M–$100M+ of rigid overhead wafer/cassette automation (OHT, standardized SMIF/FOUP EFEMs).
+
+A **nonprofit, standardized-tile MPW foundry** serving long-tail, low-volume customers operates in a completely different optimization regime. Relaxing three conventional fab constraints simultaneously unlocks a radically lower-CapEx operating model:
+
+---
+
+## 1. Donated, Heterogeneous 200 mm Tools (Zero-CapEx Equipment Intake)
+
+When IDMs (NXP, Microchip, TI, Infineon, onsemi, Renesas) retire 200 mm lines or consolidate sites, odd-lot vintage tools often have near-zero or negative net salvage value once rigging, decommissioning, and broker fees are subtracted.
+
+- **Why commercial fabs reject odd-lot tools:** A volume fab running 18 identical Applied Materials Centura chambers will not add one orphaned Lam or TEL chamber because it breaks recipe portability, spare-parts pooling, and automated load-port geometry.
+- **Why a 501(c)(3) open foundry can accept them:**
+  1. **Tax-deductible equipment donations** reduce upfront CapEx dramatically while giving donors a clean ESG/workforce/tax exit (see [`docs/governance.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/governance.md)).
+  2. **Software & AI unification replaces mechanical uniformity:** Instead of forcing identical hardware, every heterogeneous tool is wrapped with a standardized SEMI E187 edge gateway (SECS-I/HSMS, PLC tap, or zero-touch KVM+OCR) and aftermarket FDC sensors (OES, RF V/I, RGA, pump vibration) feeding one on-prem Unified Namespace (see [`docs/ai-instrumentation.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/ai-instrumentation.md)). The AI control plane tracks each individual chamber's baseline drift and calibration offsets explicitly.
+  3. **Selective spares discipline:** Even with donated gear, maintain a realistic spares/refurb budget and prefer tool families with strong third-party ISP/refurbisher ecosystems (or accept paired "donor chassis" units for parts).
+
+---
+
+## 2. Skip Heavy Cassette/AMHS Automation — Stay Human-Ergonomic
+
+In a low-wafer-volume, high-mix MPW fab (e.g., 200–2,000 WSPM rather than 30,000 WSPM), full overhead hoist transport (OHT) and tool-specific robotic EFEM unification are economically upside-down:
+- **Zero bespoke AMHS CapEx:** Operating with open-cassette / SMIF-box manual transfers lets you install and swap heterogeneous donated tools in weeks instead of spending $20M–$50M+ retrofitting uniform load ports and ceiling tracks.
+- **AI-guided human tending (Years 1–3):** Cleanroom operators wear/carry lightweight MES/AI dispatch tablets (with barcode/RFID cassette scanning) that optimize lot routing, Q-time limits, and tool loading across mismatched bays while capturing structured operational telemetry.
+
+---
+
+## 3. The KGD-Tolerant MPW Yield Advantage
+
+Why do commodity fabs spend tens of millions chasing the last 20–30 percentage points of wafer yield? Because at $0.50/die and 10M-unit orders, 40% yield destroys unit cost and violates automotive zero-defect reliability tails.
+
+**Long-tail MPW flips the math completely:**
+- Because 200 mm furnaces, wet benches, and batch tools are physically designed around **25-wafer cassettes** (half-cassettes just force dummy filler wafers anyway), standardizing on **one full 25-wafer cassette per shuttle** — or **two cassettes (50 wafers)** for early ramp / aggressive process splits — costs very little extra in marginal silicon (~$11.2k internal marginal wafer cost for 25 wafers; photomasks drive the dominant shuttle cost) while printing **650 raw dies per `3.48 × 3.48 mm` tile** (1,300 on 50 wafers; 26 scanner shots per wafer).
+- Most long-tail prototype, academic, startup, and low-volume specialty customers need **10 to 100 working chips** — not 1,000.
+
+| Electrical Yield | 1 Full Cassette (25w, 650 raw) | 2 Cassettes (50w, 1,300 raw) | Fulfills 50-Chip Order? | Fulfills 100-Chip Order? |
+|---:|---:|---:|---|---|
+| **80%** *(mature volume fab)* | 520 | 1,040 | Yes (10.4× surplus) | Yes (5.2× surplus) |
+| **50%** *(lean heterogeneous fab)* | 325 | 650 | Yes (6.5× surplus) | Yes (3.3× surplus) |
+| **35%** *(early ramp / donated tools)* | 227 | 455 | Yes (4.5× surplus) | Yes (2.3× surplus) |
+| **20%** *(aggressive R&D / early bring-up)* | 130 | 260 | Yes (2.6× surplus) | Yes (1.3× surplus) |
+| **10%** *(experimental floor)* | 65 | 130 | Yes (1.3× surplus) | On 2 cassettes (1.3× surplus) |
+| **5%** *(extreme novel process)* | 32 | 65 | On 2 cassettes (1.3× surplus) | No — needs 4 cassettes |
+
+### Turning Lower Yield Into a Strength via Automated KGD Selection
+Living comfortably at **30%–60% yield** while still delighting customers requires shifting investment from *heroic zero-particle fab perfection* to **world-class automated wafer probe & Known-Good-Die (KGD) selection**:
+
+1. **Standardized Tile Test Harness:** Because every tile shares a fixed padring footprint, power-rail layout, and optional JTAG/scan/BIST wrapper, **one shared automated wafer prober + standardized probe card** can test every customer design across the entire wafer without bespoke probe-card NRE.
+2. **Automated KGD Binning & Pick-and-Place:** Test results generate a wafer-level KGD map (KLARF/STDF) driving an automated die sorter that picks **only verified working dies** into each customer's waffle pack or standard QFN/QFP package. Customers receive 100% tested working chips regardless of whether raw wafer yield was 40% or 85%.
+3. **Defect Maps Feed the Self-Improving Foundry:** Paradoxically, a 40%–60% yield fab with full wafer-level KGD mapping + tool-history provenance produces *far richer spatial failure data* than a 98% yield fab — letting AI root-cause analytics rapidly pinpoint which vintage chamber, pump, or cleanroom zone is shedding particles and drive yield steadily upward over time.
+
+### Honest Engineering Guardrail: Random Particles vs. Parametric & Latent Reliability
+- **Random particle yield loss (acceptable for KGD MPW):** A localized particle kills die `(x, y)` cleanly; automated wafer probe rejects that die and ships good neighbors.
+- **Systematic parametric failures (NOT acceptable):** Gate-oxide thickness, threshold voltage ($V_{th}$), and lithography CD/overlay must still hit spec across the wafer — otherwise *zero* dies work! That is why critical litho/metrology/mask specs (see [`docs/mask-shop.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/mask-shop.md)) cannot be compromised even when particle yield targets are relaxed.
+- **Latent reliability / infant mortality:** Higher particle density correlates with higher latent-defect risk (dies that pass room-temp test but fail early in field use). Mitigate via **automated $I_{DDQ}$ leakage screening, elevated-voltage/temperature burn-in options**, and **explicit quality-tier labeling** (*Prototype KGD* and *Screened Commercial KGD* — explicitly *not* safety-critical automotive AEC-Q100 until a line is independently qualified).
+
+---
+
+## 4. Year 3–5 Horizon: Cleanroom Humanoid Robots for Heterogeneous Tool Tending
+
+Keeping the fab **human-ergonomic** rather than pouring CapEx into rigid 1990s-style mechanical AMHS creates a natural upgrade path as general-purpose **humanoid (or bimanual mobile-manipulator) robots** mature over the next 3–5 years:
+
+- **Why humanoids fit a donated heterogeneous fab uniquely well:** Traditional fab automation fails on mismatched legacy tools because every machine has different load-port heights, manual door latches, button panels, and open-cassette grips. General-purpose humanoids are built explicitly to operate unmodified human-ergonomic environments.
+- **Cleanroom engineering requirements to plan for:**
+  - *Particle & ESD hygiene:* Standard factory humanoids shed particles from gearboxes and joints. Cleanroom deployment requires **sealed/low-outgassing joints, cleanroom shrouding/gaiters, ESD-dissipative grippers/chassis, and smooth low-turbulence motion** — far easier to qualify in a KGD-tolerant **ISO Class 5–6** 180 nm bay than an ISO Class 2–3 leading-edge fab.
+  - *Safety & deterministic control:* Robots take high-level cassette-transfer dispatch orders from the AI MES/Unified Namespace while hardware force-limiting (ISO 10218 / ISO/TS 15066) and tool SEMI S2 interlocks remain hardwired and independent.
+- **Staged adoption (no day-one dependency):**
+  - **Years 1–3:** Human operators + AI dispatch tablets run the floor, standardizing cassette barcodes, tool-loading SOPs, and physical bay clearances — and recording clean operational task traces.
+  - **Years 3–5:** Introduce cleanroom-shrouded mobile manipulators / humanoids first on **repetitive night-shift cassette shuttling and furnace/wet-bench tending**, then expand to multi-bay tool loading as reliability and cleanroom particle ratings prove out.
+
+
+---
+
+<!-- Chapter 7. Captive Automated 180/130 nm Photomask Shop — docs/mask-shop.md -->
+
+# Captive Automated 180 nm / 130 nm Photomask Shop: Physics, Automation & TCO
+
+> **Status: Technical Research Memo (December 2026).** Grounded in OEM specifications (Mycronic, Applied Materials/Etec, Heidelberg Instruments, KLA, SÜSS), ITRS optical lithography specs, secondary equipment benchmarks, and SPIE Photomask / BACUS literature.
+
+For a standardized-tile MPW foundry ("the JLCPCB of semiconductors"), photomask cost and turnaround time (TAT) are the #1 unit-economics lever. At **180 nm–130 nm on 4×/5× steppers**, minimum mask features on a 6025 (6"×6"×0.25") chrome-on-quartz plate are **520–900 nm** — well inside optical laser pattern generator capability, eliminating the need for $30M+ leading-edge e-beam writers.
+
+---
+
+## 1. Key Technical & Economic Verdicts
+
+| Question | Verdict |
+|---|---|
+| **Can cheap/older laser writers (Heidelberg DWL 4000 / VPG+) handle 180/130 nm CMOS?** | **No for critical layers.** Their registration/overlay (160–220 nm 3σ = 40–55 nm wafer error from the mask alone) and CDU (55–180 nm 3σ) blow the 180/130 nm CMOS budget (which requires ≤25–50 nm 3σ registration and ≤10–20 nm CDU). Usable only for coarse implant, well, pad, or passivation layers. |
+| **Do two-pass physical "template" masks (pre-writing rings in downtime) save time/cost?** | **No — they fail both physics and economics.** Raster/SLM laser writers scan the entire active field regardless of pattern area (**0% write-time savings**). Latent-image storage fails on DUV CAR (post-exposure delay T-topping) and lacks chrome alignment marks on i-line DNQ. Pre-etching chrome + re-coating doubles process steps, adds a $250k–$600k spin-coater, hurts yield, and creates 30–60 nm stitch errors. |
+| **What actually delivers the "template" win?** | **(1) Software pre-fractured templates** (cached static frame/scribe/ring/PCM MEBES/MIC jobdecks), **(2) Reusable frozen-layer masks** (permanent passivation/pad/seal-ring masks cut plates 15–25%; optional structured-ASIC frozen-FEOL tier cuts plates 50–70%), **(3) 4-in-1 Multi-Layer Masks (MLM)** (cuts plates ~70%), and **(4) Quartz blank reclamation** (cuts blank cost 30–60%). |
+| **Older used writer (ALTA) vs. new solid-state (Mycronic SLX) on TCO?** | **Merchant wins below ~1,000 plates/yr** (unless used equipment is donated to the nonprofit + shared with fab litho). At **~1,300–1,750 plates/yr**, a **1-shift Mycronic SLX (4 FTEs) ties a 24/7 used ALTA (7 FTEs)** on full TCO (~$2,055/plate) while eliminating Ar-ion gas-laser obsolescence! Above **3,000 plates/yr**, a single SLX crushes multi-ALTA shops at **~$1,050/plate**. |
+| **How does automation cut mask-shop cost?** | **Automated CI/CD MDP/fracturing** (-90% CAD labor), **AI Automatic Defect Classification (AI ADC)** on KLA/Lasertec D2DB scans (-80–95% manual defect review), and **algorithmic scrap-and-rewrite** (skip the $500k–$1.5M FIB/RAVE repair tool — rewriting a ~$385–$535 binary plate in 45 min is cheaper!). Total automated cell: **4 FTEs (1-shift)** or **7–8 FTEs (24/7)**. |
+
+---
+
+## 2. Mask Writer Specifications & Suitability (180 nm & 130 nm CMOS)
+
+| System | Source & Scan | Min Feature (Mask) | CDU (3σ) | Reg / Overlay (3σ) | Write Time / Plate | Est. CapEx | CMOS Fit & Obsolescence Risk |
+|---|---|---|---|---|---|---|---|
+| **AMAT / Etec ALTA 3500 / 3700** | 364 nm Ar-ion gas laser, 32-beam raster | 450–500 nm | 15–25 nm | 25–35 nm | 60–120 min (2–4 pass) | $350k–$800k refurb *(+$150k donor chassis)* | **Good for 180 nm.** High risk: OEM EOL; Coherent large-frame Ar-ion tubes discontinued (2k–5k hr life = 1.5–3.5 rebuilds/yr 24/7); 30–45 kW draw. |
+| **AMAT / Etec ALTA 4000 / 4300** | 257 nm FreD Ar-ion DUV, 32-beam raster | 260–350 nm | 10–15 nm | 20–25 nm | 90–210 min (4-pass) | $500k–$1.5M refurb | **Full 130 nm + Att-PSM.** Very high risk: scarce 257 nm FreD tubes + BBO crystals + CAR amine sensitivity. |
+| **Mycronic SLX 1 / 2 / 3** | Solid-state 405/355 nm or 266 nm (SLX3) | 400–700 nm | 10–35 nm | 20–30 nm | **23–45 min** (1-pass); **85 min** (2-pass) | **$6.0M–$9.0M** new | **Gold-standard ALTA replacement.** >90% lower laser power (~6–10 kW total), >90% uptime, 6,500–8,500 plates/yr 24/7 capacity, zero obsolescence. |
+| **Heidelberg VPG+ / DWL 4000** | 355/405 nm DPSS / diode | 500–750 nm | **55–180 nm** | **160–220 nm** | 20–330 min | $0.8M–$2.5M new | **Fails critical 180/130 nm CMOS specs.** Usable only for coarse implant, pad, passivation, or MEMS/packaging. |
+| **Legacy 50 keV E-Beam** *(JEOL / NuFlare)* | VSB vector | <100–200 nm | <8–10 nm | <15–20 nm | 2–8 hrs (shot-dependent) | $0.5M–$2.0M used | Overkill for 180 nm; only needed at 130 nm if aggressive model-OPC/Alt-PSM exceeds 266 nm laser capability. |
+
+---
+
+## 3. Lean Automated Captive Mask-Shop BOM & Marginal Plate Cost
+
+Buying **pre-coated** 6025 chrome-on-quartz blanks (from Hoya, AGC, Ulcoat, or Telic) eliminates an in-house resist spin-coater. Skipping FIB/RAVE repair in favor of **scrap-and-rewrite** eliminates another $0.5M–$1.5M tool and dedicated repair engineer.
+
+### Equipment & Fit-Out CapEx
+- **Lean Used ALTA Cell:** **$2.8M–$5.0M** (mid **$3.8M** — refurb ALTA + donor chassis, used Steag Hamatech/SÜSS develop/etch/clean track + optional used Tetra dry etch for 130 nm, used KLA 365/TeraScan D2DB inspection, used Leica LMS IPRO registration/CD, semi-auto pellicle mounter, MDP/AI-ADC compute cluster, co-located inside an existing 200 mm fab bay). *Note: as a 501(c)(3) nonprofit, retired ALTA/KLA/track tools are prime candidates for tax-deductible IDM donations.*
+- **Hybrid New Mycronic SLX Cell (Best High-Volume Build):** **$10.5M–$14.0M** (mid **$12.0M** — new Mycronic SLX 2/3 paired with refurbished support track, inspection, metrology, and co-located cleanroom bay).
+
+### Direct Marginal Cost per Shipped 6025 Plate
+| Cost Component | 180 nm Binary (New Blank) | 180 nm Binary (Reclaimed Blank) | 130 nm Binary (Dry Etch) | 130 nm Att-PSM (MoSi) |
+|---|---:|---:|---:|---:|
+| Pre-coated 6025 blank | $280 | $140 *(30–60% savings, 1–3 cycles)* | $360 | $900 |
+| 6025 pellicle | $160 | $160 | $200 | $250 |
+| Chemicals, gases, DI water | $45 | $45 | $65 | $100 |
+| Scrap-and-rewrite allowance (5–10%) | $50 | $40 | $65 | $150 |
+| **Total Marginal Cost / Plate** | **~$535** | **~$385** | **~$690** | **~$1,400** |
+
+---
+
+## 4. Demand-Curve TCO Crossover: Merchant vs. Used ALTA vs. New Mycronic SLX
+
+Full TCO per 180 nm binary plate (depreciation + PM/tubes/spares + facilities + 4 FTE 1-shift or 7 FTE 24/7 staffing + MDP software + marginal consumables):
+
+| Demand Tier | Annual Volume (Plates/yr) | Merchant 180 nm (Std / Rush) | Merchant 130 nm Blended | Used ALTA Cell ($/plate) | Hybrid New SLX Cell ($/plate) | TCO Winner |
+|---|---:|---:|---:|---:|---:|---|
+| **12 shuttles/yr (4× MLM)** | 84 | $1,600 / $2,400 | $3,000 | $23,407 | $32,653 | **Merchant** |
+| **12 shuttles/yr (Full set)** | 300 | $1,600 / $2,400 | $3,000 | $6,950 | $9,510 | **Merchant** |
+| **52 shuttles/yr (4× MLM)** | 364 | $1,600 / $2,400 | $3,000 | $5,825 | $7,928 | **Merchant** |
+| **52 shuttles/yr (Full set)** | 1,300 | $1,600 / $2,400 | $3,000 | **$2,581** *(24/7)* | **$2,587** *(1-shift!)* | **SLX 1-shift ties ALTA 24/7** & beats Merchant Rush / 130 nm |
+| **250 shuttles/yr (4× MLM)** | 1,750 | $1,600 / $2,400 | $3,000 | **$2,059** *(24/7)* | **$2,053** *(1-shift!)* | **SLX 1-shift beats ALTA 24/7** & beats Merchant Rush / 130 nm |
+| **~120 shuttles/yr (Full set)** | 3,000 | $1,600 / $2,400 | $3,000 | **$1,430** *(1 ALTA maxed)* | **$1,633** *(24/7 SLX)* | Used ALTA edges on $/plate, but hits hard capacity ceiling |
+| **250 shuttles/yr (Full set)** | 6,250 | $1,600 / $2,400 | $3,000 | **$1,166** *(2–3 ALTAs, high risk)* | **$1,049** *(1 SLX, 75% util)* | **New Mycronic SLX** wins on TCO, uptime, TAT & footprint |
+
+**Key takeaway:** Because one Mycronic SLX is ~2.2× faster than an ALTA, it covers **up to ~1,850 plates/yr on a single shift (4 FTEs)** where an ALTA requires **24/7 staffing (7 FTEs)** plus frequent Ar-ion laser-tube rebuilds and 35 kW power. That labor and maintenance delta completely offsets the SLX's extra depreciation by **~1,300 plates/yr**.
+
+**Recommended Phased Mask Strategy:**
+1. **Phase 0–1 (≤52 MLM shuttles/yr, <400 plates/yr):** Buy **4× MLM masks from merchant mask houses** (~$11k–$21k/shuttle for 7 plates at 180–130 nm) while building the automated KLayout/MDP pipeline and growing shuttle cadence. *(Exception: if a retired ALTA + KLA/track cell is donated to the nonprofit inside an existing fab bay, break-even drops to ~800–1,000 plates/yr with <24h TAT.)*
+2. **Phase 2 (≥52 full-set or ≥150–250 MLM shuttles/yr, >1,200 plates/yr):** Install a **single Mycronic SLX + refurbished support tools** inside the fab bay, running 1-shift initially and scaling smoothly to 24/7 (7,500+ plates/yr) with **AI ADC + scrap-and-rewrite + frozen reusable layers + quartz blank reclamation**.
+
+---
+
+## 5. Why Automating the Mask Shop Changes the Staffing Curve
+
+1. **Deterministic CI/CD MDP & Fracturing (-90% CAD labor):** Fixed standardized tile grid + pre-fractured golden frame/scribe/PCM sub-cells → automated KLayout/OASIS intake → scripted CATS / Calibre MDP / BEAMER fracturing & software JDV in minutes.
+2. **Deep-Learning AI Automatic Defect Classification (-80–95% operator review):** D2DB inspection on non-repeating MPW/MLM plates generates 50–500+ nuisance flags per plate. A CNN/ViT AI ADC model trained on KLA/Lasertec review patches + printability proxy auto-dispositions nuisance flags and routes genuine printable defects directly to **auto-scrap-and-rewrite**.
+3. **Enclosed Automated Track + SMIF Handling (-50–65% operator touch):** Single enclosed track (Steag Hamatech ASP / SÜSS MaskTrack) + SMIF auto-loaders let **1 operator/shift** run the entire physical cell up to 3,000–6,000 plates/yr.
+
+
+---
+
+<!-- Chapter 8. Agent-Native Fab Control Plane Architecture — docs/agent-architecture.md -->
+
+# Agent-Native Fab Control Plane Architecture
+
+> **Status: Draft / Exploratory**
+
+## Design Goal
+
+Make semiconductor process experimentation **versioned, API-driven, and closed-loop** so AI agents can accelerate experiment design, execution coordination, and characterization — **without** giving software authority to bypass physical safety, tool protection, or human engineering sign-off.
+
+## Separation of Authority
+
+A safe agent-native fab splits responsibility across four distinct layers:
+
+| Layer | Actor | Authority | Hard Boundary |
+|---|---|---|---|
+| **1. Experiment Proposal** | Researcher + Planning Agent | Proposes reticle layout, wafer split table, target parameters, and predicted electrical/metrology outcomes | Read-only against fab state; cannot queue lots or touch tools |
+| **2. Engineering Approval** | Process Integration Engineer | Reviews recipe versions, contamination/material compatibility, thermal budget, and numeric operating envelopes; signs an immutable plan hash | Approves **bounds**, not open-ended tool access |
+| **3. Execution Gatekeeper** | Fab Control Software (MES / APC / SECS-GEM Gateway) | Translates approved steps into bounded tool calls; validates every parameter against the signed envelope and logs immutable wafer telemetry | Cannot override equipment PLC interlocks or unapproved recipes |
+| **4. Physical Safety & Halt** | Independent Equipment Interlocks + Cleanroom Operators | Hardware interlocks (gas, vacuum, RF, temperature, E-stop) and operator halt controls | Completely air-gapped from agent software; always wins |
+
+## Experiment Lifecycle
+
+### 1. Before the Run — Versioned Plan & Prediction
+- A researcher (or agent) commits a structured experiment specification:
+  - Target baseline process revision (Git-like immutable hash)
+  - Proposed single-step or multi-split delta (wafer-to-condition mapping, repeats, control wafers)
+  - Required common test structures on the shared reticle (for cross-team comparability)
+  - Quantitative pre-run predictions (e.g., expected sheet resistance, $I_{DS}(V_{GS}, V_{DS})$, temperature coefficient of resistance, failure distribution)
+- Automated pre-checks verify DRC/material-compatibility rules and estimate tool time, mask count, and metrology load.
+- A qualified process engineer approves exact recipe versions and parameter bounds (min/max temperature, time, gas flow, power, dose).
+
+### 2. At the Tool — Bounded Execution & Provenance
+- The fab control plane executes steps via standard equipment interfaces (e.g., SECS/GEM / EDA-Interface A where supported, or human-guided MES travelers on legacy tools).
+- Every tool request is checked deterministically against the signed experiment envelope before dispatch.
+- Full lot/wafer/site provenance is recorded automatically: tool ID, chamber state, recipe version, sensor traces, queue times between steps, and inline metrology (ellipsometry, sheet resistance, CD-SEM, defectivity).
+- Equipment interlocks remain hardware-enforced and independent; cleanroom operators can pause or abort any lot immediately.
+
+### 3. After the Run — Closed-Loop Analysis & Independent Replication
+- Electrical and physical metrology data are automatically linked to each wafer and die's fabrication history.
+- Analysis agents compare measured distributions against pre-run predictions, flag wafer-edge or chamber-drift anomalies, and draft candidate follow-on splits.
+- Before a fitted model or new process module is published as a verified baseline, an **independent team** validates predictions on held-out dies or repeated wafers.
+
+## Practical Reality Check & Retrofit Roadmap
+
+For a deep technical dive into retrofitting an acquired legacy 200 mm fab — including legacy MES monoliths (PROMIS, WorkStream, FactoryWorks), SECS-I/HSMS/EDA Freeze 3 edge bridging, aftermarket tool sensors (OES, RF V/I probes, RGAs, vacuum-pump PdM), facility HVAC/UPW optimization, SEMI S2/E187 safety/cybersecurity, IATF 16949 / JEDEC JESD46 customer change control, and a 48-month **strangler-fig** modernization roadmap — see [`docs/ai-instrumentation.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/ai-instrumentation.md).
+
+Open architecture questions still to specify:
+- **Standardizing the experiment schema:** Defining an open JSON/YAML schema for `ExperimentPlan`, `WaferSplit`, `SafetyEnvelope`, and `WaferProvenance` that works identically across hosted partner labs and an acquired 200 mm fab's Unified Namespace.
+- **Asymmetric track isolation:** Formalizing how the commercial anchor track (IATF 16949 change-controlled) and the open-research track (Bayesian recipe tuning + high-Hz side-channel telemetry) share tools safely without triggering commercial PCNs.
+
+
+---
+
+<!-- Chapter 9. AI Instrumentation & Control-Plane Modernization — docs/ai-instrumentation.md -->
+
+# AI Instrumentation & Control-Plane Modernization in a Legacy 200 mm Fab
+
+> **Status: Draft / Technical Research Memo**
+
+A key strategic question for Universal Foundries is what becomes possible when you acquire an existing mature-node 200 mm fab and instrument it aggressively with modern sensors and AI — including whether you can **replace** legacy manufacturing control systems (MES, APC, R2R, FDC, dispatching) for tighter integration and closed-loop optimization.
+
+The short engineering answer: **yes on aggressive sensor retrofits, facility optimization, and an AI-native data/control plane — via a strangler-fig overlay, not a day-one "big-bang" MES rip-and-replace.**
+
+---
+
+## 1. Maturity Triage: What Works Today vs. Frontier vs. High-Risk
+
+| Tier | Capabilities | Recommended Posture for an Acquired 200 mm Fab |
+|---|---|---|
+| **Proven in Production Today** | • Non-invasive aftermarket tool sensors (OES, RF V/I probes, foreline RGAs, vacuum-pump vibration/MCSA)<br>• Edge protocol gateways (RS-232/SECS-I → HSMS/GEM; PLC/OPC-UA taps; non-intrusive KVM+OCR for "blind" tools)<br>• Dual-streaming telemetry into an on-prem Unified Namespace (MQTT/Kafka + time-series DB)<br>• Sub-fab vacuum-pump PdM & AI supervisory cleanroom HVAC / chiller / UPW optimization<br>• Multivariate FDC, EWMA/ML R2R, targeted Virtual Metrology (VM), and brownfield bay/tool-load AMHS retrofits | **Deploy in Phase 1–2.** Immediate OPEX/yield ROI, zero WIP disruption, and no customer PCNs while read-only or advisory. |
+| **Cutting-Edge (2024–2026 Pilots & Leading-Edge Rollouts)** | • "Human-first, computer-last" Bayesian recipe optimization (Lam Research, *Nature* 2023 — 50% experimental cost-to-target reduction)<br>• Graph Attention Network (GAT) Virtual Metrology (Intel Foundry et al., 2026)<br>• Evolution Strategies / Event-Driven RL fab dispatching & congestion-aware MCS routing (Infineon et al., 2025; Yeganeh et al., 2026; Yin et al., 2026)<br>• SEMI EDA / Interface A Freeze 3 (SEMI E179: HTTP/2 + gRPC + Protobuf)<br>• Cleanroom maintenance cobots & LLM/knowledge-graph root-cause copilots | **Deploy selectively in Phase 2–3.** Apply Bayesian recipe tuning to the open-research track and new-process bring-up first; shadow-test RL dispatchers against a calibrated fab digital twin before granting dispatch authority. |
+| **Impractical / High-Risk (Do Not Do)** | • Day-one big-bang rip-and-replace of a live legacy 200 mm MES<br>• Allowing non-deterministic AI models to bypass hardwired PLC / EMO safety interlocks<br>• Unbounded autonomous recipe rewriting on qualified commercial/automotive (IATF 16949) production lots without PCN/PPAP<br>• Dropping a generic open-source discrete-manufacturing MES in place of wafer genealogy / RMS | **Avoid.** Creates severe WIP-scrap and downtime risk, violates SEMI S2/E187, and risks breaching anchor customer qualification agreements. |
+
+---
+
+## 2. Legacy 200 mm Software & Tool-Connectivity Reality
+
+### Legacy MES Monoliths
+Operating 1990s–2010s 200 mm fabs typically run battle-tested monolithic MES stacks built for 24/7 zero-downtime re-entrant wafer tracking (500+ process steps, split/merge lots, reticle tracking, single-wafer genealogy):
+- **PROMIS** (Applied SmartFactory; historically OpenVMS on VAX/Alpha, modernized builds on RHEL)
+- **WorkStream** (historically Tandem NonStop / Guardian / TAL)
+- **Applied Materials FactoryWorks**, **IBM SiView**, **Siemens Opcenter (Camstar)**, **Eyelit**, or **Critical Manufacturing**
+
+Modifying these monoliths directly is hazardous because WIP sits in the line for weeks, decades of undocumented Equipment Automation Programs (EAPs) and custom scripts are tightly coupled to tool dispatch, and anchor customers audit unbroken lot/wafer genealogy.
+
+### Heterogeneous Tool Protocols & Edge Bridging
+A vintage 200 mm tool fleet spans multiple connectivity generations:
+1. **Non-GEM ("blind") tools** (older wet benches, furnaces, ashers, DOS/OS2/WinNT controllers): bridge via read-only **PLC taps (Modbus/OPC-UA)** or **zero-touch KVM video splitters + edge OCR** capturing wafer IDs, recipe names, timers, and alarms without modifying the tool OS.
+2. **SECS-I (RS-232) & HSMS/GEM (SEMI E4/E5/E30/E37):** Standard for control, alarms (`S5F1`), collection events (`S6F11`), and remote commands (`S2F41`), but bandwidth-limited (~0.5–2 Hz traces). Bridge with industrial edge gateways (commercial Cimetrix/PEER Group or open-source `secsgem` / `secs4net`) translating northbound to MQTT/Kafka/gRPC.
+3. **High-Hz Side-Channel DAQ (Emulating EDA Freeze 3 / SEMI E179):** Because legacy SECS-I/HSMS cannot carry 10–100+ Hz multi-sensor traces, aftermarket physical sensors bypass the tool controller completely and stream into an edge DAQ/IPC time-synced with MES/GEM lot/wafer context.
+
+---
+
+## 3. Facility-Wide AI Instrumentation Opportunities
+
+### Tool-Level Aftermarket Sensor Retrofits
+Legacy 200 mm tools are generally out of OEM warranty (removing the strict OEM firmware/warranty lock-in common on 300 mm tools), making decoupled aftermarket sensing especially practical:
+- **Optical Emission Spectroscopy (OES):** Fiber-optic probes on chamber viewports (e.g., Verity Instruments) for plasma endpoint detection, species drift, chamber-clean verification, and virtual etch-rate prediction.
+- **RF V/I Impedance Probes:** Inline post-matchbox probes (e.g., Impedans Octiv, Bird) measuring $V$, $I$, phase $\Phi$, and harmonics to catch micro-arcing, matchbox wear, and plasma density drift invisible to generator power readings.
+- **Residual Gas Analyzers (RGA):** Foreline/spare-flange mass specs (e.g., INFICON, MKS) detecting vacuum leaks, moisture/$\text{O}_2$, and seasoning state before wafers enter.
+- **Inline / Integrated Optical Metrology & Pyrometry:** Non-contact wafer temperature sensing and scatterometry/ellipsometry (e.g., Nova, Onto, KLA) reducing queue-time metrology bottlenecks.
+- **Vibration & Motor Current Signature Analysis (MCSA):** Accelerometers + clamp-on current transducers on dry/turbo vacuum pumps and wafer robots. *Production benchmark:* STMicroelectronics Catania + Edwards EdCentra cut unplanned vacuum-pump breakdowns from ~10/year to ~1.5/year with 2–4 weeks advance warning.
+- **Cleanroom Particle & Airborne Molecular Contamination (AMC) Grids:** Continuous SEMI F21 monitoring (acids, bases, VOCs, dopants) feeding filter-change prediction and dynamic airflow control.
+
+### Facility & Sub-Fab Optimization (Immediate OPEX Lever)
+Utilities (cleanroom HVAC/FFUs/MAUs, chillers, UPW, exhaust, sub-fab pumps) represent **40%–50% of total fab electricity spend**. Deploying AI as a **supervisory layer above existing BMS/PLCs** (which keep hard ISO-class and safety bounds) delivers documented savings without touching wafer recipes:
+- **Dynamic FFU/MAU cleanroom airflow control:** 15%–20% fan energy reduction with zero particle excursions.
+- **Dual-temperature chiller staging (6–7 °C dehumidification vs. 15–18 °C dry coils):** ~12% chiller electricity reduction.
+- **UPW RO pressure & condition-based membrane cleaning:** ~9% UPW pumping energy reduction.
+- **Brownfield 200 mm AMHS & Dispatch:** Following the Bosch Reutlingen / Fabmatics playbook, localized robotic tool-loading cells, box-opening transfer units, and AMRs paired with AI advisory dispatch slash queue times without needing 300 mm ceiling OHT infrastructure.
+
+---
+
+## 4. Replacing vs. Wrapping Control Systems: The Strangler-Fig Architecture
+
+No production-hardened pure open-source *semiconductor* MES exists today (generic open-source MES tools lack wafer genealogy, re-entrant split/merge, reticle tracking, and SEMI E10 state models). However, open-source edge and data-plane components (`secsgem`, `secs4net`, MQTT Sparkplug B / Kafka, TimescaleDB / ClickHouse, PyTorch / BoTorch, Ignition / Tulip HMIs) are mature.
+
+The cleanest path to an **AI-native control plane** in an acquired 200 mm fab is a **strangler-fig overlay** that progressively decouples intelligence from the legacy MES monolith:
+
+1. **Preserve the legacy MES as WIP system-of-record initially**, tapping it read-only (CDC + HSMS/edge proxies) into an on-prem Unified Namespace (UNS).
+2. **Build all new intelligence on the AI-native plane** — FDC, PdM, yield/wafer-map analytics, Virtual Metrology, Bayesian experiment planning for the open-research track, and shadow-mode RL/Evolution-Strategies dispatching.
+3. **Run open-track vs. commercial-track control asymmetrically:**
+   - **Commercial anchor track (IATF 16949 / ISO 9001):** Strict change-control discipline. Read-only FDC/PdM/HVAC AI requires no customer PCN; closed-loop AI R2R or metrology deferral requires updated PFMEA, split-lot validation, and formal JEDEC JESD46 / ZVEI DeQuMa PCN (90–180 days notice) + PPAP only where ROI justifies it.
+   - **Open-research track:** Built AI-native from day one — versioned experiment plans, Bayesian recipe optimization ("human-first, computer-last"), bounded tool parameter envelopes, and full high-Hz sensor traces published alongside electrical results.
+4. **Retire legacy MES hardware/OS risk in Phase 3** by migrating core WIP/genealogy/RMS onto a modern API-first semiconductor MES (e.g., Critical Manufacturing, Eyelit, Siemens Opcenter) or clean microservices behind the already-validated edge gateway layer.
+
+---
+
+## 5. Non-Negotiable Safety, Cybersecurity & Qualification Rules
+
+- **Hardwired Safety Always Wins (SEMI S2 / S8 / S10):** Hardwired EMO circuits and safety-rated PLCs retain absolute veto over gas, RF, vacuum, thermal, and robot actuators. Any added edge IPC, sensor tap, or viewport modification triggers a delta SEMI S10 risk assessment and S2/EHS review.
+- **OT Air-Gapping & SEMI E187 Cybersecurity:** Legacy OS/2, WinNT/XP, or VxWorks tool controllers must never be exposed to IT/cloud networks. Edge gateways enforce SEMI E187 inside a segmented OT DMZ; closed-loop inference runs **on-premises** (local GPU cluster/edge IPC), never dependent on external cloud WAN links.
+- **Deterministic Guardrails Around Every Agent Action:** Even in Phase 3 closed-loop APC/R2R, numeric min/max bounds and automatic open-loop fallback on sensor/confidence loss live in deterministic gateway/PLC code — never inside an LLM or neural policy.
+
+---
+
+## 6. Phased 48-Month Retrofit Roadmap
+
+| Phase | Horizon | Focus | PCN / WIP Risk |
+|---|---|---|---|
+| **Phase 1: Instrument & Shadow** | Months 1–9 | SEMI E187 edge gateways + UNS data lake; vacuum-pump PdM; OES / RF V-I / RGA retrofits on bottleneck etch/CVD; supervisory AI on HVAC/chillers/UPW | **Zero** (read-only on process tools; 10–15% utility OPEX savings) |
+| **Phase 2: Human-in-the-Loop AI** | Months 9–24 | Multivariate FDC auto-hold; shadow-mode Virtual Metrology; Bayesian recipe optimization on the **open-research track**; digital-twin + advisory RL/ES dispatch & localized 200 mm bay AMHS | **Low** (open track only; commercial anchor flows untouched) |
+| **Phase 3: Bounded Autonomy & MES Modernization** | Months 24–48 | Phased strangler-fig migration off legacy OpenVMS/Tandem MES to API-first MES; bounded closed-loop VM+R2R (with formal PCN/PPAP on commercial lines where justified, or baked into new qualifications); SEMI EDA Freeze 3 on refreshed tools | **Managed** (parallel shadow validation + formal change control) |
+
+---
+
+## Primary References
+
+- Kanarik et al. (Lam Research, 2023), *Human–machine collaboration for improving semiconductor process development*, **Nature** 616, 707–711 (`doi:10.1038/s41586-023-05773-7`)
+- Stöckermann et al. (Infineon Technologies et al., May 2025), *Scalability of Reinforcement Learning Methods for Dispatching in Semiconductor Frontend Fabs*, `arXiv:2505.11135`
+- Han et al. (Intel Foundry & ASU, June 2026), *Graph Attention-Based Virtual Metrology for Film Deposition Processes*, `arXiv:2606.00923`
+- Yeganeh et al. (June 2026), *Event-Driven Reinforcement Learning Enables Long-Horizon Control in Semiconductor Fabrication*, `arXiv:2606.10705`
+- Yin et al. (Aug 2026), *Learning-Assisted Congestion-Aware Route Scheduling for Semiconductor Fab Material Control Systems*, `arXiv:2608.30520`
+- JobShopLab (June 2025), *A Production Scheduling Framework for Reinforcement Learning Under Real-World Constraints*, `arXiv:2506.13566`
+- Standards: SEMI E4/E5/E30/E37 (SECS/GEM/HSMS), SEMI E120/E125/E132/E134/E179 (EDA Freeze 2/3), SEMI S2/S8/S10 (Safety), SEMI E187 (Fab Cybersecurity), JEDEC JESD46, ZVEI DeQuMa, IATF 16949.
+- Open-source SECS/GEM libraries: `github.com/bparzella/secsgem`, `github.com/mkjeff/secs4net`.
+
+
+---
+
+<!-- Chapter 10. Governance, Nonprofit + Subsidiary & Sovereign Funding — docs/governance.md -->
+
+# Governance, Access & Sovereign Funding Models
+
+> **Status: Draft / Exploratory** (Not legal or tax advice.)
+
+## Core Governance Question
+
+**Who decides what the fab makes, how scarce tool time is allocated, and what gets published?**
+
+A foundry that accepts external money — whether from commercial wafer buyers, philanthropic donors, or national governments — faces constant pressure to privatize capacity or restrict publication. Governance has to protect the open-science mission by design.
+
+## Core Principles
+
+1. **Multi-stakeholder board with community and staff seats.** Users/researchers and fab operating staff elect dedicated seats alongside independent directors. Sponsors and anchor customers can fund runs or buy commercial capacity without acquiring a veto over open-track publication.
+2. **Transparent access and pricing.** Publish selection criteria, scheduling rules, itemized run pricing (masks, wafer processing, metrology/testing), and clear reporting of who received subsidized slots and why.
+3. **Open licenses with upfront IP hygiene.** Collective process recipes, test structures, and characterization datasets release under open licenses permitting reuse and modification. Any third-party PDK or tool-vendor restriction must be flagged *before* a project is accepted.
+4. **Separation of commercial and open-research tracks.** Commercial anchor customers may run proprietary designs on standard baseline flows to keep the fab financially viable, while the reserved open-research track operates under strict public-release rules.
+
+## Preferred Structure: Nonprofit Parent + Wholly Owned Taxable Subsidiary
+
+> Reviewers of v1 proposed three alternatives: a joint venture with a separate operating company, a member consortium, and a for-profit purchase. [`ownership-and-early-loading.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/ownership-and-early-loading.md) compares all four, explains why this draft still prefers the structure below, and says what would change that.
+
+To serve **for-profit commercial customers** (proprietary MPW tiles, small-batch graduation reorders, anchor wafer supply agreements, and commercial ATS/NRE) *without* jeopardizing charitable tax-exempt status or triggering excessive Unrelated Business Income Tax (UBIT), a clean two-entity architecture (analogous to public-interest foundation + operating-subsidiary structures) separates mission from commercial commerce:
+
+- **Nonprofit Parent (e.g., 501(c)(3) Scientific/Educational Foundation or European Equivalent):**
+  - Holds the public-interest charter, open PDKs, published process recipes, open-source EDA/fab-automation software, and community/staff board governance.
+  - Operates the **exempt mission tracks:** open-access published MPW runs, university/independent researcher subsidies, open process-variation experiments, workforce training/fellowships, and automated self-improvement experiment slots.
+  - Receives philanthropic grants, public R&D awards, and **tax-deductible surplus equipment/facility donations** from IDMs retiring mature 200 mm and mask-shop tools.
+- **Wholly Owned Taxable Operating Subsidiary (C-Corp / PBC):**
+  - Contracts directly with **for-profit customers** for confidential/proprietary MPW tiles, small-batch graduation production lots, anchor commercial WSAs, and proprietary NRE.
+  - Pays standard corporate tax on commercial profits and flows net dividends/royalties upward to cross-subsidize the nonprofit parent's open-access research and subsidized researcher slots.
+  - Operates under a binding **capacity-reservation and non-veto covenant** with the nonprofit parent so commercial demand cannot crowd out open-track shuttle cadence or block publication of collective process research.
+
+### Why Nonprofit Status Directly Improves Fab TCO & Recruiting
+Beyond governance alignment, a credible public-interest nonprofit mission creates tangible operating-model advantages over a conventional venture-backed foundry:
+1. **Equipment & Facility Donations:** IDMs retiring 200 mm tools, mask writers, metrology, or cleanroom shells often face negative net salvage value (decommissioning/scrapping costs). Donating usable equipment to a qualified scientific/educational nonprofit offers a charitable tax deduction and workforce goodwill, reducing upfront CapEx.
+2. **Open-Source & Veteran-Engineer Talent Leverage:** Attracts open-source software, AI, and EDA engineers motivated by open silicon — alongside senior/late-career fab process and equipment engineers who want to publish, modernize legacy tools, and mentor rather than work inside a closed corporate IDM — plus university visiting researchers and fellowships.
+3. **Grant, Tax & Software Leverage:** Unlocks philanthropic science funding, public R&D grants, academic/nonprofit software and metrology licensing tiers, tax-exempt facility financing, and (for exempt educational/research real estate) local property-tax relief.
+
+### Exploratory Capital Roadmap ($2M → $150M–$300M)
+
+Unlike leading-edge greenfield fabs ($10B+), acquiring and modernizing an existing mature-node 200 mm facility with a captive automated mask shop and AI control plane fits inside a realistic **few-hundred-million-dollar** public-interest capital envelope:
+
+| Phase | Indicative Envelope | Primary Uses of Funds | Natural Capital Sources |
+|---|---:|---|---|
+| **Phase 0–1: Launch & Proof** | **$2M – $5M** | Nonprofit + taxable subsidiary formation, standardized 3.48×3.48 mm QFN-48 tile & BIST spec, automated open-PDK tape-out CI/CD, first hosted 25-wafer MPW + process-experiment runs | Seed philanthropic grants, founding donors, shuttle participant fees |
+| **Phase 2: Dedicated 200 mm Fab** | **$120M – $180M** | Existing 200 mm fab acquisition & environmental ring-fencing (~$70M–$100M precedent range), captive Mycronic SLX mask cell (~$12M), Phase 1–2 AI sensor/edge instrumentation (~$10M–$15M), 24-month operating & working-capital runway | Major philanthropy, sovereign / Chips Act FOAK R&D grants, 501(c)(3) equipment donations, anchor wafer supply contracts |
+| **Phase 3: Sub-30-Day Scale & Network** | **$200M – $300M** *(cumulative)* | Weekly/daily 25-wafer shuttles (<30-day turnaround), automated KGD probe/sort & standard packaging lines, open process-fork library, overseas sovereign sister sites | Earned MPW/graduation cash flow (via taxable subsidiary) + multilateral/sovereign co-funding |
+
+*(Exploratory nonprofit/public-infrastructure capital sizing for open discussion — not a securities offering or binding budget.)*
+
+*(All entity, tax-exemption, UBIT, and transfer-pricing boundaries require review by qualified nonprofit tax counsel before incorporation.)*
+
+## Entity & Funding Archetypes
+
+| Structure | Strengths | Key Risks & Safeguards Needed |
+|---|---|---|
+| **Independent Nonprofit (e.g., US 501(c)(3) or European Foundation)** | Clean public-interest mission; eligible for philanthropic grants and university collaborations; naturally brand-neutral | Hard to raise $50M–$150M acquisition capital alone; UBIT / commercial-revenue limits if commercial wafer sales dominate (may require a wholly owned taxable operating subsidiary) |
+| **Public-Interest Operating Co. + Nonprofit Mission Trust** | Separates commercial wafer production contracts (operating subsidiary) from open-research governance, IP stewardship, and grantmaking (nonprofit parent / golden share) | More complex legal/accounting setup; requires strict transfer-pricing and capacity-reservation covenants so commercial demand doesn't crowd out open runs |
+| **Overseas / Sovereign Government-Backed Public R&D Fab** | Can fund full capex ($50M–$200M+) and multi-year operating subsidies that commercial markets won't finance; aligns with national semiconductor workforce and R&D mandates | **Export controls, nationality restrictions, and publication delays**; risk of political re-prioritization across election cycles |
+
+## Specific Design Questions for Overseas / Government-Funded Models
+
+Because sovereign or multilateral public funding (e.g., national chips programs, regional innovation ministries, or public research consortia outside the US) is one of the most realistic paths to financing a dedicated open foundry, several questions need explicit answers early:
+
+1. **Technology-node sweet spot for open publication:** Planar mature-node CMOS (~100–180 nm on 200 mm wafers) sits well below leading-edge export-control thresholds in most jurisdictions, making broad international open publication far more feasible than FinFET/EUV nodes — *provided* specific controlled materials, radiation-hardening, or dual-use military payloads are kept strictly out of the open track.
+2. **Fundamental research & open-data carve-outs:** Structure the open track so recipes and characterization data are published openly from inception, maximizing compatibility with academic "fundamental research" norms across jurisdictions.
+3. **Dual-mandate alignment:** What do host governments need in return for funding a fab? Typically:
+   - Local skilled jobs and fab-engineering workforce training,
+   - Domestic university and startup access to physical silicon,
+   - Local industrial anchor capacity for mature-node chips (automotive, power, sensors, medical, industrial).
+   An open foundry that combines **reserved local/commercial utility** with **globally open process R&D** can serve both mandates simultaneously.
+4. **Sponsor non-veto covenant:** Even when a host government funds capex, the charter should define clear, pre-agreed boundaries (e.g., export-law compliance is mandatory; arbitrary commercial or political censorship of published open-track science is prohibited).
+
+## Open Questions & Related Research
+
+See [`docs/fab-deals-and-targets.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-deals-and-targets.md) for the late-2026 jurisdictional breakdown (including EU Chips Act Pillar 2 **First-of-a-Kind (FOAK)** State aid rules, South Korea's proposed $3.1B public-private mature-node foundry initiative, Malaysia's NSS/MIMOS ecosystem, Gulf sovereign LP co-investment + CFIUS friction, and CERCLA/PFAS liability ring-fencing).
+
+Remaining governance design questions:
+- Which ownership structure, and what founding-member purchase commitments, carry the fab through its loss-making years? See [`ownership-and-early-loading.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/ownership-and-early-loading.md).
+- What legal structure best allows a single governance framework to start with **hosted multi-lab shuttles** in Year 1 and later hold or partner with a **sovereign-backed or acquired physical fab** without a painful reorganization?
+- How should an **ATS / sponsored-R&D revenue tier** (modeled on SkyWater's TaaS business) be governed alongside the open-research track so industrial NRE revenue cross-subsidizes open runs without compromising sponsor non-veto rules?
+
+
+---
+
+<!-- Chapter 11. Ownership Structure & Early-Loading Commitments (Open Decisions for v2) — docs/ownership-and-early-loading.md -->
+
+# Ownership Structure & Early Loading: Two Open Decisions for v2
+
+> **Status: Draft for discussion (December 2026).** Written in response to the first round of reviewer feedback on the v1 whitepaper. Entity and tax notes are working hypotheses, not legal or tax advice. Commitment figures come from [`models/loading_model.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/loading_model.py) and are illustrative assumptions, not offers.
+
+Early reviewers agreed on the goal — an open-access 200 mm fab — and raised two questions the v1 draft answered too briefly:
+
+1. **Who should own the fab?** Reviewers put three alternatives next to the draft's nonprofit-parent model: a joint venture of companies that owns the fab with a separate operating company, a nonprofit member consortium that owns and operates it, and a for-profit vehicle that raises about $100M and buys a fab outright.
+2. **What keeps the fab busy while it loses money?** The v1 answer was that unsold reticle slots fill with experiments and open IP. A reviewer proposed minimum annual purchase commitments, the way Hollywood studios keep Kodak's film line running.
+
+**Where this memo lands:**
+
+- The four structures disagree about less than they appear to. The $100M purchase is Phase 2 of every option; the real choice is which entity holds the fab and who can overrule the open track. We still recommend a nonprofit parent with a taxable operating subsidiary, and we propose folding the consortium and joint-venture ideas into it as **founding-member purchase commitments with board seats** rather than as ownership.
+- Experiment fill and purchase commitments solve different problems. Experiment fill keeps a *shuttle* from flying with empty slots; it earns no cash. The fab's fixed cost is a cash gap of roughly **$59M over five years** for a right-sized overseas fab and **$194M** for a US one under the ramp assumed below, and something has to pay it. Minimum-purchase commitments are the right tool, but they have to be sized against fixed cost and bought as production wafers, not prototype tiles.
+
+---
+
+## 1. The Four Structures on the Table
+
+| | **A. Nonprofit parent + taxable subsidiary** *(v1 draft)* | **B. Joint venture owns the fab, separate OpCo runs it** | **C. Nonprofit member consortium owns and operates** | **D. For-profit vehicle raises ~$100M and buys a fab** |
+|---|---|---|---|---|
+| **Who holds final control** | Independent board with user and staff seats | The JV partners, in proportion to equity | The members | The investors |
+| **Money it can take** | Donations, donated tools, grants, sovereign R&D awards; commercial revenue and debt through the subsidiary | Partner equity, project debt, some industrial grants | Member dues and purchase commitments, grants | Venture, private equity, strategic and sovereign equity, debt |
+| **Donated tools deductible to the donor** | Yes, if the parent is a public charity | No | Only if organized as a charity rather than a trade association | No |
+| **Speed to $100M+** | Slow unless a sovereign or major donor anchors it | Fast if two or three partners commit | Slow; dues rarely reach fab scale | Fastest when capital markets are open |
+| **What protects open publication** | Charter and a non-veto covenant on the subsidiary | Whatever the partners agree to, revisable by the partners | Member vote | Nothing structural |
+| **Typical failure** | Under-capitalized; never gets past hosted runs | Partners' own volume takes priority; outsiders get leftovers | Free riders; largest member dominates | Investors need a return on a fab that loses money for years, then sell or pivot to commodity wafers |
+| **Public precedent** | Foundation-plus-operating-company structures; imec (nonprofit R&D hub funded by partner programs) | ESMC Dresden (TSMC with Bosch, Infineon and NXP); VSMC Singapore (VIS and NXP) | SEMATECH (1987, member companies plus matching federal funds) | SkyWater's 2017 purchase of Cypress Fab 4 for $30M ([`fab-deals-and-targets.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-deals-and-targets.md)) |
+
+Precedents are listed to show that each structure has been used for semiconductor capacity, not as evidence that any of them fits this project.
+
+---
+
+## 2. Why the Draft Prefers A — and What It Gives Up
+
+**Reasons for A:**
+
+1. **The lean-fab plan depends on donated tools.** [`lean-fab-strategy.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/lean-fab-strategy.md) assumes IDMs hand over retired 200 mm and mask-shop tools because a charitable deduction beats paying to scrap them. Only a qualified charity can offer that deduction. Structures B and D lose that source of tools, and C loses it unless the consortium is a charity.
+2. **The owners of the fab would otherwise be its customers.** In B and C the people who control the fab are also the people buying its wafers and, often, competing with the long-tail customers the fab exists to serve. When capacity is short, an owner-customer's lot goes first. A board that no customer controls is the simplest protection for the open track and for small customers.
+3. **The loss-making years need money that does not ask for a return.** The M&A record in this repository is blunt: three of onsemi's four 2022 fab divestitures failed within three and a half years. A for-profit buyer at $100M has to show investors a path to a return within a fund's life, and the fastest path is commodity wafers, which is the business that sank those fabs. Grants and donations can fund five years of ramp without that pressure.
+4. **Commercial customers are still served.** The subsidiary signs proprietary MPW, production, and anchor contracts and pays ordinary tax. Nothing in A turns away a paying customer.
+5. **A can add the others later; the reverse is hard.** The subsidiary can take project debt, hold the fab in a special-purpose entity for environmental ring-fencing, or sell a minority stake. A for-profit company cannot easily convert itself into a charity after investors are in.
+
+**What A gives up:**
+
+- **Speed and size of capital.** Charities rarely raise nine figures quickly. Without a sovereign program or one very large donor, A can stall at hosted shuttles while a for-profit group closes a purchase.
+- **Equity upside.** There is no stock to offer early employees or backers. The subsidiary can pay market salaries and may be able to issue minority or profits interests, but the private-benefit rules that apply to a charity's subsidiary constrain this and need counsel.
+- **Simplicity.** Two entities mean transfer pricing, a capacity-reservation covenant, and unrelated-business-income questions that a single company avoids.
+
+**What would change the recommendation:**
+
+- If tool donors do not materialize in Phase 1, reason 1 disappears and D's speed looks better.
+- If a sovereign funder requires an ownership stake, the fab likely sits in a locally incorporated joint venture, with the nonprofit holding the open-track charter and a golden share (the sovereign archetype in [`governance.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/governance.md)).
+- If anchor customers will only commit volume in exchange for equity, a minority stake in the fab-holding entity is a smaller concession than giving up the board.
+
+---
+
+## 3. How the Four Fit Together
+
+- **C becomes A's membership class.** The draft already calls for user-elected board seats. A founding-member tier — organizations that sign purchase commitments and elect a fixed minority of seats — gives a consortium its voice without making the fab a members' club. One legal point to confirm with counsel: a membership organization run for its members' benefit is normally a trade association, and gifts to trade associations are not charitable deductions. Keeping the parent a public charity, with members as purchasers and electors rather than beneficiaries, is what preserves the tool-donation path.
+- **B's substance is the commitment, not the equity.** Companies join a fab joint venture to secure capacity. A multi-year take-or-pay commitment secures it too, and Section 4 shows those commitments are also what the fab needs. Partners that insist on equity can hold a minority of the fab-holding entity.
+- **D is Phase 2, not a rival plan.** The capital roadmap in [`governance.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/governance.md) already budgets $120M–$180M to acquire and equip a fab. The open question is whose balance sheet carries it. One workable blend: the subsidiary borrows or raises minority equity against signed member commitments, the way infrastructure projects finance against offtake contracts, while the parent keeps control.
+
+### Which money fits which entity
+
+| Capital source | Nonprofit parent | Taxable subsidiary or fab-holding entity |
+|---|---|---|
+| Individual donors and foundations | Gifts and grants | Program-related investments or loans, if the funder's own rules allow |
+| Year-end corporate and individual giving | Gifts (the reason to form the parent before a year-end giving cycle) | — |
+| IDMs retiring tools | In-kind equipment donations | Sale or lease at salvage value |
+| Governments and sovereign programs | R&D and workforce grants | Capital grants, equity, or operating subsidy tied to a local site |
+| Companies that need wafers | Sponsorship of open-track runs | Member purchase commitments, anchor supply agreements, minority equity |
+| Lenders | Tax-exempt facility financing where available | Project debt secured by commitments and equipment |
+
+---
+
+## 4. Keeping the Fab Busy While It Loses Money
+
+### Two different kinds of empty
+
+- **Empty slots on a shuttle.** A shuttle at 55% paid fill still launches on schedule because experiments and open IP blocks take the unsold slots. This protects turnaround time and improves the process. It brings in no cash.
+- **An empty fab.** A right-sized fab costs $28M a year overseas and $65M in the US before it makes a single wafer ([`mpw_assumptions.json`](https://github.com/universalfoundries/universalfoundries/blob/main/models/mpw_assumptions.json)). At 52 shuttles a year the fab is using about 9% of its capacity. That gap is cash.
+
+The v1 draft described the first and implied it answered the second. It does not.
+
+### How big the gap is
+
+`python3 models/loading_model.py` runs an illustrative five-year ramp (12 → 52 → 150 → 250 → 500 shuttles a year, organic paid fill rising from 40% to 70%) against three fixed-cost floors:
+
+| Year | Shuttles | Paid fill | Tape-outs | Experiment tiles | MPW + graduation contribution | Same, if every slot sold | Gap: overseas 5k | Gap: US 5k | Gap: US hybrid 20k |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 12 | 40% | 288 | 468 | −$1.69M | $0.51M | $29.69M | $66.69M | $36.69M |
+| 2 | 52 | 55% | 1,716 | 1,560 | $4.07M | $11.22M | $23.93M | $60.93M | $30.93M |
+| 3 | 150 | 70% | 6,300 | 3,150 | $23.04M | $36.78M | $4.96M | $41.96M | $11.96M |
+| 4 | 250 | 70% | 10,500 | 5,250 | $40.65M | $63.55M | $0 | $24.35M | $0 |
+| 5 | 500 | 70% | 21,000 | 10,500 | $84.67M | $130.48M | $0 | $0 | $0 |
+| **5-year total** | | | | | | | **$58.57M** | **$193.92M** | **$79.57M** |
+
+Each shuttle is the standard 63-tile reticle of `3.48 × 3.48 mm` tiles (60 customer slots plus 3 process monitors) at $2,500 a tile.
+
+The "US hybrid 20k" column is the $35M a year that an anchor supply agreement is assumed *not* to cover in a 20k WSPM acquired fab.
+
+Two things follow:
+
+1. **Selling every slot would not close the gap in the first two years.** In Year 2, a sold-out shuttle program contributes $11.22M against a $28M floor overseas, and against a $65M US floor it falls short until Year 5. A commitment to buy prototype tiles is therefore too small when it matters most. The commitments have to buy production wafers.
+2. **The gap shrinks as the long tail arrives.** This is the mirror image of the "taper cliff" that sank the onsemi carve-outs, where the anchor tapered and nothing replaced it. Commitments here should be written to step down on a schedule, with the step-downs conditional on MPW contribution actually reaching the level that replaces them.
+
+### The Kodak precedent
+
+In February 2015 Kodak finalized multi-year film-supply agreements with all six major Hollywood studios — 20th Century Fox, Disney, Warner Bros., NBCUniversal, Paramount, and Sony — covering camera negative and intermediate stocks. Kodak's motion-picture film sales had fallen 96% since 2006, and the company said the agreements were what let it keep manufacturing film ([American Society of Cinematographers](https://theasc.com/news/kodak-announces-deals-with-6-studios), [Post Magazine](https://www.postmagazine.com/Press-Center/Daily-News/2015/Kodak-supplying-film-to-6-major-studios.aspx), [Fox Business](https://www.foxbusiness.com/markets/on-with-the-show-rochester-based-kodak-reaches-film-supply-agreement-with-6-hollywood-studios)).
+
+What transfers: buyers who want a capability to exist can keep a high-fixed-cost line open by promising volume, without owning it. What does not: the studios were sustaining a mature product with proven demand. A new fab's members would be committing before the process is qualified, so the commitments need delivery milestones and an exit if the fab misses them.
+
+The semiconductor version already exists as the anchor wafer supply agreement. In SkyWater's purchase of Infineon's Fab 25, the take-or-pay agreement was appraised at $120M, more than the $86.5M of cash paid ([`fab-deals-and-targets.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-deals-and-targets.md)).
+
+### What the commitments would have to be
+
+If members commit to production wafers at $2,400 each (the graduation price in the MPW model), about 67% of every committed dollar is left after the marginal cost of making those wafers. Covering the gap then requires:
+
+| Fixed-cost floor | Year 1 | Year 2 | Year 3 | Year 4 | Year 5 | Peak wafers / yr | Share of fab capacity |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Overseas 5k WSPM ($28M/yr) | $44.53M | $35.89M | $7.44M | $0 | $0 | 18,554 | 31% |
+| US 5k WSPM ($65M/yr) | $100.03M | $91.39M | $62.94M | $36.52M | $0 | 41,679 | 69% |
+| US hybrid 20k (after anchor) | $55.03M | $46.39M | $17.94M | $0 | $0 | 22,929 | 10% |
+
+Split evenly at the peak year:
+
+| Fixed-cost floor | 5 members | 10 members | 20 members |
+|---|---:|---:|---:|
+| Overseas 5k WSPM | $8.91M each | $4.45M each | $2.23M each |
+| US 5k WSPM | $20.01M each | $10.00M each | $5.00M each |
+| US hybrid 20k | $11.01M each | $5.50M each | $2.75M each |
+
+**A reality check on those numbers.** Tim Ansell's [`foundry.api`](https://github.com/mithro/foundry.api) evidence collection derives, from Silex Microsystems' 2026 IPO prospectus, that a tail customer of a specialty foundry spends about €344,000 a year. At that size, covering the overseas fab's first-year gap by commitments alone would take more than 110 customers, not 10. Commitments from a handful of members only work if those members are companies with real production volume — the same companies that would otherwise form the joint venture in structure B. Commitments from many small members will not cover the gap and should not be expected to.
+
+That leaves three sources for the early gap, and a realistic plan uses all of them:
+
+1. **Grants and philanthropy** for the part of the gap that buys public goods: the experiment slots, the open PDK, the published recipes.
+2. **A few large member commitments or one anchor agreement** for production wafers on the frozen baseline flow.
+3. **Choosing the cheaper floor.** The five-year gap is $59M overseas and $194M for a dedicated US fab. Site choice moves the problem more than any commitment structure does.
+
+### Proposed commitment terms *(for discussion)*
+
+- **Term and taper:** three to five years, stepping down on a published schedule, with each step conditional on MPW and graduation contribution reaching a stated level.
+- **Take-or-pay credits:** a member's annual commitment becomes credits redeemable for production wafers, MPW tiles, or sponsored process development at published prices.
+- **A discount for committing:** members pay less per wafer than on-demand buyers, as cloud providers price reserved capacity. Small customers pay list price for the freedom not to commit.
+- **Unused credits fund the open track:** credits a member does not redeem by year end convert to subsidized researcher slots instead of expiring. The member's money still does something it would endorse, and the fab is never paid for idle capacity twice.
+- **Milestones and exit:** commitments begin when the baseline process passes a published qualification gate, and a member can exit if the fab misses delivery targets two quarters running.
+- **No veto:** members elect a fixed minority of board seats. A commitment buys capacity and a voice, not control over what the open track publishes or which other customers the fab serves.
+
+---
+
+## 5. Questions for Reviewers
+
+1. Which structure would you put your own organization's money or wafers into, and what term in the others rules them out?
+2. Is there a set of 5–20 companies with $2M–$10M a year of mature-node wafer demand that would sign a multi-year commitment to an unqualified fab? What milestone would they need to see first?
+3. Would a tool donor's tax position really favor donating to a charity over selling to a for-profit buyer at salvage value? Real examples wanted.
+4. Does a founding-member tier with board seats put the parent's charitable status at risk?
+5. Is the ramp in the model (12 to 500 shuttles a year in five years) believable, and what does the gap look like if it takes eight?
+6. If a group can raise $100M of equity now, is it better to buy a fab under structure D and convert later, or to hold the purchase until the nonprofit parent exists?
+
+
+---
+
+<!-- Chapter 12. Starter Process-Experiment Archetypes — docs/experiments.md -->
+
+# Starter Process-Experiment Archetypes
+
+> **Status: Draft / Exploratory**
+
+Before acquiring or financing a dedicated fab, the workflow — shared reticle, bounded process split, automated wafer-history capture, and independent replication — can be validated on partner nanofabs and existing open-silicon shuttles.
+
+Below are five progressive experiment archetypes, ordered from lowest process intervention (characterization & open IP validation) to novel device-layer integration.
+
+## 1. Closing an Open-PDK Transistor Model Gap (Characterization & Replication)
+
+- **Problem:** Open PDKs occasionally describe device variants in their design rules (for example, specific voltage or oxide-thickness native NMOS variants in mature 180 nm flows) that lack verified SPICE models in the open PDK release.
+- **Experiment:** Fabricate a structured test array comparing unmodeled variants against well-modeled reference devices on the same die. Once silicon returns, fit a compact model to measured $I$-$V$ / $C$-$V$ curves.
+- **Replication gate:** Hold out a subset of dies and ask an independent second team to evaluate the fitted model's predictions blindly before merging the model into the open PDK.
+- **Why start here:** Requires zero custom fab steps — proves the measurement-to-model pipeline, data schema, and independent replication protocol first.
+
+## 2. Free, Silicon-Proven Open IP Library (Drop-In Customer & AI Building Blocks)
+
+- **Problem:** Analog, mixed-signal, and memory IP (PLLs, SAR/Sigma-Delta ADCs, bandgaps/LDOs, SRAM/ROM compilers, USB/SPI/CAN/Ethernet PHYs, ESD/I/O cells) typically costs $100k–$1M+ in commercial licenses and is the #1 cause of first-silicon bring-up failure — especially for small teams and AI chip-design agents.
+- **Experiment:** Automatically allocate unsold MPW shuttle slots to tape out, PVT-characterize, and regress open-licensed IP hard macros on the **exact** standardized `3.48 × 3.48 mm` tile and QFN-48 padframe at near-zero marginal silicon cost.
+- **Public output:** Measured silicon waveforms, PVT/mismatch distributions, and drop-in open-licensed views (GDSII/OASIS, LEF, Liberty `.lib`, SPICE netlists, Verilog models) merged directly into the foundry's open PDK so every customer — and every AI EDA agent — can drop in royalty-free, fab-verified building blocks and focus solely on their differentiating logic.
+- **Why this compounds:** Every shuttle that runs at <100% paid fill expands the foundry's free silicon-proven IP catalog, making the next shuttle dramatically easier and lower-risk for long-tail customers to tape out on.
+
+## 3. Post-CMOS Thin-Film Resistor Split (First Shared Process Variation)
+
+- **Question:** Can a deposited thin-film resistor layer above CMOS hold stable sheet resistance across temperature, and how do geometry and film thickness trade off?
+- **Shared masks:** Multiple participating teams contribute distinct resistor layouts on one shared reticle alongside common Van der Pauw / Kelvin test structures so results are directly comparable.
+- **Wafer split:** A partner prototyping lab runs a baseline film and one thickness variant on separate wafers, with repeat wafers per condition.
+- **Public output:** Sheet resistance and temperature coefficient of resistance (TCR) by wafer and die site, paired with the full process flow needed to reproduce the result.
+
+## 4. Non-Volatile / One-Time-Programmable Antifuse Memory
+
+- **Question:** How reliably can a small-area antifuse element store fixed weights (e.g., for compact neural-network inference) across wafer position and programming voltage?
+- **Process fork:** Fork an established baseline flow, vary a single dielectric thickness or contact-interface step across split wafers, and publish programming yield, retention, and failure distributions openly.
+
+## 5. Optical / Photonic Sensing Layer Above CMOS Readout
+
+- **Question:** How does adding a post-processed optical sensing or waveguide layer above a standard CMOS readout chip affect sensitivity and uniformity across a 200 mm wafer?
+- **Process fork:** Academic or independent photonics groups share a CMOS readout base wafer lot and run a controlled backend deposition/patterning split, publishing full wafer-map sensitivity and dark-current data.
+
+## 90-Day Scoping Deliverable (Phase 0)
+
+To move from concept to a real first run without large upfront capex, a small cross-functional working group (shuttle/designer coordinators, process/integration engineers, and automation engineers) can scope one **Archetype 1, 2, or 3** experiment over 90 days and make a go/no-go funding decision based on three concrete artifacts:
+
+1. A firm partner-lab feasibility review and itemized cost quote (masks, wafers, metrology),
+2. Written open-publication and IP-hygiene terms signed off by all participants, and
+3. A concrete independent-replication plan with named validation metrics.
+
+
+---
+
+<!-- Chapter 13. 200 mm Fab M&A Precedents & Acquisition Targets — docs/fab-deals-and-targets.md -->
+
+# 200 mm Fab M&A Precedents, Acquisition Targets & Sovereign Co-Funding Landscape
+
+> **Status: Research Memo (Compiled December 2026 from public SEC filings, press releases, court/receivership filings, and government announcements).** Public precedents and market intelligence only — not a cost estimate, valuation advice, or non-public deal information.
+
+---
+
+## Executive Summary
+
+1. **Operating 200 mm fabs trade at 2%–10% of greenfield replacement cost ($20M–$100M cash).** Greenfield 300 mm mature-node capacity costs billions (e.g., VIS/NXP VSMC at $7.8B for 44k WSPM), yet operating 200 mm fabs routinely clear for $20M–$100M cash (and occasionally nominal cash) because sellers value shedding fixed opex, severance ($50M–$150M+), and environmental decommissioning liabilities while keeping multi-year wafer supply continuity.
+2. **The survival divide is stark — beware the Year 2–3 "WSA taper cliff."** Three of onsemi's four standalone 2022 fab divestitures collapsed within 2–3.5 years (**BelGaN** bankrupt Jul 2024; **LA Semiconductor / Pocatello** receivership Feb 2025; **JS Foundry / Niigata** bankrupt Jul 2025) when transitional supply agreements tapered and Chinese 200 mm capacity compressed pricing. Survivors either had strategic IDM volume absorption, long-dated take-or-pay anchors (SkyWater/Infineon Fab 25), or large public + PE recapitalizations (Polar Semiconductor).
+3. **Actionable U.S. 200 mm assets are on the market in late 2026 — mostly cold/idle.** **Microchip Tempe Fab 2 (AZ)** (470+ installed 200 mm tool lines, shut May 2025, marketed by Macquarie) and **LA Semiconductor Pocatello (ID)** (federal receivership, stalled sale heading to Macquarie foreclosure) are live distressed assets; **ex-SK hynix Eugene (OR)** offers a 170k sq ft cleanroom shell with utilities.
+4. **The best warm carve-out opportunities require proactive outreach.** **NXP** is executing a multi-year exit from four internal 200 mm fabs (Nijmegen, Austin, Chandler); **MagnaChip (Gumi Fab 3, South Korea)** has been seeking a buyer since early 2025; **LFoundry (Avezzano, Italy)** sits under high turnaround/geopolitical pressure.
+5. **Sovereign co-funding favors *differentiated / First-of-a-Kind (FOAK)* retrofits — not generic CMOS buyouts.** Under EU Chips Act Pillar 2, plain buyouts do not qualify for State aid, whereas an **agent-native, autonomous open-PDK retrofit** can pursue FOAK/OEF status alongside regional grants. South Korea ($3.1B mature-node foundry initiative), Malaysia (NSS / Kulim / MIMOS), and Gulf sovereign LP anchors (UAE MGX / Saudi Alat, with CFIUS structuring) represent the highest-leverage public/sovereign paths.
+
+---
+
+## 1. Verified 200 mm / Mature-Node M&A Precedents (2017–2026)
+
+| Deal / Asset | Year (Ann./Close) | Location | Buyer / Seller | Wafer & Nodes | Capacity / Staff | Headline Price & Working Capital | Anchor Supply / Gov. Funding |
+|---|---|---|---|---|---|---|---|
+| **Infineon Fab 25** (SkyWater Texas) | Feb / Jun 2025 | Austin, TX | SkyWater / Infineon | 200 mm; 65–130 nm CMOS, BCD, MCU, RF | ~33.3k WSPM (~400k/yr); ~1,000 staff | **$86.5M net cash** ($73.0M base + $19.9M WC less adj.); $206.5M GAAP incl. $120M off-market WSA; ~$111.7M bargain gain | Multi-year take-or-pay WSA w/ Infineon (43% of SKYT FY25 rev.); $175M 2H25 actual rev. |
+| **onsemi Mountain Top** | Jul 2026 / *Est. Jan 2028* | Mountain Top, PA | Silex Microsystems (Sweden) / onsemi | 200 mm; power → MEMS conversion | ~3k m² CR (+12k m² exp.); ≤150 staff | **$40.0M** asset purchase (+ ~$131.4M conversion capex) | 18-mo pre-close transition runway; pending CFIUS |
+| **Elmos Dortmund** *(post-Silex block)* | Jun 2023 / Dec 2024 | Dortmund, Germany | Littelfuse / Elmos | 200 mm; auto analog/MS (incl. 350 nm) | WSPM undisclosed; ~225 staff | **€93M net** (€37.2M down + ~€56M close) *(blocked Silex bid: ~€85M)* | Capacity-sharing / WSA w/ Elmos through **2029** |
+| **Newport Wafer Fab** | Nov 2023 / Mar 2024 | Newport, UK | Vishay / Nexperia *(UK NSIA forced sale)* | 200 mm; 130–180 nm auto power + SiC | >30k WSPM; >400 staff | **$177M cash** *(Nexperia 2021 buyout: ~£63M)* | UK NSIA forced sale; £250M UK gov package later backed Vishay SiC |
+| **Polar Semiconductor Recap** | Apr / Sep 2024 | Bloomington, MN | Niobrara & Prysm PE / Sanken & Allegro | 200 mm; BCD, HV analog, power, sensors | 20k → **40k WSPM**; ~400–500+ (+160) | **$175M** PE equity for majority control ($525M expansion plan) | Ongoing WSAs w/ Allegro & Sanken; **$123M CHIPS Act** + **$75M MN** + 25% ITC |
+| **onsemi South Portland (SPFAB)** | Feb / Jun 2022 | South Portland, ME | Diodes Inc. / onsemi | 200 mm; 180 nm–1.5 µm BCD/analog | ~85k sq ft CR; ~130–140+ staff | **~$80.0M** aggregate (per onsemi 10-K) | Multi-year WSA; **operational & stable** |
+| **onsemi Pocatello** | Oct 2022 | Pocatello, ID | LA Semiconductor / onsemi | 200 mm; 180 nm–1.5 µm analog/BCD | ~50k–57k sq ft CR; ~340–350 staff | **~$80.0M** per 10-K/suit *(local press cited ~$32M asset piece)* | WSA/TSA; **defaulted → receivership Feb 2025, laid off 2026** |
+| **onsemi Niigata** | Dec 2022 | Niigata, Japan | JS Foundry / onsemi | 150 mm (8" planned); BCD, power | ~215k sq ft CR; ~530–550 staff | **~$90.3M** per onsemi 10-K | WSA; **bankrupt Jul 2025 (¥16.1B liab.); site sold to TDK 2026** |
+| **onsemi Oudenaarde** | Feb 2022 | Oudenaarde, Belgium | BelGaN / onsemi | 150 mm (200 mm-capable) → GaN pivot | ~44k sq ft CR; ~440 staff | **~$19.9M** per onsemi 10-K | WSA; **bankrupt Jul 2024; tools auctioned >€23M, shell ~€20.35M** |
+| **SilTerra Malaysia** | Mar / Jul 2021 | Kulim, Malaysia | DNeX (60%) & Beijing CGP (40%) / Khazanah | 200 mm; 130–180 nm CMOS, HV, BCD, MEMS | ~46k WSPM; est. ~900–1,500 staff | **RM273M (~$66–67M)** + RM200M CapEx covenant | Sovereign-fund divestiture; post-close take-or-pay wafer deals |
+| **GF Fab 3E** | Jan / Dec 2019 | Tampines, Singapore | VIS / GlobalFoundries | 200 mm; MEMS, mature CMOS | ~35k WSPM (~400k/yr) | **$236M cash** (incl. MEMS IP) | 11-month operational transition by GF |
+| **Cypress Fab 4** *(SkyWater origin)* | Mar 2017 | Bloomington, MN | SkyWater / Cypress | 200 mm; 90–130 nm CMOS, MS, eFlash | ~17k WSPM; ~400 staff | **$30M** | Multi-year Cypress WSA + IP license; later DoD Trusted Foundry |
+| **Key Foundry** *(ex-Magnachip Fab 4)* | 2020 & 2021–22 | Cheongju, South Korea | 1) Magnus PEF / Magnachip<br>2) SK hynix / Magnus PEF | 200 mm; 90–350 nm PMIC, DDIC, MCU | ~82k WSPM; ~1,500 staff | 1) **$350.6M + ~$100M severance**<br>2) **KRW 575.8B (~$468–493M)** | Scaled multi-customer pure-play foundry (top-quartile multiple) |
+| **TPSCo Japan Split** | Mar 2026 / *Est. Apr 2027* | Tonami & Uozu, Japan | Nuvoton (200 mm Tonami) / Tower (300 mm Uozu) | Tonami: 200 mm (150–350 nm analog/NVM) | WSPM undisclosed | **$25M** balancing cash from Nuvoton to Tower | Mutual long-term WSAs; Tower Uozu backed by ~$1B METI support |
+
+### Structural Lessons for Universal Foundries
+- **The anchor WSA is the real currency:** In SkyWater/Infineon Fab 25, cash at closing was $86.5M, while the appraised off-market value of the take-or-pay WSA was **$120.0M** (58% of GAAP consideration). Without an anchor WSA or multi-year sovereign operating subsidy, an independent 200 mm carve-out faces an acute utilization cliff in Year 2–3.
+- **Avoided closure cost creates room for creative structures:** Shutting a legacy fab costs a seller $50M–$150M+ in severance, decommissioning, and EOL inventory builds — creating strong motivation to hand over warm facilities at steep discounts to a credible operator who preserves jobs and supply continuity.
+
+---
+
+## 2. Live Acquisition Targets & Watch-List Candidates (Late 2026)
+
+### A. Actively Marketed / Distressed Assets (Unsold as of Late 2026)
+
+| Facility | Location | Status & Specs | Fit for an Agent-Native Open Foundry |
+|---|---|---|---|
+| **Microchip Tempe Fab 2** | Tempe, AZ, USA | **200 mm**, 388k sq ft, **470+ installed 200 mm tool lines**. Ceased production May 2025; marketed by **Macquarie Group**; "held for sale" in Microchip FY2026 10-K. | **Strongest U.S. equipped cold-fab candidate.** Located in the Phoenix semiconductor labor corridor (critical for rehiring maintenance/facilities engineers), though cold-restart and tool requalification costs are significant. |
+| **LA Semiconductor (ex-onsemi)** | Pocatello, ID, USA | **200 mm**, >57k sq ft cleanroom, 31 acres. Federal receivership (FTI Consulting) since Feb 2025; Macquarie sale stalled through 2026; heading toward lender foreclosure. | **Deepest distress discount**, strong local civic motivation — but remote talent pool, extended cold-idle degradation, and **no solvent seller to indemnify PFAS/environmental liability**. |
+| **Former SK hynix Campus** | Eugene, OR, USA | **200 mm utility-ready shell**, 170k sq ft cleanroom (120k ballroom) + CUP/power/water; marketed by **ATREG**. City actively blocking data-center buyers. | **Best clean-slate U.S. shell.** Avoids legacy tool headaches and lets you design agent-native instrumentation from scratch using abundant secondary 200 mm tools, at the cost of an 18–30 month tool-hookup and process-bring-up schedule. |
+| **MagnaChip — Gumi Fab 3** | Gumi, South Korea | **200 mm** upgraded power semiconductor fab (MOSFET/IGBT/power IC). Display exited mid-2025; bankers engaged early 2025 to sell company; no deal closed by late 2026. | **Operating warm Asian fab** located in a jurisdiction with acute political urgency for open mature-node fabless capacity. |
+| **NXP Oak Hill & Chandler ECHO** | Austin, TX & Chandler, AZ | Oak Hill (155-acre legacy 200 mm/corporate campus) on market (Feb 2026); Chandler 150 mm RF GaN fab winding down through early 2027. | Potential real estate / warm-transition angle tied to broader NXP 200 mm exit. |
+
+### B. Proactive Strategic Carve-Out Watch-List (2026–2030)
+- **NXP Remaining 200 mm Fleet (Nijmegen ICN8 Netherlands, Austin ATMC, Chandler):** NXP has publicly committed to a ~10-year exit from internal 200 mm fabs as volume moves to 300 mm JVs (VSMC Singapore, ESMC Dresden). Ideal template for a **warm, extended-close carve-out with a 3–5 year supply agreement** (mirroring onsemi/Silex Mountain Top or Infineon/SkyWater Austin).
+- **LFoundry (Avezzano, Italy — 200 mm, ~1,200+ staff):** Chinese SPARC-owned fab that suffered severe post-onsemi utilization drop; pledged €100M turnaround in Oct 2026 under Italian MIMIT/union pressure. High execution and EU "Golden Power" risk makes it a live European watch-list candidate.
+- **Nexperia (Hamburg, Germany & Manchester, UK):** Jan 2026 Dutch Enterprise Chamber disclosures revealed a contingency plan ("Project Rainbow") exploring European fab divestiture under geopolitical pressure.
+- **STMicroelectronics (Agrate, Tours, Rousset):** Political shareholders rule out outright sales, but capacity carve-outs or EU pilot-line partnerships on mature 200 mm lines are plausible.
+
+---
+
+## 3. Overseas & Sovereign Government Co-Funding Landscape
+
+| Region | Key Programs (2025–2026) | Realistic Fit for an Open, Agent-Native 200 mm Foundry |
+|---|---|---|
+| **European Union** (DE, FR, IT, BE) | Chips JU 5 open-access pilot lines (€3.7B: NanoIC, FAMES, WBG, PIXEurope, APECS); IHP open-source 130 nm SiGe PDK (`SG13G2`) & Open ADK; Fraunhofer FMD; Pillar 2 Open EU Foundry (OEF) State aid. | **High — with FOAK framing.** Plain legacy CMOS acquisitions do **not** qualify for EU Chips Act State aid. A **First-of-a-Kind (FOAK) autonomous, agent-native open-PDK retrofit** paired with an existing European fab/shell and IHP/FMD/CEA-Leti collaboration can unlock Pillar 2 OEF, IPCEI, and regional grants. |
+| **South Korea** | K-Chips Act + proposed **KRW 4.5T (~$3.1B)** public-private mature-node open/fabless foundry. | **High.** >70% of Korean fabless MPW demand is ≥28 nm yet ~75% goes offshore because DB HiTek and SK Keyfoundry are full. Strong policy alignment for a co-funded open mature-node conversion (e.g., MagnaChip Gumi or JV participation). |
+| **Malaysia** | National Semiconductor Strategy (NSS); **SilTerra** (Kulim 200 mm); **MIMOS** (national R&D 200 mm Fab 2). | **High (practical, lower opex).** Deep Penang/Kulim fab-ops talent pool, lower regional operating burn, and active national mandate to move upstream from OSAT into specialty front-end and open R&D-to-production pipelines. |
+| **India** | India Semiconductor Mission (ISM / ISM 2.0); ₹4,500 Cr (~$500–$550M) **SCL Mohali** state upgrade; up to 50% central/state capex subsidies. | **Medium (JV/tech-partner fit).** No private distressed 200 mm fabs to acquire (SCL stays state-run), but high capex subsidy leverage for foreign technology partners establishing open specialty/R&D lines. |
+| **Japan** | METI Economic Security Promotion Act grants (e.g., ~$1B for Tower Uozu 300 mm SiPho/SiGe); AIST/LSTC. | **Selective.** METI let JS Foundry go bankrupt rather than rescue commodity 200 mm silicon, but funds differentiated strategic platforms (photonics, SiC/GaN, AI-automated fab ops) with strong industrial anchors. |
+| **UAE & Saudi Arabia** | UAE **MGX** ($49B AI Fund I, mid-2026); Saudi **Alat** (PIF), National Semiconductor Hub, **KAUST/KACST NCCS** cleanrooms. | **Strong as sovereign LP co-investor; weak as local 200 mm greenfield.** Best structure: co-investing alongside an allied operator in a U.S. or EU brownfield site (structured carefully for CFIUS/FDI compliance), or R&D pilot partnership at KAUST NCCS. |
+
+---
+
+## 4. Three Hidden Deal Risks in Existing Fab Acquisitions
+
+1. **The "Cold Fab" Cliff:** Once a fab shuts down, tools sit unpowered/unpurged, seals and vacuum chambers degrade, software licenses lapse, and tribal-knowledge engineers disperse. Restarting a cold equipped fab typically requires **12–24 months and $30M–$100M+** in refurbishment and requalification — often exceeding the purchase price. *(An agent-native R&D fab launching a fresh open PDK mitigates customer-requalification drag compared to an automotive restart, but still requires local veteran facilities and equipment-maintenance engineers.)*
+2. **PFAS & CERCLA (Superfund) Environmental Liability:** U.S. EPA's CERCLA designation of PFOA/PFOS creates strict, joint, and several liability for decades of photolithography, wet-etch, and firefighting PFAS in soil, groundwater, sub-fab piping, and acid-waste neutralization (AWN) pits. Mandatory mitigations before closing: **ASTM E1527-21 All Appropriate Inquiries (AAI)** for Bona Fide Prospective Purchaser (BFPP) status, Phase II soil/groundwater/AWN PFAS testing, seller environmental indemnities with escrow (or state Brownfield VCP releases in bankruptcy/foreclosure), and **Pollution Legal Liability (PLL)** insurance.
+3. **Export Controls, CFIUS & Deemed-Export Friction:** Even 130–180 nm 200 mm fabs are treated as critical infrastructure under **CFIUS/FIRRMA**, scrutinizing non-allied or Gulf sovereign governance rights in U.S. acquisitions. Separately, U.S. EAR "deemed export" rules require deliberate legal design around how foreign researchers and cloud-hosted AI agents interact with controlled tool engineering data vs. published fundamental-research open-PDK recipes.
+
+---
+
+## Primary Sources
+
+- SkyWater / Infineon Fab 25: [SkyWater PR (Jun 2025)](https://www.skywatertechnology.com/skywater-completes-acquisition-of-fab-25-expanding-u-s-pure-play-foundry-capacity-for-critical-semiconductor-technologies/), [SKYT FY2025 10-K](https://www.sec.gov/Archives/edgar/data/1819974/000181997426000009/skyt-20251228.htm), [SKYT Q3 2025 10-Q](https://www.sec.gov/Archives/edgar/data/1819974/000181997425000052/skyt-20250928.htm)
+- onsemi Divestitures: [onsemi FY2023 10-K](https://www.sec.gov/Archives/edgar/data/1097864/000162828024003201/on-20231231.htm), [onsemi Mountain Top / Silex PR (Jul 2026)](https://www.onsemi.com/company/newsroom/news-and-insights/onsemi-advances-fab-right-strategy-with-agreements-to-divest-two-manufacturing-facilities), [LA Semi Receiver Portal](https://lasreceiver.com/)
+- Microchip Tempe Fab 2: [Microchip PR (Mar 2025)](https://ir.microchip.com/news-events/press-releases/detail/1298/microchip-technology-engages-macquarie-group-to-facilitate-sale-of-tempe-fab-2-wafer-fabrication-facility), [Microchip FY2026 10-K](https://www.sec.gov/Archives/edgar/data/827054/000082705426000016/mchp-20260331.htm)
+- Littelfuse / Elmos & Vishay / Newport: [Littelfuse PR (Dec 2024)](https://investor.littelfuse.com/news/news-details/2024/Littelfuse-Completes-Acquisition-of-the-200mm-Wafer-Fab-Located-in-Dortmund-Germany/default.aspx), [Vishay PR (Mar 2024)](https://ir.vishay.com/news-releases/news-release-details/vishay-intertechnology-acquires-nexperias-newport-wafer-fab-177)
+- Polar Semiconductor & CHIPS: [Polar PR](https://polarsemi.com/news/polar-semiconductor-receives-chips-award/), [NIST Bosch PR (Jul 2026)](https://www.nist.gov/news-events/news/2026/07/department-commerce-announces-direct-funding-agreement-bosch-225-million)
+- Sovereign & EU Programs: [EU Chips Act FOAK/IPF Guidance](https://digital-strategy.ec.europa.eu/en/news/european-chips-act-commission-publishes-guidance-application-process-status-integrated-production), [Chips JU Pilot Lines](https://www.chips-ju.europa.eu/NewsDetails/?id=545344c5-cf21-f111-8342-000d3a27d474), [IHP Open ADK](https://www.ihp-microelectronics.com/news/detail/ihp-releases-first-open-source-assembly-design-kit), [South Korea $3.1B Foundry Proposal](https://www.techinasia.com/news/south-korea-to-build-3-1b-foundry-to-boost-chip-production), [Tower / METI](https://ir.towersemi.com/news-releases/news-release-details/tower-semiconductor-meti-support-announces-strategic-capacity).
+
+
+---
+
+<!-- Chapter 14. Primary-Source 200 mm Operating Economics — docs/economics-benchmarks.md -->
+
+# Primary-Source 200 mm Fab Operating Economics & Benchmarks
+
+> **Status: Research Memo (Compiled December 2026 from FY2024–FY2025 SEC 10-K / 20-F filings, TWSE/HKEX/Euronext/Bursa Malaysia reports, BLS NAICS 334413 wage data, CHIPS Act disclosures, and BCG/SIA/SEMI studies).**
+
+This memo provides the primary-source empirical floor behind [`models/assumptions.json`](https://github.com/universalfoundries/universalfoundries/blob/main/models/assumptions.json).
+
+---
+
+## 1. Public Pure-Play Mature-Node / 200 mm Foundry Benchmarks
+
+| Foundry | Capacity (200 mm Equiv.) | FY2024 / FY2025 Revenue | Implied / Reported 200 mm ASP | GAAP Gross Margin | Utilization (2024–2025) | Headcount & FTE / kWSPM | Sustaining CapEx (% Rev) |
+|---|---|---|---|---|---|---|---|
+| **SkyWater Technology** (`SKYT`, US) | Bloomington MN: ~10–12k WSPM<br>Austin Fab 25 (closed Jun 30, 2025): ~33.3k WSPM (~400k/yr, 65–130 nm) | FY24: $342.0M ($214.3M ATS)<br>FY25: $442.1M ($212.5M ATS, $25.2M Legacy Wafer, $28.9M Tools, **$175.6M Fab 25 H2**) | Fab 25 annualized ($351M): **~$975–$1,170/w** (75–90% util)<br>Bloomington: ATS/NRE-driven (~$1,650–$2,000/slot equiv) | FY24: 20.3%<br>FY25: 19.7% (Adj. EBITDA $53.2M / 12.0%) | Fab 25 anchored by >$1B multi-year Infineon take-or-pay | FY25: 1,551 total<br>• Fab 25: ~1,000 (**~30 FTE/kWSPM**)<br>• MN+FL: ~551 (**~45–55 FTE/kWSPM**, ATS-heavy) | ~5%–8% ex-customer-funded tools (Sec. 48D 25% ITC offsets basis) |
+| **X-FAB** (`XFAB.PA`, EU/US/MY) | 6 fabs (~100–120k 200 mm equiv): Kuching MY (30→40k), Corbeil FR (~35k), Dresden/Erfurt/Itzehoe DE, Lubbock TX | FY24: $816.4M<br>FY25: $870.3M (94% Auto/Ind/Med) | Blended ~$720–$880/w equiv; **$900–$1,400+** on 200 mm BCD-on-SOI / MEMS | FY24: 22.4% (EBITDA 23.1%)<br>FY25: ~21.2%–21.5% (EBITDA 22.6%, D&A 13.8%) | 200 mm CMOS/MEMS: ~95–100%<br>150 mm: ~50% | ~4,200–4,500 (**~37–45 FTE/kWSPM**) | **Explicit guidance: ~5% rev** maintenance (+ up to 10% expansion) |
+| **Tower Semiconductor** (`TSEM`, IL/US/JP/IT) | Multi-fab 200 mm core (Israel, Newport Beach CA, San Antonio TX, TPSCo Japan) + 300 mm SiPho/SiGe | FY24: $1,436M<br>FY25: $1,566M | Estimated **$900–$1,600+** specialty 200 mm (higher on SiGe/SiPho) | FY24: 23.6%–23.8%<br>FY25: 23.2% (**50%–65% incremental GM** on util gains) | 200 mm network: **80%–85%** | ~5,400–5,600 globally | **~$200M/yr (~12.8% rev)** incl. routine upgrades & debottlenecking |
+| **Vanguard (VIS)** (`5347.TW`, TW/SG) | **3.434M 8" wafers/yr** (~286k WSPM) | FY25: NT$48.59B (~$1.52B) on 2.532M shipped wafers | **NT$19,190 (~$600/wafer)** audited blended (DDIC/PMIC/analog) | FY24: 27.1%<br>FY25: 28.1% (30–35%+ above 80% util) | FY25 avg: **74%** (Q1 24 trough ~60%) | 5,671 FTEs (**~20 FTE/kWSPM** at mega-scale); non-mgmt avg pay NT$1.645M (~$51.4k) | ~10%–13% of 8" rev for sustaining/pilot (>90% of FY25 CapEx went to 12" VSMC) |
+| **Hua Hong** (`1347.HK`, China) | 468k 8"-equiv WSPM (8" + 12" Wuxi) | FY24: $2,004M (4.545M wafers)<br>FY25: $2,402M | **$441–$454/wafer** audited blended *(global competitive floor)* | FY24: 10.2%<br>FY25: 11.8% | FY25 avg: **106.1%** | Large China workforce | ~6%–8% of 8" rev sustaining |
+| **SilTerra (DNeX)** (`4456.KL`, MY) & **Polar Semi** (US) | SilTerra Kulim: **46k WSPM**<br>Polar MN: **20k → 40k WSPM** ($525M expansion) | SilTerra 2Q25: ~$35M/qtr (pressured under low util & power outage) | SilTerra: ~$500–$750/w est. (37% Emerging Tech: SiPho/MEMS) | Sub-60% util compresses mature 8" into operating loss (MagnaChip Q4 25 fell to **9.3% GM**) | Cyclical pressure under low loading | SilTerra: ~1,000–1,400 (**22–30 FTE/kWSPM**)<br>Polar: ~500–600 @ 20k (**25–30**), +160 to 40k (**~18**) | Polar brownfield expansion: **$26M/kWSPM** ($525M for +20k WSPM) |
+
+---
+
+## 2. Structural Laws of 200 mm Fab Economics
+
+### 1. The 24/7 Skeleton-Crew Scale Floor
+Because 200 mm fabs run 4-shift (24/7) operations with lower automation than 300 mm mega-fabs, they carry a **~250–350 FTE minimum crew** (operators, equipment maintenance techs, process/yield engineers, facilities, EHS, QA) regardless of volume:
+- **5k–10k WSPM:** 45–60 FTE/kWSPM (~300–550 FTEs). In the US/EU, fixed labor alone exceeds $300–$450/wafer — **small fabs (<12k WSPM) cannot break even on commodity wafers** and must monetize via **ATS/NRE/engineering lots** (SkyWater Bloomington model: $212.5M ATS on ~10–12k WSPM).
+- **15k–25k WSPM:** 25–35 FTE/kWSPM (~450–750 FTEs) — minimum viable commercial/mixed-use scale in Western markets.
+- **30k–45k WSPM:** 20–30 FTE/kWSPM (~750–1,300 FTEs; e.g., SkyWater Fab 25 at 30 FTE/kWSPM, SilTerra at 22–30).
+
+### 2. Regional Loaded Fab Labor Costs (Fully Burdened $/FTE/Year)
+| Region | Fully Loaded Cost ($/FTE/yr) | Mid-Point Used in Models | Source Basis |
+|---|---|---|---|
+| **United States** | $115,000 – $155,000 | **$135,000** (TX/MN ~$125–135k; CA ~$150k+) | BLS NAICS 334413 & OES 51-9141 ($51.4k tech median; $110k–$135k+ engineers) × 1.30–1.40x burden |
+| **Western Europe (DE / FR)** | $105,000 – $140,000 | **$120,000** | BCG/SIA TCO; high statutory social-security burden (1.40–1.60x) |
+| **Japan** | $75,000 – $100,000 | **$85,000** | BCG/SIA; USD-favorable yen |
+| **Taiwan (Mature Foundry)** | $60,000 – $75,000 | **$68,000** | VIS FY25 TWSE non-managerial avg NT$1.645M (~$51.4k) + statutory/mgmt blend |
+| **SE Asia (Malaysia) / China** | $22,000 – $40,000 | **$40,000** *(with expat/senior eng. mix)* | BCG/SIA; X-FAB Kuching / SilTerra Kulim benchmarks |
+
+### 3. Cash COGS per 200 mm Wafer (~25-Mask CMOS/Analog, 75%–80% Utilization)
+Across Tower, X-FAB, VIS, and MagnaChip, **~60%–65% of cash fab COGS is fixed** (incremental gross margin is **50%–65%** on utilization gains; each +10 pp utilization adds ~4–6 pp GM):
+
+| Cost Category | Fixed / Variable | US / Western Acquired Fab (20k WSPM) | Overseas / SE Asia Fab (30k WSPM) | Engineering Basis |
+|---|---|---|---|---|
+| **Direct & Indirect Fab Labor** | ~85% Fixed | $180 – $320 / w | $55 – $110 / w | Biggest driver of the 25%–35% US vs. Asia operating cost gap (BCG/SIA) |
+| **Tool Maintenance & Spares** | ~60% Fixed | $110 – $170 / w | $85 – $130 / w | Legacy 200 mm steppers, RF generators, ESCs, vacuum pump rebuilds |
+| **Raw 200 mm Silicon Substrate** | 100% Variable | $50 – $70 / w *(Prime CZ)* | $45 – $65 / w *(Prime CZ)* | Epi $80–$120; SOI $220–$350 |
+| **Chemicals, Resists, Slurry, Gases** | ~85% Variable | $90 – $140 / w | $75 – $120 / w | Scales with mask count (18–25 CMOS vs. 30–40 BCD/RF) |
+| **Utilities (Electricity & UPW)** | ~65% Fixed | $35 – $70 / w | $25 – $45 / w | 200–400 kWh/w (>50% HVAC/vacuum baseload); 1,000–3,000 L gross UPW/w |
+| **Facilities, EHS, Tax, Insurance** | ~90% Fixed | $45 – $80 / w | $25 – $45 / w | Cleanroom abatement, hazardous waste, property tax/insurance |
+| **Total Cash Fab Cost (ex-D&A)** | **~60–65% Fixed** | **$510 – $850 / w** *(typ. ~$700–$770)* | **$310 – $515 / w** *(typ. ~$360–$420)* | Reconciles with SkyWater Fab 25, X-FAB, VIS ($600 ASP @ 28% GM), Hua Hong ($441 ASP @ 10–12% GM) |
+
+---
+
+## 4. Wafer ASP, ATS / TaaS Pricing & Mask Costs
+
+### 200 mm Commercial Wafer ASP (2024–2025)
+- **180 nm Planar CMOS:** $450–$750/w (Asia volume) vs. **$800–$1,300/w** (US/Western specialty)
+- **130 nm Planar CMOS:** $600–$1,000/w (Asia) vs. **$1,000–$1,600/w** (US/Western)
+- **110 / 90 nm Planar CMOS:** $850–$1,400/w (Asia) vs. **$1,400–$2,200/w** (US/Western; rad-hard/trusted $3,000–$5,000+)
+- **BCD / HV Power Analog:** $1,100–$2,200/w (Asia) vs. **$1,800–$3,500+/w** (US/Western)
+- **MEMS / Silicon Photonics:** $1,500–$3,000/w (Asia) vs. **$2,000–$4,500+/w** (US/Western)
+
+### Technology-as-a-Service (ATS / NRE) Revenue Model
+SkyWater's Bloomington fab (~10–12k WSPM) generated **$212.5M in ATS** + $28.9M in customer-funded Tools in FY2025 by monetizing process R&D directly:
+1. **Milestone-gated NRE contracts** ($0.5M–$5.0M+ per custom process/PDK development program),
+2. **Tool-access / capacity reservation fees** for custom materials or exotic splits,
+3. **Customer-funded capital tooling** installed in the fab with zero foundry CapEx burden,
+4. **Engineering / prototype split lots** priced at 2x–5x volume ASP ($2,500–$8,000/wafer, or $25k–$75k+ per 12–25 wafer split lot).
+
+For Universal Foundries, an **ATS / sponsored-process-R&D tier** (where industrial/government sponsors fund custom process module development or dedicated agent-instrumented tool runs while open-track results publish) is a major financial bridge alongside anchor wafer contracts.
+
+### Planar CMOS Mask Set Costs
+- **180 nm (22–28 layers):** $60k–$150k full standard set ($150k–$220k+ specialty) | **$3k–$6k** per single custom split mask
+- **130 nm (26–34 layers):** $150k–$300k full standard set ($250k–$400k+ specialty) | **$5k–$10k** per single custom split mask
+- **90 nm (32–42 layers, OPC/RET):** $300k–$600k full standard set ($500k–$800k specialty) | **$8k–$18k** per single custom split mask
+
+---
+
+## Primary Citations
+
+- SkyWater Technology (`SKYT`) FY2025 Form 10-K, Q3/Q4 2025 earnings releases, Fab 25 8-K/Amendments (`sec.gov`, `ir.skywatertechnology.com`)
+- X-FAB Silicon Foundries (`XFAB.PA`) FY2024 & FY2025 Annual Reports (`xfab.com/investors`)
+- Tower Semiconductor (`TSEM`) FY2024 & FY2025 Form 20-F & earnings releases (`sec.gov`, `ir.towersemi.com`)
+- Vanguard International Semiconductor (`5347.TW`) FY2024–FY2025 Annual & Sustainability Reports (`vis.com.tw`)
+- Hua Hong Semiconductor (`1347.HK`) FY2024–FY2025 HKEX Filings (`hkexnews.hk`)
+- DNeX / SilTerra (`4456.KL`), MagnaChip (`MX`), Polar Semiconductor CHIPS disclosures (`nist.gov`, `polarsemi.com`)
+- U.S. BLS NAICS 334413 & OES 51-9141 (`bls.gov`); BCG & SIA *Government Incentives and US Competitiveness in Semiconductor Manufacturing* (`bcg.com`); SEMI, TrendForce, TechInsights.
+
+
+---
+
+<!-- Chapter 15. Reviewing This Whitepaper with an LLM — docs/review-guide.md -->
+
+# Reviewing the Whitepaper with an LLM
+
+> **Status: Process note (December 2026).** How we are collecting feedback on v1 so it can be merged into a v2 plan.
+
+The fastest way to find where reviewers disagree is for each reviewer to argue with the whitepaper privately, then send back a short structured memo. Memos in the same shape can be laid side by side, and the places where they conflict become the v2 agenda.
+
+## 1. Load the whitepaper
+
+Give your LLM of choice the single-file Markdown edition. It contains every chapter and the live model outputs, and it reads better in a chat than the PDF does:
+
+- **Markdown:** <https://universalfoundries.org/downloads/Universal-Foundries-Whitepaper.md>
+- **PDF:** <https://universalfoundries.org/downloads/Universal-Foundries-Whitepaper.pdf>
+
+If your tool can read a repository, point it at <https://github.com/universalfoundries/universalfoundries> instead so it can run the models.
+
+## 2. Start with this prompt
+
+```text
+I've attached the Universal Foundries whitepaper, a draft plan for an open-access
+200 mm semiconductor foundry. I am reviewing it as someone with experience in
+[your background: fab operations / chip design / shuttle programs / finance /
+nonprofit law / policy].
+
+Interview me before you summarize anything. Ask me one question at a time about:
+ 1. what I think the fab is for and who its first 100 customers are;
+ 2. who should own it and how the first $100M should be raised;
+ 3. what keeps it loaded in the years it loses money;
+ 4. which numbers in the models I believe, and which I know to be wrong;
+ 5. what I would do in the first 90 days.
+
+Push back where my answers conflict with the paper or with each other, and tell me
+where the paper's own chapters conflict. Do not flatter the plan. When I say
+"write it up", produce the feedback memo in the format I give you.
+```
+
+Then argue with it for as long as is useful. The two decisions we most want pressure on are in [`ownership-and-early-loading.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/ownership-and-early-loading.md).
+
+## 3. Ask for the memo in this shape
+
+```markdown
+# v2 feedback — [handle or "anonymous"], [background in five words]
+
+## The plan in my own words (3 sentences)
+
+## Where I agree (and why it matters)
+
+## Where I disagree
+For each: the claim in the paper (chapter), my position, what evidence would settle it.
+
+## Numbers I would change
+For each: file and parameter, current value, my value, source or reasoning.
+
+## Ownership and funding
+Preferred structure (A/B/C/D or other), capital sources I could help reach,
+terms that would make me walk away.
+
+## Early loading
+Would I or my organization sign a purchase commitment? At what size, after what milestone?
+
+## What is missing from the paper
+
+## First 90 days: the one thing I would do
+```
+
+Edit the memo until it says what you think. The LLM's wording is not the point.
+
+## 4. Send it back
+
+Open a GitHub issue using the **v2 feedback** template, or send the memo to whoever shared the paper with you. Before posting publicly, check it against [`SCOPE.md`](https://github.com/universalfoundries/universalfoundries/blob/main/SCOPE.md): no confidential quotes, no non-public deal terms, no names of donors or companies that have not agreed to be named.
+
+## 5. What happens next
+
+Memos are merged into a disagreement map: one row per contested claim, with each reviewer's position and the evidence that would settle it. Claims where reviewers agree go into v2 as settled. Claims where they split become the agenda for the next working session, and v2 will state both positions where no evidence settles them.
+
+
+---
+
+# Appendix: Live Python Model Outputs
+
+## A. Standardized-Tile MPW Unit Economics, Scale Ramp & KGD Yield Tolerance
+
+```text
+Universal Foundries — Standardized-Tile MPW ('JLCPCB of Semiconductors') Unit Economics
+Reticle: 63 tiles (3.48x3.48 mm) | 60 customer slots + 3 PCM | 25 wafers/shuttle → ~325 good dies/tile @ $2,500/tile (70% paid fill)
+
+Per-Shuttle Metric                     Merchant Full Set       Merchant 4x MLM   In-House SLX (Full)
+----------------------------------------------------------------------------------------------------
+Mask turnaround (days)                              21 d                  10 d                   2 d
+Paid customer tiles                                   42                    42                    42
+Self-improvement exp. tiles                           21                    21                    21
+Shuttle gross revenue                           $105,000              $105,000              $105,000
+Effective revenue / wafer                         $4,200                $4,200                $4,200
+Photomask cost / shuttle                         $75,000               $16,800                $9,200
+Internal wafer cost (25w)                        $11,250               $11,250               $11,250
+Tape-out + probe/pack cost                       $24,180               $24,180               $24,180
+Experiment metrology cost                         $5,250                $5,250                $5,250
+Total direct shuttle cost                       $115,680               $57,480               $49,880
+Shuttle contribution                            -$10,680               $47,520               $55,120
+Direct contribution margin                        -10.2%                 45.3%                 52.5%
+Breakeven paid tiles (of 60)                          47                    21                    18
+Free R&D shadow value / shuttle                  $42,000               $42,000               $42,000
+
+--- Scale-Up Ramp (In-House Laser Mask Writer + 4x MLM + Small-Batch Graduation Reorders) ---
+Shows physical WSPM consumed vs. contribution margin against right-sized 5k WSPM fab fixed-opex floors:
+
+Shuttles/yr Tapeouts/yr ExpTiles/yr Total WSPM   Total Rev     Contrib  vs OS 5kFab  vs US 5kFab
+------------------------------------------------------------------------------------------------
+         12         504         252        101      $3.44M   -$587,040     -$28.59M     -$65.59M
+         26       1,092         546        218      $7.45M      $1.88M     -$26.12M     -$63.12M
+         52       2,184       1,092        436     $14.89M      $6.46M     -$21.54M     -$58.54M
+        150       6,300       3,150       1258     $42.97M     $23.04M      -$4.96M     -$41.96M
+        250      10,500       5,250       2096     $71.61M     $40.65M      $12.65M     -$24.35M
+        500      21,000      10,500       4192    $143.22M     $84.67M      $56.67M      $19.67M
+
+--- Captive Mask-Shop TCO Crossover ($/plate, 180 nm binary 6025) ---
+Note: 1 Mycronic SLX covers up to 1,850 plates/yr on 1 shift (4 FTEs); ALTA needs 24/7 (7 FTEs) above 700 plates/yr.
+
+Demand Tier          Plates/yr   Merch Std  Merch Rush   Used ALTA     New SLX
+------------------------------------------------------------------------------
+12/yr (4x MLM)              84      $1,600      $2,400     $23,407     $32,653
+12/yr (Full set)           300      $1,600      $2,400      $6,950      $9,510
+52/yr (4x MLM)             364      $1,600      $2,400      $5,825      $7,928
+52/yr (Full set)         1,300      $1,600      $2,400      $2,581      $2,587
+250/yr (4x MLM)          1,750      $1,600      $2,400      $2,059      $2,053
+120/yr (Full set)        3,000      $1,600      $2,400      $1,833      $1,633
+250/yr (Full set)        6,250      $1,600      $2,400      $1,166      $1,049
+
+--- KGD Yield Tolerance (3.48x3.48 mm Tile, Target = 50 Tested Known-Good Dies/Customer) ---
+Standardized on 1 full 200 mm cassette (25 wafers) or 2 cassettes (50 wafers) per shuttle:
+
+   Yield   1 Cass (25w)   2 Cass (50w)   Min Wafers  Surplus (25w)
+------------------------------------------------------------------
+      5%             32             65           39           0.6x
+     10%             65            130           20           1.3x
+     20%            130            260           10           2.6x
+     35%            227            455            6           4.5x
+     50%            325            650            4           6.5x
+     80%            520          1,040            3          10.4x
+```
+
+## B. Standardized Square Die-Size & QFN Packaging Trade Study
+
+```text
+Universal Foundries — Standardized Square Die Trade Study (Saw Street = 80 um, 25-Wafer Cassette)
+
+ Die (mm)  Core mm2  Pads      22x22      25x33      26x33        Best QFN (WB)  Y(D0=5)  KGD(25w)  BE $/tile
+-------------------------------------------------------------------------------------------------------------
+  2.00 sq      2.07    56  100 (83%)  180 (87%)  180 (84%)  QFN-32 (5x5) 1.56mm    82.6%       537     $1,108
+  2.50 sq      3.76    76   64 (83%)  108 (82%)  120 (87%)  QFN-32 (5x5) 1.20mm    74.8%       486     $1,198
+  3.00 sq      5.95    96   49 (91%)   80 (87%)   80 (84%)  QFN-48 (7x7) 2.26mm    66.6%       433     $1,335
+* 3.48 sq      8.53   116   36 (90%)   63 (92%)   63 (89%)  QFN-48 (7x7) 1.92mm    58.9%       383     $1,450
+  3.50 sq      8.64   116   36 (91%)   54 (80%)   63 (90%)  QFN-48 (7x7) 1.91mm    58.6%       381     $1,450
+  4.00 sq     11.83   136   25 (83%)   48 (93%)   48 (90%)  QFN-48 (7x7) 1.56mm    51.0%       332     $1,636
+  4.50 sq     15.52   156   16 (67%)   35 (86%)   35 (83%)  QFN-48 (7x7) 1.20mm    44.1%       286     $1,911
+  5.00 sq     19.71   176   16 (83%)   24 (73%)   30 (87%)  QFN-64 (9x9) 2.26mm    37.9%       246     $2,048
+  6.00 sq     29.59   216    9 (67%)   20 (87%)   20 (84%)  QFN-64 (9x9) 1.56mm    27.7%       180     $2,650
+
+* Recommended global cross-fleet optimum: 3.48 x 3.48 mm (3.56 mm step pitch) in JEDEC QFN-48 (7x7 mm, 0.5 mm pitch).
+```
+
+## C. Complete Cost per Delivered QFN-48 Die (<30-Day Turn)
+
+```text
+Universal Foundries — Complete Cost per Delivered QFN-48 Die (<30-Day Turn, 3.48x3.48 mm)
+Fleet: scanner_26x33 (63 tiles/reticle, 26 shots/w) | Cadence: 250 shuttles/yr | Raw Yield: 50% | 70% Paid Fill
+
+--- 1. Cost per Delivered QFN-48 Chip by Customer Order Quantity ---
+ Order Qty  Cass  Direct/Slot  Direct/Die  Hybrid/Die   OS 5k/Die   US 5k/Die
+-----------------------------------------------------------------------------
+        10     1       $1,004     $100.38     $165.22     $399.14     $751.53
+        25     1       $1,035      $41.41      $67.34     $160.91     $301.86
+        50     1       $1,086      $21.72      $34.69      $81.48     $151.95
+       100     1       $1,190      $11.90      $18.38      $41.78      $77.01
+       250     1       $1,500       $6.00       $8.59      $17.95      $32.04
+       350     2       $2,000       $5.71       $8.50      $14.25      $24.32
+       500     2       $2,310       $4.62       $6.57      $10.59      $17.64
+
+--- 2. Itemized Per-Slot Cost Breakdown (50 vs. 100 Packaged QFN-48 Chips) ---
+Cost Bucket                                   50 Chips     100 Chips
+--------------------------------------------------------------------
+Masks (SLX) + automated MDP                       $355          $355
+Front-end wafer fab (25w)                         $268          $268
+Self-improvement exp. metrology                   $125          $125
+Universal probe (KGD) + blade saw                  $78           $87
+Zero-NRE QFN-48 pack, test & ship                 $260          $356
+TOTAL DIRECT COST / SLOT                        $1,086        $1,190
+  + Captive SLX fixed OpEx                        $321          $321
+  + Hybrid anchor fab fixed (pro-rata)            $327          $327
+FULLY LOADED (HYBRID) / SLOT                    $1,734        $1,838
+FULLY LOADED (OVERSEAS 5k) / SLOT               $4,074        $4,178
+
+--- 3. Yield Sensitivity (100 Packaged QFN-48 Chips, 250 Shuttles/yr) ---
+ Raw Yield  Cassettes  KGD Avail   Direct/Die   Hybrid/Die    OS 5k/Die
+-----------------------------------------------------------------------
+       10%          2        130       $15.53       $25.28       $45.40
+       20%          1        130       $12.15       $18.64       $42.03
+       35%          1        227       $11.97       $18.46       $41.85
+       50%          1        325       $11.90       $18.38       $41.78
+       59%          1        384       $11.87       $18.36       $41.75
+       80%          1        520       $11.84       $18.32       $41.71
+
+--- 4. Scale Sensitivity (50 Packaged QFN-48 Chips, 50% Raw Yield) ---
+ Shuttles/yr   Slots/yr   Direct/Die   Hybrid/Die    OS 5k/Die    US 5k/Die
+---------------------------------------------------------------------------
+          52      2,184       $21.72       $53.00      $302.86      $641.69
+         100      4,200       $21.72       $44.32      $171.10      $347.29
+         150      6,300       $21.72       $38.97      $121.31      $238.77
+         250     10,500       $21.72       $34.69       $81.48      $151.95
+         375     15,750       $21.72       $32.55       $61.56      $108.54
+         500     21,000       $21.72       $34.18       $54.29       $89.53
+```
+
+## D. Go-To-Market Small-Volume Production Ladder (10k-Drone Benchmark)
+
+```text
+Universal Foundries — Go-To-Market Small-Volume Production Ladder
+Example Customer: 10,000-unit drone maker @ $100 BOM | 3.48x3.48 mm QFN-48 | 50% Raw Yield
+
+GTM Fulfillment Tier                  Turnaround             Direct/Chip Loaded/Chip    Price   % BOM  Foundry GP
+-----------------------------------------------------------------------------------------------------------------
+Tier 2: Trickle-Fill (Unsold MPW Slots)~6 wks (9 shuttles)          $1.38       $1.73    $4.00    4.0%     $26,182
+Tier 3: Shared Prod Reticle (4 Grads) ~26 days (<1 mo)             $2.53       $3.90    $4.50    4.5%     $19,731
+Tier 4a: Dedicated Reticle (1st 10k)  ~26 days (<1 mo)             $3.66       $6.38    $5.50    5.5%     $18,387
+Tier 4b: Re-Order Full Cass (19,451)  ~23 days (no mask)           $2.03       $2.74    $3.25    3.2%     $23,766
+
+--- Foundry P&L Impact: Selling 10 of 21 Unsold Shuttle Slots as Trickle-Fill (250 shuttles/yr) ---
+Remaining free R&D/PCM slots/shuttle : 11 (2,750 free exp tiles/yr!)
+Annual packaged GTM chips shipped    : 771,875 QFN-48 chips/yr (0 extra wafers!)
+Annual Trickle-Fill revenue (@ $4)   : $3.09M / yr
+Annual incremental profit            : +$2.03M / yr pure contribution!
+```
+
+## E. Early-Loading Gap & Member Minimum-Purchase Commitments
+
+```text
+Universal Foundries — Early-Loading Gap & Member Minimum-Purchase Commitments
+Illustrative 5-year ramp (assumptions in mpw_assumptions.json → early_loading)
+
+--- 1. Ramp: MPW + graduation contribution vs. fab fixed-cost floors ---
+Year Shuttles  Fill Tapeouts ExpTiles    Revenue    Contrib  @100% fill  Gap OS 5k  Gap US 5k Gap Hybrid
+--------------------------------------------------------------------------------------------------------
+   1       12   40%      288      468     $1.96M    -$1.69M    $512,400    $29.69M    $66.69M    $36.69M
+   2       52   55%    1,716    1,560    $11.70M     $4.07M     $11.22M    $23.93M    $60.93M    $30.93M
+   3      150   70%    6,300    3,150    $42.97M    $23.04M     $36.78M     $4.96M    $41.96M    $11.96M
+   4      250   70%   10,500    5,250    $71.61M    $40.65M     $63.55M      $0.00    $24.35M      $0.00
+   5      500   70%   21,000   10,500   $143.22M    $84.67M    $130.48M      $0.00      $0.00      $0.00
+
+'@100% fill' is the contribution if every customer slot sold. Where it is still below the
+floor, no tile-level purchase commitment can close the gap: the shortfall is fab fixed cost,
+not empty slots.
+
+--- 2. Member minimum-purchase commitments that cover the gap ---
+Members pre-commit to production wafers at $2,400/wafer; 67% of each committed dollar is left after marginal wafer + back-end cost.
+
+Floor                       Fixed/yr   5-yr gap Breakeven   Y1 commit   Y2 commit   Y3 commit   Y4 commit   Y5 commit
+---------------------------------------------------------------------------------------------------------------------
+Overseas 5k WSPM             $28.00M    $58.57M    Year 4     $44.53M     $35.89M      $7.44M       $0.00       $0.00
+US 5k WSPM                   $65.00M   $193.92M    Year 5    $100.03M     $91.39M     $62.94M     $36.52M       $0.00
+US hybrid 20k (WSA gap)      $35.00M    $79.57M    Year 4     $55.03M     $46.39M     $17.94M       $0.00       $0.00
+
+--- 3. Peak-year commitment per member, and the fab capacity it occupies ---
+Floor                      Peak commit  Wafers/yr  % of fab    5 members   10 members   20 members
+--------------------------------------------------------------------------------------------------
+Overseas 5k WSPM               $44.53M     18,554       31%       $8.91M       $4.45M       $2.23M
+US 5k WSPM                    $100.03M     41,679       69%      $20.01M      $10.00M       $5.00M
+US hybrid 20k (WSA gap)        $55.03M     22,929       10%      $11.01M       $5.50M       $2.75M
+```
+
+## F. 200 mm Fab Archetype Comparison & Sensitivity Sweeps
+
+```text
+Universal Foundries — Operating Model Comparison (Baseline (Pre-AI Retrofit))
+Standard experiment lot size: 12 wafers
+
+Metric                                    Hosted Shuttle     US Acquired 200mm    Overseas Sovereign
+----------------------------------------------------------------------------------------------------
+Total upfront capital                           $500,000              $113.00M              $108.00M
+Private/non-gov upfront capital                 $500,000              $113.00M               $21.60M
+Annual fixed opex                               $650,000              $114.70M               $62.60M
+Annual variable opex (+ATS)                     $976,000               $58.52M               $71.78M
+Annual sustaining CapEx                            $0.00               $13.87M               $13.20M
+Annual total cost                                 $1.63M              $187.09M              $147.57M
+Commercial wafers / yr                                 0               153,000               151,200
+Open-research wafers / yr                             48                27,000               100,800
+Open-research lots / yr (12w)                        4.0               2,250.0               8,400.0
+Commercial wafer revenue / yr                      $0.00              $160.65M              $109.62M
+ATS / NRE revenue / yr                             $0.00               $20.00M               $10.00M
+Open-track user fees / yr                       $600,000               $17.55M               $45.36M
+Gov subsidies + grants / yr                       $1.10M                $4.00M               $20.00M
+Net annual surplus / (deficit)                   $74,000               $15.11M               $37.41M
+Cash fab COGS / wafer                            $33,875               $901.22               $511.41
+Earned cost-recovery ratio                         36.9%                105.9%                111.8%
+Allocated full cost / open lot                  $406,500               $12,651                $7,289
+Implied subsidy / open lot                      $256,500                 $0.00                 $0.00
+Breakeven utilization                                n/a                 65.4%                 35.7%
+
+--- Sensitivity 1: US Acquired 200 mm (20k WSPM) — Net Annual Surplus ($M) ---
+Rows = total utilization | Columns = commercial wafer ASP ($/wafer)
+    Util      $850/w      $950/w     $1050/w     $1250/w     $1450/w
+     45%      -49.3M      -40.7M      -32.2M      -15.1M       +2.0M
+     55%      -37.3M      -26.9M      -16.4M       +4.5M      +25.3M
+     65%      -25.3M      -13.0M       -0.7M      +24.0M      +48.7M
+     75%      -13.4M       +0.9M      +15.1M      +43.6M      +72.0M
+     85%       -1.4M      +14.7M      +30.9M      +63.1M      +95.4M
+
+--- Sensitivity 2: Sovereign Public Fab (30k WSPM) — Regional Labor vs. Gov OpEx Subsidy ($M) ---
+Rows = region (loaded $/FTE) | Columns = annual gov opex subsidy ($M)
+          Region         $0M        $10M        $18M        $25M        $35M
+  SE Asia ($40k)      +19.4M      +29.4M      +37.4M      +44.4M      +54.4M
+   Taiwan ($68k)       -0.8M       +9.2M      +17.2M      +24.2M      +34.2M
+    Japan ($85k)      -13.0M       -3.0M       +5.0M      +12.0M      +22.0M
+   W. EU ($120k)      -38.2M      -28.2M      -20.2M      -13.2M       -3.2M
+
+--- Sensitivity 3: AI Instrumentation & Control-Plane Impact (Phase 1-2 Retrofit) ---
+Archetype                   Baseline Net     With AI Net   Annual Uplift   BE Util Shift
+US Acquired 200mm                $15.11M         $23.04M         +$7.94M         -4.3 pp
+Overseas Sovereign               $37.41M         $43.66M         +$6.25M         -3.7 pp
+
+--- Sensitivity 4: Hosted Shuttle — Direct & Full Cost per Team ---
+ Teams/run     Direct/team       Full/team
+         4         $61,000        $101,625
+         6         $40,667         $67,750
+         8         $30,500         $50,812
+        10         $24,400         $40,650
+        15         $16,267         $27,100
+        20         $12,200         $20,325
+```
+
+## G. Phase 1–2 AI Instrumentation & Control-Plane Uplift
+
+```text
+Universal Foundries — Operating Model Comparison (WITH Phase 1-2 AI Retrofit Uplift)
+Standard experiment lot size: 12 wafers
+
+Metric                                    Hosted Shuttle     US Acquired 200mm    Overseas Sovereign
+----------------------------------------------------------------------------------------------------
+Total upfront capital                           $500,000              $113.00M              $108.00M
+Private/non-gov upfront capital                 $500,000              $113.00M               $21.60M
+Annual fixed opex                               $650,000              $112.74M               $60.38M
+Annual variable opex (+ATS)                     $976,000               $58.52M               $71.78M
+Annual sustaining CapEx                            $0.00               $14.32M               $13.55M
+Annual total cost                                 $1.63M              $185.58M              $145.71M
+Commercial wafers / yr                                 0               153,000               151,200
+Open-research wafers / yr                             48                27,000               100,800
+Open-research lots / yr (12w)                        4.0               2,250.0               8,400.0
+Commercial wafer revenue / yr                      $0.00              $167.08M              $114.00M
+ATS / NRE revenue / yr                             $0.00               $20.00M               $10.00M
+Open-track user fees / yr                       $600,000               $17.55M               $45.36M
+Gov subsidies + grants / yr                       $1.10M                $4.00M               $20.00M
+Net annual surplus / (deficit)                   $74,000               $23.04M               $43.66M
+Cash fab COGS / wafer                            $33,875               $890.33               $502.62
+Earned cost-recovery ratio                         36.9%                110.3%                116.2%
+Allocated full cost / open lot                  $406,500               $12,520                $7,183
+Implied subsidy / open lot                      $256,500                 $0.00                 $0.00
+Breakeven utilization                                n/a                 61.1%                 32.0%
+```

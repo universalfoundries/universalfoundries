@@ -89,16 +89,16 @@ Using Stapper's Negative Binomial yield model $Y = (1 + A \cdot D_0 / \alpha)^{-
 
 | Square Die (mm) | Yield @ $D_0 = 0.3$ *(Mature)* | Yield @ $D_0 = 5.0$ *(Early Bring-Up)* | Yield @ $D_0 = 10.0$ *(Harsh / Univ.)* | Good Dies / Tile (25w, 26×33 Scanner @ $D_0 = 5$) | Implied Breakeven Tile Price (SLX, 70% Fill, Scanner)* |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| 2.00 × 2.00 | 98.8% | 82.6% | 69.4% | 516 | ~$1,040 |
-| 3.00 × 3.00 | 97.4% | 66.6% | 47.6% | 416 | ~$1,330 |
-| **3.48 × 3.48** | **96.5%** | **59.0%** | **38.8%** | **369** | **~$1,470** |
-| 4.00 × 4.00 | 95.4% | 51.0% | 30.9% | 319 | ~$1,680 |
-| 5.00 × 5.00 | 92.9% | 37.9% | 19.8% | 237 | ~$2,160 |
-| 6.00 × 6.00 | 90.0% | 27.7% | 12.8% | 173 | ~$2,850 |
+| 2.00 × 2.00 | 98.8% | 82.6% | 69.4% | 537 | ~$1,110 |
+| 3.00 × 3.00 | 97.4% | 66.6% | 47.6% | 433 | ~$1,340 |
+| **3.48 × 3.48** | **96.5%** | **58.9%** | **38.8%** | **383** | **~$1,450** |
+| 4.00 × 4.00 | 95.4% | 51.0% | 30.9% | 332 | ~$1,640 |
+| 5.00 × 5.00 | 92.9% | 37.9% | 19.8% | 246 | ~$2,050 |
+| 6.00 × 6.00 | 90.0% | 27.7% | 12.8% | 180 | ~$2,650 |
 
-*\*Direct per-shuttle breakeven price per paid tile (before fab fixed opex) using In-House SLX ($9.2k masks + $11.25k 25w wafers + automated probe/pack) across 25 reticle shots/wafer on a 26×33 scanner (625 raw dies/tile on 25w) and 70% paid fill. Run `python3 models/die_size_trade.py` to inspect exact figures for 22×22 steppers vs. 25×33 / 26×33 scanners.*
+*\*Direct per-shuttle breakeven price per paid tile (before fab fixed opex) using In-House SLX ($9.2k masks + $11.25k 25w wafers + automated probe/pack) across 26 reticle shots/wafer on a 26×33 scanner (650 raw dies/tile on 25w) and 70% paid fill. Run `python3 models/die_size_trade.py` to inspect exact figures for 22×22 steppers vs. 25×33 / 26×33 scanners.*
 
-**Why smaller wins doubly during early bring-up:** At $D_0 = 5\text{–}10\text{ /cm}^2$, a **`3.48 × 3.48 mm`** die achieves **39%–59% yield** (delivering **240–370+ KGD/tile** on a 25-wafer cassette — or **480–740+ KGD/tile** on a 22×22 stepper where 50+ shots fit per wafer!), while packing **63 tiles** on a scanner reticle (36 on a stepper) so customer tile prices can sit in the **$2,000–$3,500** sweet spot with healthy margins.
+**Why smaller wins doubly during early bring-up:** At $D_0 = 5\text{–}10\text{ /cm}^2$, a **`3.48 × 3.48 mm`** die achieves **39%–59% yield** (delivering **250–380+ KGD/tile** on a 25-wafer cassette — or **500–770 KGD/tile** on a 22×22 stepper where 50+ shots fit per wafer!), while packing **63 tiles** on a scanner reticle (36 on a stepper) so customer tile prices can sit in the **$2,000–$3,500** sweet spot with healthy margins.
 
 ---
 

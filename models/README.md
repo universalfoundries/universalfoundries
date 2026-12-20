@@ -28,6 +28,9 @@ Models every cost bucket from GDS intake through captive SLX masks, 25-wafer cas
 ### 5. Go-To-Market Small-Volume Production Ladder (`gtm_ladder.py`)
 Models the transition from $20–$35/chip prototyping to **$3–$5/chip small-volume production** (benchmarked on a 10,000-unit drone maker at a $100 BOM) via Trickle-Fill in unsold MPW shuttle slots, 4-customer shared production reticles, and dedicated 63-tile full-cassette re-orders. See [`docs/gtm-production-ladder.md`](../docs/gtm-production-ladder.md).
 
+### 6. Early-Loading Gap & Member Commitments (`loading_model.py`)
+Runs an illustrative five-year shuttle ramp through `mpw_model.py`, measures the cash gap against three fab fixed-cost floors, and sizes the founding-member minimum-purchase commitments that would cover it (per member, and as a share of fab capacity). Inputs live under `early_loading` in [`mpw_assumptions.json`](mpw_assumptions.json). See [`docs/ownership-and-early-loading.md`](../docs/ownership-and-early-loading.md).
+
 ## Running the Models
 
 ```bash
@@ -42,6 +45,9 @@ python3 models/foundry_model.py --sensitivity
 
 # Standardized-tile MPW unit economics & 12 -> 500 shuttles/yr scale-up ramp
 python3 models/mpw_model.py --scale
+
+# Early-loading cash gap & member minimum-purchase commitments
+python3 models/loading_model.py
 
 # Output JSON for plotting or notebooks
 python3 models/foundry_model.py --json

@@ -12,7 +12,7 @@
 |---|---|
 | [`SCOPE.md`](SCOPE.md) | Public vs. confidential/NDA boundary, citation discipline, and what never enters this repo |
 | [`docs/vision.md`](docs/vision.md) | Core thesis: shared process-variation shuttles, forkable recipes, and independent replication |
-| [`docs/mpw-business-model.md`](docs/mpw-business-model.md) | **"JLCPCB of Semiconductors" model:** standardized-tile MPW aggregation, zero-idle-silicon self-improvement flywheel, mask-writer economics, and graduation ladder |
+| [`docs/mpw-business-model.md`](docs/mpw-business-model.md) | **"JLCPCB of Semiconductors" model:** standardized-tile MPW aggregation, zero-idle-silicon self-improvement flywheel, mask-writer economics, graduation ladder, and the JLC prospectus evidence on where small-order profit comes from |
 | [`docs/die-size-trade-study.md`](docs/die-size-trade-study.md) | **Die-size & packaging trade study:** cross-fleet 200 mm stepper/scanner packing, JEDEC QFN-48 wire-bond geometry, saw kerf, gate/SRAM density, and yield (`3.48 × 3.48 mm` optimum) |
 | [`docs/cost-per-die.md`](docs/cost-per-die.md) | **Complete cost per QFN-48 die (<30-day turn):** itemized GDS-to-packaged-chip cost stack across order qty, yield, and shuttle scale |
 | [`docs/gtm-production-ladder.md`](docs/gtm-production-ladder.md) | **Go-To-Market production ladder (10k-drone example):** Trickle-Fill in unsold shuttle slots ($1.38 direct / $4/chip price) → shared production reticles → dedicated full-cassette re-orders ($2.03 direct) |
@@ -23,6 +23,8 @@
 | [`docs/fab-deals-and-targets.md`](docs/fab-deals-and-targets.md) | Research memo: 2017–2026 SEC-verified fab M&A precedents, live late-2026 acquisition targets, sovereign co-funding landscape, and cold-fab/PFAS risks |
 | [`docs/economics-benchmarks.md`](docs/economics-benchmarks.md) | Primary-source 200 mm foundry opex benchmarks (SkyWater, X-FAB, Tower, VIS, Hua Hong, Polar, regional labor/utility/ASP/mask tables) |
 | [`docs/governance.md`](docs/governance.md) | Public-interest governance, publication rights, sponsor non-veto, and sovereign / overseas government-funded options |
+| [`docs/ownership-and-early-loading.md`](docs/ownership-and-early-loading.md) | **Open decisions for v2:** four ownership structures compared (nonprofit + subsidiary, joint venture, member consortium, for-profit purchase), the early-loading cash gap, and founding-member minimum-purchase commitments |
+| [`docs/review-guide.md`](docs/review-guide.md) | **How to review v1:** load the single-file Markdown whitepaper into an LLM, argue with it, and send back a structured feedback memo |
 | [`docs/experiments.md`](docs/experiments.md) | Concrete starter process-experiment archetypes (transistor model gaps, post-CMOS thin-film layers, antifuse memory, optical sensing) |
 | [`models/`](models/README.md) | Parameterized Python operating & business models comparing hosted runs, acquired 200 mm legacy fabs, and government-backed public R&D fabs |
 | [`site/`](site/README.md) | Static Three.js 5-stage 3D explainer landing page for `universalfoundries.org` (live Fill/Yield simulator, economics tables, PDF link, and collaborator form) |
@@ -55,6 +57,9 @@ python3 models/cost_per_die.py
 # Run 10k-unit Go-To-Market production ladder (Trickle-Fill -> Shared -> Dedicated)
 python3 models/gtm_ladder.py
 
+# Run the early-loading cash gap & member minimum-purchase commitment model
+python3 models/loading_model.py
+
 # Output machine-readable JSON
 python3 models/foundry_model.py --json
 python3 models/mpw_model.py --json
@@ -65,12 +70,17 @@ python3 -m unittest discover -s models
 
 ## Open Questions We Want Help Stress-Testing
 
+0. **Ownership and early loading (the v2 agenda):** Who should own the fab, and who signs purchase commitments large enough to cover fixed cost while the long tail ramps? See [`docs/ownership-and-early-loading.md`](docs/ownership-and-early-loading.md), and [`docs/review-guide.md`](docs/review-guide.md) for how to send feedback.
 1. **Utilization & fixed opex floor:** At ~100–180 nm planar CMOS on 200 mm wafers, what minimum steady-state anchor utilization keeps an acquired legacy fab cash-flow neutral while reserving meaningful capacity for open process experiments?
 2. **Sovereign / overseas public funding:** How can a government-funded or multilateral public R&D facility guarantee open publication and international researcher access while staying compliant with export controls and host-country industrial policy?
 3. **Agent safety boundaries:** What is the minimal, auditable equipment-API / SECS-GEM sandbox that gives AI agents closed-loop experiment velocity without weakening hardware interlocks or operator authority?
 4. **First 90-day validation:** What single shared process experiment on a partner nanofab or shuttle proves the model end-to-end (shared reticle, split wafers, independent replication, public recipe)?
 
 Open an issue or PR if you have real-world fab engineering, process integration, metrology, shuttle operations, or public-R&D experience to bring to the table.
+
+## Related Work
+
+- [`mithro/foundry.api`](https://github.com/mithro/foundry.api) (Tim Ansell, Apache-2.0): design documents for an auction-scheduled, API-first open foundry, plus a sourced evidence collection on long-tail manufacturing economics. Our JLC figures in [`docs/mpw-business-model.md`](docs/mpw-business-model.md) are quoted from it.
 
 ## Licensing
 

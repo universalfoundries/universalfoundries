@@ -1,0 +1,73 @@
+# Reviewing the Whitepaper with an LLM
+
+> **Status: Process note (December 2026).** How we are collecting feedback on v1 so it can be merged into a v2 plan.
+
+The fastest way to find where reviewers disagree is for each reviewer to argue with the whitepaper privately, then send back a short structured memo. Memos in the same shape can be laid side by side, and the places where they conflict become the v2 agenda.
+
+## 1. Load the whitepaper
+
+Give your LLM of choice the single-file Markdown edition. It contains every chapter and the live model outputs, and it reads better in a chat than the PDF does:
+
+- **Markdown:** <https://universalfoundries.org/downloads/Universal-Foundries-Whitepaper.md>
+- **PDF:** <https://universalfoundries.org/downloads/Universal-Foundries-Whitepaper.pdf>
+
+If your tool can read a repository, point it at <https://github.com/universalfoundries/universalfoundries> instead so it can run the models.
+
+## 2. Start with this prompt
+
+```text
+I've attached the Universal Foundries whitepaper, a draft plan for an open-access
+200 mm semiconductor foundry. I am reviewing it as someone with experience in
+[your background: fab operations / chip design / shuttle programs / finance /
+nonprofit law / policy].
+
+Interview me before you summarize anything. Ask me one question at a time about:
+ 1. what I think the fab is for and who its first 100 customers are;
+ 2. who should own it and how the first $100M should be raised;
+ 3. what keeps it loaded in the years it loses money;
+ 4. which numbers in the models I believe, and which I know to be wrong;
+ 5. what I would do in the first 90 days.
+
+Push back where my answers conflict with the paper or with each other, and tell me
+where the paper's own chapters conflict. Do not flatter the plan. When I say
+"write it up", produce the feedback memo in the format I give you.
+```
+
+Then argue with it for as long as is useful. The two decisions we most want pressure on are in [`ownership-and-early-loading.md`](ownership-and-early-loading.md).
+
+## 3. Ask for the memo in this shape
+
+```markdown
+# v2 feedback — [handle or "anonymous"], [background in five words]
+
+## The plan in my own words (3 sentences)
+
+## Where I agree (and why it matters)
+
+## Where I disagree
+For each: the claim in the paper (chapter), my position, what evidence would settle it.
+
+## Numbers I would change
+For each: file and parameter, current value, my value, source or reasoning.
+
+## Ownership and funding
+Preferred structure (A/B/C/D or other), capital sources I could help reach,
+terms that would make me walk away.
+
+## Early loading
+Would I or my organization sign a purchase commitment? At what size, after what milestone?
+
+## What is missing from the paper
+
+## First 90 days: the one thing I would do
+```
+
+Edit the memo until it says what you think. The LLM's wording is not the point.
+
+## 4. Send it back
+
+Open a GitHub issue using the **v2 feedback** template, or send the memo to whoever shared the paper with you. Before posting publicly, check it against [`SCOPE.md`](../SCOPE.md): no confidential quotes, no non-public deal terms, no names of donors or companies that have not agreed to be named.
+
+## 5. What happens next
+
+Memos are merged into a disagreement map: one row per contested claim, with each reviewer's position and the evidence that would settle it. Claims where reviewers agree go into v2 as settled. Claims where they split become the agenda for the next working session, and v2 will state both positions where no evidence settles them.
