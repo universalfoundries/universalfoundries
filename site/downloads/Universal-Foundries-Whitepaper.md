@@ -1,6 +1,6 @@
 # Universal Foundries — Technical & Economic Whitepaper (Markdown edition)
 
-> Generated 2026-12-21 from https://github.com/universalfoundries/universalfoundries (rev `47adfa9`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
+> Generated 2026-12-21 from https://github.com/universalfoundries/universalfoundries (rev `76e9237`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
 
 > Reviewing this with an LLM? Start at the last chapter, "Reviewing This Whitepaper with an LLM".
 
@@ -1425,10 +1425,10 @@ The fastest way to find where reviewers disagree is for each reviewer to argue w
 
 ## 1. Load the whitepaper
 
-Give your LLM of choice the single-file Markdown edition. It contains every chapter and the live model outputs, and it reads better in a chat than the PDF does:
+To read the paper yourself, use the PDF. To load it into an LLM, use the single-file Markdown edition, which reads better in a chat. Both are built from the same sources in one step and contain every chapter and the live model outputs:
 
-- **Markdown:** <https://universalfoundries.org/downloads/Universal-Foundries-Whitepaper.md>
-- **PDF:** <https://universalfoundries.org/downloads/Universal-Foundries-Whitepaper.pdf>
+- **PDF (for people):** <https://universalfoundries.org/downloads/Universal-Foundries-Whitepaper.pdf>
+- **Markdown (for LLMs):** <https://universalfoundries.org/downloads/Universal-Foundries-Whitepaper.md>
 
 If your tool can read a repository, point it at <https://github.com/universalfoundries/universalfoundries> instead so it can run the models.
 
@@ -1451,7 +1451,8 @@ Ask exactly one short question per turn. Start from my own experience and number
 if I have not read the paper closely, do not ask me to find its errors. Say my
 numbers back in my units before you build on them, and show any arithmetic you do
 with them so I can correct it. Tell me plainly where my experience conflicts with
-the paper, without arguing the paper's side. Do not flatter the plan.
+the paper, without arguing the paper's side. Do not flatter the plan. If I change
+the subject or just want to talk the plan through, follow me and drop the list.
 
 When I say "write it up", produce the feedback memo in the format I give you. Put
 in it only what I said: nothing you inferred, no totals you computed, and "Not
@@ -1485,6 +1486,8 @@ Would I or my organization sign a purchase commitment? At what size, after what 
 ## What is missing from the paper
 
 ## First 90 days: the one thing I would do
+
+## Anything else
 ```
 
 Edit the memo until it says what you think, and delete anything you did not say. In our first hosted interview the draft memo credited the reviewer with the interviewer's own arithmetic and with a conclusion they had not drawn. The LLM's wording is not the point.

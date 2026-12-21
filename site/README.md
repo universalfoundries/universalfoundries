@@ -44,8 +44,12 @@ If you deploy purely as static files without Cloudflare Pages Functions, set `FO
 
 ## Deploy to Cloudflare Pages
 
+Always rebuild the whitepaper first, so the PDF, the Markdown edition and the interview (which reads the deployed Markdown) all match `docs/`:
+
 ```bash
-wrangler pages deploy site --project-name=universalfoundries --branch=main
+python3 whitepaper/build_pdf.py && wrangler pages deploy site --project-name=universalfoundries --branch=main
 ```
+
+Share the PDF link with people; the Markdown edition is for loading into an LLM.
 
 Wrangler automatically bundles `../functions/` alongside `site/`. Bind your D1 database as `DB` in the Cloudflare Pages project settings (no account or database IDs are committed to this repo).
