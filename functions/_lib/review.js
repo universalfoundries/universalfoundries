@@ -46,6 +46,20 @@ function inviteRefused() {
   return jsonResponse({ ok: false, code: "invite", error: "That invite code was not recognized." }, 401);
 }
 
+// A typed request for the memo ("write it up", "ok, please write up the memo"). The page's
+// "Write it up" button sends mode "memo"; reviewers also type it, and that has to count.
+const WRITE_UP_RE =
+  /^\W*(?:ok(?:ay)?\W+)?(?:please\W+)?(?:now\W+)?write\s+(?:(?:it|this|that|the memo|my memo)\s+up|up\s+(?:the|my)\s+memo)\W*(?:please|now|thanks)?\W*$/i;
+
+export function asksForMemo(text) {
+  return WRITE_UP_RE.test(String(text || ""));
+}
+
+// A reply that is a memo starts at the memo's title line.
+export function looksLikeMemo(text) {
+  return /^\s*#\s*v2 feedback\b/i.test(String(text || ""));
+}
+
 const SESSION_ID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
 export function validSessionId(id) {

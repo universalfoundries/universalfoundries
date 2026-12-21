@@ -46,6 +46,31 @@ class CostPerDieTests(unittest.TestCase):
         st = compute_cost_per_die(100, 0.20, 250, CostConfig(**STEPPER_22X22_OVERRIDES))
         self.assertGreater(st.available_kgd_per_tile, sc.available_kgd_per_tile)
 
+    def test_default_options_reproduce_v1_baseline(self) -> None:
+        b = compute_cost_per_die(100, 0.50, 250)
+        self.assertEqual((b.fulfillment, b.foundry_test, b.units_shipped), ("qfn48", True, 100))
+        self.assertAlmostEqual(b.direct_cost_per_die_usd, 11.90, places=2)
+
+    def test_untested_order_ships_extra_parts(self) -> None:
+        b = compute_cost_per_die(1000, 0.50, 250, fulfillment="bare_die", foundry_test=False)
+        self.assertEqual(b.units_shipped, 2000)
+        with self.assertRaises(ValueError):
+            compute_cost_per_die(1000, 0.50, 250, fulfillment="dip40")
+
+    def test_skipping_test_only_pays_at_high_yield_for_qfn(self) -> None:
+        # Packaging dead dies costs more than probing them out until yield is high.
+        def direct(y: float, tested: bool) -> float:
+            return compute_cost_per_die(1000, y, 250, foundry_test=tested).direct_cost_per_die_usd
+
+        self.assertLess(direct(0.50, True), direct(0.50, False))
+        self.assertGreater(direct(0.90, True), direct(0.90, False))
+
+    def test_bare_die_and_wlcsp_undercut_qfn(self) -> None:
+        qfn = compute_cost_per_die(1000, 0.90, 250).direct_cost_per_die_usd
+        for option in ("bare_die", "wlcsp"):
+            alt = compute_cost_per_die(1000, 0.90, 250, fulfillment=option).direct_cost_per_die_usd
+            self.assertLess(alt, qfn)
+
     def test_cli_runs_cleanly(self) -> None:
         script = Path(__file__).with_name("cost_per_die.py")
         for extra in ([], ["--fleet", "stepper"], ["--json"]):

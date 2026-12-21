@@ -54,6 +54,18 @@ class CostConfig:
     qfn_final_test_and_inspect_per_die_usd: float = 0.65
     packaging_yield: float = 0.95  # 5% back-end assembly/test loss
 
+    # Alternative fulfilment (v2 reviewer challenge, see docs/v2-disagreement-map.md).
+    # PLACEHOLDERS: no vendor quote behind any of these yet.
+    bare_die_setup_and_ship_per_slot_usd: float = 120.0  # job load, gel/waffle packs, express ship
+    bare_die_pick_and_tray_per_die_usd: float = 0.06  # die sorter pick into waffle pack / tape
+    bare_die_handling_yield: float = 0.99
+    # WLCSP with one fixed bump map: frozen RDL/UBM/ball-drop masks, cost is per wafer and
+    # shared by every paid tile. Excludes the capital cost of a bumping line (not priced).
+    wlcsp_rdl_bump_per_wafer_usd: float = 110.0
+    wlcsp_tape_reel_per_die_usd: float = 0.05
+    wlcsp_setup_and_ship_per_slot_usd: float = 165.0
+    wlcsp_handling_yield: float = 0.98
+
     # Fixed OpEx pools (USD/yr)
     slx_fixed_1shift_usd: float = 2_700_000.0  # up to 1,850 plates/yr (~92 shuttles/yr)
     slx_fixed_24x7_usd: float = 3_370_000.0  # up to 7,500 plates/yr (~375 shuttles/yr)
@@ -101,6 +113,13 @@ class DieCostBreakdown:
     loaded_per_die_hybrid_anchor_usd: float
     loaded_per_die_overseas_standalone_usd: float
     loaded_per_die_us_standalone_usd: float
+    # Fulfilment and test option (defaults reproduce the v1 baseline)
+    fulfillment: str = "qfn48"
+    foundry_test: bool = True
+    units_shipped: int = 0  # equals order_qty_chips when foundry_test is True
+
+
+FULFILLMENTS = ("qfn48", "bare_die", "wlcsp")
 
 
 def compute_cost_per_die(
@@ -108,18 +127,41 @@ def compute_cost_per_die(
     raw_yield: float,
     shuttles_per_year: int = 250,
     cfg: CostConfig = CostConfig(),
+    fulfillment: str = "qfn48",
+    foundry_test: bool = True,
 ) -> DieCostBreakdown:
+    """Cost of an order that yields `order_qty_chips` working chips.
+
+    fulfillment: "qfn48" (v1 baseline), "bare_die" (sawn dies in waffle packs) or "wlcsp"
+    (wafer-level chip-scale package on one fixed bump map).
+
+    foundry_test=True is the v1 flow: wafer probe, ship only known-good parts. With
+    foundry_test=False the foundry neither probes nor final-tests; it ships enough untested
+    parts that `order_qty_chips` of them are expected to work (see `units_shipped`), and the
+    customer finds the dead ones at board test. Costs are per expected working chip either way.
+    """
     if order_qty_chips <= 0:
         raise ValueError("order_qty_chips must be positive")
     if not (0.01 <= raw_yield <= 1.0):
         raise ValueError("raw_yield must be in [0.01, 1.0]")
+    if fulfillment not in FULFILLMENTS:
+        raise ValueError(f"fulfillment must be one of {FULFILLMENTS}")
 
     allocatable = cfg.total_tiles_per_reticle - cfg.pcm_tiles
     paid_tiles = max(1, round(allocatable * cfg.paid_fill_rate))
     exp_tiles = allocatable - paid_tiles + cfg.pcm_tiles
 
-    # Need enough KGD to survive back-end packaging yield (95%)
-    kgd_needed = math.ceil(order_qty_chips / cfg.packaging_yield)
+    back_end_yield = {
+        "qfn48": cfg.packaging_yield,
+        "bare_die": cfg.bare_die_handling_yield,
+        "wlcsp": cfg.wlcsp_handling_yield,
+    }[fulfillment]
+
+    # Need enough KGD to survive back-end packaging/handling yield (95% for QFN-48)
+    kgd_needed = math.ceil(order_qty_chips / back_end_yield)
+    # Dies that go into the back end: only KGD when probed, every die drawn when not.
+    dies_into_back_end = kgd_needed if foundry_test else math.ceil(kgd_needed / raw_yield)
+    units_shipped = order_qty_chips if foundry_test else math.ceil(order_qty_chips / raw_yield)
     kgd_per_cassette = cfg.shots_per_200mm_wafer * cfg.wafers_per_cassette * raw_yield
     cassettes_needed = max(1, math.ceil(kgd_needed / kgd_per_cassette))
     wafers_run = cassettes_needed * cfg.wafers_per_cassette
@@ -140,19 +182,33 @@ def compute_cost_per_die(
     # 4. Smart KGD probing (probe until kgd_needed found, capped at raw dies run) + mechanical blade saw
     raw_dies_per_tile = wafers_run * cfg.shots_per_200mm_wafer
     dies_probed_per_tile = min(raw_dies_per_tile, math.ceil(kgd_needed / raw_yield))
-    slot_probe_saw = (
-        (cfg.probe_setup_per_shuttle_usd + wafers_run * cfg.saw_dicing_per_wafer_usd) / paid_tiles
-        + dies_probed_per_tile * cfg.probe_cost_per_die_tested_usd
-    )
+    slot_probe_saw = (wafers_run * cfg.saw_dicing_per_wafer_usd) / paid_tiles
+    if foundry_test:
+        slot_probe_saw += (
+            cfg.probe_setup_per_shuttle_usd / paid_tiles
+            + dies_probed_per_tile * cfg.probe_cost_per_die_tested_usd
+        )
 
-    # 5. Zero-NRE QFN-48 packaging, final test & shipping
-    var_qfn_per_input_kgd = (
-        cfg.qfn_leadframe_per_die_usd
-        + cfg.qfn_die_attach_and_wirebond_per_die_usd
-        + cfg.qfn_mold_trim_mark_per_die_usd
-        + cfg.qfn_final_test_and_inspect_per_die_usd
-    )
-    slot_qfn_pack = cfg.qfn_job_setup_and_ship_per_slot_usd + kgd_needed * var_qfn_per_input_kgd
+    # 5. Back-end fulfilment & shipping (zero-NRE QFN-48 by default)
+    if fulfillment == "qfn48":
+        var_per_die = (
+            cfg.qfn_leadframe_per_die_usd
+            + cfg.qfn_die_attach_and_wirebond_per_die_usd
+            + cfg.qfn_mold_trim_mark_per_die_usd
+            + (cfg.qfn_final_test_and_inspect_per_die_usd if foundry_test else 0.0)
+        )
+        slot_qfn_pack = cfg.qfn_job_setup_and_ship_per_slot_usd + dies_into_back_end * var_per_die
+    elif fulfillment == "bare_die":
+        slot_qfn_pack = (
+            cfg.bare_die_setup_and_ship_per_slot_usd
+            + dies_into_back_end * cfg.bare_die_pick_and_tray_per_die_usd
+        )
+    else:  # wlcsp: bumping is a wafer-level step shared by every paid tile
+        slot_qfn_pack = (
+            cfg.wlcsp_setup_and_ship_per_slot_usd
+            + (wafers_run * cfg.wlcsp_rdl_bump_per_wafer_usd) / paid_tiles
+            + dies_into_back_end * cfg.wlcsp_tape_reel_per_die_usd
+        )
 
     slot_direct_total = (
         slot_masks_mdp + slot_wafer_fab + slot_exp_subsidy + slot_probe_saw + slot_qfn_pack
@@ -202,6 +258,9 @@ def compute_cost_per_die(
         loaded_per_die_hybrid_anchor_usd=loaded_hybrid,
         loaded_per_die_overseas_standalone_usd=loaded_overseas,
         loaded_per_die_us_standalone_usd=loaded_us,
+        fulfillment=fulfillment,
+        foundry_test=foundry_test,
+        units_shipped=units_shipped,
     )
 
 
@@ -285,6 +344,34 @@ def print_report(cfg: CostConfig, shuttles_per_year: int, raw_yield: float) -> N
             f"{f'${b.loaded_per_die_overseas_standalone_usd:,.2f}':>13s}"
             f"{f'${b.loaded_per_die_us_standalone_usd:,.2f}':>13s}"
         )
+
+    print_fulfillment_options(cfg, shuttles_per_year)
+
+
+def print_fulfillment_options(cfg: CostConfig, shuttles_per_year: int, order_qty: int = 1000) -> None:
+    """Section 5: the 1,000-chip order a v2 reviewer asked about, across package and test options."""
+    print(f"\n--- 5. Fulfilment & Test Options ({order_qty:,} Working Chips from One Tile) ---")
+    hdr = (
+        f"{'Fulfilment':<12s}{'Foundry test':<14s}{'Raw yield':>10s}{'Cass':>6s}{'Shipped':>9s}"
+        f"{'Direct/Chip':>13s}{'Hybrid/Chip':>13s}{'OS 5k/Chip':>12s}"
+    )
+    print(hdr)
+    print("-" * len(hdr))
+    for fulfillment in FULFILLMENTS:
+        for foundry_test in (True, False):
+            for y in (0.35, 0.50, 0.90):
+                b = compute_cost_per_die(order_qty, y, shuttles_per_year, cfg, fulfillment, foundry_test)
+                print(
+                    f"{fulfillment:<12s}{('probe + KGD' if foundry_test else 'none'):<14s}"
+                    f"{y*100:>9.0f}%{b.cassettes_needed:>6d}{b.units_shipped:>9,d}"
+                    f"{f'${b.direct_cost_per_die_usd:,.2f}':>13s}"
+                    f"{f'${b.loaded_per_die_hybrid_anchor_usd:,.2f}':>13s}"
+                    f"{f'${b.loaded_per_die_overseas_standalone_usd:,.2f}':>12s}"
+                )
+    print(
+        "Costs are per expected working chip. With no foundry test, 'Shipped' untested parts go to the\n"
+        "customer, who finds the dead ones at board test. Bare-die and WLCSP inputs are placeholders."
+    )
 
 
 def main() -> int:

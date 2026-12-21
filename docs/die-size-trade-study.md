@@ -108,3 +108,18 @@ Using Stapper's Negative Binomial yield model $Y = (1 + A \cdot D_0 / \alpha)^{-
 2. **Large / High-Pin-Count Designs (Future Tier):** Only if sustained demand justifies a second standard footprint, add **one** exact integer super-tile (`2×2` = `7.04 × 7.04 mm` in QFN-88/LQFP-100) run on dedicated large-die shuttles (never mixed on the same wafer as single-tile mechanical-saw runs).
 
 Run [`models/die_size_trade.py`](../models/die_size_trade.py) to explore any die size, street width, defect density, or scanner fleet interactively.
+
+---
+
+## 7. Challenged in Review: Package, Probe and Slot Size *(added for v2)*
+
+A reviewer who runs a merchant-foundry shuttle disputed three of this study's conclusions. Their positions and the evidence that would settle each are in [`v2-disagreement-map.md`](v2-disagreement-map.md) (rows 2, 3 and 6). In brief:
+
+- **The package.** They consider QFN a poor default: 30–40% of their customers take bare die, chip-on-board costs them about $1.50 a part, and wafer-level chip-scale packaging could cost close to nothing per die. Section 3 chose QFN-48 for hand-solderable 0.5 mm pitch and forgiving probe and wire-bond geometry. It did not weigh what the package costs against the die, and on a 1,000-chip order QFN assembly and test are 52% of direct cost ([`cost-per-die.md`](cost-per-die.md) §5).
+- **Board accessibility without a QFN.** Their answer to fine pitch is a small castellated carrier module, as the ESP32 popularised: the die is wire-bonded or bumped onto a small high-density board, the fine routing stays on that board, and the customer's main board stays cheap. The module can also carry off-the-shelf flash. Section 3 does not consider this.
+- **Wafer probe.** Section 1 treats one universal probe card as a benefit of the fixed pad ring. The reviewer would drop probe on a mature process and rely on self-test built into the chip. The cost model says this is right above roughly 55–60% raw yield for packaged parts and wrong below it.
+- **Slot size.** Their reticle carries about 135 quarter slots, each its own die, against 63 tiles here. They note the floor on die size is the pad ring, and that it drops if a project uses fewer pads, for example on one side only. Section 6 handles small designs by multiplexing them inside one tile, which keeps dicing uniform but gives each project a shared chip, not its own.
+
+**What stays fixed regardless:** one step pitch per wafer, so that saw streets run straight (Section 1), and the lithography packing in Section 2. A half- or quarter-tile on an integer subdivision of the 3.56 mm pitch would keep both.
+
+**Not yet studied, and needed before v2 picks a default:** a fixed bump map for the 3.48 mm tile and whether a 4-layer carrier can route it; the pad-ring floor for one- and two-sided pad rings; and the real mix of bare, board-level and packaged orders on existing shuttles.

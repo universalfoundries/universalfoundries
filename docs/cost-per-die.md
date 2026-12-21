@@ -71,3 +71,38 @@ Because the full 25-wafer cassette is already running and automated wafer probe 
 | **500** *(2×/day)* | 21,000 | $21.72 | **$34.18** | **$54.29** | **$89.53** |
 
 *Note:* Pricing a standard 50-chip QFN-48 slot at **$2,500–$3,500** ($50–$70/chip, ~5–10× cheaper and ~6× faster than legacy MPW) is immediately cash-flow positive on a **Hybrid Anchor Fab** from weekly cadence (52/yr) onward, and breaks even on a **standalone $28M/yr Overseas 5k WSPM fab** around ~300–375 shuttles/year (even before counting small-batch graduation reorders or ATS/NRE revenue).
+
+---
+
+## 5. The 1,000-Chip Order: Package and Test Options *(added for v2)*
+
+Sections 1–4 stop at 500 chips and assume every part is probed and packaged in a QFN-48. A reviewer who runs a merchant-foundry shuttle argued that the order which opens a market is about **1,000 parts at about $1 each**, that QFN is the wrong default, and that wafer probe is not worth doing on a mature process ([`v2-disagreement-map.md`](v2-disagreement-map.md), rows 1–3). The model now prices that order from a single tile, at 250 shuttles a year:
+
+| Fulfilment | Foundry test | Raw yield | 25w cassettes | Parts shipped | **Direct / working chip** | Loaded (hybrid) | Loaded (overseas 5k) |
+|---|---|---:|---:|---:|---:|---:|---:|
+| **QFN-48** | Probe, ship known-good | 35% | 5 | 1,000 | **$4.30** | $6.25 | $7.28 |
+| | | 50% | 4 | 1,000 | **$3.93** | $5.56 | $6.92 |
+| | | 90% | 2 | 1,000 | **$3.27** | $4.24 | $6.25 |
+| QFN-48 | None | 50% | 4 | 2,000 | $4.25 | $5.88 | $7.23 |
+| | | 90% | 2 | 1,112 | $2.58 | $3.56 | $5.57 |
+| **Bare die** | Probe, ship known-good | 50% | 4 | 1,000 | **$2.04** | $3.67 | $5.03 |
+| | | 90% | 2 | 1,000 | **$1.38** | $2.36 | $4.37 |
+| Bare die | None | 50% | 4 | 2,000 | $1.90 | $3.53 | $4.89 |
+| | | 90% | 2 | 1,112 | **$1.26** | $2.23 | $4.24 |
+| **WLCSP** *(fixed bump map)* | Probe, ship known-good | 50% | 4 | 1,000 | **$2.34** | $3.97 | $5.33 |
+| | | 90% | 2 | 1,000 | **$1.55** | $2.53 | $4.54 |
+| WLCSP | None | 90% | 2 | 1,112 | $1.42 | $2.40 | $4.41 |
+
+Costs are per expected working chip. With no foundry test the fab ships enough untested parts that 1,000 should work, and the customer finds the dead ones at board test. The bare-die and WLCSP inputs are placeholders with no vendor quote behind them, and the WLCSP row leaves out the capital cost of a bumping line.
+
+**What the table says:**
+
+1. **At 1,000 chips the QFN-48 baseline costs more than the reviewer's merchant-foundry price.** They reported selling about 1,000 chips in their smallest slot for about $2.50 each, buying masks and wafers at commercial rates. Our direct cost for a 1,000-chip QFN-48 order is $3.93 at 50% yield, before any fixed cost. Their slot is smaller than our tile, so per mm² the two are closer than this looks, but a customer with a small design pays for the tile either way.
+2. **Packaging is the largest bucket.** QFN assembly and final test are 52% of direct cost on this order ($2,060 of $3,930). Masks are 9%.
+3. **About $1 a part is reachable on direct cost, and only one way:** bare die or WLCSP, yield near 90%, two cassettes. Fully loaded it is $2.20–$2.50 in a hybrid fab and over $4 in a standalone one.
+4. **Whether to probe depends on yield and package.** For QFN, shipping untested parts becomes cheaper than probing once raw yield passes roughly 55–60%; below that the fab is paying to package dead dies. For bare die, probing costs about what it saves, so the decision is the customer's: a lower price for untested parts, or known-good dies.
+5. **Low yield costs wafers at this quantity.** Section 3's result, that yield barely moves cost, holds for 100 chips because one cassette covers the order at any yield above 20%. At 1,000 chips, 50% yield needs four cassettes and 90% needs two.
+
+```bash
+python3 models/cost_per_die.py    # section 5 of the report
+```

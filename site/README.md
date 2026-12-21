@@ -27,6 +27,7 @@ Requires `pandoc` and `weasyprint`.
 
 [`review.html`](review.html) runs the [review-guide](../docs/review-guide.md) interview for invited reviewers. Each turn posts to [`functions/api/review/chat.js`](../functions/api/review/chat.js), which loads the deployed Markdown whitepaper and the interview instructions server-side, calls the Workers AI model named in [`functions/_lib/review.js`](../functions/_lib/review.js), and streams the reply. [`functions/api/review/submit.js`](../functions/api/review/submit.js) records the memo the reviewer sends.
 
+- **Memo:** the reviewer presses "Write it up" or types it; either way the server runs the memo at higher reasoning effort and stores it in `memo_draft`. The start form asks how much of the paper they have read, and the interviewer leads with their experience when the answer is "not yet".
 - **Invite code:** both endpoints require the `REVIEW_INVITE_CODE` secret set on the Pages project (not committed here). Invite people with `https://universalfoundries.org/review?code=<code>`. Change the secret to close the round.
 - **Recording:** every interview is written to the `review_sessions` table in the `DB` D1 database as it happens (transcript after each turn, the drafted memo, then the memo as sent). The start form tells reviewers this.
 - **Bindings:** `AI` (Workers AI) and `DB` (D1), configured in the Pages project settings. Apply [`functions/schema.sql`](../functions/schema.sql) to the database once.

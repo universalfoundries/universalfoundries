@@ -12,6 +12,8 @@ A **nonprofit, standardized-tile MPW foundry** serving long-tail, low-volume cus
 
 When IDMs (NXP, Microchip, TI, Infineon, onsemi, Renesas) retire 200 mm lines or consolidate sites, odd-lot vintage tools often have near-zero or negative net salvage value once rigging, decommissioning, and broker fees are subtracted.
 
+> **Challenged in review (v2):** a reviewer with shuttle and PDK experience reports that tools normally reach the market when a failed foundry's creditors are recovering funds, not as donations. We have no named example of a donated 200 mm tool set yet. Until we do, read "donated" below as "acquired cheaply, possibly at auction", and see [`v2-disagreement-map.md`](v2-disagreement-map.md), row 8.
+
 - **Why commercial fabs reject odd-lot tools:** A volume fab running 18 identical Applied Materials Centura chambers will not add one orphaned Lam or TEL chamber because it breaks recipe portability, spare-parts pooling, and automated load-port geometry.
 - **Why a 501(c)(3) open foundry can accept them:**
   1. **Tax-deductible equipment donations** reduce upfront CapEx dramatically while giving donors a clean ESG/workforce/tax exit (see [`docs/governance.md`](governance.md)).
@@ -44,6 +46,8 @@ Why do commodity fabs spend tens of millions chasing the last 20–30 percentage
 | **20%** *(aggressive R&D / early bring-up)* | 130 | 260 | Yes (2.6× surplus) | Yes (1.3× surplus) |
 | **10%** *(experimental floor)* | 65 | 130 | Yes (1.3× surplus) | On 2 cassettes (1.3× surplus) |
 | **5%** *(extreme novel process)* | 32 | 65 | On 2 cassettes (1.3× surplus) | No — needs 4 cassettes |
+
+> **Challenged in review (v2):** the "not 1,000" in the bullet above is the assumption a reviewer disputes most. They see the growth in ~1,000-part orders at about $1 a part, on processes yielding above 90%, with self-test in the chip instead of wafer probe. At 1,000 chips the table above stops working in the fab's favour: 50% yield needs four cassettes for one tile. [`cost-per-die.md`](cost-per-die.md) §5 prices that order with and without probe; [`v2-disagreement-map.md`](v2-disagreement-map.md) rows 1, 3 and 4 hold both positions.
 
 ### Turning Lower Yield Into a Strength via Automated KGD Selection
 Living comfortably at **30%–60% yield** while still delighting customers requires shifting investment from *heroic zero-particle fab perfection* to **world-class automated wafer probe & Known-Good-Die (KGD) selection**:

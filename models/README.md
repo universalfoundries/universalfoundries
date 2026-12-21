@@ -23,7 +23,7 @@ Models reticle tile geometry, three photomask strategies (external full set vs. 
 Evaluates 2.0–6.0 mm square die candidates across 22×22 steppers, 25×33 Nikon scanners, and 26×33 ASML/Canon scanners (with 80 µm saw street), JEDEC QFN-32/48/64/88 exposed-pad & wire-bond geometry, Stapper Negative Binomial yield, and 25-wafer KGD economics. See [`docs/die-size-trade-study.md`](../docs/die-size-trade-study.md).
 
 ### 4. Complete End-to-End Cost per Delivered QFN-48 Die (`cost_per_die.py`)
-Models every cost bucket from GDS intake through captive SLX masks, 25-wafer cassette processing, universal KGD probing, mechanical blade dicing, zero-NRE QFN-48 packaging/final test, and fixed fab/mask-shop allocations across order qty, raw yield, and shuttle cadence. See [`docs/cost-per-die.md`](../docs/cost-per-die.md).
+Models every cost bucket from GDS intake through captive SLX masks, 25-wafer cassette processing, universal KGD probing, mechanical blade dicing, zero-NRE QFN-48 packaging/final test, and fixed fab/mask-shop allocations across order qty, raw yield, and shuttle cadence. Section 5 of the report prices a 1,000-chip order as QFN-48, bare die or WLCSP, with and without foundry test (bare-die and WLCSP inputs are placeholders). See [`docs/cost-per-die.md`](../docs/cost-per-die.md).
 
 ### 5. Go-To-Market Small-Volume Production Ladder (`gtm_ladder.py`)
 Models the transition from $20–$35/chip prototyping to **$3–$5/chip small-volume production** (benchmarked on a 10,000-unit drone maker at a $100 BOM) via Trickle-Fill in unsold MPW shuttle slots, 4-customer shared production reticles, and dedicated 63-tile full-cassette re-orders. See [`docs/gtm-production-ladder.md`](../docs/gtm-production-ladder.md).

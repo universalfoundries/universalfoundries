@@ -1,6 +1,6 @@
 # Universal Foundries — Technical & Economic Whitepaper (Markdown edition)
 
-> Generated 2026-12-20 from https://github.com/universalfoundries/universalfoundries (rev `efb4e05`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
+> Generated 2026-12-21 from https://github.com/universalfoundries/universalfoundries (rev `47adfa9`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
 
 > Reviewing this with an LLM? Start at the last chapter, "Reviewing This Whitepaper with an LLM".
 
@@ -20,7 +20,8 @@
 - 12. Starter Process-Experiment Archetypes
 - 13. 200 mm Fab M&A Precedents & Acquisition Targets
 - 14. Primary-Source 200 mm Operating Economics
-- 15. Reviewing This Whitepaper with an LLM
+- 15. v2 Disagreement Map
+- 16. Reviewing This Whitepaper with an LLM
 - Appendix: Live Python Model Outputs
 
 
@@ -136,6 +137,8 @@ Running the actual physics and accounting (see [`models/mpw_model.py`](https://g
 ### Bottleneck 2: Back-End Singulation, Test, KGD Selection & Packaging per Customer
 - Front-end wafer processing is amortized across all 63 tiles on a shuttle, but **back-end fulfillment scales per customer**: dicing, automated wafer probe, Known-Good-Die (KGD) sorting, standard package assembly (or bare-die waffle packing), and shipping.
 - Standardizing on **1–2 fixed package/padring options + a shared test/BIST harness** keeps per-customer fulfillment low (~$440/tile for a 100-chip QFN-48 order) **and** unlocks a major CapEx lever: because one full 25-wafer cassette prints **650 raw dies/tile** (1,300 on 50 wafers) while most long-tail customers only need 25–100 chips, strong automated KGD testing lets the fab launch at **20%–35% raw yield** (a 50-chip order still ships from one cassette at 10%) on donated heterogeneous tools while striving to climb toward 50%–80%+ over time (see [`docs/lean-fab-strategy.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/lean-fab-strategy.md)).
+
+> **Challenged in review (v2):** a shuttle operator disputes the QFN default, mandatory probe, and the 25–100 chip order as the centre of demand. See [`v2-disagreement-map.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/v2-disagreement-map.md) and the 1,000-chip costs in [`cost-per-die.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/cost-per-die.md) §5.
 
 ### Bottleneck 3: The Fab Sizing & Utilization Paradox
 - **The arithmetic reality:** One full **25-wafer cassette** MPW shuttle with 42 paid tiles at $2,500/tile grosses **$105k (~$4,200/wafer)** — about 4× commodity wafer ASP — while mask production drives the dominant per-shuttle cost.
@@ -319,6 +322,21 @@ Using Stapper's Negative Binomial yield model $Y = (1 + A \cdot D_0 / \alpha)^{-
 
 Run [`models/die_size_trade.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/die_size_trade.py) to explore any die size, street width, defect density, or scanner fleet interactively.
 
+---
+
+## 7. Challenged in Review: Package, Probe and Slot Size *(added for v2)*
+
+A reviewer who runs a merchant-foundry shuttle disputed three of this study's conclusions. Their positions and the evidence that would settle each are in [`v2-disagreement-map.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/v2-disagreement-map.md) (rows 2, 3 and 6). In brief:
+
+- **The package.** They consider QFN a poor default: 30–40% of their customers take bare die, chip-on-board costs them about $1.50 a part, and wafer-level chip-scale packaging could cost close to nothing per die. Section 3 chose QFN-48 for hand-solderable 0.5 mm pitch and forgiving probe and wire-bond geometry. It did not weigh what the package costs against the die, and on a 1,000-chip order QFN assembly and test are 52% of direct cost ([`cost-per-die.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/cost-per-die.md) §5).
+- **Board accessibility without a QFN.** Their answer to fine pitch is a small castellated carrier module, as the ESP32 popularised: the die is wire-bonded or bumped onto a small high-density board, the fine routing stays on that board, and the customer's main board stays cheap. The module can also carry off-the-shelf flash. Section 3 does not consider this.
+- **Wafer probe.** Section 1 treats one universal probe card as a benefit of the fixed pad ring. The reviewer would drop probe on a mature process and rely on self-test built into the chip. The cost model says this is right above roughly 55–60% raw yield for packaged parts and wrong below it.
+- **Slot size.** Their reticle carries about 135 quarter slots, each its own die, against 63 tiles here. They note the floor on die size is the pad ring, and that it drops if a project uses fewer pads, for example on one side only. Section 6 handles small designs by multiplexing them inside one tile, which keeps dicing uniform but gives each project a shared chip, not its own.
+
+**What stays fixed regardless:** one step pitch per wafer, so that saw streets run straight (Section 1), and the lithography packing in Section 2. A half- or quarter-tile on an integer subdivision of the 3.56 mm pitch would keep both.
+
+**Not yet studied, and needed before v2 picks a default:** a fixed bump map for the 3.48 mm tile and whether a 4-layer carrier can route it; the pad-ring floor for one- and two-sided pad rings; and the real mix of bare, board-level and packaged orders on existing shuttles.
+
 
 ---
 
@@ -398,6 +416,41 @@ Because the full 25-wafer cassette is already running and automated wafer probe 
 
 *Note:* Pricing a standard 50-chip QFN-48 slot at **$2,500–$3,500** ($50–$70/chip, ~5–10× cheaper and ~6× faster than legacy MPW) is immediately cash-flow positive on a **Hybrid Anchor Fab** from weekly cadence (52/yr) onward, and breaks even on a **standalone $28M/yr Overseas 5k WSPM fab** around ~300–375 shuttles/year (even before counting small-batch graduation reorders or ATS/NRE revenue).
 
+---
+
+## 5. The 1,000-Chip Order: Package and Test Options *(added for v2)*
+
+Sections 1–4 stop at 500 chips and assume every part is probed and packaged in a QFN-48. A reviewer who runs a merchant-foundry shuttle argued that the order which opens a market is about **1,000 parts at about $1 each**, that QFN is the wrong default, and that wafer probe is not worth doing on a mature process ([`v2-disagreement-map.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/v2-disagreement-map.md), rows 1–3). The model now prices that order from a single tile, at 250 shuttles a year:
+
+| Fulfilment | Foundry test | Raw yield | 25w cassettes | Parts shipped | **Direct / working chip** | Loaded (hybrid) | Loaded (overseas 5k) |
+|---|---|---:|---:|---:|---:|---:|---:|
+| **QFN-48** | Probe, ship known-good | 35% | 5 | 1,000 | **$4.30** | $6.25 | $7.28 |
+| | | 50% | 4 | 1,000 | **$3.93** | $5.56 | $6.92 |
+| | | 90% | 2 | 1,000 | **$3.27** | $4.24 | $6.25 |
+| QFN-48 | None | 50% | 4 | 2,000 | $4.25 | $5.88 | $7.23 |
+| | | 90% | 2 | 1,112 | $2.58 | $3.56 | $5.57 |
+| **Bare die** | Probe, ship known-good | 50% | 4 | 1,000 | **$2.04** | $3.67 | $5.03 |
+| | | 90% | 2 | 1,000 | **$1.38** | $2.36 | $4.37 |
+| Bare die | None | 50% | 4 | 2,000 | $1.90 | $3.53 | $4.89 |
+| | | 90% | 2 | 1,112 | **$1.26** | $2.23 | $4.24 |
+| **WLCSP** *(fixed bump map)* | Probe, ship known-good | 50% | 4 | 1,000 | **$2.34** | $3.97 | $5.33 |
+| | | 90% | 2 | 1,000 | **$1.55** | $2.53 | $4.54 |
+| WLCSP | None | 90% | 2 | 1,112 | $1.42 | $2.40 | $4.41 |
+
+Costs are per expected working chip. With no foundry test the fab ships enough untested parts that 1,000 should work, and the customer finds the dead ones at board test. The bare-die and WLCSP inputs are placeholders with no vendor quote behind them, and the WLCSP row leaves out the capital cost of a bumping line.
+
+**What the table says:**
+
+1. **At 1,000 chips the QFN-48 baseline costs more than the reviewer's merchant-foundry price.** They reported selling about 1,000 chips in their smallest slot for about $2.50 each, buying masks and wafers at commercial rates. Our direct cost for a 1,000-chip QFN-48 order is $3.93 at 50% yield, before any fixed cost. Their slot is smaller than our tile, so per mm² the two are closer than this looks, but a customer with a small design pays for the tile either way.
+2. **Packaging is the largest bucket.** QFN assembly and final test are 52% of direct cost on this order ($2,060 of $3,930). Masks are 9%.
+3. **About $1 a part is reachable on direct cost, and only one way:** bare die or WLCSP, yield near 90%, two cassettes. Fully loaded it is $2.20–$2.50 in a hybrid fab and over $4 in a standalone one.
+4. **Whether to probe depends on yield and package.** For QFN, shipping untested parts becomes cheaper than probing once raw yield passes roughly 55–60%; below that the fab is paying to package dead dies. For bare die, probing costs about what it saves, so the decision is the customer's: a lower price for untested parts, or known-good dies.
+5. **Low yield costs wafers at this quantity.** Section 3's result, that yield barely moves cost, holds for 100 chips because one cassette covers the order at any yield above 20%. At 1,000 chips, 50% yield needs four cassettes and 90% needs two.
+
+```bash
+python3 models/cost_per_die.py    # section 5 of the report
+```
+
 
 ---
 
@@ -414,6 +467,8 @@ At **$12–$35 per packaged QFN-48 chip** (50–100 units in <30 days), Universa
 However, once a hardware startup validates its custom silicon, it faces the classic hardware chasm:
 
 > **Benchmark customer:** A startup building **10,000 drones** at a **$100 total BOM target**. Their custom ASIC (flight controller + sensor fusion / motor-control / RF co-processor) must land at **~$3–$5 per packaged chip** (3%–5% of BOM) — *not* $20/chip — without writing a $150k commercial mask check or re-qualifying on a different foundry.
+
+> **Challenged in review (v2):** a reviewer who runs a merchant-foundry shuttle called 10,000 units an awkward benchmark, "too small for a whole custom mask set and too big to just be a single slot", and would start with customers selling **hundreds to a thousand units a quarter**. For that customer this ladder has one rung, trickle-fill, and it exists only while shuttles fly part-empty. Running the model at 1,000 chips (`python3 models/gtm_ladder.py --chips 1000`) puts Tier 3 at $7.62 a chip direct against a $4.50 price. A repeat-order rung that does not depend on unsold slots is missing; see [`v2-disagreement-map.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/v2-disagreement-map.md), row 5, and the 1,000-chip costs in [`cost-per-die.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/cost-per-die.md) §5.
 
 Because every tile shares the exact same `3.48 × 3.48 mm` footprint, fixed 48-pad test harness, and zero-NRE QFN-48 package, customers can graduate smoothly across **four fulfillment tiers** with **zero redesign and zero re-qualification**.
 
@@ -472,6 +527,8 @@ A **nonprofit, standardized-tile MPW foundry** serving long-tail, low-volume cus
 
 When IDMs (NXP, Microchip, TI, Infineon, onsemi, Renesas) retire 200 mm lines or consolidate sites, odd-lot vintage tools often have near-zero or negative net salvage value once rigging, decommissioning, and broker fees are subtracted.
 
+> **Challenged in review (v2):** a reviewer with shuttle and PDK experience reports that tools normally reach the market when a failed foundry's creditors are recovering funds, not as donations. We have no named example of a donated 200 mm tool set yet. Until we do, read "donated" below as "acquired cheaply, possibly at auction", and see [`v2-disagreement-map.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/v2-disagreement-map.md), row 8.
+
 - **Why commercial fabs reject odd-lot tools:** A volume fab running 18 identical Applied Materials Centura chambers will not add one orphaned Lam or TEL chamber because it breaks recipe portability, spare-parts pooling, and automated load-port geometry.
 - **Why a 501(c)(3) open foundry can accept them:**
   1. **Tax-deductible equipment donations** reduce upfront CapEx dramatically while giving donors a clean ESG/workforce/tax exit (see [`docs/governance.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/governance.md)).
@@ -504,6 +561,8 @@ Why do commodity fabs spend tens of millions chasing the last 20–30 percentage
 | **20%** *(aggressive R&D / early bring-up)* | 130 | 260 | Yes (2.6× surplus) | Yes (1.3× surplus) |
 | **10%** *(experimental floor)* | 65 | 130 | Yes (1.3× surplus) | On 2 cassettes (1.3× surplus) |
 | **5%** *(extreme novel process)* | 32 | 65 | On 2 cassettes (1.3× surplus) | No — needs 4 cassettes |
+
+> **Challenged in review (v2):** the "not 1,000" in the bullet above is the assumption a reviewer disputes most. They see the growth in ~1,000-part orders at about $1 a part, on processes yielding above 90%, with self-test in the chip instead of wafer probe. At 1,000 chips the table above stops working in the fab's favour: 50% yield needs four cassettes for one tile. [`cost-per-die.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/cost-per-die.md) §5 prices that order with and without probe; [`v2-disagreement-map.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/v2-disagreement-map.md) rows 1, 3 and 4 hold both positions.
 
 ### Turning Lower Yield Into a Strength via Automated KGD Selection
 Living comfortably at **30%–60% yield** while still delighting customers requires shifting investment from *heroic zero-particle fab perfection* to **world-class automated wafer probe & Known-Good-Die (KGD) selection**:
@@ -918,7 +977,7 @@ Precedents are listed to show that each structure has been used for semiconducto
 
 **What would change the recommendation:**
 
-- If tool donors do not materialize in Phase 1, reason 1 disappears and D's speed looks better.
+- If tool donors do not materialize in Phase 1, reason 1 disappears and D's speed looks better. A second-round reviewer reports that tools normally come to market through creditors of failed foundries, which is evidence in that direction ([`v2-disagreement-map.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/v2-disagreement-map.md), row 8).
 - If a sovereign funder requires an ownership stake, the fab likely sits in a locally incorporated joint venture, with the nonprofit holding the open-track charter and a golden share (the sovereign archetype in [`governance.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/governance.md)).
 - If anchor customers will only commit volume in exchange for equity, a minority stake in the fab-holding entity is a smaller concession than giving up the board.
 
@@ -1027,6 +1086,7 @@ That leaves three sources for the early gap, and a realistic plan uses all of th
 4. Does a founding-member tier with board seats put the parent's charitable status at risk?
 5. Is the ramp in the model (12 to 500 shuttles a year in five years) believable, and what does the gap look like if it takes eight?
 6. If a group can raise $100M of equity now, is it better to buy a fab under structure D and convert later, or to hold the purchase until the nonprofit parent exists?
+7. Should the fab own the PDK and the process R&D at all? A second-round reviewer proposed that the PDK be shared infrastructure several foundries can manufacture, or community-owned, with the fab only running wafers ([`v2-disagreement-map.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/v2-disagreement-map.md), row 7). Either changes what the nonprofit parent is for.
 
 
 ---
@@ -1079,6 +1139,8 @@ To move from concept to a real first run without large upfront capex, a small cr
 1. A firm partner-lab feasibility review and itemized cost quote (masks, wafers, metrology),
 2. Written open-publication and IP-hygiene terms signed off by all participants, and
 3. A concrete independent-replication plan with named validation metrics.
+
+**An alternative Phase 0 raised in review (v2):** a reviewer who runs a shuttle through a commercial foundry points out that the customer-facing half of this plan already works without owning a fab, and that the open question is what changes when a fab is run for that kind of shuttle. A paying shuttle through a merchant foundry, on the standard tile, would test demand, price and the intake pipeline before any process experiment does. It is not scoped here yet; see [`v2-disagreement-map.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/v2-disagreement-map.md), row 9.
 
 
 ---
@@ -1272,7 +1334,86 @@ For Universal Foundries, an **ATS / sponsored-process-R&D tier** (where industri
 
 ---
 
-<!-- Chapter 15. Reviewing This Whitepaper with an LLM — docs/review-guide.md -->
+<!-- Chapter 15. v2 Disagreement Map — docs/v2-disagreement-map.md -->
+
+# v2 Disagreement Map
+
+> **Status: Working document (December 2026).** One row per claim a reviewer has contested, with the paper's position, the reviewer's, what the models say, and the evidence that would settle it. Reviewer positions are paraphrased from review interviews ([`review-guide.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/review-guide.md)) and are not attributed by name. Figures marked *reviewer-reported* are what a reviewer told us; we have not verified them.
+
+The first round of feedback, on ownership and early loading, is written up in [`ownership-and-early-loading.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/ownership-and-early-loading.md). This map starts with the second round.
+
+## How to read it
+
+- **Agreed** means the reviewer and the paper say the same thing. One reviewer agreeing does not settle a claim, but it is recorded.
+- **Open** means they differ and no evidence in hand settles it. v2 will state both positions.
+- **Changed** means the paper or a model was changed in response, and says where.
+
+A single reviewer is one data point. Nothing below is settled by this round alone.
+
+---
+
+## Round 2: a merchant-foundry shuttle operator
+
+**Who:** a reviewer who runs a multi-project wafer shuttle today by buying masks and wafers from a commercial foundry, and who works on open PDKs. They told us they had not read the paper closely, so these are positions from operating experience, not a critique of the text. That is useful in its own way: nothing below was shaped by the paper's framing.
+
+### The short version
+
+The reviewer agrees with the paper's bet on demand and cadence, and disagrees with most of what the paper builds around the tile: the package, the wafer probe, the benchmark customer, and how much the fab should do itself. Their summary of the target is one sentence: **shuttles cheap enough per chip to be low-volume manufacturing, the way PCB houses are**, which they put at about **US$1 per packaged part at 1,000 parts**.
+
+### Where the reviewer and the paper agree
+
+| Claim in v1 | Reviewer's position | Status |
+|---|---|---|
+| Long-tail demand exists and 10,000 paid tape-outs a year is reachable ([`mpw-business-model.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/mpw-business-model.md) §3) | "Very doable" at the right price. The ramps they have seen are limited by how many shuttles run, not by how many customers want a slot. They would not put a number on our five-year ramp. | Agreed in direction; the ramp itself is still unmeasured |
+| Cadence is the product: missing a shuttle today costs months (§1) | A shuttle even once a week "would be a huge game changer". Missing one now costs 6–12 months. | Agreed. Note the implication: the weekly case (52 shuttles a year) deserves as much attention as the daily one, and it is the case where a standalone fab does not close ([`cost-per-die.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/cost-per-die.md) §4) |
+| Intake, checking and tiling can be automated to near zero touch (§1) | Their own shuttle program runs on well under one full-time person, with customer checking and GDS submission taking less than a week per shuttle. | Agreed, with operating evidence |
+| The fab should accept designs from any tool flow | PCB houses take designs from open and proprietary tools alike. | Agreed |
+
+### Where they differ
+
+| # | Claim in v1 | Reviewer's position | What the models say | What would settle it | Status |
+|---|---|---|---|---|---|
+| 1 | **The product is a 50–100 chip prototype slot at about $2,500** ([`cost-per-die.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/cost-per-die.md)) | The order that opens a market is **~1,000 parts at ~$1 each**, which makes a $10 product possible under a 3× bill-of-materials rule. At $3–$10 a part the product has to sell for $50–$100, and far fewer of those exist. | A 1,000-chip QFN-48 order from one tile costs **$3.93/chip direct** and $5.56 loaded (hybrid fab) at 50% yield. Bare die at 90% yield with no foundry test is **$1.26 direct**, $2.23 loaded. See [`cost-per-die.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/cost-per-die.md) §5. | Price-versus-orders data from existing shuttle programs; a quote for the 1,000-part order from two merchant foundries | **Changed:** the model now prices the 1,000-chip order. **Open:** whether it is the headline product |
+| 2 | **QFN-48 is the standard package** ([`die-size-trade-study.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/die-size-trade-study.md) §3) | "QFN is a terrible packaging choice." Wafer-level chip-scale packaging could be close to free, chip-on-board costs them about $1.50 a part, and **30–40% of their customers order bare die**. Small castellated modules (as popularised by the ESP32) let the customer pair the die with off-the-shelf flash and keep fine-pitch routing off the main board. | QFN assembly and final test are **52% of direct cost** on the 1,000-chip order. Bare die or WLCSP cuts direct cost by 40–60%. Our WLCSP inputs are placeholders and exclude the cost of a bumping line. | Fulfilment mix from any open shuttle (bare / board-level / packaged); a bumping-line quote; whether a fixed bump map on the 3.48 mm tile is routable on a 4-layer carrier | **Changed:** bare die and WLCSP are modelled. **Open:** the default |
+| 3 | **Every die is wafer-probed; only known-good dies ship** ([`lean-fab-strategy.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/lean-fab-strategy.md) §3) | Not worth it at 1,000 units on a mature process above 90% yield. Build self-test into the chip; the customer tests boards anyway, and a dead chip on a cheap board costs a few dollars. | Both are right in their own regime. For QFN, skipping foundry test is cheaper once raw yield passes roughly 55–60% and dearer below it, because below that the fab is paying to package dead dies. For bare die there is almost nothing to save either way, and the question becomes whether the customer will accept untested parts. | Measured yield on the first lots; what customers say when offered an untested tier at a lower price | **Open.** v2 should offer both tiers and say at what yield the default flips |
+| 4 | **The fab launches at 20–50% raw yield and climbs** ([`lean-fab-strategy.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/lean-fab-strategy.md) §3) | Old process nodes yield above 90%. | These describe different fabs: a qualified commercial line, and a line assembled from mixed tools in its first year. The disagreement is about whether to plan for the second at all (see row 8). | Bring-up yield histories from fabs restarted on second-hand tools | Open |
+| 5 | **The benchmark production customer needs 10,000 chips** ([`gtm-production-ladder.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/gtm-production-ladder.md)) | Start with customers selling **hundreds to a thousand units a quarter**. Ten thousand is an awkward size: too small for its own mask set, too big for one slot on a 25- or 50-wafer run. | The ladder has no rung for this customer except trickle-fill, which only exists while shuttles fly part-empty. At 1,000 chips, Tier 3 costs $7.62/chip direct. | Order-size distribution from existing shuttle and small-batch programs | **Open.** The ladder needs a repeat-order rung that does not depend on unsold slots |
+| 6 | **One 3.48 mm tile, 63 to a reticle** ([`die-size-trade-study.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/die-size-trade-study.md)) | Their reticle carries 40+ full slots or about 135 quarter slots, each a separate die. There is a floor on die size set by the pad ring, which can be lowered by using fewer pads, for example on one side only. | Their quarter slot is roughly half the area of our tile or less (our inference from the slot counts, assuming a similar field). Per mm², the paper's cost and their price are close; the gap in price per chip is mostly that our smallest die is larger than many customers need. | Area distribution of real submissions; whether a half-tile with a one- or two-sided pad ring keeps straight saw streets | Open |
+| 7 | **The fab owns the PDK, the process R&D and the open IP** ([`mpw-business-model.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/mpw-business-model.md) §2) | Two alternatives, both of which have the fab do less: (a) the PDK is shared infrastructure that several foundries can manufacture, or (b) the PDK is community-owned and the fab runs wafers as ordered without doing R&D. | Not modelled. Experiment tiles cost paying customers $125 a slot today; the larger cost is the engineering staff, which sits in fixed opex. | A costed comparison of the two; whether any second fab would adopt a shared PDK | Open |
+| 8 | **IDMs will donate retired tools for the tax deduction** ([`lean-fab-strategy.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/lean-fab-strategy.md) §1, [`ownership-and-early-loading.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/ownership-and-early-loading.md) §2) | In their experience tools normally come to market when a failed foundry's creditors are recovering funds. | Not modelled. This is the first of the five reasons for preferring Structure A, and the memo already says the recommendation changes if donors do not appear. | Named examples of donated 200 mm tools, or the absence of any after asking | Open; weakens reason 1 for Structure A |
+| 9 | **Phase 0 is a 90-day scoping of one hosted process experiment** ([`experiments.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/experiments.md)) | A shuttle program already runs without owning a fab. The next thing to learn is what changes when a fab is run or converted to serve that kind of shuttle. Buying a fab takes longer than 90 days. | The hosted archetype in `foundry_model.py` is a process-experiment program, not a paying shuttle. | Whether an existing shuttle operator would run a joint pilot | **Open.** A paying merchant-foundry shuttle is a candidate Phase 0 that v1 does not consider |
+
+### Numbers the reviewer supplied
+
+All reviewer-reported, from memory in conversation, and unverified. They are here so the models can be checked against something outside the paper.
+
+| Quantity | Reviewer-reported | Paper / model |
+|---|---:|---:|
+| Price per chip, ~1,000 chips, smallest slot | ~$2.50, described as sustainable today | $3.93 direct, $5.56 loaded (QFN-48, 50% yield, one 12.1 mm² tile) |
+| Price per chip, ~1,000 chips, full slot | ~$10 | n/a (our tile sits between their two sizes) |
+| Merchant mask price | ~$5k a mask ("sounds reasonable") | $75k per merchant set; $9.2k captive per shuttle |
+| Merchant wafer price | ~$1.5k a wafer ("sounds reasonable") | $450 marginal internal cost |
+| Wafers per run | 50, for 1,000+ reticle shots | 25 per cassette; 26 shots a wafer |
+| Projects per reticle | 40+ full slots, or ~135 quarter slots | 63 tiles (60 customer + 3 monitor) |
+| Chip-on-board packaging | ~$1.50 a part | not modelled |
+| Share of customers taking bare die | 30–40% | not modelled; QFN-48 assumed |
+| Target | $1 a packaged part at 1,000 | not a stated target in v1 |
+
+### What this round changes in the plan
+
+1. **The 1,000-chip order is now in the cost model** ([`cost-per-die.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/cost-per-die.md) §5), with bare-die, WLCSP and no-foundry-test options. On the paper's own inputs, a captive fab selling QFN-48 parts does not beat the reviewer's merchant-foundry price at that quantity. It gets close to $1 only as bare die or WLCSP, at high yield, on direct cost.
+2. **The $1 target is a direct-cost result, not a loaded one.** Fixed mask-shop and fab cost add $1.00–$1.60 a chip in the hybrid case and about $3 in the standalone overseas case. Closing that needs either more chips per shuttle carrying the fixed cost or a smaller fixed cost, which is the reviewer's "fab does less" argument arriving from the cost side.
+3. **Three of the paper's design choices are now explicitly open:** the default package, whether probe is mandatory, and the smallest die offered. The trade study records the challenge ([`die-size-trade-study.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/die-size-trade-study.md) §7).
+4. **Two of the paper's premises have a named counter-claim:** that tools will be donated, and that the fab should carry process R&D. Neither is resolved here.
+
+### Questions this round did not reach
+
+The reviewer did not take a position on the four ownership structures, on member purchase commitments, or on fab staffing, and said they had no view of fab-side operations. Those rows wait for other reviewers.
+
+
+---
+
+<!-- Chapter 16. Reviewing This Whitepaper with an LLM — docs/review-guide.md -->
 
 # Reviewing the Whitepaper with an LLM
 
@@ -1306,9 +1447,15 @@ Interview me before you summarize anything. Ask me one question at a time about:
  4. which numbers in the models I believe, and which I know to be wrong;
  5. what I would do in the first 90 days.
 
-Push back where my answers conflict with the paper or with each other, and tell me
-where the paper's own chapters conflict. Do not flatter the plan. When I say
-"write it up", produce the feedback memo in the format I give you.
+Ask exactly one short question per turn. Start from my own experience and numbers;
+if I have not read the paper closely, do not ask me to find its errors. Say my
+numbers back in my units before you build on them, and show any arithmetic you do
+with them so I can correct it. Tell me plainly where my experience conflicts with
+the paper, without arguing the paper's side. Do not flatter the plan.
+
+When I say "write it up", produce the feedback memo in the format I give you. Put
+in it only what I said: nothing you inferred, no totals you computed, and "Not
+discussed." for anything I skipped.
 ```
 
 Then argue with it for as long as is useful. The two decisions we most want pressure on are in [`ownership-and-early-loading.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/ownership-and-early-loading.md).
@@ -1340,7 +1487,7 @@ Would I or my organization sign a purchase commitment? At what size, after what 
 ## First 90 days: the one thing I would do
 ```
 
-Edit the memo until it says what you think. The LLM's wording is not the point.
+Edit the memo until it says what you think, and delete anything you did not say. In our first hosted interview the draft memo credited the reviewer with the interviewer's own arithmetic and with a conclusion they had not drawn. The LLM's wording is not the point.
 
 ## 4. Send it back
 
@@ -1348,7 +1495,7 @@ Open a GitHub issue using the **v2 feedback** template, or send the memo to whoe
 
 ## 5. What happens next
 
-Memos are merged into a disagreement map: one row per contested claim, with each reviewer's position and the evidence that would settle it. Claims where reviewers agree go into v2 as settled. Claims where they split become the agenda for the next working session, and v2 will state both positions where no evidence settles them.
+Memos are merged into a disagreement map ([`v2-disagreement-map.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/v2-disagreement-map.md)): one row per contested claim, with each reviewer's position and the evidence that would settle it. Claims where reviewers agree go into v2 as settled. Claims where they split become the agenda for the next working session, and v2 will state both positions where no evidence settles them.
 
 
 ---
@@ -1486,6 +1633,30 @@ FULLY LOADED (OVERSEAS 5k) / SLOT               $4,074        $4,178
          250     10,500       $21.72       $34.69       $81.48      $151.95
          375     15,750       $21.72       $32.55       $61.56      $108.54
          500     21,000       $21.72       $34.18       $54.29       $89.53
+
+--- 5. Fulfilment & Test Options (1,000 Working Chips from One Tile) ---
+Fulfilment  Foundry test   Raw yield  Cass  Shipped  Direct/Chip  Hybrid/Chip  OS 5k/Chip
+-----------------------------------------------------------------------------------------
+qfn48       probe + KGD          35%     5    1,000        $4.30        $6.25       $7.28
+qfn48       probe + KGD          50%     4    1,000        $3.93        $5.56       $6.92
+qfn48       probe + KGD          90%     2    1,000        $3.27        $4.24       $6.25
+qfn48       none                 35%     5    2,858        $5.58        $7.54       $8.57
+qfn48       none                 50%     4    2,000        $4.25        $5.88       $7.23
+qfn48       none                 90%     2    1,112        $2.58        $3.56       $5.57
+bare_die    probe + KGD          35%     5    1,000        $2.41        $4.37       $5.40
+bare_die    probe + KGD          50%     4    1,000        $2.04        $3.67       $5.03
+bare_die    probe + KGD          90%     2    1,000        $1.38        $2.36       $4.37
+bare_die    none                 35%     5    2,858        $2.25        $4.20       $5.23
+bare_die    none                 50%     4    2,000        $1.90        $3.53       $4.89
+bare_die    none                 90%     2    1,112        $1.26        $2.23       $4.24
+wlcsp       probe + KGD          35%     5    1,000        $2.77        $4.73       $5.76
+wlcsp       probe + KGD          50%     4    1,000        $2.34        $3.97       $5.33
+wlcsp       probe + KGD          90%     2    1,000        $1.55        $2.53       $4.54
+wlcsp       none                 35%     5    2,858        $2.59        $4.55       $5.58
+wlcsp       none                 50%     4    2,000        $2.19        $3.82       $5.17
+wlcsp       none                 90%     2    1,112        $1.42        $2.40       $4.41
+Costs are per expected working chip. With no foundry test, 'Shipped' untested parts go to the
+customer, who finds the dead ones at board test. Bare-die and WLCSP inputs are placeholders.
 ```
 
 ## D. Go-To-Market Small-Volume Production Ladder (10k-Drone Benchmark)

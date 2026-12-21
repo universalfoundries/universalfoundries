@@ -48,7 +48,7 @@ Precedents are listed to show that each structure has been used for semiconducto
 
 **What would change the recommendation:**
 
-- If tool donors do not materialize in Phase 1, reason 1 disappears and D's speed looks better.
+- If tool donors do not materialize in Phase 1, reason 1 disappears and D's speed looks better. A second-round reviewer reports that tools normally come to market through creditors of failed foundries, which is evidence in that direction ([`v2-disagreement-map.md`](v2-disagreement-map.md), row 8).
 - If a sovereign funder requires an ownership stake, the fab likely sits in a locally incorporated joint venture, with the nonprofit holding the open-track charter and a golden share (the sovereign archetype in [`governance.md`](governance.md)).
 - If anchor customers will only commit volume in exchange for equity, a minority stake in the fab-holding entity is a smaller concession than giving up the board.
 
@@ -157,3 +157,4 @@ That leaves three sources for the early gap, and a realistic plan uses all of th
 4. Does a founding-member tier with board seats put the parent's charitable status at risk?
 5. Is the ramp in the model (12 to 500 shuttles a year in five years) believable, and what does the gap look like if it takes eight?
 6. If a group can raise $100M of equity now, is it better to buy a fab under structure D and convert later, or to hold the purchase until the nonprofit parent exists?
+7. Should the fab own the PDK and the process R&D at all? A second-round reviewer proposed that the PDK be shared infrastructure several foundries can manufacture, or community-owned, with the fab only running wafers ([`v2-disagreement-map.md`](v2-disagreement-map.md), row 7). Either changes what the nonprofit parent is for.

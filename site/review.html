@@ -24,6 +24,11 @@
     .review-panel .panel-lead { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
     .review-panel .field input,
     .review-panel .field textarea { background: var(--input-bg, #060b14); }
+    .review-panel .field select {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 0;
+      background: var(--input-bg, #060b14); color: var(--ink); font-family: var(--sans); font-size: 14px;
+    }
+    .review-panel .field select:focus { outline: 2px solid var(--cyan); outline-offset: 1px; }
     .field .hint { font-weight: 400; color: var(--dim); }
     .privacy-list { margin: 16px 0 0; padding-left: 18px; color: var(--muted); font-size: 13px; }
     .privacy-list li { margin-bottom: 4px; }
@@ -172,7 +177,7 @@
             <p>
               This is a one-on-one interview about the Universal Foundries plan. The interviewer has read the whole
               <a href="./downloads/Universal-Foundries-Whitepaper.pdf" target="_blank" rel="noopener">whitepaper</a>
-              and will ask you one question at a time, push back where your answers conflict with it, and then draft a short feedback memo in your words. Most reviews take 15 to 25 minutes.
+              and will ask you one question at a time about what you know from experience, point out where that differs from the plan, and then draft a short feedback memo from what you said. You do not need to have read the paper. Most reviews take 15 to 25 minutes.
             </p>
           </div>
 
@@ -188,6 +193,14 @@
               <label for="background">Your background</label>
               <input id="background" name="background" type="text" maxlength="300" required autocomplete="off"
                      placeholder="e.g. 20 years in 200 mm fab operations; ran a university shuttle program" />
+            </div>
+            <div class="field">
+              <label for="read-level">How much of the whitepaper have you read? <span class="hint">(any answer is fine; the questions adapt)</span></label>
+              <select id="read-level" name="read-level">
+                <option value="skimmed" selected>Skimmed it</option>
+                <option value="closely">Read it closely</option>
+                <option value="no">Not yet</option>
+              </select>
             </div>
             <div class="field">
               <label for="handle">Name or handle for the memo <span class="hint">(optional; leave blank to stay anonymous)</span></label>
@@ -216,14 +229,14 @@
                 <span class="spacer"></span>
                 <button type="button" class="link-btn" id="reset-btn">Start over</button>
               </div>
-              <p class="composer-hint">Enter sends, Shift+Enter adds a line. Press <strong>Write it up</strong> whenever you have said enough; you can keep talking afterwards and write it up again.</p>
+              <p class="composer-hint">Enter sends, Shift+Enter adds a line. Press <strong>Write it up</strong> (or type it) whenever you have said enough. The memo opens in an editor below, where you can correct it and send it. You can keep talking afterwards and write it up again.</p>
             </form>
           </div>
 
           <!-- Memo -->
           <div class="review-panel" id="memo-panel" hidden>
             <h2>Your feedback memo</h2>
-            <p class="panel-lead">Edit this until it says what you think. The interviewer's wording is not the point.</p>
+            <p class="panel-lead">Edit this until it says what you think, and delete anything you did not say. The interviewer's wording is not the point.</p>
             <label for="memo-text" class="hp">Feedback memo (Markdown)</label>
             <textarea class="memo-text" id="memo-text" spellcheck="true" maxlength="40000"></textarea>
             <div class="memo-actions">
@@ -273,6 +286,6 @@
   </footer>
 
   <script type="module" src="./js/nav.js?v=20261218b"></script>
-  <script type="module" src="./js/review.js?v=20261220c"></script>
+  <script type="module" src="./js/review.js?v=20261221a"></script>
 </body>
 </html>

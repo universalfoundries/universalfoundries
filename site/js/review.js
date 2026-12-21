@@ -22,7 +22,12 @@ const submitStatus = $("submit-status");
 const startStatus = $("start-status");
 
 // messages: [{ role, content, kind? }]  kind "memo" marks a drafted memo
-const EMPTY = { session: "", code: "", background: "", handle: "", messages: [], memo: "", rev: "", submitted: false };
+const EMPTY = { session: "", code: "", background: "", handle: "", read: "", messages: [], memo: "", rev: "", submitted: false };
+
+// A typed request for the memo. Kept in step with asksForMemo() in functions/_lib/review.js.
+const WRITE_UP_RE =
+  /^\W*(?:ok(?:ay)?\W+)?(?:please\W+)?(?:now\W+)?write\s+(?:(?:it|this|that|the memo|my memo)\s+up|up\s+(?:the|my)\s+memo)\W*(?:please|now|thanks)?\W*$/i;
+const MEMO_TITLE_RE = /^\s*#\s*v2 feedback\b/i;
 let state = { ...EMPTY };
 let busy = false;
 let abortController = null;
@@ -129,6 +134,7 @@ function render() {
   $("invite-code").value = state.code;
   $("background").value = state.background;
   $("handle").value = state.handle;
+  if (state.read) $("read-level").value = state.read;
   updateControls();
 }
 
@@ -140,6 +146,14 @@ function updateControls() {
   // The first user message is the background, so require at least one real answer.
   memoBtn.disabled = busy || answers < 2;
   memoBtn.textContent = state.memo ? "Write it up again" : "Write it up";
+}
+
+function showNote(message) {
+  const el = document.createElement("div");
+  el.className = "msg msg-assistant msg-note";
+  el.textContent = message;
+  chatLog.append(el);
+  scrollToEnd();
 }
 
 function showError(message, retry) {
@@ -204,6 +218,7 @@ async function requestReply(mode) {
       throw error;
     }
     state.rev = res.headers.get("X-Whitepaper-Rev") || state.rev;
+    if (res.headers.get("X-Review-Mode") === "memo") mode = "memo";
 
     const reader = res.body.getReader();
     const decoder = new TextDecoder();
@@ -266,7 +281,12 @@ async function requestReply(mode) {
   }
 
   const reply = { role: "assistant", content: text.trim() };
-  if (mode === "memo") {
+  // The model also writes a memo when asked in conversation, e.g. to correct the last one.
+  // That goes to the editor too, unless it would overwrite edits the reviewer has made there.
+  const unprompted = mode !== "memo" && MEMO_TITLE_RE.test(reply.content);
+  const keepEdits = unprompted && memoEdited();
+  const isMemo = mode === "memo" || (unprompted && !keepEdits);
+  if (isMemo) {
     reply.kind = "memo";
     state.memo = extractMemo(reply.content);
     state.submitted = false;
@@ -274,7 +294,10 @@ async function requestReply(mode) {
   state.messages.push(reply);
   save();
   render();
-  if (mode === "memo") {
+  if (keepEdits) {
+    showNote("That is a new draft. The memo you edited below is unchanged; press Write it up again to replace it.");
+  }
+  if (isMemo) {
     memoPanel.scrollIntoView({ behavior: "smooth", block: "start" });
   } else {
     scrollToEnd();
@@ -310,7 +333,7 @@ function rejectInvite(message) {
 
 function pendingMode() {
   const last = state.messages[state.messages.length - 1];
-  return last && /Reply with only the feedback memo/.test(last.content) ? "memo" : "chat";
+  return last && (/Reply with only the feedback memo/.test(last.content) || WRITE_UP_RE.test(last.content)) ? "memo" : "chat";
 }
 
 // Drop any preamble before the memo's title line.
@@ -341,8 +364,14 @@ startPanel.addEventListener("submit", (e) => {
   state.session = crypto.randomUUID();
   state.background = background;
   state.handle = $("handle").value.trim();
+  state.read = $("read-level").value;
+  const read = {
+    closely: "I have read the paper closely.",
+    skimmed: "I have skimmed the paper.",
+    no: "I have not read the paper yet.",
+  }[state.read];
   sendUser(
-    `I am reviewing the Universal Foundries whitepaper as someone with this background: ${background}\n\nStart the interview.`,
+    `I am reviewing the Universal Foundries whitepaper as someone with this background: ${background}\n\n${read}\n\nStart the interview.`,
     `My background: ${background}`
   );
 });
@@ -351,6 +380,12 @@ composer.addEventListener("submit", (e) => {
   e.preventDefault();
   const text = input.value.trim();
   if (!text || busy) return;
+  // Typing "write it up" does what the button does.
+  if (WRITE_UP_RE.test(text)) {
+    input.value = "";
+    writeItUp();
+    return;
+  }
   input.value = "";
   sendUser(text);
 });
@@ -364,10 +399,15 @@ input.addEventListener("keydown", (e) => {
 
 stopBtn.addEventListener("click", () => abortController && abortController.abort());
 
-memoBtn.addEventListener("click", () => {
+function memoEdited() {
+  return Boolean(state.memo) && memoText.value.trim() !== extractMemo(lastMemo());
+}
+
+memoBtn.addEventListener("click", writeItUp);
+
+function writeItUp() {
   if (busy) return;
-  if (state.memo && memoText.value.trim() !== extractMemo(lastMemo()) &&
-      !window.confirm("Writing it up again replaces the memo below, including your edits. Continue?")) {
+  if (memoEdited() && !window.confirm("Writing it up again replaces the memo below, including your edits. Continue?")) {
     return;
   }
   // Fold in anything typed but not yet sent.
@@ -376,7 +416,7 @@ memoBtn.addEventListener("click", () => {
   const signature = state.handle ? `Sign the memo as: ${state.handle}.` : "Sign the memo as anonymous.";
   const ask = `Write it up. ${signature} Reply with only the feedback memo in the required Markdown format.`;
   sendUser(extra ? `${extra}\n\n${ask}` : ask, extra ? `${extra}\n\nWrite it up.` : "Write it up.", "memo");
-});
+}
 
 function lastMemo() {
   for (let i = state.messages.length - 1; i >= 0; i--) {

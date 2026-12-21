@@ -30,9 +30,15 @@ Interview me before you summarize anything. Ask me one question at a time about:
  4. which numbers in the models I believe, and which I know to be wrong;
  5. what I would do in the first 90 days.
 
-Push back where my answers conflict with the paper or with each other, and tell me
-where the paper's own chapters conflict. Do not flatter the plan. When I say
-"write it up", produce the feedback memo in the format I give you.
+Ask exactly one short question per turn. Start from my own experience and numbers;
+if I have not read the paper closely, do not ask me to find its errors. Say my
+numbers back in my units before you build on them, and show any arithmetic you do
+with them so I can correct it. Tell me plainly where my experience conflicts with
+the paper, without arguing the paper's side. Do not flatter the plan.
+
+When I say "write it up", produce the feedback memo in the format I give you. Put
+in it only what I said: nothing you inferred, no totals you computed, and "Not
+discussed." for anything I skipped.
 ```
 
 Then argue with it for as long as is useful. The two decisions we most want pressure on are in [`ownership-and-early-loading.md`](ownership-and-early-loading.md).
@@ -64,7 +70,7 @@ Would I or my organization sign a purchase commitment? At what size, after what 
 ## First 90 days: the one thing I would do
 ```
 
-Edit the memo until it says what you think. The LLM's wording is not the point.
+Edit the memo until it says what you think, and delete anything you did not say. In our first hosted interview the draft memo credited the reviewer with the interviewer's own arithmetic and with a conclusion they had not drawn. The LLM's wording is not the point.
 
 ## 4. Send it back
 
@@ -72,4 +78,4 @@ Open a GitHub issue using the **v2 feedback** template, or send the memo to whoe
 
 ## 5. What happens next
 
-Memos are merged into a disagreement map: one row per contested claim, with each reviewer's position and the evidence that would settle it. Claims where reviewers agree go into v2 as settled. Claims where they split become the agenda for the next working session, and v2 will state both positions where no evidence settles them.
+Memos are merged into a disagreement map ([`v2-disagreement-map.md`](v2-disagreement-map.md)): one row per contested claim, with each reviewer's position and the evidence that would settle it. Claims where reviewers agree go into v2 as settled. Claims where they split become the agenda for the next working session, and v2 will state both positions where no evidence settles them.
