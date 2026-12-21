@@ -26,6 +26,7 @@
 | [`docs/ownership-and-early-loading.md`](docs/ownership-and-early-loading.md) | **Open decisions for v2:** four ownership structures compared (nonprofit + subsidiary, joint venture, member consortium, for-profit purchase), the early-loading cash gap, and founding-member minimum-purchase commitments |
 | [`docs/v2-disagreement-map.md`](docs/v2-disagreement-map.md) | **Where reviewers disagree with v1:** one row per contested claim, with both positions, what the models say, and the evidence that would settle it |
 | [`docs/subtile-carrier-plan.md`](docs/subtile-carrier-plan.md) | **Proposal from review:** half and quarter tiles on a castellated 0.1" carrier module, three customer segments, and what that does to unit cost, the five-year ramp and fab loading |
+| [`docs/build-cost-comparison.md`](docs/build-cost-comparison.md) | **The customer's decision:** custom chip against off-the-shelf parts for five example products, the chip price that wins, and which free IP blocks to build first |
 | [`docs/review-guide.md`](docs/review-guide.md) | **How to review v1:** load the single-file Markdown whitepaper into an LLM, argue with it, and send back a structured feedback memo |
 | [`docs/experiments.md`](docs/experiments.md) | Concrete starter process-experiment archetypes (transistor model gaps, post-CMOS thin-film layers, antifuse memory, optical sensing) |
 | [`models/`](models/README.md) | Parameterized Python operating & business models comparing hosted runs, acquired 200 mm legacy fabs, and government-backed public R&D fabs |
@@ -72,6 +73,7 @@ python3 -m unittest discover -s models
 
 ## Open Questions We Want Help Stress-Testing
 
+0. **Customers and the off-the-shelf alternative (the v2 agenda):** Are the three segments and their prices right, and does a custom chip beat catalogue parts for real products? See [`docs/subtile-carrier-plan.md`](docs/subtile-carrier-plan.md) and [`docs/build-cost-comparison.md`](docs/build-cost-comparison.md).
 0. **Ownership and early loading (the v2 agenda):** Who should own the fab, and who signs purchase commitments large enough to cover fixed cost while the long tail ramps? See [`docs/ownership-and-early-loading.md`](docs/ownership-and-early-loading.md), and [`docs/review-guide.md`](docs/review-guide.md) for how to send feedback.
 1. **Utilization & fixed opex floor:** At ~100–180 nm planar CMOS on 200 mm wafers, what minimum steady-state anchor utilization keeps an acquired legacy fab cash-flow neutral while reserving meaningful capacity for open process experiments?
 2. **Sovereign / overseas public funding:** How can a government-funded or multilateral public R&D facility guarantee open publication and international researcher access while staying compliant with export controls and host-country industrial policy?

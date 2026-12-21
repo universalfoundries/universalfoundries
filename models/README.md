@@ -34,6 +34,9 @@ Runs an illustrative five-year shuttle ramp through `mpw_model.py`, measures the
 ### 7. Sub-Tiles on a Carrier Module (`subtile_plan.py`)
 Re-runs the early-loading ramp with half and quarter tiles on a chip-on-board carrier and three customer segments (hobbyists/universities/clubs, startups and small businesses, volume products) in place of v1's single customer and wafer graduation. Reports revenue, contribution, wafers and the five-year gap by demand multiplier, margin by segment, and the multiplier at which the proposal is no worse than v1. Sub-tile geometry is in `die_size_trade.py`; unit costs are section 6 of `cost_per_die.py`. See [`docs/subtile-carrier-plan.md`](../docs/subtile-carrier-plan.md).
 
+### 8. Custom Chip vs. Off-the-Shelf Build (`bom_compare.py`)
+Prices five example products both ways (catalogue parts, or one custom chip plus what is left on the board) with design engineering set to zero, and reports the saving, the chip price needed to win, and a ranking of IP blocks by catalogue cost and parts removed. See [`docs/build-cost-comparison.md`](../docs/build-cost-comparison.md).
+
 ## Running the Models
 
 ```bash

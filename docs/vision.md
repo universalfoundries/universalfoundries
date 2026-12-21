@@ -12,6 +12,8 @@ When design becomes abundant, **physical fabrication becomes the bottleneck**. P
 - **Fast, affordable, standardized-tile silicon (<30-day turnaround):** Full 25-wafer cassette MPW shuttles on an open PDK so designers can actually iterate and optimize on real hardware 10+ times per year.
 - **Open-access process innovation:** The ability not only to tape out fixed baseline designs, but to propose fabrication step changes, run bounded experiments through versioned equipment APIs, verify results independently, and publish forkable process recipes.
 
+The v2 working assumption follows from this: if AI does the design from a library of free, silicon-tested IP blocks, a customer's engineering cost approaches zero, and the decision to tape out comes down to whether a custom chip makes the whole product cheaper to build than off-the-shelf parts would. [`build-cost-comparison.md`](build-cost-comparison.md) tests that for three kinds of customer.
+
 Meanwhile, the same wave of AI that democratizes chip *design* on the outside also transforms *operating the fab* on the inside — letting a lean, donated-tool 200 mm facility instrument legacy equipment, automate defect classification and KGD selection, and fill every unsold shuttle slot with self-improvement experiments.
 
 ## What Universal Foundries Explores

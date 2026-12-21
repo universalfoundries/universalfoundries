@@ -1,6 +1,6 @@
 # Universal Foundries — Technical & Economic Whitepaper (Markdown edition)
 
-> Generated 2026-12-21 from https://github.com/universalfoundries/universalfoundries (rev `dc4e828`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
+> Generated 2026-12-21 from https://github.com/universalfoundries/universalfoundries (rev `4774bf4`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
 
 > Reviewing this with an LLM? Start at the last chapter, "Reviewing This Whitepaper with an LLM".
 
@@ -22,7 +22,8 @@
 - 14. Primary-Source 200 mm Operating Economics
 - 15. v2 Disagreement Map
 - 16. Sub-Tiles on a Carrier Module: Proposal & Planning Impact
-- 17. Reviewing This Whitepaper with an LLM
+- 17. Custom Chip or Catalogue Parts: The Customer's Decision
+- 18. Reviewing This Whitepaper with an LLM
 - Appendix: Live Python Model Outputs
 
 
@@ -43,6 +44,8 @@ For four decades, semiconductor engineering was too expensive and specialized fo
 When design becomes abundant, **physical fabrication becomes the bottleneck**. Potentiating this long tail requires two missing pieces:
 - **Fast, affordable, standardized-tile silicon (<30-day turnaround):** Full 25-wafer cassette MPW shuttles on an open PDK so designers can actually iterate and optimize on real hardware 10+ times per year.
 - **Open-access process innovation:** The ability not only to tape out fixed baseline designs, but to propose fabrication step changes, run bounded experiments through versioned equipment APIs, verify results independently, and publish forkable process recipes.
+
+The v2 working assumption follows from this: if AI does the design from a library of free, silicon-tested IP blocks, a customer's engineering cost approaches zero, and the decision to tape out comes down to whether a custom chip makes the whole product cheaper to build than off-the-shelf parts would. [`build-cost-comparison.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/build-cost-comparison.md) tests that for three kinds of customer.
 
 Meanwhile, the same wave of AI that democratizes chip *design* on the outside also transforms *operating the fab* on the inside — letting a lean, donated-tool 200 mm facility instrument legacy equipment, automate defect classification and KGD selection, and fill every unsold shuttle slot with self-improvement experiments.
 
@@ -114,6 +117,7 @@ When a shuttle launches at 70% paid fill (42 paid tiles out of 60 customer slots
 Instead of filling empty space with dummy metal or delaying customer shipments, the foundry's **AI Experiment Planner** automatically allocates every unsold slot to the highest-information-gain foundry improvement experiment:
 
 - **Free, Silicon-Proven Open IP Blocks:** Tape out and PVT-characterize royalty-free, drop-in hard macros (PLLs, ADCs/DACs, bandgaps/LDOs, SRAM/ROM compilers, USB/SPI/CAN PHYs, ESD/I/O cells) directly on our fab's wafers, publishing measured lab data and GDS/LEF/LIB views into the open PDK so both human designers and AI EDA agents avoid commercial IP NRE and first-silicon analog risk.
+  The order of work for this library, and the case for publishing an FPGA model with every block, are in [`build-cost-comparison.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/build-cost-comparison.md).
 - **Open-PDK Model Calibration:** Device arrays closing missing SPICE/BSIM corners, mismatch statistics, RF/noise parameters, and temperature drift (e.g., unmodeled thin-oxide or native transistor variants).
 - **Process-Window & Yield Learning:** Focus-exposure matrices (FEM), CD uniformity monitors, via/contact chain arrays, and defectivity monitors linked directly to wafer-level tool sensor traces (OES, RF V/I, RGA).
 - **Chamber Matching & Drift Detection:** Standardized calibration macros tracking tool-to-tool and lot-to-lot drift across the fab's AI Unified Namespace.
@@ -472,6 +476,8 @@ However, once a hardware startup validates its custom silicon, it faces the clas
 > **Benchmark customer:** A startup building **10,000 drones** at a **$100 total BOM target**. Their custom ASIC (flight controller + sensor fusion / motor-control / RF co-processor) must land at **~$3–$5 per packaged chip** (3%–5% of BOM) — *not* $20/chip — without writing a $150k commercial mask check or re-qualifying on a different foundry.
 
 > **Challenged in review (v2):** a reviewer who runs a merchant-foundry shuttle called 10,000 units an awkward benchmark, "too small for a whole custom mask set and too big to just be a single slot", and would start with customers selling **hundreds to a thousand units a quarter**. For that customer this ladder has one rung, trickle-fill, and it exists only while shuttles fly part-empty. Running the model at 1,000 chips (`python3 models/gtm_ladder.py --chips 1000`) puts Tier 3 at $7.62 a chip direct against a $4.50 price. A repeat-order rung that does not depend on unsold slots is missing; see [`v2-disagreement-map.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/v2-disagreement-map.md), row 5, and the 1,000-chip costs in [`cost-per-die.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/cost-per-die.md) §5.
+
+> **Superseded customer model (v2):** [`subtile-carrier-plan.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/subtile-carrier-plan.md) replaces the single drone benchmark with three segments (hobbyists, universities and clubs; startups and small businesses; volume products), and [`build-cost-comparison.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/build-cost-comparison.md) tests each against building from off-the-shelf parts. The ladder below is kept as the v1 baseline.
 
 Because every tile shares the exact same `3.48 × 3.48 mm` footprint, fixed 48-pad test harness, and zero-NRE QFN-48 package, customers can graduate smoothly across **four fulfillment tiers** with **zero redesign and zero re-qualification**.
 
@@ -1116,6 +1122,7 @@ Below are five progressive experiment archetypes, ordered from lowest process in
 - **Problem:** Analog, mixed-signal, and memory IP (PLLs, SAR/Sigma-Delta ADCs, bandgaps/LDOs, SRAM/ROM compilers, USB/SPI/CAN/Ethernet PHYs, ESD/I/O cells) typically costs $100k–$1M+ in commercial licenses and is the #1 cause of first-silicon bring-up failure — especially for small teams and AI chip-design agents.
 - **Experiment:** Automatically allocate unsold MPW shuttle slots to tape out, PVT-characterize, and regress open-licensed IP hard macros on the **exact** standardized `3.48 × 3.48 mm` tile and QFN-48 padframe at near-zero marginal silicon cost.
 - **Public output:** Measured silicon waveforms, PVT/mismatch distributions, and drop-in open-licensed views (GDSII/OASIS, LEF, Liberty `.lib`, SPICE netlists, Verilog models) merged directly into the foundry's open PDK so every customer — and every AI EDA agent — can drop in royalty-free, fab-verified building blocks and focus solely on their differentiating logic.
+- **Which blocks first, and FPGA models (v2):** [`build-cost-comparison.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/build-cost-comparison.md) ranks blocks by how much cost and how many parts they remove from customers' off-the-shelf builds: regulator, power-on reset and oscillator across the most products, the data converter and FPGA-replacement logic for the most dollars. Each published block should also ship an FPGA model, so a customer can prove a design on the bench before taping out.
 - **Why this compounds:** Every shuttle that runs at <100% paid fill expands the foundry's free silicon-proven IP catalog, making the next shuttle dramatically easier and lower-risk for long-tail customers to tape out on.
 
 ## 3. Post-CMOS Thin-Film Resistor Split (First Shared Process Variation)
@@ -1411,6 +1418,8 @@ All reviewer-reported, from memory in conversation, and unverified. They are her
 
 5. **A worked response to rows 2 and 6 now exists:** [`subtile-carrier-plan.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/subtile-carrier-plan.md) proposes half and quarter tiles on a castellated 0.1 inch carrier. It models three customer segments: hobbyists, universities and clubs on a $500 quarter tile priced at direct cost; startups and small businesses; and volume products at under a dollar a die. A quarter-tile module costs $2.26 direct at 1,000, under the reviewer's reported price, but the plan then needs about five times as many tape-outs to match v1's five-year gap (about twice as many to match its subsidy per tape-out). Whether cheaper slots bring that many is the open question it leaves.
 
+6. **The customer's side is now modelled:** [`build-cost-comparison.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/build-cost-comparison.md) compares a custom chip with an off-the-shelf build for five example products, assuming AI-assisted design from free IP makes engineering nearly free. Startups replacing a precision converter or an FPGA save about a third of build cost. A simple toy does not close on the current die cost, which supports the reviewer's case for fewer pads and no probe (rows 3 and 6) at volume.
+
 ### Questions this round did not reach
 
 The reviewer did not take a position on the four ownership structures, on member purchase commitments, or on fab staffing, and said they had no view of fab-side operations. Those rows wait for other reviewers.
@@ -1560,6 +1569,8 @@ Who earns the margin in year five, before shuttle and fab fixed cost, at any dem
 - **Lean harder on the hybrid path.** The long tail fills a few thousand wafers a month at best, so an anchor wafer agreement is not a bridge that tapers quickly. The standalone right-sized fab (Path B in [`mpw-business-model.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/mpw-business-model.md) §3) looks weaker under this product than under v1.
 - **Offer sizes, keep the pitch, and make the carrier the default prototype deliverable.** Nothing in lithography, dicing or the mask flow changes. Price the carrier properly first; it is most of the cost of a small-die module.
 
+Whether each of these customers would choose a custom chip over off-the-shelf parts is taken up in [`build-cost-comparison.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/build-cost-comparison.md).
+
 ## 7. What is not known
 
 - The real split of tape-outs between the three segments, the elasticity of demand to price, and how many times a year a hobbyist tapes out.
@@ -1578,7 +1589,122 @@ python3 models/subtile_plan.py       # segments, ramp, sensitivities
 
 ---
 
-<!-- Chapter 17. Reviewing This Whitepaper with an LLM — docs/review-guide.md -->
+<!-- Chapter 17. Custom Chip or Catalogue Parts: The Customer's Decision — docs/build-cost-comparison.md -->
+
+# Custom Chip or Catalogue Parts: The Decision from the Customer's Side
+
+> **Status: Analysis for discussion (December 2026).** Computed by [`models/bom_compare.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/bom_compare.py) using the segments and prices in [`subtile-carrier-plan.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/subtile-carrier-plan.md). The product part lists are illustrative, not teardowns. Catalogue prices marked *checked* were looked up on distributor listings this month; the others are placeholders.
+
+Every customer has an alternative to taping out: build the product from off-the-shelf chips. Some will tape out anyway because they want to make a chip. For the rest, a custom chip has to make the whole build cheaper.
+
+## Two assumptions that set the frame
+
+1. **Design engineering costs the customer almost nothing.** AI-assisted design does the work, starting from a library of free, silicon-tested IP blocks that the fab publishes. The model sets engineering cost to zero and lets it be raised.
+2. **So a custom chip wins by simplifying the rest of the build:** fewer parts, fewer solder joints, a smaller board, fewer part numbers to buy and stock, and no programming step on the line.
+
+## What each customer compares us against
+
+| | Hobbyists, universities, clubs | Startups and small businesses | Volume products |
+|---|---|---|---|
+| The alternative | A $4 development board, or a $10–$50 FPGA board | A microcontroller plus analog and interface chips, or a small FPGA | Microcontrollers and commodity chips that cost cents |
+| What we deliver | 25 carrier modules for $500 | A carrier module at $3.25–$5.00 | Tested bare die at $0.75–$1.10 |
+| What decides it | Wanting to make a chip; fitting a semester; analog, which an FPGA cannot do | Total build cost and part count | Cents per unit |
+
+## Five example products
+
+| Product | Units a year | Catalogue build | Custom build | Saving | Parts on the board | Solder joints |
+|---|---:|---:|---:|---:|---:|---:|
+| Class or club project | 25 | $4.00 | $20.00 | −$16.00 | n/a | n/a |
+| Sensor instrument (mixed-signal) | 4,000 | $8.01 | $5.18 | **+$2.82 (35%)** | 33 → 7 | 142 → 16 |
+| Product that ships an FPGA today | 4,000 | $8.37 | $4.98 | **+$3.38 (40%)** | 21 → 2 | 106 → 4 |
+| Light-and-sound toy | 300,000 | $0.39 | $0.97 | −$0.58 | 12 → 5 | 46 → 8 |
+| Consumer sensor device (scale, thermometer) | 300,000 | $0.97 | $1.03 | −$0.05 | 19 → 6 | 125 → 10 |
+
+The custom build is our chip at its modelled price, whatever is still on the board, and three prototype spins spread over the product's life.
+
+| Product | Chip must cost less than | Our price | Our direct cost | Result |
+|---|---:|---:|---:|---|
+| Sensor instrument | $6.82 | $4.00 | $2.68 | Wins at our price |
+| Product that ships an FPGA today | $7.38 | $4.00 | $2.68 | Wins at our price |
+| Light-and-sound toy | $0.17 | $0.75 | $0.36 | Loses, even at direct cost |
+| Consumer sensor device | $0.70 | $0.75 | $0.36 | Wins only if priced near cost |
+
+## What this says
+
+1. **Hobbyists, universities and clubs are not making a cost decision.** A module is $20 against a $4 board. They come to make a chip, to learn, and for analog. For them the price only has to be within reach, and the turnaround has to fit a term.
+2. **Startups and small businesses win clearly, by about a third of build cost.** The board drops from 33 parts to 7 in one case and 21 to 2 in the other.
+3. **Most of that saving is replacing expensive chips, not simplifying assembly.** In the sensor instrument, $6.54 of the $8.01 is integrated circuits; board, assembly, passives and programming together are $1.47. The precision converter and the FPGA are what pay for the custom chip. Simplifying the build is real and customers will feel it in part count, but at this scale it is the smaller share of the money.
+4. **The zero-engineering assumption carries the startup case.** Over a three-year product life the saving is about $34,000 to $41,000 in total. Design effort costing more than that erases the win. The case is only as good as the IP library and the design tools.
+5. **A simple toy does not work today.** Its whole catalogue build is $0.39, and the chips in it cost cents. Everything a custom chip removes from that build, chips included, is worth about $0.18 a unit, so our die would have to cost under $0.17. Its direct cost is $0.36.
+6. **A consumer product with a sensor in it is the volume case to aim at.** It has a converter, a display driver and a touch controller to absorb, so the die only has to come in under $0.70. We can do that at cost but not at the modelled price.
+7. **For volume products the die itself has to get cheaper.** Three things would do it, and none is in the models yet: a tile smaller than a quarter with pads on one or two sides; no wafer probe, with self-test in the chip; and delivery as a sawn wafer, which is how chip-on-board assemblers already take parts.
+
+## Why anyone ships an FPGA, and what replaces it
+
+With a fab like this most low-volume products that ship an FPGA could ship custom logic instead. They use an FPGA today for five reasons, and the fab removes two of them:
+
+| Reason for an FPGA | Removed by this fab? |
+|---|---|
+| A custom chip costs too much up front and takes months | Yes: $500–$2,500 and under 30 days |
+| Volume is too low to justify a chip | Yes, for the same reason |
+| The design can be changed in minutes | No: our loop is a month |
+| Bugs can be fixed after the product ships | No: a logic bug means a respin and scrapped stock |
+| It needs the speed or density of an advanced process | No: fast or large designs will not fit or meet timing here |
+
+So the FPGA stays as the development tool and custom logic becomes what ships. A customer works the design out on an FPGA, where iteration is free, and tapes out once it is stable. The fab should make that path as short as it can:
+
+- **Publish an FPGA model of every IP block.** Digital blocks (processor core, memory interface, serial ports, timers) are published as the same source that goes to silicon, with a build for a common FPGA board, so a customer's system runs on the bench before any tape-out. Analog blocks cannot run on an FPGA; each gets a model with the same register interface and timing, backed on the development board by an off-the-shelf part that stands in for it. The customer's software and logic see the same thing either way.
+- **Offer an FPGA development board on the carrier pinout.** The customer builds their product around it, then replaces it with the silicon module without changing their board.
+- **One set of design files for both.** What ran on the FPGA goes into the tape-out flow unchanged; anything FPGA-specific is confined to the board support.
+- **Consider a small block of reprogrammable logic as an IP block,** so a shipped chip can be patched in the field. That is the one FPGA advantage a custom chip otherwise gives up. Open-source versions are reported for the open processes; their maturity is not checked here.
+
+FPGA models also lower the risk that carries the startup case (point 4 above): a design proven on the bench against the published models is less likely to need a second spin.
+
+## Which IP blocks to build first
+
+Ranked by how many of the example products use the block, then by catalogue cost removed per unit:
+
+| IP block | Products using it | Catalogue cost removed | Parts removed |
+|---|---:|---:|---:|
+| LDO and power-on reset | 3 | $0.43 | 11 |
+| Sigma-delta / SAR converter | 2 | $3.04 | 10 |
+| RISC-V core, memory, ROM or flash interface | 2 | $1.06 | 10 |
+| High-current output drivers | 2 | $0.39 | 8 |
+| Trimmed RC oscillator | 2 | $0.38 | 5 |
+| Customer logic as standard cells (FPGA replacement) | 1 | $6.54 | 11 |
+| Programmable-gain front end | 1 | $1.22 | 5 |
+| Bandgap reference | 1 | $0.51 | 3 |
+| USB full-speed PHY | 1 | $0.46 | 4 |
+
+Two things stand out. The unglamorous blocks, a regulator, a reset circuit and an oscillator, remove the most parts across the most products, and every design needs them. And the converter is where the dollars are. This gives the unsold-slot experiments in [`mpw-business-model.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/mpw-business-model.md) §2 an order of work: the blocks that take the most cost and parts out of customers' builds go first.
+
+## What it means for the plan
+
+- **Publish the IP library as a product, with this ranking.** Each block needs measured silicon data, because a customer replacing a precision converter is trusting ours, and an FPGA model, so designs are proven on the bench first.
+- **Sell FPGA replacement directly.** A $6.50 FPGA with its configuration flash, oscillator and two regulators becomes one module at about $4.
+- **Offer a reference chip on the carrier pinout** made of those blocks, so a customer's design is the reference plus their own part.
+- **Solve program storage.** A microcontroller replacement needs it and the open processes lack embedded flash. Flash on the carrier covers startups. Volume products need mask ROM or one-time-programmable memory.
+- **Say where we compete.** We do: analog, mixed-signal, drivers, sensor interfaces, FPGA replacement. We do not: radios, heavy compute, memory-heavy parts, or any job a ten-cent microcontroller does alone.
+- **Add a smaller, untested, wafer-delivered tier to the models** before promising volume customers anything.
+
+## What is not known
+
+- Real part lists and prices for products like these. Ours are illustrative.
+- Whether the open processes can deliver a converter that replaces a $2.80 part.
+- What design actually costs a customer with today's tools.
+- The die cost of a sub-quarter tile delivered untested on a sawn wafer.
+- How closely an FPGA model backed by a stand-in part can match an analog block's real behaviour.
+
+**Catalogue prices checked this month:** WCH CH32V003 at about $0.12–$0.14 in 5,000s ([LCSC](https://www.lcsc.com/product-image/C5346357.html), [JLCPCB](https://jlcpcb.com/partdetail/WCH_Jiangsu_Qin_Heng-CH32V003F4U6/C5299908)); Padauk PMS150C at about $0.024–$0.03 ([LCSC](https://www.lcsc.com/product-image/C129127.html)); Lattice iCE40UP5K at about $5.90 in 100s and higher at Western distributors ([LCSC](https://www.lcsc.com/product-detail/C2678152.html)); assembly at about $0.0016 a joint with a per-order fee for each non-stock part ([JLCPCB](https://jlcpcb.com/help/article/pcb-assembly-price)).
+
+```bash
+python3 models/bom_compare.py
+```
+
+
+---
+
+<!-- Chapter 18. Reviewing This Whitepaper with an LLM — docs/review-guide.md -->
 
 # Reviewing the Whitepaper with an LLM
 
@@ -1624,7 +1750,7 @@ in it only what I said: nothing you inferred, no totals you computed, and "Not
 discussed." for anything I skipped.
 ```
 
-Then argue with it for as long as is useful. The two decisions we most want pressure on are in [`ownership-and-early-loading.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/ownership-and-early-loading.md).
+Then argue with it for as long as is useful. The two decisions we most want pressure on are in [`ownership-and-early-loading.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/ownership-and-early-loading.md). Since the second review round we also want pressure on the customer model: the three segments and prices in [`subtile-carrier-plan.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/subtile-carrier-plan.md), and the example products and part prices in [`build-cost-comparison.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/build-cost-comparison.md). A real part list for a real product is worth more than any opinion on ours.
 
 ## 3. Ask for the memo in this shape
 
@@ -1993,6 +2119,60 @@ Floor            Fixed/yr  Hobbyists, universitie  Startups and small bus  Volum
 Overseas 5k       $28.00M                  28,353                   5,182                   2,395
 US 5k             $65.00M                  65,820                  12,029                   5,560
 Hybrid 20k        $35.00M                  35,441                   6,477                   2,994
+```
+
+## E3. Custom Chip vs. Off-the-Shelf Build, by Customer
+
+```text
+Universal Foundries — Custom Chip vs. Off-the-Shelf Build, by Customer
+Design engineering is assumed to cost the customer nothing (AI + free tested IP). Part lists are illustrative.
+
+--- 1. Total build cost per unit ---
+Product                                      Units/yr  Catalogue   Custom   Saving           Parts      Joints
+--------------------------------------------------------------------------------------------------------------
+Class or club project (one-off)                    25      $4.00   $20.00  $-16.00 -400%    1 -> 1      0 -> 0
+Sensor instrument (mixed-signal)                4,000      $8.01    $5.18   $+2.82  +35%   33 -> 7   142 -> 16
+Product that ships an FPGA today                4,000      $8.37    $4.98   $+3.38  +40%   21 -> 2    106 -> 4
+Light-and-sound toy                           300,000      $0.39    $0.97   $-0.58 -148%   12 -> 5     46 -> 8
+Consumer sensor device (scale, thermometer)   300,000      $0.97    $1.03   $-0.05   -6%   19 -> 6   125 -> 10
+Custom = our chip at its modelled price + what is still on the board + prototype spins spread over the product's life.
+
+--- 2. Where the catalogue build's cost sits, and what the custom build leaves ---
+Product                                          ICs  Passives   Board  Assembly  Part nos  Program  | Rest of custom
+---------------------------------------------------------------------------------------------------------------------
+Class or club project (one-off)                $4.00     $0.00   $0.00     $0.00     $0.00    $0.00             $0.00
+Sensor instrument (mixed-signal)               $6.54     $0.10   $1.00     $0.23     $0.04    $0.10             $0.81
+Product that ships an FPGA today               $7.40     $0.06   $0.60     $0.17     $0.03    $0.10             $0.61
+Light-and-sound toy                            $0.22     $0.02   $0.10     $0.04     $0.00    $0.02             $0.21
+Consumer sensor device (scale, thermometer)    $0.68     $0.03   $0.14     $0.10     $0.00    $0.02             $0.27
+
+--- 3. The chip price that wins ---
+Product                                      Must be under  Our price  Our direct  Spins/unit                       Verdict
+---------------------------------------------------------------------------------------------------------------------------
+Class or club project (one-off)                    $-16.00      $0.00       $0.00     $20.000           not a cost decision
+Sensor instrument (mixed-signal)                     $6.82      $4.00       $2.68      $0.375             wins at our price
+Product that ships an FPGA today                     $7.38      $4.00       $2.68      $0.375             wins at our price
+Light-and-sound toy                                  $0.17      $0.75       $0.36      $0.005                 loses on cost
+Consumer sensor device (scale, thermometer)          $0.70      $0.75       $0.36      $0.005    wins only near direct cost
+
+--- 4. Which free IP blocks remove the most from catalogue builds ---
+IP block                                     Products  $ removed  Parts removed
+-------------------------------------------------------------------------------
+LDO + power-on reset                                3      $0.43             11
+sigma-delta / SAR ADC                               2      $3.04             10
+RISC-V core + SRAM + ROM/flash interface            2      $1.06             10
+high-current output drivers                         2      $0.39              8
+trimmed RC oscillator                               2      $0.38              5
+customer logic as standard cells                    1      $6.54             11
+programmable-gain front end                         1      $1.22              5
+bandgap reference                                   1      $0.51              3
+USB full-speed PHY                                  1      $0.46              4
+mask ROM / carrier flash                            1      $0.30              2
+LCD segment driver                                  1      $0.12              3
+capacitive touch sensing                            1      $0.08              3
+class-D speaker driver                              1      $0.08              4
+small controller + mask ROM                         1      $0.03              2
+$ and parts removed are summed over one unit of each product that uses the block.
 ```
 
 ## F. 200 mm Fab Archetype Comparison & Sensitivity Sweeps

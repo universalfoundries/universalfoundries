@@ -12,6 +12,8 @@ However, once a hardware startup validates its custom silicon, it faces the clas
 
 > **Challenged in review (v2):** a reviewer who runs a merchant-foundry shuttle called 10,000 units an awkward benchmark, "too small for a whole custom mask set and too big to just be a single slot", and would start with customers selling **hundreds to a thousand units a quarter**. For that customer this ladder has one rung, trickle-fill, and it exists only while shuttles fly part-empty. Running the model at 1,000 chips (`python3 models/gtm_ladder.py --chips 1000`) puts Tier 3 at $7.62 a chip direct against a $4.50 price. A repeat-order rung that does not depend on unsold slots is missing; see [`v2-disagreement-map.md`](v2-disagreement-map.md), row 5, and the 1,000-chip costs in [`cost-per-die.md`](cost-per-die.md) §5.
 
+> **Superseded customer model (v2):** [`subtile-carrier-plan.md`](subtile-carrier-plan.md) replaces the single drone benchmark with three segments (hobbyists, universities and clubs; startups and small businesses; volume products), and [`build-cost-comparison.md`](build-cost-comparison.md) tests each against building from off-the-shelf parts. The ladder below is kept as the v1 baseline.
+
 Because every tile shares the exact same `3.48 × 3.48 mm` footprint, fixed 48-pad test harness, and zero-NRE QFN-48 package, customers can graduate smoothly across **four fulfillment tiers** with **zero redesign and zero re-qualification**.
 
 ---

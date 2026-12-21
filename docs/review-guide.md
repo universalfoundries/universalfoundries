@@ -42,7 +42,7 @@ in it only what I said: nothing you inferred, no totals you computed, and "Not
 discussed." for anything I skipped.
 ```
 
-Then argue with it for as long as is useful. The two decisions we most want pressure on are in [`ownership-and-early-loading.md`](ownership-and-early-loading.md).
+Then argue with it for as long as is useful. The two decisions we most want pressure on are in [`ownership-and-early-loading.md`](ownership-and-early-loading.md). Since the second review round we also want pressure on the customer model: the three segments and prices in [`subtile-carrier-plan.md`](subtile-carrier-plan.md), and the example products and part prices in [`build-cost-comparison.md`](build-cost-comparison.md). A real part list for a real product is worth more than any opinion on ours.
 
 ## 3. Ask for the memo in this shape
 

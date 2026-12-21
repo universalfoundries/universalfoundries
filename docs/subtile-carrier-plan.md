@@ -138,6 +138,8 @@ Who earns the margin in year five, before shuttle and fab fixed cost, at any dem
 - **Lean harder on the hybrid path.** The long tail fills a few thousand wafers a month at best, so an anchor wafer agreement is not a bridge that tapers quickly. The standalone right-sized fab (Path B in [`mpw-business-model.md`](mpw-business-model.md) §3) looks weaker under this product than under v1.
 - **Offer sizes, keep the pitch, and make the carrier the default prototype deliverable.** Nothing in lithography, dicing or the mask flow changes. Price the carrier properly first; it is most of the cost of a small-die module.
 
+Whether each of these customers would choose a custom chip over off-the-shelf parts is taken up in [`build-cost-comparison.md`](build-cost-comparison.md).
+
 ## 7. What is not known
 
 - The real split of tape-outs between the three segments, the elasticity of demand to price, and how many times a year a hobbyist tapes out.
