@@ -39,7 +39,8 @@ CHAPTERS: list[tuple[str, str]] = [
     ("13. 200 mm Fab M&A Precedents & Acquisition Targets", "fab-deals-and-targets.md"),
     ("14. Primary-Source 200 mm Operating Economics", "economics-benchmarks.md"),
     ("15. v2 Disagreement Map", "v2-disagreement-map.md"),
-    ("16. Reviewing This Whitepaper with an LLM", "review-guide.md"),
+    ("16. Sub-Tiles on a Carrier Module: Proposal & Planning Impact", "subtile-carrier-plan.md"),
+    ("17. Reviewing This Whitepaper with an LLM", "review-guide.md"),
 ]
 
 OUT_MD = ROOT / "site" / "downloads" / "Universal-Foundries-Whitepaper.md"
@@ -51,6 +52,7 @@ MODEL_RUNS: list[tuple[str, list[str]]] = [
     ("C. Complete Cost per Delivered QFN-48 Die (<30-Day Turn)", ["models/cost_per_die.py"]),
     ("D. Go-To-Market Small-Volume Production Ladder (10k-Drone Benchmark)", ["models/gtm_ladder.py"]),
     ("E. Early-Loading Gap & Member Minimum-Purchase Commitments", ["models/loading_model.py"]),
+    ("E2. Sub-Tiles on a Chip-on-Board Carrier: Effect on the Plan", ["models/subtile_plan.py"]),
     ("F. 200 mm Fab Archetype Comparison & Sensitivity Sweeps", ["models/foundry_model.py", "--sensitivity"]),
     ("G. Phase 1–2 AI Instrumentation & Control-Plane Uplift", ["models/foundry_model.py", "--ai-uplift"]),
 ]

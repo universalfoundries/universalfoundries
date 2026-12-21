@@ -9,10 +9,24 @@ import sys
 import unittest
 from pathlib import Path
 
-from die_size_trade import CANDIDATE_DIES_MM, evaluate_die_size, stapper_yield
+from die_size_trade import CANDIDATE_DIES_MM, evaluate_die_size, evaluate_subtiles, stapper_yield, tartan_layout
 
 
 class DieSizeTradeTests(unittest.TestCase):
+    def test_subtiles_keep_the_step_pitch(self) -> None:
+        full, half, quarter = evaluate_subtiles()
+        # Two half dies plus two streets fill exactly one 3.56 mm step.
+        self.assertAlmostEqual(2 * (half.die_x_mm + 0.080), full.die_x_mm + 0.080, places=9)
+        self.assertEqual((full.per_full_tile, half.per_full_tile, quarter.per_full_tile), (1, 2, 4))
+        self.assertGreater(quarter.yield_d0_5_0, full.yield_d0_5_0)
+        self.assertGreater(quarter.core_slim_ring_mm2, quarter.core_std_ring_mm2)
+
+    def test_tartan_layout_conserves_reticle_area(self) -> None:
+        for split_cols, split_rows in ((0, 0), (2, 3), (7, 9)):
+            mix = tartan_layout(7, 9, split_cols, split_rows)
+            self.assertEqual(mix["full"] + mix["half"] / 2 + mix["quarter"] / 4, 63)
+        self.assertEqual(tartan_layout(7, 9, 7, 9)["quarter"], 252)
+
     def test_3_48mm_beats_3_50mm_on_nikon_25x33_scanner(self) -> None:
         r348 = evaluate_die_size(3.48, street_mm=0.080)
         r350 = evaluate_die_size(3.50, street_mm=0.080)

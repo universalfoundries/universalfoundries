@@ -68,6 +68,8 @@ All reviewer-reported, from memory in conversation, and unverified. They are her
 3. **Three of the paper's design choices are now explicitly open:** the default package, whether probe is mandatory, and the smallest die offered. The trade study records the challenge ([`die-size-trade-study.md`](die-size-trade-study.md) §7).
 4. **Two of the paper's premises have a named counter-claim:** that tools will be donated, and that the fab should carry process R&D. Neither is resolved here.
 
+5. **A worked response to rows 2 and 6 now exists:** [`subtile-carrier-plan.md`](subtile-carrier-plan.md) proposes half and quarter tiles on a castellated 0.1 inch carrier. It models three customer segments: hobbyists, universities and clubs on a $500 quarter tile priced at direct cost; startups and small businesses; and volume products at under a dollar a die. A quarter-tile module costs $2.26 direct at 1,000, under the reviewer's reported price, but the plan then needs about five times as many tape-outs to match v1's five-year gap (about twice as many to match its subsidy per tape-out). Whether cheaper slots bring that many is the open question it leaves.
+
 ### Questions this round did not reach
 
 The reviewer did not take a position on the four ownership structures, on member purchase commitments, or on fab staffing, and said they had no view of fab-side operations. Those rows wait for other reviewers.

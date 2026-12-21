@@ -21,7 +21,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 
 
 @dataclass(frozen=True)
@@ -65,6 +65,12 @@ class CostConfig:
     wlcsp_tape_reel_per_die_usd: float = 0.05
     wlcsp_setup_and_ship_per_slot_usd: float = 165.0
     wlcsp_handling_yield: float = 0.98
+    # Chip-on-board on a castellated 0.1" carrier (40-pin, breadboard-compatible). The $1.50 is a
+    # reviewer-reported chip-on-board price; it may not cover the board, flash or ESD parts.
+    cob_module_per_unit_usd: float = 1.50
+    cob_module_test_per_unit_usd: float = 0.10  # socket test through the module's own pins
+    cob_setup_and_ship_per_slot_usd: float = 165.0
+    cob_assembly_yield: float = 0.97
 
     # Fixed OpEx pools (USD/yr)
     slx_fixed_1shift_usd: float = 2_700_000.0  # up to 1,850 plates/yr (~92 shuttles/yr)
@@ -117,9 +123,11 @@ class DieCostBreakdown:
     fulfillment: str = "qfn48"
     foundry_test: bool = True
     units_shipped: int = 0  # equals order_qty_chips when foundry_test is True
+    tile_fraction: float = 1.0
 
 
-FULFILLMENTS = ("qfn48", "bare_die", "wlcsp")
+FULFILLMENTS = ("qfn48", "bare_die", "wlcsp", "cob_module")
+TILE_FRACTIONS = (1.0, 0.5, 0.25)
 
 
 def compute_cost_per_die(
@@ -129,6 +137,7 @@ def compute_cost_per_die(
     cfg: CostConfig = CostConfig(),
     fulfillment: str = "qfn48",
     foundry_test: bool = True,
+    tile_fraction: float = 1.0,
 ) -> DieCostBreakdown:
     """Cost of an order that yields `order_qty_chips` working chips.
 
@@ -139,6 +148,12 @@ def compute_cost_per_die(
     foundry_test=False the foundry neither probes nor final-tests; it ships enough untested
     parts that `order_qty_chips` of them are expected to work (see `units_shipped`), and the
     customer finds the dead ones at board test. Costs are per expected working chip either way.
+
+    tile_fraction: 1.0, 0.5 or 0.25 of the standard tile, on integer subdivisions of the step
+    pitch (see die_size_trade.evaluate_subtiles). The whole shuttle is treated as that size:
+    slots per reticle scale by 1/fraction and the same paid-fill rate is assumed, so this is
+    only as good as the demand for the extra slots. `raw_yield` is not adjusted for die area;
+    pass the yield for the size you are pricing.
     """
     if order_qty_chips <= 0:
         raise ValueError("order_qty_chips must be positive")
@@ -146,6 +161,16 @@ def compute_cost_per_die(
         raise ValueError("raw_yield must be in [0.01, 1.0]")
     if fulfillment not in FULFILLMENTS:
         raise ValueError(f"fulfillment must be one of {FULFILLMENTS}")
+    if tile_fraction not in TILE_FRACTIONS:
+        raise ValueError(f"tile_fraction must be one of {TILE_FRACTIONS}")
+    if tile_fraction != 1.0:
+        split = round(1.0 / tile_fraction)
+        cfg = replace(
+            cfg,
+            total_tiles_per_reticle=cfg.total_tiles_per_reticle * split,
+            pcm_tiles=cfg.pcm_tiles * split,
+            exp_tile_metrology_usd=cfg.exp_tile_metrology_usd * tile_fraction,
+        )
 
     allocatable = cfg.total_tiles_per_reticle - cfg.pcm_tiles
     paid_tiles = max(1, round(allocatable * cfg.paid_fill_rate))
@@ -155,6 +180,7 @@ def compute_cost_per_die(
         "qfn48": cfg.packaging_yield,
         "bare_die": cfg.bare_die_handling_yield,
         "wlcsp": cfg.wlcsp_handling_yield,
+        "cob_module": cfg.cob_assembly_yield,
     }[fulfillment]
 
     # Need enough KGD to survive back-end packaging/handling yield (95% for QFN-48)
@@ -202,6 +228,10 @@ def compute_cost_per_die(
         slot_qfn_pack = (
             cfg.bare_die_setup_and_ship_per_slot_usd
             + dies_into_back_end * cfg.bare_die_pick_and_tray_per_die_usd
+        )
+    elif fulfillment == "cob_module":
+        slot_qfn_pack = cfg.cob_setup_and_ship_per_slot_usd + dies_into_back_end * (
+            cfg.cob_module_per_unit_usd + (cfg.cob_module_test_per_unit_usd if foundry_test else 0.0)
         )
     else:  # wlcsp: bumping is a wafer-level step shared by every paid tile
         slot_qfn_pack = (
@@ -261,6 +291,7 @@ def compute_cost_per_die(
         fulfillment=fulfillment,
         foundry_test=foundry_test,
         units_shipped=units_shipped,
+        tile_fraction=tile_fraction,
     )
 
 
@@ -346,6 +377,7 @@ def print_report(cfg: CostConfig, shuttles_per_year: int, raw_yield: float) -> N
         )
 
     print_fulfillment_options(cfg, shuttles_per_year)
+    print_subtile_modules(cfg, shuttles_per_year)
 
 
 def print_fulfillment_options(cfg: CostConfig, shuttles_per_year: int, order_qty: int = 1000) -> None:
@@ -371,6 +403,35 @@ def print_fulfillment_options(cfg: CostConfig, shuttles_per_year: int, order_qty
     print(
         "Costs are per expected working chip. With no foundry test, 'Shipped' untested parts go to the\n"
         "customer, who finds the dead ones at board test. Bare-die and WLCSP inputs are placeholders."
+    )
+
+
+def print_subtile_modules(cfg: CostConfig, shuttles_per_year: int) -> None:
+    """Section 6: half and quarter tiles delivered as tested chip-on-board carrier modules."""
+    from die_size_trade import evaluate_subtiles
+
+    print("\n--- 6. Sub-Tiles on a 40-Pin Chip-on-Board Carrier (Probed, Module-Tested) ---")
+    hdr = (
+        f"{'Tile':<9s}{'Slots/ret':>10s}{'Defects':>12s}{'Yield':>7s}{'Qty':>7s}{'Cass':>6s}"
+        f"{'Direct/Slot':>13s}{'Direct/Mod':>12s}{'Hybrid/Mod':>12s}"
+    )
+    print(hdr)
+    print("-" * len(hdr))
+    for sub in evaluate_subtiles():
+        fraction = 1.0 / sub.per_full_tile
+        for label, y in (("D0=5", sub.yield_d0_5_0), ("D0=0.3", sub.yield_d0_0_3)):
+            for qty in (100, 1000):
+                b = compute_cost_per_die(qty, y, shuttles_per_year, cfg, "cob_module", True, fraction)
+                print(
+                    f"{sub.name:<9s}{cfg.total_tiles_per_reticle * sub.per_full_tile:>10d}{label:>12s}"
+                    f"{y*100:>6.0f}%{qty:>7,d}{b.cassettes_needed:>6d}"
+                    f"{f'${b.slot_direct_total_usd:,.0f}':>13s}"
+                    f"{f'${b.direct_cost_per_die_usd:,.2f}':>12s}"
+                    f"{f'${b.loaded_per_die_hybrid_anchor_usd:,.2f}':>12s}"
+                )
+    print(
+        "Yield from the Stapper model at each die area. Loaded cost assumes the extra slots sell at the\n"
+        "same 70% fill. The carrier price is reviewer-reported, not a quote."
     )
 
 

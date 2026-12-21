@@ -71,6 +71,15 @@ class CostPerDieTests(unittest.TestCase):
             alt = compute_cost_per_die(1000, 0.90, 250, fulfillment=option).direct_cost_per_die_usd
             self.assertLess(alt, qfn)
 
+    def test_quarter_tile_quadruples_slots_and_cuts_slot_cost(self) -> None:
+        full = compute_cost_per_die(100, 0.90, 250, fulfillment="cob_module")
+        quarter = compute_cost_per_die(100, 0.90, 250, fulfillment="cob_module", tile_fraction=0.25)
+        self.assertEqual(quarter.paid_tiles_per_shuttle, 4 * full.paid_tiles_per_shuttle)
+        self.assertAlmostEqual(quarter.slot_wafer_fab_usd, full.slot_wafer_fab_usd / 4, places=6)
+        self.assertLess(quarter.direct_cost_per_die_usd, full.direct_cost_per_die_usd)
+        with self.assertRaises(ValueError):
+            compute_cost_per_die(100, 0.90, 250, tile_fraction=0.3)
+
     def test_cli_runs_cleanly(self) -> None:
         script = Path(__file__).with_name("cost_per_die.py")
         for extra in ([], ["--fleet", "stepper"], ["--json"]):

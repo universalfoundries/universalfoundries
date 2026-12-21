@@ -122,4 +122,6 @@ A reviewer who runs a merchant-foundry shuttle disputed three of this study's co
 
 **What stays fixed regardless:** one step pitch per wafer, so that saw streets run straight (Section 1), and the lithography packing in Section 2. A half- or quarter-tile on an integer subdivision of the 3.56 mm pitch would keep both.
 
+**A worked proposal** for half and quarter tiles on a castellated carrier, with ESD parts on the carrier, is in [`subtile-carrier-plan.md`](subtile-carrier-plan.md). It keeps this study's step pitch and finds the smaller dies are cheaper per module, but that the plan then needs several times as many projects.
+
 **Not yet studied, and needed before v2 picks a default:** a fixed bump map for the 3.48 mm tile and whether a 4-layer carrier can route it; the pad-ring floor for one- and two-sided pad rings; and the real mix of bare, board-level and packaged orders on existing shuttles.

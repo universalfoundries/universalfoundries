@@ -1,6 +1,6 @@
 # Universal Foundries — Technical & Economic Whitepaper (Markdown edition)
 
-> Generated 2026-12-21 from https://github.com/universalfoundries/universalfoundries (rev `76e9237`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
+> Generated 2026-12-21 from https://github.com/universalfoundries/universalfoundries (rev `dc4e828`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
 
 > Reviewing this with an LLM? Start at the last chapter, "Reviewing This Whitepaper with an LLM".
 
@@ -21,7 +21,8 @@
 - 13. 200 mm Fab M&A Precedents & Acquisition Targets
 - 14. Primary-Source 200 mm Operating Economics
 - 15. v2 Disagreement Map
-- 16. Reviewing This Whitepaper with an LLM
+- 16. Sub-Tiles on a Carrier Module: Proposal & Planning Impact
+- 17. Reviewing This Whitepaper with an LLM
 - Appendix: Live Python Model Outputs
 
 
@@ -334,6 +335,8 @@ A reviewer who runs a merchant-foundry shuttle disputed three of this study's co
 - **Slot size.** Their reticle carries about 135 quarter slots, each its own die, against 63 tiles here. They note the floor on die size is the pad ring, and that it drops if a project uses fewer pads, for example on one side only. Section 6 handles small designs by multiplexing them inside one tile, which keeps dicing uniform but gives each project a shared chip, not its own.
 
 **What stays fixed regardless:** one step pitch per wafer, so that saw streets run straight (Section 1), and the lithography packing in Section 2. A half- or quarter-tile on an integer subdivision of the 3.56 mm pitch would keep both.
+
+**A worked proposal** for half and quarter tiles on a castellated carrier, with ESD parts on the carrier, is in [`subtile-carrier-plan.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/subtile-carrier-plan.md). It keeps this study's step pitch and finds the smaller dies are cheaper per module, but that the plan then needs several times as many projects.
 
 **Not yet studied, and needed before v2 picks a default:** a fixed bump map for the 3.48 mm tile and whether a 4-layer carrier can route it; the pad-ring floor for one- and two-sided pad rings; and the real mix of bare, board-level and packaged orders on existing shuttles.
 
@@ -1406,6 +1409,8 @@ All reviewer-reported, from memory in conversation, and unverified. They are her
 3. **Three of the paper's design choices are now explicitly open:** the default package, whether probe is mandatory, and the smallest die offered. The trade study records the challenge ([`die-size-trade-study.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/die-size-trade-study.md) §7).
 4. **Two of the paper's premises have a named counter-claim:** that tools will be donated, and that the fab should carry process R&D. Neither is resolved here.
 
+5. **A worked response to rows 2 and 6 now exists:** [`subtile-carrier-plan.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/subtile-carrier-plan.md) proposes half and quarter tiles on a castellated 0.1 inch carrier. It models three customer segments: hobbyists, universities and clubs on a $500 quarter tile priced at direct cost; startups and small businesses; and volume products at under a dollar a die. A quarter-tile module costs $2.26 direct at 1,000, under the reviewer's reported price, but the plan then needs about five times as many tape-outs to match v1's five-year gap (about twice as many to match its subsidy per tape-out). Whether cheaper slots bring that many is the open question it leaves.
+
 ### Questions this round did not reach
 
 The reviewer did not take a position on the four ownership structures, on member purchase commitments, or on fab staffing, and said they had no view of fab-side operations. Those rows wait for other reviewers.
@@ -1413,7 +1418,167 @@ The reviewer did not take a position on the four ownership structures, on member
 
 ---
 
-<!-- Chapter 16. Reviewing This Whitepaper with an LLM — docs/review-guide.md -->
+<!-- Chapter 16. Sub-Tiles on a Carrier Module: Proposal & Planning Impact — docs/subtile-carrier-plan.md -->
+
+# Sub-Tiles on a Carrier Module: Proposal and Planning Impact
+
+> **Status: Proposal for discussion (December 2026).** A response to the second review round ([`v2-disagreement-map.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/v2-disagreement-map.md), rows 1, 2, 5 and 6). Geometry comes from [`models/die_size_trade.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/die_size_trade.py), unit costs from [`models/cost_per_die.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/cost_per_die.py), and the planning results from [`models/subtile_plan.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/subtile_plan.py). Prices, the project mix and the carrier cost are assumptions. Nothing here replaces the v1 baseline yet.
+
+## The proposal in one paragraph
+
+Keep the 3.56 mm step pitch. Let a project buy a full, half or quarter tile. Deliver prototypes as a die wire-bonded onto a small carrier board with castellated edges on a 0.1 inch grid, which plugs into a breadboard or solders onto a customer board. Standardise the carrier's pinout instead of the die's package. Put system-level ESD parts on the carrier when a design needs them, and keep only handling-level protection on the die. QFN-48 becomes an option, not the default.
+
+---
+
+## 1. Why the carrier changes the best die size
+
+The trade study picked 3.48 mm because a QFN-48 only accepts dies between about 2.5 and 4.5 mm: shorter and the corner wires are too long, larger and the die does not fit the exposed pad ([`die-size-trade-study.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/die-size-trade-study.md) §3). A chip-on-board carrier has neither limit. The board routes from bond fingers to pins, so:
+
+- the **upper bound** on die size is lithography packing and yield, as before;
+- the **lower bound** is the pad ring, as the reviewer said, and no longer the package;
+- the thing every customer shares is the **carrier pinout**: power, ground, clock, reset, debug and I/O at fixed pins, whatever die is underneath.
+
+Halving the step pitch keeps the packing that made 3.48 mm the optimum: `14 × 1.78 mm = 24.92 mm` fits the 25 mm scanner field and `12 × 1.78 = 21.36 mm` fits the 22 mm stepper. The extra saw street makes the sub-die 1.70 mm on the split axis.
+
+| | Full | Half | Quarter |
+|---|---:|---:|---:|
+| Die | 3.48 × 3.48 mm | 1.70 × 3.48 mm | 1.70 × 1.70 mm |
+| Projects per reticle | 63 | 126 | 252 |
+| Core area, standard 0.28 mm ring | 8.53 mm² | 3.33 mm² | 1.30 mm² |
+| Core area, slim 0.15 mm ring *(placeholder)* | 10.11 mm² | 4.45 mm² | 1.96 mm² |
+| Pad pitch for 40 pads | 318 µm | 229 µm | 140 µm |
+| Yield at D₀ = 5 /cm² (bring-up) | 58.9% | 75.9% | 87.0% |
+| Yield at D₀ = 0.3 /cm² (mature) | 96.5% | 98.2% | 99.1% |
+
+A quarter tile with the standard ring is 45% core. That is roughly 55k gates in GF180MCU or 220k in SKY130: enough for a small microcontroller, a sensor front end, or a test structure.
+
+### Mixed sizes on one reticle
+
+A saw cut crosses the whole wafer, so a half-pitch cut must run the full length of a column or row of the reticle grid. Split some columns and some rows; cells in a split column are half-width, cells in a split row are half-height, and cells in both are quarters. Streets stay straight. On the 7 × 9 grid, 2 split columns and 3 split rows give **30 full, 54 half and 24 quarter dies**. The split can change from shuttle to shuttle to follow demand.
+
+## 2. The carrier
+
+- **Form:** 40 pins in two rows on a 0.1 inch grid, about 21 × 51 mm, castellated. It goes into a breadboard with headers or solders flat to a board. About 32 pins are usable I/O after power, ground, clock, reset and debug.
+- **Why it helps prototyping:** with a QFN the customer designs and orders a board before testing anything. With the carrier they test on the day the parts arrive, which shortens the loop the under-30-day promise is about.
+- **What it can hold:** flash, an oscillator, a regulator and decoupling, so first silicon does not depend on on-chip versions of them.
+- **Test:** a module can be tested through its own pins in a socket. Wafer probe then exists to avoid bonding dead dies, and matters less as dies shrink and yield rises.
+- **Limits:** this is a development form factor. Forty pins at 0.1 inch is too large for most products, and breadboard wiring rules out fast or sensitive analog signals. Production customers would take the same die on a compact 1.27 mm module or as bare die.
+
+### ESD on the carrier
+
+The 0.28 mm ring is mostly I/O cells and ESD clamps sized for a packaged part handled by anyone. On a carrier, the pins that leave the module can be protected by discrete parts on the board, fitted only where a design needs them. The die then needs enough protection to survive sawing, pick and wire bond in a controlled line, not a human touching a connector.
+
+- **What it buys:** a slimmer ring. At 0.15 mm a side, the quarter tile's core grows from 1.30 to 1.96 mm², about 50% more. The 0.15 mm figure is a placeholder; no pad ring has been drawn.
+- **What it costs:** board parts and area, added capacitance on protected pins, and an assembly line that has to be ESD-controlled because the die is exposed until it is on the carrier.
+- **What it does not change:** anyone taking bare die or a packaged part without the carrier needs the full ring. So the slim ring is a second pad-ring option, tied to carrier delivery.
+
+## 3. Unit cost
+
+Probed dies on a tested carrier, direct cost per working module, 250 shuttles a year. The carrier is priced at $1.50, a reviewer-reported chip-on-board figure that may not include the board, flash or ESD parts.
+
+| Tile | Yield (D₀ = 5) | 100 modules | 1,000 modules | v1 QFN-48 at 1,000 |
+|---|---:|---:|---:|---:|
+| Full | 59% | $11.63 | $3.36 | $3.93 |
+| Half | 76% | $8.01 | $2.68 | |
+| Quarter | 87% | $6.20 | $2.26 | |
+
+At 1,000 modules the quarter tile's silicon, masks and test come to about $0.70; the rest is the carrier. Reaching the reviewer's $1 a part is then a question about the carrier, not about the fab.
+
+## 4. Three kinds of customer
+
+The plan is easier to reason about by customer than by tile. `subtile_plan.py` models three segments. Every share, price and rate is an assumption.
+
+| | Hobbyists, universities, clubs | Startups and small businesses | Volume products (toys, consumer) |
+|---|---:|---:|---:|
+| Share of tape-outs | 55% | 42% | 3% |
+| Tile | quarter | 30% full, 50% half, 20% quarter | half or quarter |
+| Prototype order | 25 modules | 100 modules | 100 modules |
+| Prototype price (average) | **$500** | $1,700 | $1,250 |
+| Prototype direct cost | $488 | $873 | $711 |
+| Tape-outs a year per customer | 3 | 2 | 2 |
+| Tape-outs that become a product | 1% | 12% | 25% |
+| Units a year per product | 1,000 | 4,000, in four orders | 30,000, in two orders |
+| Delivered as | carrier module | carrier module | tested bare die |
+| Price per unit | $3.25 | $4.15 | **$0.93** |
+| Direct cost per unit | $2.26 | $2.80 | $0.54 |
+| Margin per product per year | $988 | $5,403 | $11,691 |
+| Wafers per product per year | 0.3 | 4.2 | 10.3 |
+
+- **Hobbyists, universities and clubs** buy the quarter tile at $500, which is its direct cost. This is the nonprofit's access tier: it covers none of the fixed cost and is not meant to. A hobbyist who gets working silicon tapes out the next version; they almost never order volume. Their value to the plan is repeat tape-outs, and the people they become.
+- **Startups and small businesses** pay ordinary prices for larger tiles and more modules, iterate a couple of times a year, and about one tape-out in eight turns into a product selling a thousand units a quarter. This is the customer the reviewer described.
+- **Volume products** are a few tens of thousands of units of a toy or consumer device. They take many copies on a shared production reticle and receive tested bare die for their own chip-on-board line, which is how toys are already built. A 15,000-die order of a quarter tile costs about $0.39 a die direct and uses three wafers. This is the segment where a part costs under a dollar.
+
+## 5. What it does to the plan
+
+The model re-runs the five-year ramp from [`ownership-and-early-loading.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/ownership-and-early-loading.md), reading v1's ramp as a number of paying tape-outs a year and holding shuttle cadence.
+
+| Scenario | Year 5 tape-outs | Year 5 revenue | Year 5 wafers | 5-year gap, overseas 5k | Gap per tape-out served |
+|---|---:|---:|---:|---:|---:|
+| v1: full tile, QFN-48, wafer graduation | 21,000 | $143.2M | 50,300 | $58.6M (breaks even Y4) | $1,471 |
+| Three segments, same tape-outs | 21,000 | $43.9M | 18,567 | $150.0M (never) | $3,768 |
+| Three segments, 2× | 42,000 | $87.7M | 24,634 | $105.3M (never) | $1,322 |
+| Three segments, 4× | 84,000 | $175.5M | 39,867 | $65.7M (Y4) | $413 |
+
+Who earns the margin in year five, before shuttle and fab fixed cost, at any demand level:
+
+| Segment | Share of tape-outs | Share of margin | Customers at 2× | Products in production at 2× |
+|---|---:|---:|---:|---:|
+| Hobbyists, universities, clubs | 55% | 11% | 7,700 | 231 |
+| Startups and small businesses | 42% | **78%** | 8,820 | 2,117 |
+| Volume products | 3% | 11% | 630 | 315 |
+
+**What this says:**
+
+1. **With the same number of tape-outs, the plan is much worse than v1.** Revenue falls by more than two thirds, the five-year gap is about two and a half times larger, and the ramp never covers a fab.
+2. **There are two break-even points, and a nonprofit should care about the first.**
+   - **Subsidy per tape-out** falls below v1's at about **1.9× the tape-outs**: roughly 40,000 a year by year five, from about 16,000 active customers, 7,300 of them hobbyists and students. Past that point each grant dollar reaches more people than under v1.
+   - **Total five-year gap** matches v1's at about **5× the tape-outs**: roughly 106,000 a year, from about 43,000 active customers. Between the two, the fab needs more money than v1 in total but serves each tape-out more cheaply.
+3. **So the proposal is a bet on price elasticity,** and specifically on a $500 entry price bringing in hobbyists, students and clubs who are shut out today. We believe it. Nothing in hand measures it, and it is the number the plan most needs.
+4. **Startups and small businesses carry the plan.** They are 42% of tape-outs and 78% of margin. The hobby tier is priced not to contribute, and the volume tier turns out not to either.
+5. **Volume products are worth less than they sound.** Thirty thousand units a year of a small die at under a dollar is about $28,000 of revenue and ten wafers. One such product earns about twice what a startup product does, and there are far fewer of them. Carrying the $28M overseas floor from this segment alone would take about 2,400 products in production. Doubling their volume or their share of tape-outs moves the 5× to about 4.5–4.7×.
+   Break-even therefore depends on how large "volume" is. Holding everything else, the demand needed for total-gap parity with v1 falls as the typical volume product grows:
+
+   | Units a year per volume product | Margin per product | Wafers per product | Demand needed vs v1 | Products to carry $28M alone |
+   |---:|---:|---:|---:|---:|
+   | 30,000 | $11,700 | 10 | 5.0× | 2,400 |
+   | 100,000 | $41,400 | 34 | 4.0× | 680 |
+   | 300,000 | $126,500 | 102 | 2.6× | 220 |
+   | 1,000,000 | $424,900 | 341 | 1.2× | 66 |
+
+   Broad community access is the mission; break-even comes from higher-volume customers, and on these numbers that means products in the hundreds of thousands of units a year, not tens of thousands. At a million units a year each, the plan needs barely more tape-outs than v1 and the fab is busier than under v1.
+6. **Iteration is what makes the customer counts reachable.** A hobbyist who tapes out three times a year counts as three tape-outs. At six a year, the same demand needs half as many hobbyists. JLC's filing shows about 16 PCB orders a year per paying user. Fast cadence matters twice: it is the product, and it is what lets one person count several times.
+7. **The $500 price is not what makes the gap large.** Raising the hobby tile to $1,000 lowers the demand needed for total-gap parity from 5.0× to 3.8×. That is real, but the fab's fixed cost is the larger problem at any of these prices.
+8. **The fab gets emptier, not fuller.** At the same tape-out count the long tail uses about 18,600 wafers a year, 1,550 a month. Even at 5× it is about 50,000 a year, most of a 5,000 wafer-a-month fab and a fifth of a 20,000 one. Small dies consume very little silicon.
+
+## 6. What we would change in the plan
+
+- **Adopt the three segments as the customer model**, in place of v1's single prototype customer and 10,000-unit drone benchmark.
+- **Adopt the $500 quarter tile as the mission tier** and say plainly that it is priced at direct cost. Measure the plan by subsidy per tape-out served as well as by total gap.
+- **Treat startups and small businesses as the paying core.** Their prices are held; their margin, with anchor wafers and grants, is what the access tier leans on.
+- **Go after higher-volume customers deliberately.** Community access is outreach and mission; it will not break even and is not meant to. Break-even needs products in the hundreds of thousands of units a year, so the volume tier needs its own sales effort, qualification story and pricing, and a few tens of thousands of units should not be mistaken for it.
+- **Prove the demand multiplier before owning a fab.** All three tiers can be offered on a shuttle bought from a merchant foundry, which is the alternative Phase 0 the reviewer proposed ([`experiments.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/experiments.md)). It measures the one number this model cannot: how many tape-outs appear at $500.
+- **Lean harder on the hybrid path.** The long tail fills a few thousand wafers a month at best, so an anchor wafer agreement is not a bridge that tapers quickly. The standalone right-sized fab (Path B in [`mpw-business-model.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/mpw-business-model.md) §3) looks weaker under this product than under v1.
+- **Offer sizes, keep the pitch, and make the carrier the default prototype deliverable.** Nothing in lithography, dicing or the mask flow changes. Price the carrier properly first; it is most of the cost of a small-die module.
+
+## 7. What is not known
+
+- The real split of tape-outs between the three segments, the elasticity of demand to price, and how many times a year a hobbyist tapes out.
+- What a toy or consumer-electronics buyer would pay per die, and whether they would accept bare die from a new fab.
+- A quoted carrier price including board, bonding, encapsulation, flash and test.
+- Whether a low-cost chip-on-board line bonds reliably at 140 µm pad pitch.
+- A drawn slim pad ring, and what handling-level ESD protection has to survive.
+- Whether reorders ride existing shuttles, as modelled, or need their own production runs.
+
+```bash
+python3 models/die_size_trade.py     # sub-tile geometry, last table
+python3 models/cost_per_die.py       # section 6: sub-tiles on a carrier
+python3 models/subtile_plan.py       # segments, ramp, sensitivities
+```
+
+
+---
+
+<!-- Chapter 17. Reviewing This Whitepaper with an LLM — docs/review-guide.md -->
 
 # Reviewing the Whitepaper with an LLM
 
@@ -1584,6 +1749,17 @@ Universal Foundries — Standardized Square Die Trade Study (Saw Street = 80 um,
   6.00 sq     29.59   216    9 (67%)   20 (87%)   20 (84%)  QFN-64 (9x9) 1.56mm    27.7%       180     $2,650
 
 * Recommended global cross-fleet optimum: 3.48 x 3.48 mm (3.56 mm step pitch) in JEDEC QFN-48 (7x7 mm, 0.5 mm pitch).
+
+--- Sub-Tiles on One Step Pitch, 40-Pin Chip-on-Board Carrier (no package bound on die size) ---
+Tile          Die (mm) Per tile  Core std  Core slim  40-pad pitch  Y(D0=5)  Y(D0=0.3)
+--------------------------------------------------------------------------------------
+full       3.48 x 3.48        1      8.53      10.11        318 um    58.9%      96.5%
+half       1.70 x 3.48        2      3.33       4.45        229 um    75.9%      98.2%
+quarter    1.70 x 1.70        4      1.30       1.96        140 um    87.0%      99.1%
+Core std = 0.28 mm IO/ESD ring per side. Core slim = 0.15 mm ring (placeholder) with
+system-level ESD parts on the carrier. Mixed sizes share a reticle by splitting whole
+columns and rows, e.g. 7x9 grid with 2 split columns and 3 split rows:
+  30 full + 54 half + 24 quarter dies per reticle
 ```
 
 ## C. Complete Cost per Delivered QFN-48 Die (<30-Day Turn)
@@ -1658,8 +1834,32 @@ wlcsp       probe + KGD          90%     2    1,000        $1.55        $2.53   
 wlcsp       none                 35%     5    2,858        $2.59        $4.55       $5.58
 wlcsp       none                 50%     4    2,000        $2.19        $3.82       $5.17
 wlcsp       none                 90%     2    1,112        $1.42        $2.40       $4.41
+cob_module  probe + KGD          35%     5    1,000        $4.05        $6.00       $7.03
+cob_module  probe + KGD          50%     4    1,000        $3.68        $5.31       $6.67
+cob_module  probe + KGD          90%     2    1,000        $3.02        $3.99       $6.01
+cob_module  none                 35%     5    2,858        $6.54        $8.49       $9.52
+cob_module  none                 50%     4    2,000        $4.92        $6.55       $7.90
+cob_module  none                 90%     2    1,112        $2.95        $3.93       $5.94
 Costs are per expected working chip. With no foundry test, 'Shipped' untested parts go to the
 customer, who finds the dead ones at board test. Bare-die and WLCSP inputs are placeholders.
+
+--- 6. Sub-Tiles on a 40-Pin Chip-on-Board Carrier (Probed, Module-Tested) ---
+Tile      Slots/ret     Defects  Yield    Qty  Cass  Direct/Slot  Direct/Mod  Hybrid/Mod
+----------------------------------------------------------------------------------------
+full             63        D0=5    59%    100     1       $1,163      $11.63      $18.11
+full             63        D0=5    59%  1,000     3       $3,361       $3.36       $4.66
+full             63      D0=0.3    96%    100     1       $1,157      $11.57      $18.06
+full             63      D0=0.3    96%  1,000     2       $3,012       $3.01       $3.99
+half            126        D0=5    76%    100     1         $801       $8.01      $11.25
+half            126        D0=5    76%  1,000     3       $2,677       $2.68       $3.33
+half            126      D0=0.3    98%    100     1         $799       $7.99      $11.23
+half            126      D0=0.3    98%  1,000     2       $2,505       $2.50       $2.99
+quarter         252        D0=5    87%    100     1         $620       $6.20       $7.82
+quarter         252        D0=5    87%  1,000     2       $2,262       $2.26       $2.51
+quarter         252      D0=0.3    99%    100     1         $619       $6.19       $7.81
+quarter         252      D0=0.3    99%  1,000     2       $2,251       $2.25       $2.49
+Yield from the Stapper model at each die area. Loaded cost assumes the extra slots sell at the
+same 70% fill. The carrier price is reviewer-reported, not a quote.
 ```
 
 ## D. Go-To-Market Small-Volume Production Ladder (10k-Drone Benchmark)
@@ -1716,6 +1916,83 @@ Floor                      Peak commit  Wafers/yr  % of fab    5 members   10 me
 Overseas 5k WSPM               $44.53M     18,554       31%       $8.91M       $4.45M       $2.23M
 US 5k WSPM                    $100.03M     41,679       69%      $20.01M      $10.00M       $5.00M
 US hybrid 20k (WSA gap)        $55.03M     22,929       10%      $11.01M       $5.50M       $2.75M
+```
+
+## E2. Sub-Tiles on a Chip-on-Board Carrier: Effect on the Plan
+
+```text
+Universal Foundries — Sub-Tiles on a Chip-on-Board Carrier: Effect on the Plan
+Tile mix implied by the segments: 13% full, 22% half, 65% quarter. Yields at D0 = 5/cm2.
+Every share, price and rate below is an assumption.
+
+--- 1. Three customer segments ---
+Segment                            Tape-outs Per cust/yr Proto qty   Price  Direct To product Units/yr  $/unit  Direct  Margin/yr Wafers/yr
+-------------------------------------------------------------------------------------------------------------------------------------------
+Hobbyists, universities, clubs           55%           3        25    $500    $488         1%    1,000   $3.25   $2.26       $988       0.3
+Startups and small businesses            42%           2       100  $1,700    $873        12%    4,000   $4.15   $2.80     $5,403       4.2
+Volume products (toys, consumer)          3%           2       100  $1,250    $711        25%   30,000   $0.93   $0.54    $11,691      10.3
+Price/Direct are averages over the segment's tile mix. 'To product' is the share of tape-outs that
+reach production; Margin/yr and Wafers/yr are per product in production.
+
+--- 2. The five-year ramp, same shuttle cadence, by scenario ---
+Scenario                                   Y5 tape-outs Y5 shuttles  Y5 fill  Y5 revenue  Y5 contrib  Y5 wafers
+---------------------------------------------------------------------------------------------------------------
+v1: full tile, QFN-48, wafer graduation          21,000         500      70%    $143.22M     $84.67M     50,300
+Sub-tiles + carrier, demand x1                   21,000         500      28%     $43.87M     $-0.10M     18,567
+Sub-tiles + carrier, demand x2                   42,000         500      56%     $87.74M     $23.48M     24,634
+Sub-tiles + carrier, demand x4                   84,000         624      90%    $175.49M     $65.61M     39,867
+
+--- 3. Five-year cash gap against each fab fixed-cost floor (breakeven year) ---
+Scenario                                             Overseas 5k                 US 5k            Hybrid 20k
+------------------------------------------------------------------------------------------------------------
+v1: full tile, QFN-48, wafer graduation             $58.57M (Y4)         $193.92M (Y5)          $79.57M (Y4)
+Sub-tiles + carrier, demand x1                   $149.98M (none)       $334.98M (none)       $184.98M (none)
+Sub-tiles + carrier, demand x2                   $105.28M (none)       $290.28M (none)       $140.28M (none)
+Sub-tiles + carrier, demand x4                      $65.71M (Y4)         $210.59M (Y5)          $90.59M (Y5)
+Five-year gap per tape-out served (Overseas 5k floor), i.e. the subsidy each one needs:
+  v1: full tile, QFN-48, wafer graduation       39,804 tape-outs   $1,471 each
+  Sub-tiles + carrier, demand x1                39,804 tape-outs   $3,768 each
+  Sub-tiles + carrier, demand x2                79,608 tape-outs   $1,322 each
+  Sub-tiles + carrier, demand x4               159,216 tape-outs   $413 each
+Demand multiplier at which the sub-tile plan is no worse than v1 (Overseas 5k floor):
+  on subsidy per tape-out   1.9x the v1 tape-out count
+  on total five-year gap    5.0x
+
+--- 4. Who carries the fixed cost: year 5 by segment ---
+Scenario / segment                          Customers  Tape-outs  Products    Revenue     Margin  Share
+-------------------------------------------------------------------------------------------------------
+Sub-tiles + carrier, demand x1
+  Hobbyists, universities, clubs                3,850     11,550       116     $6.15M     $2.32M    11%
+  Startups and small businesses                 4,410      8,820     1,058    $32.56M    $16.81M    78%
+  Volume products (toys, consumer)                315        630       158     $5.16M     $2.35M    11%
+Sub-tiles + carrier, demand x2
+  Hobbyists, universities, clubs                7,700     23,100       231    $12.30M     $4.64M    11%
+  Startups and small businesses                 8,820     17,640     2,117    $65.13M    $33.61M    78%
+  Volume products (toys, consumer)                630      1,260       315    $10.32M     $4.70M    11%
+Sub-tiles + carrier, demand x4
+  Hobbyists, universities, clubs               15,400     46,200       462    $24.60M     $9.28M    11%
+  Startups and small businesses                17,640     35,280     4,234   $130.25M    $67.23M    78%
+  Volume products (toys, consumer)              1,260      2,520       630    $20.63M     $9.40M    11%
+Margin is before shuttle costs (masks, wafers, experiment tiles), the mask shop and fab fixed cost.
+
+--- 5. Sensitivities (demand needed to match v1's total five-year gap, Overseas 5k floor) ---
+  as modelled                                             5.0x   105,656 tape-outs in Y5,  19,370 active hobby/edu customers
+  hobby quarter tile at $750                              4.3x    90,543 tape-outs in Y5,  16,600 active hobby/edu customers
+  hobby quarter tile at $1,000                            3.8x    79,653 tape-outs in Y5,  14,603 active hobby/edu customers
+  hobbyists tape out 6x a year (customers, not demand)    5.0x   105,656 tape-outs in Y5,   9,685 active hobby/edu customers
+  volume segment 6% of tape-outs (from startups)          4.7x    98,615 tape-outs in Y5,  18,079 active hobby/edu customers
+  volume products at 60,000 units a year                  4.5x    94,701 tape-outs in Y5,  17,362 active hobby/edu customers
+  volume products at 100,000 units a year                 4.0x    83,361 tape-outs in Y5,  15,283 active hobby/edu customers
+  volume products at 300,000 units a year                 2.6x    54,676 tape-outs in Y5,  10,024 active hobby/edu customers
+  volume products at 1,000,000 units a year               1.2x    25,693 tape-outs in Y5,   4,710 active hobby/edu customers
+  no volume products reach production                     5.6x   118,178 tape-outs in Y5,  21,666 active hobby/edu customers
+
+--- 6. Products in production needed to carry a fab from one segment alone ---
+Floor            Fixed/yr  Hobbyists, universitie  Startups and small bus  Volume products (toys,
+-------------------------------------------------------------------------------------------------
+Overseas 5k       $28.00M                  28,353                   5,182                   2,395
+US 5k             $65.00M                  65,820                  12,029                   5,560
+Hybrid 20k        $35.00M                  35,441                   6,477                   2,994
 ```
 
 ## F. 200 mm Fab Archetype Comparison & Sensitivity Sweeps

@@ -173,6 +173,101 @@ def evaluate_die_size(
     )
 
 
+@dataclass(frozen=True)
+class SubTileRow:
+    name: str
+    die_x_mm: float
+    die_y_mm: float
+    per_full_tile: int
+    gross_area_mm2: float
+    core_std_ring_mm2: float  # full on-die IO/ESD ring (0.28 mm per side)
+    core_slim_ring_mm2: float  # handling-level ESD on die, system-level ESD on the carrier
+    pad_pitch_um_for_carrier: float
+    yield_d0_0_3: float
+    yield_d0_5_0: float
+
+
+def evaluate_subtiles(
+    full_die_mm: float = 3.48,
+    street_mm: float = 0.080,
+    carrier_pins: int = 40,
+    border_std_mm: float = 0.280,
+    border_slim_mm: float = 0.150,
+    corner_keepout_mm: float = 0.150,
+) -> list[SubTileRow]:
+    """Full, half and quarter tiles on integer subdivisions of one step pitch.
+
+    Halving the step pitch (3.56 -> 1.78 mm) costs one extra saw street, so the sub-die is
+    1.70 mm on the split axis. With the die on a chip-on-board carrier the package no longer
+    bounds die size, and the carrier can hold system-level ESD parts, which allows a slimmer
+    on-die ring. border_slim_mm is a placeholder, not a measured pad-ring design.
+    """
+    pitch = full_die_mm + street_mm
+    half = pitch / 2.0 - street_mm
+    rows = []
+    for name, x, y, n in (
+        ("full", full_die_mm, full_die_mm, 1),
+        ("half", half, full_die_mm, 2),
+        ("quarter", half, half, 4),
+    ):
+        perimeter = 2.0 * ((x - 2.0 * corner_keepout_mm) + (y - 2.0 * corner_keepout_mm))
+        rows.append(
+            SubTileRow(
+                name=name,
+                die_x_mm=x,
+                die_y_mm=y,
+                per_full_tile=n,
+                gross_area_mm2=x * y,
+                core_std_ring_mm2=(x - 2 * border_std_mm) * (y - 2 * border_std_mm),
+                core_slim_ring_mm2=(x - 2 * border_slim_mm) * (y - 2 * border_slim_mm),
+                pad_pitch_um_for_carrier=perimeter / carrier_pins * 1000.0,
+                yield_d0_0_3=stapper_yield(x * y, 0.3),
+                yield_d0_5_0=stapper_yield(x * y, 5.0),
+            )
+        )
+    return rows
+
+
+def tartan_layout(cols: int = 7, rows: int = 9, split_cols: int = 0, split_rows: int = 0) -> dict[str, int]:
+    """Die counts when whole columns and rows of the reticle grid are cut at half pitch.
+
+    A saw cut crosses the whole wafer, so a half-pitch cut has to run the full length of a
+    column or row. Cells in a split column are half-width, cells in a split row are
+    half-height, and cells in both are quarters. Streets stay straight and orthogonal.
+    """
+    if not (0 <= split_cols <= cols and 0 <= split_rows <= rows):
+        raise ValueError("split counts must fit inside the grid")
+    return {
+        "full": (cols - split_cols) * (rows - split_rows),
+        "half": 2 * (split_cols * (rows - split_rows) + (cols - split_cols) * split_rows),
+        "quarter": 4 * split_cols * split_rows,
+    }
+
+
+def print_subtile_table(street_mm: float) -> None:
+    print("\n--- Sub-Tiles on One Step Pitch, 40-Pin Chip-on-Board Carrier (no package bound on die size) ---")
+    hdr = (
+        f"{'Tile':<9s}{'Die (mm)':>13s}{'Per tile':>9s}{'Core std':>10s}{'Core slim':>11s}"
+        f"{'40-pad pitch':>14s}{'Y(D0=5)':>9s}{'Y(D0=0.3)':>11s}"
+    )
+    print(hdr)
+    print("-" * len(hdr))
+    for r in evaluate_subtiles(street_mm=street_mm):
+        print(
+            f"{r.name:<9s}{f'{r.die_x_mm:.2f} x {r.die_y_mm:.2f}':>13s}{r.per_full_tile:>9d}"
+            f"{r.core_std_ring_mm2:>10.2f}{r.core_slim_ring_mm2:>11.2f}"
+            f"{f'{r.pad_pitch_um_for_carrier:.0f} um':>14s}"
+            f"{r.yield_d0_5_0 * 100:>8.1f}%{r.yield_d0_0_3 * 100:>10.1f}%"
+        )
+    print(
+        "Core std = 0.28 mm IO/ESD ring per side. Core slim = 0.15 mm ring (placeholder) with\n"
+        "system-level ESD parts on the carrier. Mixed sizes share a reticle by splitting whole\n"
+        "columns and rows, e.g. 7x9 grid with 2 split columns and 3 split rows:"
+    )
+    mix = tartan_layout(split_cols=2, split_rows=3)
+    print(f"  {mix['full']} full + {mix['half']} half + {mix['quarter']} quarter dies per reticle")
+
+
 def print_trade_table(rows: list[DieTradeRow], street_um: float) -> None:
     print(f"Universal Foundries — Standardized Square Die Trade Study (Saw Street = {street_um:.0f} um, 25-Wafer Cassette)\n")
     hdr = (
@@ -219,6 +314,7 @@ def main() -> int:
         print(json.dumps([asdict(r) for r in rows], indent=2))
         return 0
     print_trade_table(rows, args.street_um)
+    print_subtile_table(args.street_um / 1000.0)
     return 0
 
 

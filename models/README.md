@@ -31,6 +31,9 @@ Models the transition from $20–$35/chip prototyping to **$3–$5/chip small-vo
 ### 6. Early-Loading Gap & Member Commitments (`loading_model.py`)
 Runs an illustrative five-year shuttle ramp through `mpw_model.py`, measures the cash gap against three fab fixed-cost floors, and sizes the founding-member minimum-purchase commitments that would cover it (per member, and as a share of fab capacity). Inputs live under `early_loading` in [`mpw_assumptions.json`](mpw_assumptions.json). See [`docs/ownership-and-early-loading.md`](../docs/ownership-and-early-loading.md).
 
+### 7. Sub-Tiles on a Carrier Module (`subtile_plan.py`)
+Re-runs the early-loading ramp with half and quarter tiles on a chip-on-board carrier and three customer segments (hobbyists/universities/clubs, startups and small businesses, volume products) in place of v1's single customer and wafer graduation. Reports revenue, contribution, wafers and the five-year gap by demand multiplier, margin by segment, and the multiplier at which the proposal is no worse than v1. Sub-tile geometry is in `die_size_trade.py`; unit costs are section 6 of `cost_per_die.py`. See [`docs/subtile-carrier-plan.md`](../docs/subtile-carrier-plan.md).
+
 ## Running the Models
 
 ```bash
