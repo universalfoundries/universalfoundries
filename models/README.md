@@ -37,6 +37,9 @@ Re-runs the early-loading ramp with half and quarter tiles on a chip-on-board ca
 ### 8. Custom Chip vs. Off-the-Shelf Build (`bom_compare.py`)
 Prices five example products both ways (catalogue parts, or one custom chip plus what is left on the board) with design engineering set to zero, and reports the saving, the chip price needed to win, and a ranking of IP blocks by catalogue cost and parts removed. See [`docs/build-cost-comparison.md`](../docs/build-cost-comparison.md).
 
+### 9. Design Starts to Fill a Fab (`gf_fill_model.py` + `gf_fill_assumptions.json`)
+Reconstructs Tim 'mithro' Ansell's public spreadsheet of GlobalFoundries wafer capacity and design-start funnel, checks its totals against reported FY2025 results, and applies its funnel and ours to 5k, 20k and 54k WSPM fabs. See [`docs/filling-a-fab.md`](../docs/filling-a-fab.md).
+
 ## Running the Models
 
 ```bash

@@ -26,6 +26,7 @@ jobs:
           python3 models/loading_model.py
           python3 models/subtile_plan.py
           python3 models/bom_compare.py
+          python3 models/gf_fill_model.py
       - name: Verify website & whitepaper artifacts
         run: |
           python3 -m py_compile whitepaper/build_pdf.py

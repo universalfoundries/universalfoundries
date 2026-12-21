@@ -75,3 +75,16 @@ All reviewer-reported, from memory in conversation, and unverified. They are her
 ### Questions this round did not reach
 
 The reviewer did not take a position on the four ownership structures, on member purchase commitments, or on fab staffing, and said they had no view of fab-side operations. Those rows wait for other reviewers.
+
+---
+
+## Informal discussion: packaging and volume (December 2026)
+
+**Who:** two participants in a group chat, one with shuttle experience and one speaking as a potential hardware customer. These are brief remarks, not review interviews, and may overlap with earlier rounds. They are ideas to test; none changes the plan yet.
+
+| Idea | Who raised it | Our reading | What would settle it |
+|---|---|---|---|
+| Only two package options make sense: a DIP-style or castellated module for breadboarding, and WLCSP or BGA directly on silicon | Shuttle experience | Consistent with row 2. The consequences for pad ring and ball count are in [`subtile-carrier-plan.md`](subtile-carrier-plan.md) §2 | A bumping quote and a drawn bump map |
+| Castellated modules are awkward for pick-and-place services; DIP would be popular | Potential customer | Disputed: castellated radio modules are routinely machine-placed. Board size and tray or reel supply may be the real issue | An assembly house's answer for the 21 × 51 mm carrier |
+| WLCSP and DFN are attractive because one chip can replace many discretes and save board space | Potential customer | A plausible reason to buy that [`build-cost-comparison.md`](build-cost-comparison.md), which compares build cost, does not capture | A real example: parts replaced, area saved, volume and price |
+| Supply parts on reels quickly, and integrate with a PCB assembly service so boards can be ordered directly | Potential customer | Worth exploring; not priced | An assembly service's terms for customer-supplied parts |

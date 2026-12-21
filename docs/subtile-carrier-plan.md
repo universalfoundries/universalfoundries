@@ -42,6 +42,14 @@ A saw cut crosses the whole wafer, so a half-pitch cut must run the full length 
 - **Test:** a module can be tested through its own pins in a socket. Wafer probe then exists to avoid bonding dead dies, and matters less as dies shrink and yield rises.
 - **Limits:** this is a development form factor. Forty pins at 0.1 inch is too large for most products, and breadboard wiring rules out fast or sensitive analog signals. Production customers would take the same die on a compact 1.27 mm module or as bare die.
 
+### Option under discussion: a module for bring-up, WLCSP for products
+
+An informal discussion in December 2026 suggested two deliverables from the same die: a DIP-style module for breadboards, and a wafer-level chip-scale package (WLCSP) for product boards. This is an option to test, not a decision. It would have three consequences:
+
+- **The slim pad ring below would not carry over.** WLCSP has no carrier to hold ESD parts, so a die sold both ways needs the full 0.28 mm ring. A quarter tile then has 1.30 mm² of core, not 1.96 mm².
+- **Ball count limits I/O.** At 0.4 mm pitch, a simple grid estimate gives about 16 balls on a quarter tile, 32 on a half and 64 on a full. The carrier assumes 40 pads, so a quarter-tile design could not bring them all out in WLCSP. No bump map has been drawn.
+- **Machine placement needs checking.** One participant, a potential customer, expects castellated modules to be awkward for pick-and-place services. Castellated radio modules are routinely machine-placed, so the concern may be about this board's size and how it is supplied (tray or reel) more than its edges. An assembly house can answer this.
+
 ### ESD on the carrier
 
 The 0.28 mm ring is mostly I/O cells and ESD clamps sized for a packaged part handled by anyone. On a carrier, the pins that leave the module can be protected by discrete parts on the board, fitted only where a design needs them. The die then needs enough protection to survive sawing, pick and wire bond in a controlled line, not a human touching a connector.
@@ -144,6 +152,8 @@ Whether each of these customers would choose a custom chip over off-the-shelf pa
 
 - The real split of tape-outs between the three segments, the elasticity of demand to price, and how many times a year a hobbyist tapes out.
 - What a toy or consumer-electronics buyer would pay per die, and whether they would accept bare die from a new fab.
+- Whether an assembly house will machine-place the 21 × 51 mm carrier, and whether it needs trays or reels.
+- WLCSP bumping cost at shuttle volumes, and a drawn bump map for each tile size.
 - A quoted carrier price including board, bonding, encapsulation, flash and test.
 - Whether a low-cost chip-on-board line bonds reliably at 140 µm pad pitch.
 - A drawn slim pad ring, and what handling-level ESD protection has to survive.

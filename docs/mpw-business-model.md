@@ -118,7 +118,7 @@ Four other Chinese PCB makers' filings show the same margin ordering by order si
 
 - PCBs are not chips. The evidence is about the shape of the margin curve across order sizes, not a measurement of any foundry.
 - The same collection finds two contract drug manufacturers where the small end loses. The difference is whether a small order repeats a frozen process or is new development each time. A shuttle on which every design needs process work resembles the losing case. This is the strongest argument for the fixed tile, fixed pad ring, fixed package, and frozen baseline flow: they are what make a small silicon order a repeat of a frozen process.
-- A long tail is necessary, not sufficient. Whether US$70 tape-out participants become US$300,000-a-year wafer customers is, in that project's words, "the load-bearing unknown". Our graduation conversion rate (12% in [`mpw_assumptions.json`](../models/mpw_assumptions.json)) is the same unknown and has no measured basis yet.
+- A long tail is necessary, not sufficient. Whether US$70 tape-out participants become US$300,000-a-year wafer customers is, in that project's words, "the load-bearing unknown". Our graduation conversion rate (12% in [`mpw_assumptions.json`](../models/mpw_assumptions.json)) is the same unknown and has no measured basis yet. [`filling-a-fab.md`](filling-a-fab.md) compares it with an outside estimate of 1% at 1,000 wafers a year.
 
 `foundry.api` also explores selling every machine-hour by open auction through a public API. That is a different allocation mechanism from the fixed-price shuttle here and is worth a separate comparison.
 

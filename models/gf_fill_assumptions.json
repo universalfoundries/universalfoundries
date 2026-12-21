@@ -1,0 +1,32 @@
+{
+  "_meta": {
+    "status": "Reconstruction of a public spreadsheet of rough estimates. Not GlobalFoundries data.",
+    "source": "Tim 'mithro' Ansell, 'GF Wafer Amounts & Potential Revenue Calculations' (Google Sheets), read 2026-12-21",
+    "source_url": "https://docs.google.com/spreadsheets/d/1eLbDCT1iBurjGtY66-iVoDc52vsslEMquDiXNEqv-rk/",
+    "notes": "Fab rows copy the sheet's 'Wafer Revenue' tab. wafer_mm_assumed marks sizes the sheet leaves as '?' or blank: Dresden modules 2-3 are taken as 300 mm, and Fab 3-5 as 200 mm per the sheet's 'Sites' tab."
+  },
+  "fabs": [
+    {"site": "Dresden", "fab": "Fab 1 Module 1", "wafer_mm": 300, "wafer_mm_assumed": false, "wspm": 35000, "price_usd": 4000, "process": "40nm, 28nm, 22FDX"},
+    {"site": "Dresden", "fab": "Fab 1 Module 2", "wafer_mm": 300, "wafer_mm_assumed": true, "wspm": 25000, "price_usd": 4000, "process": ""},
+    {"site": "Dresden", "fab": "Fab 1 Module 3", "wafer_mm": 300, "wafer_mm_assumed": true, "wspm": 6000, "price_usd": 4000, "process": ""},
+    {"site": "Singapore", "fab": "Fab 2", "wafer_mm": 200, "wafer_mm_assumed": false, "wspm": 56000, "price_usd": 1000, "process": "600-350nm"},
+    {"site": "Singapore", "fab": "Fab 3-5 (GigaFab)", "wafer_mm": 200, "wafer_mm_assumed": true, "wspm": 54000, "price_usd": 2000, "process": "350-130nm"},
+    {"site": "Singapore", "fab": "Fab 7", "wafer_mm": 300, "wafer_mm_assumed": false, "wspm": 50000, "price_usd": 3000, "process": "130-40nm"},
+    {"site": "New York", "fab": "Fab 8", "wafer_mm": 300, "wafer_mm_assumed": false, "wspm": 60000, "price_usd": 7000, "process": "GF12LP"},
+    {"site": "Vermont", "fab": "Fab 9", "wafer_mm": 200, "wafer_mm_assumed": false, "wspm": 50000, "price_usd": 3000, "process": "350-90nm"}
+  ],
+  "funnel": {
+    "design_starts_per_customer": 100,
+    "wafers_per_customer_per_year": 1000,
+    "small_customer_wafers_per_year": 100,
+    "slots_per_mpw": 40,
+    "wafers_per_mpw": 25
+  },
+  "reported": {
+    "source": "GlobalFoundries Q4/FY2025 results, Form 6-K, February 2026",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1709048/000170904826000012/globalfoundries4q2025earni.htm",
+    "fy2025_revenue_usd": 6791000000,
+    "fy2025_shipments_300mm_equiv": 2345000,
+    "fy2025_utilization": 0.85
+  }
+}
