@@ -1,6 +1,6 @@
 # Universal Foundries — Technical & Economic Whitepaper (Markdown edition)
 
-> Generated 2026-12-21 from https://github.com/universalfoundries/universalfoundries (rev `4774bf4`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
+> Generated 2026-12-21 from https://github.com/universalfoundries/universalfoundries (rev `1e10182`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
 
 > Reviewing this with an LLM? Start at the last chapter, "Reviewing This Whitepaper with an LLM".
 
@@ -23,7 +23,8 @@
 - 15. v2 Disagreement Map
 - 16. Sub-Tiles on a Carrier Module: Proposal & Planning Impact
 - 17. Custom Chip or Catalogue Parts: The Customer's Decision
-- 18. Reviewing This Whitepaper with an LLM
+- 18. Filling a Fab: Design Starts & Production Customers
+- 19. Reviewing This Whitepaper with an LLM
 - Appendix: Live Python Model Outputs
 
 
@@ -193,7 +194,7 @@ Four other Chinese PCB makers' filings show the same margin ordering by order si
 
 - PCBs are not chips. The evidence is about the shape of the margin curve across order sizes, not a measurement of any foundry.
 - The same collection finds two contract drug manufacturers where the small end loses. The difference is whether a small order repeats a frozen process or is new development each time. A shuttle on which every design needs process work resembles the losing case. This is the strongest argument for the fixed tile, fixed pad ring, fixed package, and frozen baseline flow: they are what make a small silicon order a repeat of a frozen process.
-- A long tail is necessary, not sufficient. Whether US$70 tape-out participants become US$300,000-a-year wafer customers is, in that project's words, "the load-bearing unknown". Our graduation conversion rate (12% in [`mpw_assumptions.json`](https://github.com/universalfoundries/universalfoundries/blob/main/models/mpw_assumptions.json)) is the same unknown and has no measured basis yet.
+- A long tail is necessary, not sufficient. Whether US$70 tape-out participants become US$300,000-a-year wafer customers is, in that project's words, "the load-bearing unknown". Our graduation conversion rate (12% in [`mpw_assumptions.json`](https://github.com/universalfoundries/universalfoundries/blob/main/models/mpw_assumptions.json)) is the same unknown and has no measured basis yet. [`filling-a-fab.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/filling-a-fab.md) compares it with an outside estimate of 1% at 1,000 wafers a year.
 
 `foundry.api` also explores selling every machine-hour by open auction through a public API. That is a different allocation mechanism from the fixed-price shuttle here and is worth a separate comparison.
 
@@ -1405,8 +1406,8 @@ All reviewer-reported, from memory in conversation, and unverified. They are her
 | Merchant wafer price | ~$1.5k a wafer ("sounds reasonable") | $450 marginal internal cost |
 | Wafers per run | 50, for 1,000+ reticle shots | 25 per cassette; 26 shots a wafer |
 | Projects per reticle | 40+ full slots, or ~135 quarter slots | 63 tiles (60 customer + 3 monitor) |
-| Chip-on-board packaging | ~$1.50 a part | not modelled |
-| Share of customers taking bare die | 30–40% | not modelled; QFN-48 assumed |
+| Chip-on-board packaging | ~$1.50 a part | v1: not modelled. Now an input to [`subtile-carrier-plan.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/subtile-carrier-plan.md) |
+| Share of customers taking bare die | 30–40% | v1: QFN-48 assumed. Bare-die cost is now modelled; this share is not |
 | Target | $1 a packaged part at 1,000 | not a stated target in v1 |
 
 ### What this round changes in the plan
@@ -1423,6 +1424,19 @@ All reviewer-reported, from memory in conversation, and unverified. They are her
 ### Questions this round did not reach
 
 The reviewer did not take a position on the four ownership structures, on member purchase commitments, or on fab staffing, and said they had no view of fab-side operations. Those rows wait for other reviewers.
+
+---
+
+## Informal discussion: packaging and volume (December 2026)
+
+**Who:** two participants in a group chat, one with shuttle experience and one speaking as a potential hardware customer. These are brief remarks, not review interviews, and may overlap with earlier rounds. They are ideas to test; none changes the plan yet.
+
+| Idea | Who raised it | Our reading | What would settle it |
+|---|---|---|---|
+| Only two package options make sense: a DIP-style or castellated module for breadboarding, and WLCSP or BGA directly on silicon | Shuttle experience | Consistent with row 2. The consequences for pad ring and ball count are in [`subtile-carrier-plan.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/subtile-carrier-plan.md) §2 | A bumping quote and a drawn bump map |
+| Castellated modules are awkward for pick-and-place services; DIP would be popular | Potential customer | Disputed: castellated radio modules are routinely machine-placed. Board size and tray or reel supply may be the real issue | An assembly house's answer for the 21 × 51 mm carrier |
+| WLCSP and DFN are attractive because one chip can replace many discretes and save board space | Potential customer | A plausible reason to buy that [`build-cost-comparison.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/build-cost-comparison.md), which compares build cost, does not capture | A real example: parts replaced, area saved, volume and price |
+| Supply parts on reels quickly, and integrate with a PCB assembly service so boards can be ordered directly | Potential customer | Worth exploring; not priced | An assembly service's terms for customer-supplied parts |
 
 
 ---
@@ -1472,6 +1486,14 @@ A saw cut crosses the whole wafer, so a half-pitch cut must run the full length 
 - **What it can hold:** flash, an oscillator, a regulator and decoupling, so first silicon does not depend on on-chip versions of them.
 - **Test:** a module can be tested through its own pins in a socket. Wafer probe then exists to avoid bonding dead dies, and matters less as dies shrink and yield rises.
 - **Limits:** this is a development form factor. Forty pins at 0.1 inch is too large for most products, and breadboard wiring rules out fast or sensitive analog signals. Production customers would take the same die on a compact 1.27 mm module or as bare die.
+
+### Option under discussion: a module for bring-up, WLCSP for products
+
+An informal discussion in December 2026 suggested two deliverables from the same die: a DIP-style module for breadboards, and a wafer-level chip-scale package (WLCSP) for product boards. This is an option to test, not a decision. It would have three consequences:
+
+- **The slim pad ring below would not carry over.** WLCSP has no carrier to hold ESD parts, so a die sold both ways needs the full 0.28 mm ring. A quarter tile then has 1.30 mm² of core, not 1.96 mm².
+- **Ball count limits I/O.** At 0.4 mm pitch, a simple grid estimate gives about 16 balls on a quarter tile, 32 on a half and 64 on a full. The carrier assumes 40 pads, so a quarter-tile design could not bring them all out in WLCSP. No bump map has been drawn.
+- **Machine placement needs checking.** One participant, a potential customer, expects castellated modules to be awkward for pick-and-place services. Castellated radio modules are routinely machine-placed, so the concern may be about this board's size and how it is supplied (tray or reel) more than its edges. An assembly house can answer this.
 
 ### ESD on the carrier
 
@@ -1575,6 +1597,8 @@ Whether each of these customers would choose a custom chip over off-the-shelf pa
 
 - The real split of tape-outs between the three segments, the elasticity of demand to price, and how many times a year a hobbyist tapes out.
 - What a toy or consumer-electronics buyer would pay per die, and whether they would accept bare die from a new fab.
+- Whether an assembly house will machine-place the 21 × 51 mm carrier, and whether it needs trays or reels.
+- WLCSP bumping cost at shuttle volumes, and a drawn bump map for each tile size.
 - A quoted carrier price including board, bonding, encapsulation, flash and test.
 - Whether a low-cost chip-on-board line bonds reliably at 140 µm pad pitch.
 - A drawn slim pad ring, and what handling-level ESD protection has to survive.
@@ -1704,7 +1728,104 @@ python3 models/bom_compare.py
 
 ---
 
-<!-- Chapter 18. Reviewing This Whitepaper with an LLM — docs/review-guide.md -->
+<!-- Chapter 18. Filling a Fab: Design Starts & Production Customers — docs/filling-a-fab.md -->
+
+# Filling a Fab: How Many Design Starts Does It Take?
+
+> **Status: Working note (December 2026).** Reconstructs a public spreadsheet by Tim 'mithro' Ansell, [GF Wafer Amounts & Potential Revenue Calculations](https://docs.google.com/spreadsheets/d/1eLbDCT1iBurjGtY66-iVoDc52vsslEMquDiXNEqv-rk/), read on 21 December 2026, and compares it with our own plan. The sheet's figures are rough estimates, several marked with question marks, and are not GlobalFoundries data. Any errors in the reconstruction are ours.
+
+## The question
+
+Shuttles alone do not fill a fab. The wafers come from designs that go on to production. So the plan rests on two numbers: **what share of design starts becomes a production customer, and how many wafers that customer buys.** The sheet and our model answer very differently.
+
+## 1. The sheet
+
+It lists GlobalFoundries' fabs with estimated capacity and wafer price, then asks what would fill each one:
+
+- one design start in 100 becomes a production customer;
+- that customer buys 1,000 wafers a year;
+- design starts arrive on shuttles with 40 slots and 25 wafers.
+
+| Fab | Wafers a year | Revenue if full | 1,000-wafer customers | Design starts a year | Shuttles a year |
+|---|---:|---:|---:|---:|---:|
+| Dresden Fab 1 (three modules) | 792,000 | $3,168M | 792 | 79,200 | 1,980 |
+| Singapore Fab 2 | 672,000 | $672M | 672 | 67,200 | 1,680 |
+| Singapore Fab 3–5 ("GigaFab") | 648,000 | $1,296M | 648 | 64,800 | 1,620 |
+| Singapore Fab 7 | 600,000 | $1,800M | 600 | 60,000 | 1,500 |
+| New York Fab 8 | 720,000 | $5,040M | 720 | 72,000 | 1,800 |
+| Vermont Fab 9 | 600,000 | $1,800M | 600 | 60,000 | 1,500 |
+
+Shuttle wafers equal 6.25% of production wafers at every fab. That is a direct result of the assumptions: 100 starts use 62.5 shuttle wafers and lead to 1,000 production wafers. The sheet adds them on top of a full fab; section 3 counts both inside its capacity.
+
+### Checked against reported results
+
+GlobalFoundries reported FY2025 revenue of $6,791M on 2.345 million 300 mm-equivalent wafers at about 85% utilization ([Form 6-K, February 2026](https://www.sec.gov/Archives/edgar/data/1709048/000170904826000012/globalfoundries4q2025earni.htm)).
+
+| 300 mm equivalent | Sheet | Reported | Ratio |
+|---|---:|---:|---:|
+| Capacity, wafers a year | 2.97M | 2.76M *(shipments ÷ utilization)* | 1.07× |
+| Revenue per wafer | $4,646 | $2,896 | 1.60× |
+| Revenue | $13,776M | $6,791M | 2.03× |
+
+**The sheet's total capacity is close; its average price is about 1.6 times too high.** Reported revenue includes some non-wafer revenue, so the true price gap is somewhat larger. This checks the totals only, not any single fab. It does not affect the design-start counts, which do not use price.
+
+## 2. Two different bets
+
+| | Sheet | Ours ([`mpw_assumptions.json`](https://github.com/universalfoundries/universalfoundries/blob/main/models/mpw_assumptions.json)) |
+|---|---:|---:|
+| Design starts that reach production | 1% | 12% |
+| Wafers a year per production customer | 1,000 | 15 |
+| **Production wafers per design start** | **10** | **1.8** |
+| Shuttle wafers per design start | 0.63 | 0.60 |
+
+The sheet bets on rare, large winners. We bet on frequent, small ones. Neither conversion rate is measured.
+
+A thousand 200 mm wafers is a large product: about 1.6 million of our full tiles, or 6.6 million quarter tiles, before yield loss.
+
+## 3. What each bet needs to fill our fabs
+
+Steady state, with shuttle and production wafers both counted inside the fab's capacity, and each customer buying for one year:
+
+| Assumption | Fab, wafers a month | Design starts a year | Production customers | Shuttle share of wafers |
+|---|---:|---:|---:|---:|
+| Sheet: 1% × 1,000 wafers | 5,000 | 5,600 | 56 | 6% |
+| | 20,000 | 22,600 | 226 | 6% |
+| Sheet's smaller customer: 1% × 100 wafers | 5,000 | 36,900 | 369 | 38% |
+| | 20,000 | 147,700 | 1,477 | 38% |
+| Ours: 12% × 15 wafers | 5,000 | 25,100 | 3,006 | 25% |
+| | 20,000 | 100,200 | 12,024 | 25% |
+
+Design starts needed to fill 5,000 wafers a month, on our shuttle:
+
+| Conversion | 15 wafers | 50 | 100 | 300 | 1,000 |
+|---:|---:|---:|---:|---:|---:|
+| 1% | 80,500 | 54,800 | 37,600 | 16,700 | 5,700 |
+| 3% | 57,400 | 28,600 | 16,700 | 6,300 | 2,000 |
+| 12% | 25,100 | 9,100 | 4,800 | 1,600 | 500 |
+
+**Repeat years matter as much.** Both versions assume a customer buys for one year. If products reorder for five, filling 5,000 wafers a month takes 1,200 design starts a year under the sheet's assumption and 6,300 under ours, once the installed base has built up.
+
+## 4. What it means for the plan
+
+1. **Our plan needs about 4.4 times as many design starts as the sheet's to fill the same fab.** At 10,500 paid tape-outs a year (250 shuttles), ours fills about 42% of a 5,000 wafer-a-month fab.
+2. **A few larger customers change the answer.** Moving the average production customer from 15 to 100 wafers a year, at the same 12%, cuts the design starts needed by about five times. This agrees with [`subtile-carrier-plan.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/subtile-carrier-plan.md) §5: break-even comes from higher-volume products, and the community tier does not carry the fab.
+3. **It is also the riskier bet.** 56 customers can fill a small fab, but losing a few of them hurts.
+4. **Filling a fab is not the same as paying for it.** Our reorders are priced at $2,400 a wafer. Thousand-wafer customers would expect volume prices, so fewer wafers at a better price may be worth more. This note does not model margin.
+
+## What is not known
+
+- The real share of shuttle designs that reach production, and how many wafers they buy.
+- How many years a small-volume product keeps reordering.
+- The basis for the sheet's 100:1 ratio and wafer prices.
+
+```bash
+python3 models/gf_fill_model.py
+```
+
+
+---
+
+<!-- Chapter 19. Reviewing This Whitepaper with an LLM — docs/review-guide.md -->
 
 # Reviewing the Whitepaper with an LLM
 
@@ -2173,6 +2294,56 @@ capacitive touch sensing                            1      $0.08              3
 class-D speaker driver                              1      $0.08              4
 small controller + mask ROM                         1      $0.03              2
 $ and parts removed are summed over one unit of each product that uses the block.
+```
+
+## E4. Design Starts to Fill a Fab
+
+```text
+=== Filling a Fab from Design Starts ===
+Source: Tim 'mithro' Ansell, 'GF Wafer Amounts & Potential Revenue Calculations' (Google Sheets), read 2026-12-21
+
+--- 1. The Sheet, Reconstructed (rough estimates, not GlobalFoundries data) ---
+Fab                  Wafers/yr   Rev $M  Customers  Starts/yr  MPWs/yr  MPW waf.   MPW %
+Fab 1 Module 1         420,000    1,680        420     42,000    1,050    26,250   6.25%
+Fab 1 Module 2         300,000    1,200        300     30,000      750    18,750   6.25%
+Fab 1 Module 3          72,000      288         72      7,200      180     4,500   6.25%
+Fab 2                  672,000      672        672     67,200    1,680    42,000   6.25%
+Fab 3-5 (GigaFab)      648,000    1,296        648     64,800    1,620    40,500   6.25%
+Fab 7                  600,000    1,800        600     60,000    1,500    37,500   6.25%
+Fab 8                  720,000    5,040        720     72,000    1,800    45,000   6.25%
+Fab 9                  600,000    1,800        600     60,000    1,500    37,500   6.25%
+Total                4,032,000   13,776
+
+--- 2. Cross-Check Against Reported FY2025 (300 mm equivalent) ---
+                                  Sheet    Reported   Ratio
+Revenue $M                       13,776       6,791   2.03x
+Capacity, wafers/yr           2,965,333   2,758,824   1.07x
+Revenue per wafer $               4,646       2,896   1.60x
+Reported capacity is shipments / utilization. Reported revenue includes non-wafer revenue.
+
+--- 3. Design Starts a Year to Fill a Fab (MPW wafers counted inside capacity) ---
+Funnel                      Waf/start     WSPM  Starts/yr  Customers  MPWs/yr   MPW %
+Sheet: 1% x 1,000 wafers         10.0    5,000      5,647         56      141    5.9%
+Sheet: 1% x 1,000 wafers         10.0   20,000     22,588        226      565    5.9%
+Sheet: 1% x 1,000 wafers         10.0   54,000     60,988        610    1,525    5.9%
+Sheet: 1% x 100 wafers            1.0    5,000     36,923        369      923   38.5%
+Sheet: 1% x 100 wafers            1.0   20,000    147,692      1,477    3,692   38.5%
+Sheet: 1% x 100 wafers            1.0   54,000    398,769      3,988    9,969   38.5%
+Ours: 12% x 15 wafers             1.8    5,000     25,050      3,006      596   24.9%
+Ours: 12% x 15 wafers             1.8   20,000    100,199     12,024    2,386   24.9%
+Ours: 12% x 15 wafers             1.8   54,000    270,537     32,464    6,441   24.9%
+
+--- 4. Starts a Year to Fill 5,000 WSPM, by Conversion and Customer Size (our shuttle) ---
+Conversion        15 w/yr      50 w/yr     100 w/yr     300 w/yr   1,000 w/yr
+1%                 80,511       54,783       37,612       16,689        5,663
+3%                 57,403       28,636       16,689        6,253        1,961
+12%                25,050        9,097        4,764        1,640          498
+
+--- 5. If a Product Reorders for Several Years: Starts a Year to Fill 5,000 WSPM ---
+Funnel                            1 yr       3 yr       5 yr
+Sheet: 1% x 1,000 wafers         5,647      1,959      1,185
+Sheet: 1% x 100 wafers          36,923     16,552     10,667
+Ours: 12% x 15 wafers           25,050     10,008      6,253
 ```
 
 ## F. 200 mm Fab Archetype Comparison & Sensitivity Sweeps

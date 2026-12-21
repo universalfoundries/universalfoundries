@@ -64,6 +64,12 @@ python3 models/gtm_ladder.py
 # Run the early-loading cash gap & member minimum-purchase commitment model
 python3 models/loading_model.py
 
+# Run the sub-tile & three-customer-segment plan
+python3 models/subtile_plan.py
+
+# Compare a custom chip with an off-the-shelf build
+python3 models/bom_compare.py
+
 # Run the design-starts-to-fill-a-fab model
 python3 models/gf_fill_model.py
 
@@ -77,18 +83,19 @@ python3 -m unittest discover -s models
 
 ## Open Questions We Want Help Stress-Testing
 
-0. **Customers and the off-the-shelf alternative (the v2 agenda):** Are the three segments and their prices right, and does a custom chip beat catalogue parts for real products? See [`docs/subtile-carrier-plan.md`](docs/subtile-carrier-plan.md) and [`docs/build-cost-comparison.md`](docs/build-cost-comparison.md).
-0. **Ownership and early loading (the v2 agenda):** Who should own the fab, and who signs purchase commitments large enough to cover fixed cost while the long tail ramps? See [`docs/ownership-and-early-loading.md`](docs/ownership-and-early-loading.md), and [`docs/review-guide.md`](docs/review-guide.md) for how to send feedback.
-1. **Utilization & fixed opex floor:** At ~100–180 nm planar CMOS on 200 mm wafers, what minimum steady-state anchor utilization keeps an acquired legacy fab cash-flow neutral while reserving meaningful capacity for open process experiments?
-2. **Sovereign / overseas public funding:** How can a government-funded or multilateral public R&D facility guarantee open publication and international researcher access while staying compliant with export controls and host-country industrial policy?
-3. **Agent safety boundaries:** What is the minimal, auditable equipment-API / SECS-GEM sandbox that gives AI agents closed-loop experiment velocity without weakening hardware interlocks or operator authority?
-4. **First 90-day validation:** What single shared process experiment on a partner nanofab or shuttle proves the model end-to-end (shared reticle, split wafers, independent replication, public recipe)?
+1. **Customers and the off-the-shelf alternative (the v2 agenda):** Are the three segments and their prices right, and does a custom chip beat catalogue parts for real products? See [`docs/subtile-carrier-plan.md`](docs/subtile-carrier-plan.md) and [`docs/build-cost-comparison.md`](docs/build-cost-comparison.md).
+2. **Ownership and early loading (the v2 agenda):** Who should own the fab, and who signs purchase commitments large enough to cover fixed cost while the long tail ramps? See [`docs/ownership-and-early-loading.md`](docs/ownership-and-early-loading.md), and [`docs/review-guide.md`](docs/review-guide.md) for how to send feedback.
+3. **Utilization & fixed opex floor:** At ~100–180 nm planar CMOS on 200 mm wafers, what minimum steady-state anchor utilization keeps an acquired legacy fab cash-flow neutral while reserving meaningful capacity for open process experiments?
+4. **Sovereign / overseas public funding:** How can a government-funded or multilateral public R&D facility guarantee open publication and international researcher access while staying compliant with export controls and host-country industrial policy?
+5. **Agent safety boundaries:** What is the minimal, auditable equipment-API / SECS-GEM sandbox that gives AI agents closed-loop experiment velocity without weakening hardware interlocks or operator authority?
+6. **First 90-day validation:** What single shared process experiment on a partner nanofab or shuttle proves the model end-to-end (shared reticle, split wafers, independent replication, public recipe)?
 
 Open an issue or PR if you have real-world fab engineering, process integration, metrology, shuttle operations, or public-R&D experience to bring to the table.
 
 ## Related Work
 
 - [`mithro/foundry.api`](https://github.com/mithro/foundry.api) (Tim Ansell, Apache-2.0): design documents for an auction-scheduled, API-first open foundry, plus a sourced evidence collection on long-tail manufacturing economics. Our JLC figures in [`docs/mpw-business-model.md`](docs/mpw-business-model.md) are quoted from it.
+- [GF Wafer Amounts & Potential Revenue Calculations](https://docs.google.com/spreadsheets/d/1eLbDCT1iBurjGtY66-iVoDc52vsslEMquDiXNEqv-rk/) (Tim Ansell): the spreadsheet reconstructed in [`docs/filling-a-fab.md`](docs/filling-a-fab.md).
 
 ## Licensing
 

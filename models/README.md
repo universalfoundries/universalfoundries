@@ -58,6 +58,24 @@ python3 models/mpw_model.py --scale
 # Early-loading cash gap & member minimum-purchase commitments
 python3 models/loading_model.py
 
+# Die-size & packaging trade study
+python3 models/die_size_trade.py
+
+# Cost per delivered die, by order size and package
+python3 models/cost_per_die.py
+
+# Small-volume production ladder
+python3 models/gtm_ladder.py
+
+# Run the sub-tile & three-customer-segment plan
+python3 models/subtile_plan.py
+
+# Compare a custom chip with an off-the-shelf build
+python3 models/bom_compare.py
+
+# Run the design-starts-to-fill-a-fab model
+python3 models/gf_fill_model.py
+
 # Output JSON for plotting or notebooks
 python3 models/foundry_model.py --json
 python3 models/mpw_model.py --json

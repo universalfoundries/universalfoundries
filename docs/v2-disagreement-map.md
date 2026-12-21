@@ -57,8 +57,8 @@ All reviewer-reported, from memory in conversation, and unverified. They are her
 | Merchant wafer price | ~$1.5k a wafer ("sounds reasonable") | $450 marginal internal cost |
 | Wafers per run | 50, for 1,000+ reticle shots | 25 per cassette; 26 shots a wafer |
 | Projects per reticle | 40+ full slots, or ~135 quarter slots | 63 tiles (60 customer + 3 monitor) |
-| Chip-on-board packaging | ~$1.50 a part | not modelled |
-| Share of customers taking bare die | 30–40% | not modelled; QFN-48 assumed |
+| Chip-on-board packaging | ~$1.50 a part | v1: not modelled. Now an input to [`subtile-carrier-plan.md`](subtile-carrier-plan.md) |
+| Share of customers taking bare die | 30–40% | v1: QFN-48 assumed. Bare-die cost is now modelled; this share is not |
 | Target | $1 a packaged part at 1,000 | not a stated target in v1 |
 
 ### What this round changes in the plan

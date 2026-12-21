@@ -3,7 +3,7 @@
 """Build Universal-Foundries-Whitepaper.pdf (and a single-file .md edition) from repo docs + live models.
 
 Single source of truth: reads Markdown memos from docs/ and executes
-models/foundry_model.py and models/mpw_model.py live so every number in the PDF
+the models listed in MODEL_RUNS live so every number in the PDF
 matches the current GitHub repository state.
 
 Requires: pandoc and weasyprint on PATH.
