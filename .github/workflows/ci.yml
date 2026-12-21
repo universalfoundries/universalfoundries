@@ -29,5 +29,8 @@ jobs:
           python3 -m py_compile whitepaper/build_pdf.py
           test -s site/index.html
           test -s site/js/explainer.js
+          test -s site/review.html
+          node --check site/js/review.js
+          for f in functions/_lib/review.js functions/api/review/chat.js functions/api/review/submit.js; do node --input-type=module --check < "$f"; done
           test -s site/downloads/Universal-Foundries-Whitepaper.pdf
           test -s site/downloads/Universal-Foundries-Whitepaper.md

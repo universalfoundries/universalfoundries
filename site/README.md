@@ -23,6 +23,22 @@ Requires `pandoc` and `weasyprint`.
 
 [`functions/api/interest.js`](../functions/api/interest.js) handles `POST /api/interest` on Cloudflare Pages and stores collaborator submissions privately in a bound Cloudflare D1 database (`DB`, schema in [`functions/schema.sql`](../functions/schema.sql)). No public `GET` endpoint is exposed so submitted emails remain private.
 
+## Hosted Review Interview (`/review` + Workers AI + D1)
+
+[`review.html`](review.html) runs the [review-guide](../docs/review-guide.md) interview for invited reviewers. Each turn posts to [`functions/api/review/chat.js`](../functions/api/review/chat.js), which loads the deployed Markdown whitepaper and the interview instructions server-side, calls the Workers AI model named in [`functions/_lib/review.js`](../functions/_lib/review.js), and streams the reply. [`functions/api/review/submit.js`](../functions/api/review/submit.js) records the memo the reviewer sends.
+
+- **Invite code:** both endpoints require the `REVIEW_INVITE_CODE` secret set on the Pages project (not committed here). Invite people with `https://universalfoundries.org/review?code=<code>`. Change the secret to close the round.
+- **Recording:** every interview is written to the `review_sessions` table in the `DB` D1 database as it happens (transcript after each turn, the drafted memo, then the memo as sent). The start form tells reviewers this.
+- **Bindings:** `AI` (Workers AI) and `DB` (D1), configured in the Pages project settings. Apply [`functions/schema.sql`](../functions/schema.sql) to the database once.
+- **Spend cap:** daily request counters in `review_usage` (150 turns per client, 1,500 overall by default; override with `REVIEW_CHAT_DAILY_PER_CLIENT` / `REVIEW_CHAT_DAILY_GLOBAL`).
+
+Read what has come in:
+
+```bash
+wrangler d1 execute <database-name> --remote --command \
+  "SELECT created_at, handle, background, turns, submitted_at, coalesce(nullif(memo_final,''), memo_draft) AS memo FROM review_sessions ORDER BY updated_at DESC"
+```
+
 If you deploy purely as static files without Cloudflare Pages Functions, set `FORM_ENDPOINT: ""` in [`site/js/config.js`](js/config.js) to fall back to a pre-filled GitHub Issue (email stripped per `SCOPE.md`) + clipboard copy.
 
 ## Deploy to Cloudflare Pages
@@ -31,4 +47,4 @@ If you deploy purely as static files without Cloudflare Pages Functions, set `FO
 wrangler pages deploy site --project-name=universalfoundries --branch=main
 ```
 
-Wrangler automatically bundles `../functions/api/interest.js` alongside `site/`. Bind your D1 database as `DB` in the Cloudflare Pages project settings (no account or database IDs are committed to this repo).
+Wrangler automatically bundles `../functions/` alongside `site/`. Bind your D1 database as `DB` in the Cloudflare Pages project settings (no account or database IDs are committed to this repo).

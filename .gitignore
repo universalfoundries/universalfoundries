@@ -8,3 +8,5 @@ venv/
 .env
 *.local.json
 private/
+.wrangler/
+node_modules/

@@ -4,6 +4,8 @@
 
 The fastest way to find where reviewers disagree is for each reviewer to argue with the whitepaper privately, then send back a short structured memo. Memos in the same shape can be laid side by side, and the places where they conflict become the v2 agenda.
 
+**Invited reviewers:** if you were sent an invite code, the same interview is hosted at <https://universalfoundries.org/review> with the whitepaper and prompt already loaded. That interview is recorded for the authors. The steps below are for running the review privately in your own LLM.
+
 ## 1. Load the whitepaper
 
 Give your LLM of choice the single-file Markdown edition. It contains every chapter and the live model outputs, and it reads better in a chat than the PDF does:

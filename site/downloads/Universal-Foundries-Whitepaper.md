@@ -1,6 +1,6 @@
 # Universal Foundries — Technical & Economic Whitepaper (Markdown edition)
 
-> Generated 2026-12-20 from https://github.com/universalfoundries/universalfoundries (rev `9c8d895`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
+> Generated 2026-12-20 from https://github.com/universalfoundries/universalfoundries (rev `efb4e05`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
 
 > Reviewing this with an LLM? Start at the last chapter, "Reviewing This Whitepaper with an LLM".
 
@@ -1279,6 +1279,8 @@ For Universal Foundries, an **ATS / sponsored-process-R&D tier** (where industri
 > **Status: Process note (December 2026).** How we are collecting feedback on v1 so it can be merged into a v2 plan.
 
 The fastest way to find where reviewers disagree is for each reviewer to argue with the whitepaper privately, then send back a short structured memo. Memos in the same shape can be laid side by side, and the places where they conflict become the v2 agenda.
+
+**Invited reviewers:** if you were sent an invite code, the same interview is hosted at <https://universalfoundries.org/review> with the whitepaper and prompt already loaded. That interview is recorded for the authors. The steps below are for running the review privately in your own LLM.
 
 ## 1. Load the whitepaper
 
