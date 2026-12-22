@@ -35,6 +35,7 @@
 | [`models/`](models/README.md) | Parameterized Python operating & business models comparing hosted runs, acquired 200 mm legacy fabs, and government-backed public R&D fabs |
 | [`site/`](site/README.md) | Static Three.js 5-stage 3D explainer landing page for `universalfoundries.org` (live Fill/Yield simulator, economics tables, PDF link, and collaborator form) |
 | [`whitepaper/`](whitepaper/build_pdf.py) | Reproducible Pandoc + WeasyPrint pipeline compiling `docs/*.md` and live Python model outputs into [`Universal-Foundries-Whitepaper.pdf`](site/downloads/Universal-Foundries-Whitepaper.pdf) |
+| [`.claude/`](.claude/skills/repo/SKILL.md), `.agents/` | Third-party repository-maintenance commands for coding agents, installed from [2AMLogic/repo](https://github.com/2AMLogic/repo); not part of the foundry work |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | How fab engineers, shuttle operators, researchers, and policy/funding contributors can challenge assumptions or propose RFCs |
 
 ## Quickstart: Run the Operating Models
@@ -113,5 +114,7 @@ Open an issue or PR if you have real-world fab engineering, process integration,
 This repository is dual-licensed:
 - **Documentation, specifications, and prose (`docs/`, `*.md`, `models/assumptions.json`):** [CC-BY-4.0](LICENSE-CC-BY-4.0)
 - **Software and model code (`models/*.py`, scripts, workflows):** [Apache-2.0](LICENSE-APACHE)
+
+The installed tools in `.claude/` and `.agents/` are not covered by either; they are [MIT-licensed by 2AMLogic/repo](https://github.com/2AMLogic/repo/blob/main/LICENSE).
 
 See [`LICENSE`](LICENSE) for details.

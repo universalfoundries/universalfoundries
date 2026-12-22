@@ -12,4 +12,10 @@ This repository is dual-licensed by content type:
    are licensed under the **Apache License, Version 2.0 (Apache-2.0)**.
    See [`LICENSE-APACHE`](LICENSE-APACHE).
 
+Neither license applies to the third-party repository tools installed in
+`.claude/` and `.agents/`. They come from
+[2AMLogic/repo](https://github.com/2AMLogic/repo), Copyright (c) 2026 Robb
+Walters, and are licensed under the
+[MIT License](https://github.com/2AMLogic/repo/blob/main/LICENSE).
+
 Individual files may also include `SPDX-License-Identifier` headers for clarity.
