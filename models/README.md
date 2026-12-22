@@ -43,6 +43,9 @@ Reconstructs Tim 'mithro' Ansell's public spreadsheet of GlobalFoundries wafer c
 ### 10. Customer Mix & Break-Even Slot Price (`customer_mix_model.py`)
 Prices wafer customers by size and solves for the shuttle slot price that covers each fab fixed-cost floor with a given number of larger customers. Inputs live under `customer_mix` in [`mpw_assumptions.json`](mpw_assumptions.json). See [`docs/filling-a-fab.md`](../docs/filling-a-fab.md) §5.
 
+### 11. Five-Year Ramp with Multi-Year Reorders (`reorder_ramp.py`)
+Re-runs the early-loading ramp with each year's designs tracked as a cohort: lower conversion, a delay before the first order, several years of reorders, a fab capacity cap, and demand shortfalls. See [`docs/market-evidence.md`](../docs/market-evidence.md) §7.
+
 ## Running the Models
 
 ```bash
@@ -81,6 +84,9 @@ python3 models/gf_fill_model.py
 
 # Which customer mix covers fab fixed cost
 python3 models/customer_mix_model.py
+
+# Five-year ramp with later, multi-year reorders and demand shortfalls
+python3 models/reorder_ramp.py
 
 # Output JSON for plotting or notebooks
 python3 models/foundry_model.py --json

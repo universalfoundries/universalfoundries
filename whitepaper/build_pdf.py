@@ -42,7 +42,8 @@ CHAPTERS: list[tuple[str, str]] = [
     ("16. Sub-Tiles on a Carrier Module: Proposal & Planning Impact", "subtile-carrier-plan.md"),
     ("17. Custom Chip or Catalogue Parts: The Customer's Decision", "build-cost-comparison.md"),
     ("18. Filling a Fab: Design Starts & Production Customers", "filling-a-fab.md"),
-    ("19. Reviewing This Whitepaper with an LLM", "review-guide.md"),
+    ("19. Market Evidence: Demand, Conversion, Price & Bumping", "market-evidence.md"),
+    ("20. Reviewing This Whitepaper with an LLM", "review-guide.md"),
 ]
 
 OUT_MD = ROOT / "site" / "downloads" / "Universal-Foundries-Whitepaper.md"
@@ -58,6 +59,7 @@ MODEL_RUNS: list[tuple[str, list[str]]] = [
     ("E3. Custom Chip vs. Off-the-Shelf Build, by Customer", ["models/bom_compare.py"]),
     ("E4. Design Starts to Fill a Fab", ["models/gf_fill_model.py"]),
     ("E5. Customer Mix & Break-Even Slot Price", ["models/customer_mix_model.py"]),
+    ("E6. Five-Year Ramp with Multi-Year Reorders", ["models/reorder_ramp.py"]),
     ("F. 200 mm Fab Archetype Comparison & Sensitivity Sweeps", ["models/foundry_model.py", "--sensitivity"]),
     ("G. Phase 1–2 AI Instrumentation & Control-Plane Uplift", ["models/foundry_model.py", "--ai-uplift"]),
 ]

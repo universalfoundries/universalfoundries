@@ -104,6 +104,8 @@ Two things follow:
 1. **Selling every slot would not close the gap in the first two years.** In Year 2, a sold-out shuttle program contributes $11.22M against a $28M floor overseas, and against a $65M US floor it falls short until Year 5. A commitment to buy prototype tiles is therefore too small when it matters most. The commitments have to buy production wafers.
 2. **The gap shrinks as the long tail arrives.** This is the mirror image of the "taper cliff" that sank the onsemi carve-outs, where the anchor tapered and nothing replaced it. Commitments here should be written to step down on a schedule, with the step-downs conditional on MPW contribution actually reaching the level that replaces them.
 
+> **Updated evidence (22 December 2026):** these figures assume 12% of designs reorder in the year they tape out. With later, longer reorders the overseas gap is $73–89M even at full demand, and larger if demand falls short. See [`market-evidence.md`](market-evidence.md) §7.
+
 ### The Kodak precedent
 
 In February 2015 Kodak finalized multi-year film-supply agreements with all six major Hollywood studios — 20th Century Fox, Disney, Warner Bros., NBCUniversal, Paramount, and Sony — covering camera negative and intermediate stocks. Kodak's motion-picture film sales had fallen 96% since 2006, and the company said the agreements were what let it keep manufacturing film ([American Society of Cinematographers](https://theasc.com/news/kodak-announces-deals-with-6-studios), [Post Magazine](https://www.postmagazine.com/Press-Center/Daily-News/2015/Kodak-supplying-film-to-6-major-studios.aspx), [Fox Business](https://www.foxbusiness.com/markets/on-with-the-show-rochester-based-kodak-reaches-film-supply-agreement-with-6-hollywood-studios)).

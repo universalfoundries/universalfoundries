@@ -115,6 +115,8 @@ So low-cost access can be preserved if the plan signs a few dozen larger custome
 
 ## What is not known
 
+[`market-evidence.md`](market-evidence.md) collects public evidence on these points. None is settled.
+
 - What a 1,000-wafer customer would pay a new fab, and whether they would accept its qualification risk.
 
 - The real share of shuttle designs that reach production, and how many wafers they buy.
