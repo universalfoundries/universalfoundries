@@ -40,6 +40,9 @@ Prices five example products both ways (catalogue parts, or one custom chip plus
 ### 9. Design Starts to Fill a Fab (`gf_fill_model.py` + `gf_fill_assumptions.json`)
 Reconstructs Tim 'mithro' Ansell's public spreadsheet of GlobalFoundries wafer capacity and design-start funnel, checks its totals against reported FY2025 results, and applies its funnel and ours to 5k, 20k and 54k WSPM fabs. See [`docs/filling-a-fab.md`](../docs/filling-a-fab.md).
 
+### 10. Customer Mix & Break-Even Slot Price (`customer_mix_model.py`)
+Prices wafer customers by size and solves for the shuttle slot price that covers each fab fixed-cost floor with a given number of larger customers. Inputs live under `customer_mix` in [`mpw_assumptions.json`](mpw_assumptions.json). See [`docs/filling-a-fab.md`](../docs/filling-a-fab.md) §5.
+
 ## Running the Models
 
 ```bash
@@ -75,6 +78,9 @@ python3 models/bom_compare.py
 
 # Run the design-starts-to-fill-a-fab model
 python3 models/gf_fill_model.py
+
+# Which customer mix covers fab fixed cost
+python3 models/customer_mix_model.py
 
 # Output JSON for plotting or notebooks
 python3 models/foundry_model.py --json

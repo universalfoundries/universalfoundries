@@ -27,7 +27,7 @@
 | [`docs/v2-disagreement-map.md`](docs/v2-disagreement-map.md) | **Where reviewers disagree with v1:** one row per contested claim, with both positions, what the models say, and the evidence that would settle it |
 | [`docs/subtile-carrier-plan.md`](docs/subtile-carrier-plan.md) | **Proposal from review:** half and quarter tiles on a castellated 0.1" carrier module, three customer segments, and what that does to unit cost, the five-year ramp and fab loading |
 | [`docs/build-cost-comparison.md`](docs/build-cost-comparison.md) | **The customer's decision:** custom chip against off-the-shelf parts for five example products, the chip price that wins, and which free IP blocks to build first |
-| [`docs/filling-a-fab.md`](docs/filling-a-fab.md) | **How many design starts fill a fab:** a reconstruction of Tim 'mithro' Ansell's GlobalFoundries wafer spreadsheet, checked against reported results and compared with our conversion assumptions |
+| [`docs/filling-a-fab.md`](docs/filling-a-fab.md) | **How many design starts fill a fab:** a reconstruction of Tim 'mithro' Ansell's GlobalFoundries wafer spreadsheet, checked against reported results and compared with our conversion assumptions; plus which customer mix pays for low-cost access |
 | [`docs/review-guide.md`](docs/review-guide.md) | **How to review v1:** load the single-file Markdown whitepaper into an LLM, argue with it, and send back a structured feedback memo |
 | [`docs/experiments.md`](docs/experiments.md) | Concrete starter process-experiment archetypes (transistor model gaps, post-CMOS thin-film layers, antifuse memory, optical sensing) |
 | [`models/`](models/README.md) | Parameterized Python operating & business models comparing hosted runs, acquired 200 mm legacy fabs, and government-backed public R&D fabs |
@@ -72,6 +72,9 @@ python3 models/bom_compare.py
 
 # Run the design-starts-to-fill-a-fab model
 python3 models/gf_fill_model.py
+
+# Which customer mix covers fab fixed cost
+python3 models/customer_mix_model.py
 
 # Output machine-readable JSON
 python3 models/foundry_model.py --json

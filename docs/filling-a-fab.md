@@ -78,9 +78,44 @@ Design starts needed to fill 5,000 wafers a month, on our shuttle:
 1. **Our plan needs about 4.4 times as many design starts as the sheet's to fill the same fab.** At 10,500 paid tape-outs a year (250 shuttles), ours fills about 42% of a 5,000 wafer-a-month fab.
 2. **A few larger customers change the answer.** Moving the average production customer from 15 to 100 wafers a year, at the same 12%, cuts the design starts needed by about five times. This agrees with [`subtile-carrier-plan.md`](subtile-carrier-plan.md) §5: break-even comes from higher-volume products, and the community tier does not carry the fab.
 3. **It is also the riskier bet.** 56 customers can fill a small fab, but losing a few of them hurts.
-4. **Filling a fab is not the same as paying for it.** Our reorders are priced at $2,400 a wafer. Thousand-wafer customers would expect volume prices, so fewer wafers at a better price may be worth more. This note does not model margin.
+4. **Filling a fab is not the same as paying for it.** Our reorders are priced at $2,400 a wafer. Thousand-wafer customers would expect volume prices, so fewer wafers at a better price may be worth more. Section 5 models this.
+
+## 5. Who pays for the fab
+
+[`customer_mix_model.py`](../models/customer_mix_model.py) puts a price on customer size. Small reorders earn $2,050 a wafer after packaging and test. A 1,000-wafer customer pays a volume price: $1,050 at a Western specialty fab or $600 at an Asian one ([`economics-benchmarks.md`](economics-benchmarks.md)). Sizes in between sit on a line joining the two, which is our assumption. Every wafer costs $450 to run.
+
+| Wafers a year | Contribution a year, Western price | Contribution a year, Asian price |
+|---:|---:|---:|
+| 15 | $24,000 | $24,000 |
+| 100 | $106,500 | $72,700 |
+| 1,000 | $600,000 | $150,000 |
+
+**Volume customers alone rarely work.** Covering the $28M overseas floor takes 47 customers of 1,000 wafers at Western prices, using 78% of the fab. At Asian prices it takes 187, three times what the fab can make. The $65M US floor cannot be covered this way at either price.
+
+**A blend can work.** This is the shuttle slot price that breaks even at the overseas fab, against a $2,500 list price and about $1,190 of direct cost, with our 12% reorder rate:
+
+| Shuttles a year | No larger customers | 25 × 1,000 wafers, Western price | 25 × 1,000 wafers, Asian price |
+|---:|---:|---:|---:|
+| 52 | $12,364 | $5,496 | $10,647 |
+| 150 | $3,287 | $906 | $2,692 |
+| 250 | $1,295 | below zero | $938 |
+
+A price under direct cost means larger customers are subsidising access. At 150 shuttles a year, 25 of them at Western prices are enough to do that. At 52 shuttles no mix here gets the overseas fab to list price except 40 large customers at Western prices.
+
+**The larger customers are also insurance.** The first column depends on 12% of designs reordering, which nobody has measured. At 250 shuttles:
+
+| Designs that reorder | No larger customers | 25 × 1,000 wafers, Western price |
+|---:|---:|---:|
+| 12% | $1,295 | below zero |
+| 6% | $2,735 | $1,307 |
+| 3% | $3,455 | $2,027 |
+| 1% | $3,935 | $2,507 |
+
+So low-cost access can be preserved if the plan signs a few dozen larger customers **at specialty prices**. At commodity prices they add little. Demand is held fixed here: a lower slot price is not assumed to bring in more designs.
 
 ## What is not known
+
+- What a 1,000-wafer customer would pay a new fab, and whether they would accept its qualification risk.
 
 - The real share of shuttle designs that reach production, and how many wafers they buy.
 - How many years a small-volume product keeps reordering.
@@ -88,4 +123,5 @@ Design starts needed to fill 5,000 wafers a month, on our shuttle:
 
 ```bash
 python3 models/gf_fill_model.py
+python3 models/customer_mix_model.py
 ```

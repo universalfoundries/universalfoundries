@@ -1,6 +1,6 @@
 # Universal Foundries — Technical & Economic Whitepaper (Markdown edition)
 
-> Generated 2026-12-21 from https://github.com/universalfoundries/universalfoundries (rev `1e10182`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
+> Generated 2026-12-22 from https://github.com/universalfoundries/universalfoundries (rev `c842fe8`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
 
 > Reviewing this with an LLM? Start at the last chapter, "Reviewing This Whitepaper with an LLM".
 
@@ -1810,9 +1810,44 @@ Design starts needed to fill 5,000 wafers a month, on our shuttle:
 1. **Our plan needs about 4.4 times as many design starts as the sheet's to fill the same fab.** At 10,500 paid tape-outs a year (250 shuttles), ours fills about 42% of a 5,000 wafer-a-month fab.
 2. **A few larger customers change the answer.** Moving the average production customer from 15 to 100 wafers a year, at the same 12%, cuts the design starts needed by about five times. This agrees with [`subtile-carrier-plan.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/subtile-carrier-plan.md) §5: break-even comes from higher-volume products, and the community tier does not carry the fab.
 3. **It is also the riskier bet.** 56 customers can fill a small fab, but losing a few of them hurts.
-4. **Filling a fab is not the same as paying for it.** Our reorders are priced at $2,400 a wafer. Thousand-wafer customers would expect volume prices, so fewer wafers at a better price may be worth more. This note does not model margin.
+4. **Filling a fab is not the same as paying for it.** Our reorders are priced at $2,400 a wafer. Thousand-wafer customers would expect volume prices, so fewer wafers at a better price may be worth more. Section 5 models this.
+
+## 5. Who pays for the fab
+
+[`customer_mix_model.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/customer_mix_model.py) puts a price on customer size. Small reorders earn $2,050 a wafer after packaging and test. A 1,000-wafer customer pays a volume price: $1,050 at a Western specialty fab or $600 at an Asian one ([`economics-benchmarks.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/economics-benchmarks.md)). Sizes in between sit on a line joining the two, which is our assumption. Every wafer costs $450 to run.
+
+| Wafers a year | Contribution a year, Western price | Contribution a year, Asian price |
+|---:|---:|---:|
+| 15 | $24,000 | $24,000 |
+| 100 | $106,500 | $72,700 |
+| 1,000 | $600,000 | $150,000 |
+
+**Volume customers alone rarely work.** Covering the $28M overseas floor takes 47 customers of 1,000 wafers at Western prices, using 78% of the fab. At Asian prices it takes 187, three times what the fab can make. The $65M US floor cannot be covered this way at either price.
+
+**A blend can work.** This is the shuttle slot price that breaks even at the overseas fab, against a $2,500 list price and about $1,190 of direct cost, with our 12% reorder rate:
+
+| Shuttles a year | No larger customers | 25 × 1,000 wafers, Western price | 25 × 1,000 wafers, Asian price |
+|---:|---:|---:|---:|
+| 52 | $12,364 | $5,496 | $10,647 |
+| 150 | $3,287 | $906 | $2,692 |
+| 250 | $1,295 | below zero | $938 |
+
+A price under direct cost means larger customers are subsidising access. At 150 shuttles a year, 25 of them at Western prices are enough to do that. At 52 shuttles no mix here gets the overseas fab to list price except 40 large customers at Western prices.
+
+**The larger customers are also insurance.** The first column depends on 12% of designs reordering, which nobody has measured. At 250 shuttles:
+
+| Designs that reorder | No larger customers | 25 × 1,000 wafers, Western price |
+|---:|---:|---:|
+| 12% | $1,295 | below zero |
+| 6% | $2,735 | $1,307 |
+| 3% | $3,455 | $2,027 |
+| 1% | $3,935 | $2,507 |
+
+So low-cost access can be preserved if the plan signs a few dozen larger customers **at specialty prices**. At commodity prices they add little. Demand is held fixed here: a lower slot price is not assumed to bring in more designs.
 
 ## What is not known
+
+- What a 1,000-wafer customer would pay a new fab, and whether they would accept its qualification risk.
 
 - The real share of shuttle designs that reach production, and how many wafers they buy.
 - How many years a small-volume product keeps reordering.
@@ -1820,6 +1855,7 @@ Design starts needed to fill 5,000 wafers a month, on our shuttle:
 
 ```bash
 python3 models/gf_fill_model.py
+python3 models/customer_mix_model.py
 ```
 
 
@@ -2344,6 +2380,77 @@ Funnel                            1 yr       3 yr       5 yr
 Sheet: 1% x 1,000 wafers         5,647      1,959      1,185
 Sheet: 1% x 100 wafers          36,923     16,552     10,667
 Ours: 12% x 15 wafers           25,050     10,008      6,253
+```
+
+## E5. Customer Mix & Break-Even Slot Price
+
+```text
+=== Customer Mix: Who Pays for the Fab? ===
+Prices net of packaging and test. The discount curve is an assumption.
+
+--- 1. Contribution per Customer per Year, by Size ---
+Wafers/yr  Western $/waf       $/yr    Asian $/waf       $/yr
+       15          2,050     24,000          2,050     24,000
+       50          1,692     62,111          1,441     49,569
+      100          1,515    106,530          1,177     72,682
+      300          1,272    246,601            853    121,003
+    1,000          1,050    600,000            600    150,000
+
+--- 2. Customers Needed to Cover the Floor Alone (share of total fab capacity) ---
+Prices   Wafers/yr       Overseas 5k             US 5k        Hybrid 20k
+Western         15       1,167 (29%)       2,709 (68%)        1,459 (9%)
+Western        100         263 (44%)        611 (102%)         329 (14%)
+Western      1,000          47 (78%)        109 (182%)          59 (25%)
+Asian           15       1,167 (29%)       2,709 (68%)        1,459 (9%)
+Asian          100         386 (64%)        895 (149%)         482 (20%)
+Asian        1,000        187 (312%)        434 (723%)         234 (98%)
+Over 100% cannot be done. The hybrid fab's anchor customer already uses most of its capacity.
+
+--- 3. Break-Even Slot Price with N Larger Customers ---
+List price $2,500; direct cost $1,188 a slot. x = wafers do not fit the fab.
+
+Overseas 5k, Western volume prices
+Shuttles/yr         none    10 x 100    50 x 100  10 x 1,000  25 x 1,000  40 x 1,000
+52               12,364      11,877       9,926       9,617       5,496       1,375 
+150               3,287       3,118       2,442       2,335         906        -523 
+250               1,295       1,194         788         724        -133        -990x
+
+Overseas 5k, Asian volume prices
+Shuttles/yr         none    10 x 100    50 x 100  10 x 1,000  25 x 1,000  40 x 1,000
+52               12,364      12,032      10,700      11,678      10,647       9,617 
+150               3,287       3,172       2,710       3,049       2,692       2,335 
+250               1,295       1,226         949       1,152         938         724x
+
+US 5k, Western volume prices
+Shuttles/yr         none    10 x 100    50 x 100  10 x 1,000  25 x 1,000  40 x 1,000
+52               29,306      28,818      26,867      26,559      22,438      18,317 
+150               9,160       8,991       8,315       8,208       6,779       5,350 
+250               4,819       4,718       4,312       4,248       3,390       2,533x
+
+US 5k, Asian volume prices
+Shuttles/yr         none    10 x 100    50 x 100  10 x 1,000  25 x 1,000  40 x 1,000
+52               29,306      28,973      27,642      28,619      27,589      26,559 
+150               9,160       9,045       8,583       8,922       8,565       8,208 
+250               4,819       4,750       4,473       4,676       4,462       4,248x
+
+Hybrid 20k, Western volume prices
+Shuttles/yr         none    10 x 100    50 x 100  10 x 1,000  25 x 1,000  40 x 1,000
+52               15,570      15,082      13,131      12,822       8,701       4,581 
+150               4,398       4,229       3,553       3,446       2,017         589 
+250               1,962       1,860       1,455       1,390         533        -324 
+
+Hybrid 20k, Asian volume prices
+Shuttles/yr         none    10 x 100    50 x 100  10 x 1,000  25 x 1,000  40 x 1,000
+52               15,570      15,237      13,906      14,883      13,852      12,822 
+150               4,398       4,283       3,821       4,160       3,803       3,446 
+250               1,962       1,893       1,616       1,819       1,605       1,390 
+
+--- 4. If Fewer Designs Reorder: Break-Even Slot Price, Overseas 5k, 250 Shuttles ---
+Conversion          none  25 x 1,000 Western    25 x 1,000 Asian
+12%                1,295                -133                 938
+6%                 2,735               1,307               2,378
+3%                 3,455               2,027               3,098
+1%                 3,935               2,507               3,578
 ```
 
 ## F. 200 mm Fab Archetype Comparison & Sensitivity Sweeps

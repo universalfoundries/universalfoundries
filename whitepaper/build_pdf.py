@@ -57,6 +57,7 @@ MODEL_RUNS: list[tuple[str, list[str]]] = [
     ("E2. Sub-Tiles on a Chip-on-Board Carrier: Effect on the Plan", ["models/subtile_plan.py"]),
     ("E3. Custom Chip vs. Off-the-Shelf Build, by Customer", ["models/bom_compare.py"]),
     ("E4. Design Starts to Fill a Fab", ["models/gf_fill_model.py"]),
+    ("E5. Customer Mix & Break-Even Slot Price", ["models/customer_mix_model.py"]),
     ("F. 200 mm Fab Archetype Comparison & Sensitivity Sweeps", ["models/foundry_model.py", "--sensitivity"]),
     ("G. Phase 1–2 AI Instrumentation & Control-Plane Uplift", ["models/foundry_model.py", "--ai-uplift"]),
 ]

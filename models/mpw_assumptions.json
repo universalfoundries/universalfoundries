@@ -83,6 +83,14 @@
     "graduation_marginal_wafer_cost_usd": 450,
     "graduation_backend_and_test_per_wafer_usd": 350
   },
+  "customer_mix": {
+    "description": "Wafer price by customer size for models/customer_mix_model.py. Prices are net of packaging and test. They fall on a log-log line from the graduation reorder price to the volume price. The volume prices are benchmarks from docs/economics-benchmarks.md; the shape of the line is an assumption.",
+    "volume_customer_wafers_per_year": 1000,
+    "volume_wafer_price_usd": {
+      "Western": 1050,
+      "Asian": 600
+    }
+  },
   "fab_fixed_cost_benchmarks": {
     "overseas_dedicated_mpw_fab_5k_wspm_annual_fixed_usd": 28000000,
     "us_dedicated_mpw_fab_5k_wspm_annual_fixed_usd": 65000000,
