@@ -33,8 +33,18 @@
       "annual_fixed_mask_shop_cost_usd": 0,
       "mask_lead_time_days": 21
     },
+    "external_full_std": {
+      "label": "Merchant Full Set (25 layers, 180nm standard service)",
+      "short_label": "Merchant Full, Standard",
+      "custom_plates_per_shuttle": 25,
+      "marginal_mask_cost_per_shuttle_usd": 40000,
+      "annual_fixed_mask_shop_cost_usd": 0,
+      "mask_lead_time_days": 35
+    },
     "external_mlm": {
-      "label": "Merchant 4-in-1 MLM (7 plates rush, compact field)",
+      "label": "Merchant 4-in-1 MLM (7 plates rush, quarter-size field)",
+      "layers_per_plate": 4,
+      "reserved_pcm_tiles": 1,
       "short_label": "Merchant 4x MLM",
       "custom_plates_per_shuttle": 7,
       "marginal_mask_cost_per_shuttle_usd": 16800,
@@ -96,7 +106,7 @@
     "runs": 4,
     "years": 2,
     "merchant_wafer_price_usd": [1500, 1000],
-    "mask_strategies": ["external_mlm", "external_full"]
+    "mask_strategies": ["external_full_std", "external_full"]
   },
   "fab_fixed_cost_benchmarks": {
     "overseas_dedicated_mpw_fab_5k_wspm_annual_fixed_usd": 28000000,

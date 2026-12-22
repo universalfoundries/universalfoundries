@@ -39,6 +39,37 @@ A safe agent-native fab splits responsibility across four distinct layers:
 - Analysis agents compare measured distributions against pre-run predictions, flag wafer-edge or chamber-drift anomalies, and draft candidate follow-on splits.
 - Before a fitted model or new process module is published as a verified baseline, an **independent team** validates predictions on held-out dies or repeated wafers.
 
+## Open Control Software for Every Tool
+
+**We want to replace the control software on every tool and instrument with open software.** Many 200 mm tools run on obsolete computers with closed software that nobody can inspect, fix or connect to properly.
+
+Replacing it is not a new idea. Companies already sell new controllers and software for old tools, for example [Allwin21](https://allwin21.com/category/upgrade-service/). What we have not found is an open version covering a whole fab.
+
+**Why it matters**
+
+- **Speed:** a scheduler can only move wafers quickly if every tool reports its state and accepts commands.
+- **Data:** full sensor records, instead of what an old interface chooses to report.
+- **Survival:** the fab no longer depends on software its vendor has abandoned.
+- **Sharing:** a university lab with the same tool can use the same software. This helps others even if we never own a fab.
+
+**Order of work**
+
+| Step | What changes | Risk |
+|---|---|---|
+| 1. Listen | Record what each tool does, alongside its original software | Low |
+| 2. Command | Send approved recipes through an open interface, within fixed limits | Medium |
+| 3. Replace | Swap the controller and software, one tool type at a time | High: the tool must be requalified |
+
+Start where a mistake costs a mask or a measurement, not a batch of wafers: mask writers, probers and film-thickness tools. Leave tools that use toxic gas, high voltage or high-energy beams until last.
+
+**What does not get rewritten:** hardware safety interlocks, emergency stops and gas safety systems. They stay independent of our software and always win.
+
+**AI makes writing the code cheaper, not testing it.** Each tool still needs undocumented hardware worked out, time on a real machine, and test wafers that match the original. We must also write our own code rather than copy a vendor's, and check each tool's licence terms first.
+
+This goes further than the plan in [`ai-instrumentation.md`](ai-instrumentation.md), which wraps old systems and replaces the factory-tracking software late. The two fit together: wrap first, replace tool by tool, and never switch a running fab all at once.
+
+**A first project:** bring an old mask writer back to life with open control software, show that its masks match the original specification, and publish everything. It would give a real cost and time per tool, which we do not have today, and it could be the start of our own mask shop ([`mask-shop-first.md`](mask-shop-first.md)).
+
 ## Practical Reality Check & Retrofit Roadmap
 
 For a deep technical dive into retrofitting an acquired legacy 200 mm fab — including legacy MES monoliths (PROMIS, WorkStream, FactoryWorks), SECS-I/HSMS/EDA Freeze 3 edge bridging, aftermarket tool sensors (OES, RF V/I probes, RGAs, vacuum-pump PdM), facility HVAC/UPW optimization, SEMI S2/E187 safety/cybersecurity, IATF 16949 / JEDEC JESD46 customer change control, and a 48-month **strangler-fig** modernization roadmap — see [`docs/ai-instrumentation.md`](ai-instrumentation.md).

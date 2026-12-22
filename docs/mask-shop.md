@@ -4,6 +4,8 @@
 
 For a standardized-tile MPW foundry ("the JLCPCB of semiconductors"), photomask cost and turnaround time (TAT) are the #1 unit-economics lever. At **180 nm–130 nm on 4×/5× steppers**, minimum mask features on a 6025 (6"×6"×0.25") chrome-on-quartz plate are **520–900 nm** — well inside optical laser pattern generator capability, eliminating the need for $30M+ leading-edge e-beam writers.
 
+> **Could the mask shop come before the fab?** [`mask-shop-first.md`](mask-shop-first.md) compares our own masks on a rented line with buying everything and with owning a fab.
+
 ---
 
 ## 1. Key Technical & Economic Verdicts
@@ -12,7 +14,7 @@ For a standardized-tile MPW foundry ("the JLCPCB of semiconductors"), photomask 
 |---|---|
 | **Can cheap/older laser writers (Heidelberg DWL 4000 / VPG+) handle 180/130 nm CMOS?** | **No for critical layers.** Their registration/overlay (160–220 nm 3σ = 40–55 nm wafer error from the mask alone) and CDU (55–180 nm 3σ) blow the 180/130 nm CMOS budget (which requires ≤25–50 nm 3σ registration and ≤10–20 nm CDU). Usable only for coarse implant, well, pad, or passivation layers. |
 | **Do two-pass physical "template" masks (pre-writing rings in downtime) save time/cost?** | **No — they fail both physics and economics.** Raster/SLM laser writers scan the entire active field regardless of pattern area (**0% write-time savings**). Latent-image storage fails on DUV CAR (post-exposure delay T-topping) and lacks chrome alignment marks on i-line DNQ. Pre-etching chrome + re-coating doubles process steps, adds a $250k–$600k spin-coater, hurts yield, and creates 30–60 nm stitch errors. |
-| **What actually delivers the "template" win?** | **(1) Software pre-fractured templates** (cached static frame/scribe/ring/PCM MEBES/MIC jobdecks), **(2) Reusable frozen-layer masks** (permanent passivation/pad/seal-ring masks cut plates 15–25%; optional structured-ASIC frozen-FEOL tier cuts plates 50–70%), **(3) 4-in-1 Multi-Layer Masks (MLM)** (cuts plates ~70%), and **(4) Quartz blank reclamation** (cuts blank cost 30–60%). |
+| **What actually delivers the "template" win?** | **(1) Software pre-fractured templates** (cached static frame/scribe/ring/PCM MEBES/MIC jobdecks), **(2) Reusable frozen-layer masks** (permanent passivation/pad/seal-ring masks cut plates 15–25%; optional structured-ASIC frozen-FEOL tier cuts plates 50–70%), **(3) 4-in-1 Multi-Layer Masks (MLM)** (cuts plates ~70%, but fits only ~14 tiles instead of 63, so no saving per design), and **(4) Quartz blank reclamation** (cuts blank cost 30–60%). |
 | **Older used writer (ALTA) vs. new solid-state (Mycronic SLX) on TCO?** | **Merchant wins below ~1,000 plates/yr** (unless used equipment is donated to the nonprofit + shared with fab litho). At **~1,300–1,750 plates/yr**, a **1-shift Mycronic SLX (4 FTEs) ties a 24/7 used ALTA (7 FTEs)** on full TCO (~$2,055/plate) while eliminating Ar-ion gas-laser obsolescence! Above **3,000 plates/yr**, a single SLX crushes multi-ALTA shops at **~$1,050/plate**. |
 | **How does automation cut mask-shop cost?** | **Automated CI/CD MDP/fracturing** (-90% CAD labor), **AI Automatic Defect Classification (AI ADC)** on KLA/Lasertec D2DB scans (-80–95% manual defect review), and **algorithmic scrap-and-rewrite** (skip the $500k–$1.5M FIB/RAVE repair tool — rewriting a ~$385–$535 binary plate in 45 min is cheaper!). Total automated cell: **4 FTEs (1-shift)** or **7–8 FTEs (24/7)**. |
 
@@ -55,19 +57,19 @@ Full TCO per 180 nm binary plate (depreciation + PM/tubes/spares + facilities + 
 
 | Demand Tier | Annual Volume (Plates/yr) | Merchant 180 nm (Std / Rush) | Merchant 130 nm Blended | Used ALTA Cell ($/plate) | Hybrid New SLX Cell ($/plate) | TCO Winner |
 |---|---:|---:|---:|---:|---:|---|
-| **12 shuttles/yr (4× MLM)** | 84 | $1,600 / $2,400 | $3,000 | $23,407 | $32,653 | **Merchant** |
+| **12 shuttles/yr (4× MLM, ~14 tiles each)** | 84 | $1,600 / $2,400 | $3,000 | $23,407 | $32,653 | **Merchant** |
 | **12 shuttles/yr (Full set)** | 300 | $1,600 / $2,400 | $3,000 | $6,950 | $9,510 | **Merchant** |
-| **52 shuttles/yr (4× MLM)** | 364 | $1,600 / $2,400 | $3,000 | $5,825 | $7,928 | **Merchant** |
+| **52 shuttles/yr (4× MLM, ~14 tiles each)** | 364 | $1,600 / $2,400 | $3,000 | $5,825 | $7,928 | **Merchant** |
 | **52 shuttles/yr (Full set)** | 1,300 | $1,600 / $2,400 | $3,000 | **$2,581** *(24/7)* | **$2,587** *(1-shift!)* | **SLX 1-shift ties ALTA 24/7** & beats Merchant Rush / 130 nm |
-| **250 shuttles/yr (4× MLM)** | 1,750 | $1,600 / $2,400 | $3,000 | **$2,059** *(24/7)* | **$2,053** *(1-shift!)* | **SLX 1-shift beats ALTA 24/7** & beats Merchant Rush / 130 nm |
+| **250 shuttles/yr (4× MLM, ~14 tiles each)** | 1,750 | $1,600 / $2,400 | $3,000 | **$2,059** *(24/7)* | **$2,053** *(1-shift!)* | **SLX 1-shift beats ALTA 24/7** & beats Merchant Rush / 130 nm |
 | **~120 shuttles/yr (Full set)** | 3,000 | $1,600 / $2,400 | $3,000 | **$1,430** *(1 ALTA maxed)* | **$1,633** *(24/7 SLX)* | Used ALTA edges on $/plate, but hits hard capacity ceiling |
 | **250 shuttles/yr (Full set)** | 6,250 | $1,600 / $2,400 | $3,000 | **$1,166** *(2–3 ALTAs, high risk)* | **$1,049** *(1 SLX, 75% util)* | **New Mycronic SLX** wins on TCO, uptime, TAT & footprint |
 
 **Key takeaway:** Because one Mycronic SLX is ~2.2× faster than an ALTA, it covers **up to ~1,850 plates/yr on a single shift (4 FTEs)** where an ALTA requires **24/7 staffing (7 FTEs)** plus frequent Ar-ion laser-tube rebuilds and 35 kW power. That labor and maintenance delta completely offsets the SLX's extra depreciation by **~1,300 plates/yr**.
 
 **Recommended Phased Mask Strategy:**
-1. **Phase 0–1 (≤52 MLM shuttles/yr, <400 plates/yr):** Buy **4× MLM masks from merchant mask houses** (~$11k–$21k/shuttle for 7 plates at 180–130 nm) while building the automated KLayout/MDP pipeline and growing shuttle cadence. *(Exception: if a retired ALTA + KLA/track cell is donated to the nonprofit inside an existing fab bay, break-even drops to ~800–1,000 plates/yr with <24h TAT.)*
-2. **Phase 2 (≥52 full-set or ≥150–250 MLM shuttles/yr, >1,200 plates/yr):** Install a **single Mycronic SLX + refurbished support tools** inside the fab bay, running 1-shift initially and scaling smoothly to 24/7 (7,500+ plates/yr) with **AI ADC + scrap-and-rewrite + frozen reusable layers + quartz blank reclamation**.
+1. **Phase 0–1 (below ~1,100–1,400 plates/yr):** Buy **full mask sets**, or 4-in-1 masks for a small pilot of up to about 13 designs, while building the automated KLayout/MDP pipeline and growing shuttle cadence. *(Corrected: this used to recommend 4-in-1 masks for every early shuttle, counting 63 tiles on a plate that fits about 14.)*
+2. **Phase 2 (≥52 full-set shuttles/yr, >1,200 plates/yr):** Install a **single Mycronic SLX + refurbished support tools** inside the fab bay, running 1-shift initially and scaling smoothly to 24/7 (7,500+ plates/yr) with **AI ADC + scrap-and-rewrite + frozen reusable layers + quartz blank reclamation**.
 
 ---
 

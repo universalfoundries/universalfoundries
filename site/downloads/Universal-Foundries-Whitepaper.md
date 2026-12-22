@@ -1,6 +1,6 @@
 # Universal Foundries — Technical & Economic Whitepaper (Markdown edition)
 
-> Generated 2026-12-22 from https://github.com/universalfoundries/universalfoundries (rev `2607aa7`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
+> Generated 2026-12-22 from https://github.com/universalfoundries/universalfoundries (rev `a45e2ba`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
 
 > Reviewing this with an LLM? Start at the last chapter, "Reviewing This Whitepaper with an LLM".
 
@@ -26,8 +26,9 @@
 - 18. Filling a Fab: Design Starts & Production Customers
 - 19. Market Evidence: Demand, Conversion, Price & Bumping
 - 20. Demand Test: Shuttles on Bought Wafers First
-- 21. The Low-Cost Silicon Ecosystem: Labs, Institutes & Shuttles
-- 22. Reviewing This Whitepaper with an LLM
+- 21. Mask Shop First: Own the Masks, Rent the Line
+- 22. The Low-Cost Silicon Ecosystem: Labs, Institutes & Shuttles
+- 23. Reviewing This Whitepaper with an LLM
 - Appendix: Live Python Model Outputs
 
 
@@ -35,34 +36,75 @@
 
 <!-- Chapter 1. Vision & Thesis — docs/vision.md -->
 
-# Vision: An Agent-Native Open Foundry
+# Vision: A Fab Everyone Can Improve
 
-> **Status: Draft / Exploratory**
+> **Status: Draft / Exploratory (rewritten 22 December 2026).** The thesis below is a belief to test, not a result.
 
-## Why Now: AI Is Democratizing Silicon Engineering
+## The thesis
 
-For four decades, semiconductor engineering was too expensive and specialized for anyone outside large chip companies, so foundries evolved to serve a small number of massive-volume customers on 4–9 month turnaround cycles.
+> **A fab that is open, nonprofit and run with AI can learn faster and deliver chips sooner than a closed one, because everyone can help improve it.**
 
-**AI is inverting that constraint.** As AI-assisted EDA, verification, and layout tools collapse the barrier to designing real analog, mixed-signal, digital, and sensor chips, a huge **long tail of silicon creativity** is emerging — small teams, domain scientists, universities, and independent builders who can design custom silicon in days rather than years.
+We also believe nobody else is likely to build one. The closest we found is IHP in Germany, which has an open design kit but does not publish its recipe settings ([`ecosystem.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/ecosystem.md)).
 
-When design becomes abundant, **physical fabrication becomes the bottleneck**. Potentiating this long tail requires two missing pieces:
-- **Fast, affordable, standardized-tile silicon (<30-day turnaround):** Full 25-wafer cassette MPW shuttles on an open PDK so designers can actually iterate and optimize on real hardware 10+ times per year.
-- **Open-access process innovation:** The ability not only to tape out fixed baseline designs, but to propose fabrication step changes, run bounded experiments through versioned equipment APIs, verify results independently, and publish forkable process recipes.
+## Why now
 
-The v2 working assumption follows from this: if AI does the design from a library of free, silicon-tested IP blocks, a customer's engineering cost approaches zero, and the decision to tape out comes down to whether a custom chip makes the whole product cheaper to build than off-the-shelf parts would. [`build-cost-comparison.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/build-cost-comparison.md) tests that for three kinds of customer.
+AI is making chip design possible for small teams, scientists, students and individual builders. If AI does most of the design work from free, tested building blocks, making the chip becomes the slow part.
 
-Meanwhile, the same wave of AI that democratizes chip *design* on the outside also transforms *operating the fab* on the inside — letting a lean, donated-tool 200 mm facility instrument legacy equipment, automate defect classification and KGD selection, and fill every unsold shuttle slot with self-improvement experiments.
+## The problems, in order
 
-**The goal is access, and a fab is one means to it.** University labs, public institutes and shared shuttles already serve parts of this need. [`ecosystem.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/ecosystem.md) sets out what they do, what is missing, and which gaps need a new fab.
+### 1. Chips take too long to come back
 
-## What Universal Foundries Explores
+Tiny Tapeout users wait roughly 6 to 13 months. At that pace a designer gets one or two tries a year. **Turnaround is our main measure of success.**
 
-Universal Foundries explores an open-access, public-interest foundry model built around four principles:
+| Step | v1 plan | At IHP's typical pace |
+|---|---:|---:|
+| Checks and mask data | 1 day | 1 day |
+| Masks, in our own shop | 2 days | 2 days |
+| Wafer processing, 24 mask layers | 18 days | 48 days |
+| Test, dicing, packaging, shipping | 5 days | 5 days |
+| **Total after a run closes** | **26 days** | **56 days** |
 
-1. **Standardized-tile MPW aggregation ("the JLCPCB of semiconductors").** Optimize the open PDK, automated tape-out pipeline, reticle tiling, probe, and packaging around fixed die tiles so thousands of long-tail customers can tape out affordably on a predictable clockwork cadence — and graduate into small-batch production reorders. See [`docs/mpw-business-model.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/mpw-business-model.md).
-2. **Zero-idle-silicon flywheel (unsold slots improve the fab & build free open IP).** Never delay a shuttle waiting for 100% paid fill: automatically populate every unused reticle slot with AI-selected foundry self-improvement experiments (PDK compact-model extraction, process-window monitors, chamber calibration, shared process-variation splits) **and free, silicon-proven open IP blocks** (PLLs, ADCs, LDOs, SRAMs, I/O PHYs) that customers and AI EDA agents can drop straight into future tape-outs with zero IP royalties.
-3. **Forkable, open process recipes.** Collective experiments publish process flows, site-by-site metrology, and statistical variation under open licenses so the next researcher can fork a working baseline, change one step, and submit a follow-on run.
-4. **Agent-native experiment execution & independent replication.** Researchers submit versioned, machine-readable experiment plans. AI agents assist with DoE, pre-run prediction, bounded tool execution through fab-enforced APIs, and post-run analysis — while process engineers approve limits, hardware interlocks stay independent, operators retain halt authority, and independent teams verify key claims on held-out dies before baseline release.
+The v1 plan assumes 0.75 days a mask layer and gives no source for it. IHP's fact sheet gives about two. **We should aim for 60 days first and treat 30 as the ambition.** Both also need runs to close often, or people wait for the next one to start. One route to 60 days without owning a fab is our own mask shop feeding a rented line ([`mask-shop-first.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/mask-shop-first.md)).
+
+### 2. Open process data and free IP are scarce
+
+Designers and their AI tools need accurate device models, real measurements and proven blocks: regulators, oscillators, converters, memory. We would publish these, including the failures. Faster turnaround helps here too, because each block improves by being made, measured and fixed.
+
+**The goal is access, and a fab is one means to it.** University labs, public institutes and shared shuttles already serve parts of this need. [`ecosystem.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/ecosystem.md) sets out what they do and which gaps need a new fab.
+
+## Why open could work better
+
+Large chipmakers also use AI, with more data and money than we will have. AI alone is not our advantage. Being open could be:
+
+1. **More people on each problem.** Outside engineers, students and AI agents can study the data and propose fixes.
+2. **Customers can help.** Designers who see real process data can design around problems and report what failed.
+3. **Freedom to optimize for speed.** Commercial fabs are paid to keep tools full, which makes wafers queue. A nonprofit can keep spare capacity so chips move quickly. That costs money, and someone has to fund it.
+4. **Control software anyone can fix.** We want to replace the software on every tool with open software that people and AI can read and improve ([`agent-architecture.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/agent-architecture.md)).
+
+5. **Old tools brought back to life.** Much 200 mm equipment is retired because its controls are obsolete or parts are scarce, not because the machine is worn out. Open software and shared repair knowledge could return it to use, here and at other labs.
+6. **Room to try robots early.** We would design the floor, tool software and data for robots from the start, and share what we learn.
+
+Points 5 and 6 are set out, with their limits, in [`lean-fab-strategy.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/lean-fab-strategy.md).
+
+**Our models do not show this yet.** They credit AI with about $6–8M a year at an acquired fab, around 4% of its costs, mostly from better yield. They put no value on openness, faster turnaround, revived tools or robots.
+
+## What would prove us wrong
+
+- Outsiders look at the data but contribute little that helps.
+- Tool vendors, a seller's licences or customer confidentiality keep the important data closed.
+- Old tools, not slow decisions, turn out to limit the line.
+- A closed fab matches our turnaround at a similar price.
+
+**The first test needs no fab.** Publish a process dataset from a partner lab, then see whether outside teams and AI agents beat the lab's own engineers at predicting or improving the next run. See [`experiments.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/experiments.md).
+
+## How it works
+
+1. **Shared shuttles on standard tiles,** closing on a fixed schedule ([`mpw-business-model.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/mpw-business-model.md)).
+2. **Unused space does useful work:** test structures, process experiments and free IP blocks.
+3. **Published recipes others can copy and change,** with wafer data and independent checks.
+4. **AI agents plan and analyze; people and hardware keep control.** Engineers approve limits, operators can always stop the line, and safety interlocks stay independent ([`agent-architecture.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/agent-architecture.md)).
+
+**Process development belongs here when it cuts the wait or improves the open data.** Research on new devices and materials may be worth supporting as a separate track. Whether it is a goal of this project is undecided.
 
 ## Three Paths to Physical Capacity
 
@@ -107,7 +149,7 @@ Standardization collapses per-customer onboarding cost toward zero:
 | Stage | Conventional MPW | Universal Foundries Target (In-House SLX) | How the Time Is Saved |
 |---|---:|---:|---|
 | **Shuttle wait + intake / MDP** | 30–90 days | **1 day** | Clockwork launch (unsold slots auto-fill with foundry experiments); automated open-PDK DRC/LVS/tiling/fracturing |
-| **Photomasks** | 21–42 days | **2 days** *(~10 d w/ Phase 1 merchant 4× MLM)* | Captive Mycronic SLX + frozen reusable passivation/pad layers + AI ADC + scrap-and-rewrite |
+| **Photomasks** | 21–42 days | **2 days** *(21–35 d while masks are bought)* | Captive Mycronic SLX + frozen reusable passivation/pad layers + AI ADC + scrap-and-rewrite |
 | **25-Wafer Fab Cycle Time** | 60–110 days | **18 days** *(~0.75 d/mask hot lot)* | Every MPW cassette runs as a priority hot lot with zero commercial queue contention (~7–10 d for optional frozen-FEOL metal-only tier) |
 | **Automated KGD Probe, Dice & Ship** | 21–45 days | **5 days** | Standardized tile padring/BIST probe card + automated KGD waffle-pack / standard QFN sort |
 | **Total Tape-Out → Tested Silicon** | **4–9 months** | **~26 days (< 1 month)** | Enables rapid design-fab-test-optimize loops |
@@ -142,7 +184,7 @@ Running the actual physics and accounting (see [`models/mpw_model.py`](https://g
 ### Bottleneck 1: Photomask Cost & Lead Time (The #1 Unit-Economics Lever)
 - An external commercial 180 nm / 130 nm 25-layer mask set costs **$40k–$110k+** and takes **1–5 weeks**. Paying full external rush prices on every shuttle breaks low-cost weekly MPW economics.
 - **Engineering solution (phased — full technical & TCO analysis in [`docs/mask-shop.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/mask-shop.md)):**
-  1. **Phase 1 (<1,000 plates/yr) — Merchant 4-in-1 Multi-Layer Masks (MLM) + Frozen Layers:** Pack four mask layers per 6" reticle plate (25 layers → 7 plates, ~$11k–$17k/shuttle from merchant mask houses) and reuse permanent frozen-layer masks for standardized passivation/pad/seal-ring layers (saving 15–25% of plates; up to 50–70% on an optional structured-ASIC frozen-FEOL tier). *Note:* physical two-pass "template" masks fail on raster laser writers (0% write-time savings + resist/overlay penalties); use **software pre-fractured templates + frozen reusable layers + quartz blank reclamation** instead.
+  1. **Phase 1 — Merchant Full Mask Sets + Frozen Layers:** Buy full sets ($40k at standard 180 nm prices, $75k at rush or 130 nm prices) and reuse permanent frozen-layer masks for standardized passivation/pad/seal-ring layers (saving 15–25% of plates; up to 50–70% on an optional structured-ASIC frozen-FEOL tier). *Corrected:* 4-in-1 masks (~$16.8k) fit only about 14 tiles, not 63, so they cost no less per design and suit small pilots only ([`mask-shop-first.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/mask-shop-first.md)). *Note:* physical two-pass "template" masks fail on raster laser writers (0% write-time savings + resist/overlay penalties); use **software pre-fractured templates + frozen reusable layers + quartz blank reclamation** instead.
   2. **Phase 2 (>1,200–1,750 plates/yr) — Captive Automated Mycronic SLX Mask Cell:** At ~1,300–1,750 plates/yr, a **single new Mycronic SLX running 1 shift (4 FTEs)** ties a **24/7 used ALTA (7 FTEs)** on full TCO (~$2,055/plate) without Ar-ion gas-laser obsolescence, and scales to 7,500+ plates/yr at **~$1,050/plate** (marginal ~$385–$535/plate with quartz blank reclamation, AI Automatic Defect Classification, and scrap-and-rewrite instead of FIB repair).
 
 ### Bottleneck 2: Back-End Singulation, Test, KGD Selection & Packaging per Customer
@@ -550,6 +592,18 @@ When IDMs (NXP, Microchip, TI, Infineon, onsemi, Renesas) retire 200 mm lines or
   2. **Software & AI unification replaces mechanical uniformity:** Instead of forcing identical hardware, every heterogeneous tool is wrapped with a standardized SEMI E187 edge gateway (SECS-I/HSMS, PLC tap, or zero-touch KVM+OCR) and aftermarket FDC sensors (OES, RF V/I, RGA, pump vibration) feeding one on-prem Unified Namespace (see [`docs/ai-instrumentation.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/ai-instrumentation.md)). The AI control plane tracks each individual chamber's baseline drift and calibration offsets explicitly.
   3. **Selective spares discipline:** Even with donated gear, maintain a realistic spares/refurb budget and prefer tool families with strong third-party ISP/refurbisher ecosystems (or accept paired "donor chassis" units for parts).
 
+### Bringing old equipment back to life
+
+If tools are not donated, reviving them is another way to get them cheaply. A machine that no longer runs is worth less to others than to a team that can fix it.
+
+- **What we would do:** replace obsolete computers and control software with open versions ([`agent-architecture.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/agent-architecture.md)), add sensors, and publish repair guides, drawings of replacement parts and test results.
+- **How AI helps:** reading old manuals and circuit diagrams, working out undocumented signals, writing drivers and diagnosing faults.
+- **Who else gains:** any lab or small fab with the same model.
+
+**What software cannot fix:** worn vacuum parts, pumps, power supplies, lenses and contamination from earlier use. Restarting a whole idle fab has typically taken 12–24 months and $30–100M ([`fab-deals-and-targets.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-deals-and-targets.md)), so tools that are still running are worth more than cold ones. We also compete with refurbishers and other fabs for good machines.
+
+**The number to find:** the full cost and time to bring one dead tool back to its original specification, against the price of a refurbished one.
+
 ---
 
 ## 2. Skip Heavy Cassette/AMHS Automation — Stay Human-Ergonomic
@@ -601,6 +655,13 @@ Keeping the fab **human-ergonomic** rather than pouring CapEx into rigid 1990s-s
 - **Cleanroom engineering requirements to plan for:**
   - *Particle & ESD hygiene:* Standard factory humanoids shed particles from gearboxes and joints. Cleanroom deployment requires **sealed/low-outgassing joints, cleanroom shrouding/gaiters, ESD-dissipative grippers/chassis, and smooth low-turbulence motion** — far easier to qualify in a KGD-tolerant **ISO Class 5–6** 180 nm bay than an ISO Class 2–3 leading-edge fab.
   - *Safety & deterministic control:* Robots take high-level cassette-transfer dispatch orders from the AI MES/Unified Namespace while hardware force-limiting (ISO 10218 / ISO/TS 15066) and tool SEMI S2 interlocks remain hardwired and independent.
+- **Could we move faster than others?** Large chipmakers have already started. Samsung was [reported in November 2026](https://en.sedaily.com/finance/2026/11/08/robots-take-over-photoresist-swaps-wafer-tests-at-korean) to be testing two-armed humanoids, on wheels and on legs, for swapping photoresist containers, and is considering them for older wafer-cleaning equipment. They have more money and robotics staff than we will. Our possible advantages are narrower:
+  - *Cheaper mistakes:* a dropped 200 mm prototype wafer costs far less than one from a leading-edge line.
+  - *Fewer approvals:* no large customer has to sign off a change on the open research line.
+  - *Tools that talk:* with our own control software, a robot can ask a tool for its state instead of reading its screen.
+  - *Shared learning:* published tasks, data and failures could attract robot makers who need a real fab to test in.
+- **A robot must earn its place.** At our volumes, a person or a simple cart may be cheaper for years. The first use should be night shifts, where a waiting cassette adds directly to turnaround.
+- **It can be tested early:** a mock-up bay with one old tool and dummy wafers needs no cleanroom.
 - **Staged adoption (no day-one dependency):**
   - **Years 1–3:** Human operators + AI dispatch tablets run the floor, standardizing cassette barcodes, tool-loading SOPs, and physical bay clearances — and recording clean operational task traces.
   - **Years 3–5:** Introduce cleanroom-shrouded mobile manipulators / humanoids first on **repetitive night-shift cassette shuttling and furnace/wet-bench tending**, then expand to multi-bay tool loading as reliability and cleanroom particle ratings prove out.
@@ -616,6 +677,8 @@ Keeping the fab **human-ergonomic** rather than pouring CapEx into rigid 1990s-s
 
 For a standardized-tile MPW foundry ("the JLCPCB of semiconductors"), photomask cost and turnaround time (TAT) are the #1 unit-economics lever. At **180 nm–130 nm on 4×/5× steppers**, minimum mask features on a 6025 (6"×6"×0.25") chrome-on-quartz plate are **520–900 nm** — well inside optical laser pattern generator capability, eliminating the need for $30M+ leading-edge e-beam writers.
 
+> **Could the mask shop come before the fab?** [`mask-shop-first.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/mask-shop-first.md) compares our own masks on a rented line with buying everything and with owning a fab.
+
 ---
 
 ## 1. Key Technical & Economic Verdicts
@@ -624,7 +687,7 @@ For a standardized-tile MPW foundry ("the JLCPCB of semiconductors"), photomask 
 |---|---|
 | **Can cheap/older laser writers (Heidelberg DWL 4000 / VPG+) handle 180/130 nm CMOS?** | **No for critical layers.** Their registration/overlay (160–220 nm 3σ = 40–55 nm wafer error from the mask alone) and CDU (55–180 nm 3σ) blow the 180/130 nm CMOS budget (which requires ≤25–50 nm 3σ registration and ≤10–20 nm CDU). Usable only for coarse implant, well, pad, or passivation layers. |
 | **Do two-pass physical "template" masks (pre-writing rings in downtime) save time/cost?** | **No — they fail both physics and economics.** Raster/SLM laser writers scan the entire active field regardless of pattern area (**0% write-time savings**). Latent-image storage fails on DUV CAR (post-exposure delay T-topping) and lacks chrome alignment marks on i-line DNQ. Pre-etching chrome + re-coating doubles process steps, adds a $250k–$600k spin-coater, hurts yield, and creates 30–60 nm stitch errors. |
-| **What actually delivers the "template" win?** | **(1) Software pre-fractured templates** (cached static frame/scribe/ring/PCM MEBES/MIC jobdecks), **(2) Reusable frozen-layer masks** (permanent passivation/pad/seal-ring masks cut plates 15–25%; optional structured-ASIC frozen-FEOL tier cuts plates 50–70%), **(3) 4-in-1 Multi-Layer Masks (MLM)** (cuts plates ~70%), and **(4) Quartz blank reclamation** (cuts blank cost 30–60%). |
+| **What actually delivers the "template" win?** | **(1) Software pre-fractured templates** (cached static frame/scribe/ring/PCM MEBES/MIC jobdecks), **(2) Reusable frozen-layer masks** (permanent passivation/pad/seal-ring masks cut plates 15–25%; optional structured-ASIC frozen-FEOL tier cuts plates 50–70%), **(3) 4-in-1 Multi-Layer Masks (MLM)** (cuts plates ~70%, but fits only ~14 tiles instead of 63, so no saving per design), and **(4) Quartz blank reclamation** (cuts blank cost 30–60%). |
 | **Older used writer (ALTA) vs. new solid-state (Mycronic SLX) on TCO?** | **Merchant wins below ~1,000 plates/yr** (unless used equipment is donated to the nonprofit + shared with fab litho). At **~1,300–1,750 plates/yr**, a **1-shift Mycronic SLX (4 FTEs) ties a 24/7 used ALTA (7 FTEs)** on full TCO (~$2,055/plate) while eliminating Ar-ion gas-laser obsolescence! Above **3,000 plates/yr**, a single SLX crushes multi-ALTA shops at **~$1,050/plate**. |
 | **How does automation cut mask-shop cost?** | **Automated CI/CD MDP/fracturing** (-90% CAD labor), **AI Automatic Defect Classification (AI ADC)** on KLA/Lasertec D2DB scans (-80–95% manual defect review), and **algorithmic scrap-and-rewrite** (skip the $500k–$1.5M FIB/RAVE repair tool — rewriting a ~$385–$535 binary plate in 45 min is cheaper!). Total automated cell: **4 FTEs (1-shift)** or **7–8 FTEs (24/7)**. |
 
@@ -667,19 +730,19 @@ Full TCO per 180 nm binary plate (depreciation + PM/tubes/spares + facilities + 
 
 | Demand Tier | Annual Volume (Plates/yr) | Merchant 180 nm (Std / Rush) | Merchant 130 nm Blended | Used ALTA Cell ($/plate) | Hybrid New SLX Cell ($/plate) | TCO Winner |
 |---|---:|---:|---:|---:|---:|---|
-| **12 shuttles/yr (4× MLM)** | 84 | $1,600 / $2,400 | $3,000 | $23,407 | $32,653 | **Merchant** |
+| **12 shuttles/yr (4× MLM, ~14 tiles each)** | 84 | $1,600 / $2,400 | $3,000 | $23,407 | $32,653 | **Merchant** |
 | **12 shuttles/yr (Full set)** | 300 | $1,600 / $2,400 | $3,000 | $6,950 | $9,510 | **Merchant** |
-| **52 shuttles/yr (4× MLM)** | 364 | $1,600 / $2,400 | $3,000 | $5,825 | $7,928 | **Merchant** |
+| **52 shuttles/yr (4× MLM, ~14 tiles each)** | 364 | $1,600 / $2,400 | $3,000 | $5,825 | $7,928 | **Merchant** |
 | **52 shuttles/yr (Full set)** | 1,300 | $1,600 / $2,400 | $3,000 | **$2,581** *(24/7)* | **$2,587** *(1-shift!)* | **SLX 1-shift ties ALTA 24/7** & beats Merchant Rush / 130 nm |
-| **250 shuttles/yr (4× MLM)** | 1,750 | $1,600 / $2,400 | $3,000 | **$2,059** *(24/7)* | **$2,053** *(1-shift!)* | **SLX 1-shift beats ALTA 24/7** & beats Merchant Rush / 130 nm |
+| **250 shuttles/yr (4× MLM, ~14 tiles each)** | 1,750 | $1,600 / $2,400 | $3,000 | **$2,059** *(24/7)* | **$2,053** *(1-shift!)* | **SLX 1-shift beats ALTA 24/7** & beats Merchant Rush / 130 nm |
 | **~120 shuttles/yr (Full set)** | 3,000 | $1,600 / $2,400 | $3,000 | **$1,430** *(1 ALTA maxed)* | **$1,633** *(24/7 SLX)* | Used ALTA edges on $/plate, but hits hard capacity ceiling |
 | **250 shuttles/yr (Full set)** | 6,250 | $1,600 / $2,400 | $3,000 | **$1,166** *(2–3 ALTAs, high risk)* | **$1,049** *(1 SLX, 75% util)* | **New Mycronic SLX** wins on TCO, uptime, TAT & footprint |
 
 **Key takeaway:** Because one Mycronic SLX is ~2.2× faster than an ALTA, it covers **up to ~1,850 plates/yr on a single shift (4 FTEs)** where an ALTA requires **24/7 staffing (7 FTEs)** plus frequent Ar-ion laser-tube rebuilds and 35 kW power. That labor and maintenance delta completely offsets the SLX's extra depreciation by **~1,300 plates/yr**.
 
 **Recommended Phased Mask Strategy:**
-1. **Phase 0–1 (≤52 MLM shuttles/yr, <400 plates/yr):** Buy **4× MLM masks from merchant mask houses** (~$11k–$21k/shuttle for 7 plates at 180–130 nm) while building the automated KLayout/MDP pipeline and growing shuttle cadence. *(Exception: if a retired ALTA + KLA/track cell is donated to the nonprofit inside an existing fab bay, break-even drops to ~800–1,000 plates/yr with <24h TAT.)*
-2. **Phase 2 (≥52 full-set or ≥150–250 MLM shuttles/yr, >1,200 plates/yr):** Install a **single Mycronic SLX + refurbished support tools** inside the fab bay, running 1-shift initially and scaling smoothly to 24/7 (7,500+ plates/yr) with **AI ADC + scrap-and-rewrite + frozen reusable layers + quartz blank reclamation**.
+1. **Phase 0–1 (below ~1,100–1,400 plates/yr):** Buy **full mask sets**, or 4-in-1 masks for a small pilot of up to about 13 designs, while building the automated KLayout/MDP pipeline and growing shuttle cadence. *(Corrected: this used to recommend 4-in-1 masks for every early shuttle, counting 63 tiles on a plate that fits about 14.)*
+2. **Phase 2 (≥52 full-set shuttles/yr, >1,200 plates/yr):** Install a **single Mycronic SLX + refurbished support tools** inside the fab bay, running 1-shift initially and scaling smoothly to 24/7 (7,500+ plates/yr) with **AI ADC + scrap-and-rewrite + frozen reusable layers + quartz blank reclamation**.
 
 ---
 
@@ -734,6 +797,37 @@ A safe agent-native fab splits responsibility across four distinct layers:
 - Electrical and physical metrology data are automatically linked to each wafer and die's fabrication history.
 - Analysis agents compare measured distributions against pre-run predictions, flag wafer-edge or chamber-drift anomalies, and draft candidate follow-on splits.
 - Before a fitted model or new process module is published as a verified baseline, an **independent team** validates predictions on held-out dies or repeated wafers.
+
+## Open Control Software for Every Tool
+
+**We want to replace the control software on every tool and instrument with open software.** Many 200 mm tools run on obsolete computers with closed software that nobody can inspect, fix or connect to properly.
+
+Replacing it is not a new idea. Companies already sell new controllers and software for old tools, for example [Allwin21](https://allwin21.com/category/upgrade-service/). What we have not found is an open version covering a whole fab.
+
+**Why it matters**
+
+- **Speed:** a scheduler can only move wafers quickly if every tool reports its state and accepts commands.
+- **Data:** full sensor records, instead of what an old interface chooses to report.
+- **Survival:** the fab no longer depends on software its vendor has abandoned.
+- **Sharing:** a university lab with the same tool can use the same software. This helps others even if we never own a fab.
+
+**Order of work**
+
+| Step | What changes | Risk |
+|---|---|---|
+| 1. Listen | Record what each tool does, alongside its original software | Low |
+| 2. Command | Send approved recipes through an open interface, within fixed limits | Medium |
+| 3. Replace | Swap the controller and software, one tool type at a time | High: the tool must be requalified |
+
+Start where a mistake costs a mask or a measurement, not a batch of wafers: mask writers, probers and film-thickness tools. Leave tools that use toxic gas, high voltage or high-energy beams until last.
+
+**What does not get rewritten:** hardware safety interlocks, emergency stops and gas safety systems. They stay independent of our software and always win.
+
+**AI makes writing the code cheaper, not testing it.** Each tool still needs undocumented hardware worked out, time on a real machine, and test wafers that match the original. We must also write our own code rather than copy a vendor's, and check each tool's licence terms first.
+
+This goes further than the plan in [`ai-instrumentation.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/ai-instrumentation.md), which wraps old systems and replaces the factory-tracking software late. The two fit together: wrap first, replace tool by tool, and never switch a running fab all at once.
+
+**A first project:** bring an old mask writer back to life with open control software, show that its masks match the original specification, and publish everything. It would give a real cost and time per tool, which we do not have today, and it could be the start of our own mask shop ([`mask-shop-first.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/mask-shop-first.md)).
 
 ## Practical Reality Check & Retrofit Roadmap
 
@@ -807,6 +901,8 @@ Utilities (cleanroom HVAC/FFUs/MAUs, chillers, UPW, exhaust, sub-fab pumps) repr
 ---
 
 ## 4. Replacing vs. Wrapping Control Systems: The Strangler-Fig Architecture
+
+> **Longer-term aim:** open control software on every tool, replaced one type at a time after wrapping. See [`agent-architecture.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/agent-architecture.md).
 
 No production-hardened pure open-source *semiconductor* MES exists today (generic open-source MES tools lack wafer genealogy, re-entrant split/merge, reticle tracking, and SEMI E10 state models). However, open-source edge and data-plane components (`secsgem`, `secs4net`, MQTT Sparkplug B / Kafka, TimescaleDB / ClickHouse, PyTorch / BoTorch, Ignition / Tulip HMIs) are mature.
 
@@ -1117,6 +1213,18 @@ That leaves three sources for the early gap, and a realistic plan uses all of th
 Before acquiring or financing a dedicated fab, the workflow — shared reticle, bounded process split, automated wafer-history capture, and independent replication — can be validated on partner nanofabs and existing open-silicon shuttles.
 
 Below are five progressive experiment archetypes, ordered from lowest process intervention (characterization & open IP validation) to novel device-layer integration.
+
+## First Test of the Thesis: Can an Open Group Beat the Lab?
+
+[`vision.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/vision.md) claims that an open fab learns faster because everyone can help. This tests that without a fab.
+
+- **Set-up:** a partner lab publishes the recipe, sensor data and measurements from a set of wafers, and keeps the next run's results secret.
+- **Two contests:** predict the hidden results, then propose settings that improve the process.
+- **Who competes:** outside teams, AI agents working alone, and the lab's own engineers with the same data and deadline.
+- **Judging:** fix the measures in advance. Run the best proposals on real wafers, with repeats, and have a second team check the results.
+- **The thesis gains support if** outside entries beat the lab's engineers by more than the normal wafer-to-wafer variation. **It is in trouble if** they do not, or if few people take part.
+
+One contest is not proof. It would show whether open data attracts useful work, at the cost of a lab project. We have no partner or quote yet.
 
 ## 1. Closing an Open-PDK Transistor Model Gap (Characterization & Replication)
 
@@ -2011,13 +2119,13 @@ Five-year gap for the overseas fab, with the year it first breaks even:
 
 ## Why own a fab at all
 
-**Because an open fab can publish what a commercial foundry normally will not:** full process recipes, wafer histories, in-line measurements, yield and defect data, and failed experiments. Researchers could change a step on a real production line and publish the result. That is the mission in [`vision.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/vision.md), and buying wafers does not deliver it.
+**Because an open fab can publish what a commercial foundry normally will not:** full process recipes, wafer histories, in-line measurements, yield and defect data, and failed experiments. Researchers could change a step on a real production line and publish the result. [`vision.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/vision.md) argues that this openness is also what would make the fab learn faster. Buying wafers does not deliver it.
 
 This document does not argue against a fab. It separates two questions that need different evidence: **will enough people buy chips, and who will pay for open process research?** The first phase tests both.
 
 ## The proposal
 
-Sell the product we plan to make, on wafers bought from an existing foundry. Run **four shuttles in the first year**, then spend the second year seeing who comes back. The whole test costs **about $1.5–2.1M**, against $28M a year to keep the overseas fab open.
+Sell the product we plan to make, on wafers bought from an existing foundry. Run **four shuttles in the first year**, then spend the second year seeing who comes back. The whole test costs **about $1.6–2.1M**, against $28M a year to keep the overseas fab open.
 
 It tests whether people buy, at what price, and whether they reorder. Bought wafers cannot deliver an under-30-day turnaround or open process data, so those need their own checks (below). Alongside the shuttles, run one open process experiment from [`experiments.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/experiments.md) at a partner lab. Its cost is not in the figures here: the hosted model budgets about $45,000 for measurement and $35,000 for independent replication per run, plus masks and wafers.
 
@@ -2036,13 +2144,15 @@ It tests whether people buy, at what price, and whether they reorder. Bought waf
 
 Four runs of 25 wafers at $1,500 a wafer, $350,000 of setup and $650,000 a year of overhead (the hosted-shuttle figures in [`assumptions.json`](https://github.com/universalfoundries/universalfoundries/blob/main/models/assumptions.json)), less slot sales:
 
-| Paid designs per run | 4-in-1 masks, $2,500 a slot | 4-in-1 masks, $1,000 a slot | Full mask set, $2,500 a slot |
+| Paid designs per run | Standard masks, $2,500 a slot | Standard masks, $1,000 a slot | Rush masks, $2,500 a slot |
 |---:|---:|---:|---:|
-| 0 | $1.87M | $1.87M | $2.11M |
-| 20 | $1.72M | $1.84M | $1.95M |
-| 42 | $1.54M | $1.80M | $1.78M |
+| 0 | $1.97M | $1.97M | $2.11M |
+| 20 | $1.81M | $1.93M | $1.95M |
+| 42 | $1.64M | $1.89M | $1.78M |
 
-Most of the cost is people, so a poor result costs little more than a good one. With 4-in-1 masks, a $2,500 slot covers a run's direct cost at about 29 paid designs.
+Most of the cost is people, so a poor result costs little more than a good one. At $2,500 a slot, a run covers its direct cost at **41 paid designs** with standard masks ($40,000) and 59 of the 60 slots with rush masks ($75,000).
+
+> **Corrected 22 December 2026.** This section used to assume 4-in-1 masks with up to 42 designs a run. Only about 14 tiles fit on a mask shared by four layers, so those figures were wrong. See [`mask-shop-first.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/mask-shop-first.md).
 
 ## What it measures
 
@@ -2064,14 +2174,16 @@ A fab replaces bought masks and wafers with fixed cost. It is cheaper than buyin
 
 | What the merchant foundry charges | Designs a year, overseas fab | Designs a year, US fab |
 |---|---:|---:|
-| Full mask set, $1,500 a wafer | 7,800 | 17,000 |
-| Full mask set, $1,000 a wafer | 11,000 | 24,000 |
-| 4-in-1 masks, $1,500 a wafer | 11,900 | does not fit |
-| 4-in-1 masks, $1,000 a wafer | 21,400 | does not fit |
+| Rush masks, $1,500 a wafer | 7,800 | 17,000 |
+| Rush masks, $1,000 a wafer | 11,000 | 24,000 |
+| Standard masks, $1,500 a wafer | 9,900 | 21,500 |
+| Standard masks, $1,000 a wafer | 15,600 | does not fit |
 
 This assumes each design brings about 1.7 production wafers a year. It ignores purchase price, qualification and ramp-up losses, all of which raise the bar. **Europractice handled 837 designs in 2024.**
 
-Large wafer contracts can stand in for designs. With 2,000 designs a year, the overseas fab needs about **22,000 to 25,000 contracted production wafers a year** if the merchant price is $1,500, or about twice that at $1,000.
+There is a step in between: own the mask shop and keep buying wafers. That pays at a lower volume and saves weeks, but it makes the fab itself harder to justify on cost ([`mask-shop-first.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/mask-shop-first.md)).
+
+Large wafer contracts can stand in for designs. With 2,000 designs a year, the overseas fab needs about **22,000 to 24,000 contracted production wafers a year** if the merchant price is $1,500, or about twice that at $1,000.
 
 **So a fab will not pay for itself on wafer cost for a long time.** It has to be justified, and funded, by what only an open fab can do.
 
@@ -2082,9 +2194,9 @@ Below those volumes, the extra cost of owning is the price of openness. For wafe
 | Designs a year | Overseas fab, a year | US fab, a year |
 |---:|---:|---:|
 | 500 | $29–30M | $66–67M |
-| 1,000 | $27–29M | $64–66M |
-| 2,000 | $23–26M | $60–63M |
-| 4,000 | $15–21M | $52–58M |
+| 1,000 | $27–28M | $64–65M |
+| 2,000 | $23–25M | $60–62M |
+| 4,000 | $15–19M | $52–56M |
 
 **This is the number to put in front of funders:** roughly $25–30M a year for an open overseas fab in its early years, less whatever anchor wafer contracts and faster service bring in. For scale, our sovereign-fab model already assumes $20M a year of public and philanthropic operating support, for a larger fab ([`assumptions.json`](https://github.com/universalfoundries/universalfoundries/blob/main/models/assumptions.json)).
 
@@ -2108,7 +2220,7 @@ This table is our expectation, not a survey. Terms vary and need checking with e
 
 - 120 or more paid designs across the four runs;
 - at least a quarter from commercial teams;
-- the last run at 30 or more paid designs, enough to cover its direct cost.
+- the last run at 41 or more paid designs, enough to cover its direct cost with standard masks.
 
 **Gate 2, month 24 or later: start fab diligence.** Any one route, or a mix that covers the yearly cost:
 
@@ -2139,7 +2251,138 @@ python3 models/demand_test.py
 
 ---
 
-<!-- Chapter 21. The Low-Cost Silicon Ecosystem: Labs, Institutes & Shuttles — docs/ecosystem.md -->
+<!-- Chapter 21. Mask Shop First: Own the Masks, Rent the Line — docs/mask-shop-first.md -->
+
+# Mask Shop First: Own the Masks, Rent the Wafer Line
+
+> **Status: Option under study (December 2026).** Early planning, not a decision. Costs come from [`models/mask_shop_model.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/mask_shop_model.py) and the estimates in [`mask-shop.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/mask-shop.md). Foundries have accepted outside masks under contract, but none has agreed to use ours, and nobody has quoted for a tool.
+
+## The idea
+
+Between buying everything and owning a fab there is a middle step: **make our own masks, and run them on an existing foundry's line.**
+
+- **It saves time.** Our masks would be ready in about 4 days including shipping, against 21–35 days bought.
+- **It costs far less than a fab.** We estimate $4–12M to set up, against $150–300M to buy and modernize a fab.
+- **It still helps if we build a fab later,** and other labs could use the masks before then.
+
+**It does not make chips cheap straight away.** Whether it saves money depends on volume and on what we would otherwise pay for masks.
+
+## When it beats buying masks
+
+A run needs about 20 new plates for 42 paid designs. Reused layers work with bought masks too, so both sides count 20.
+
+| Price of a bought mask | Break-even, plates a year | Runs a year | Designs a year |
+|---|---:|---:|---:|
+| $1,600 (180 nm, standard service) | 2,500–3,100 | 126–155 | 5,300–6,500 |
+| $2,400 (180 nm, rush) | 1,430 | 71 | 3,000 |
+| $3,000 (130 nm, blended) | 1,080 | 54 | 2,300 |
+
+The lower figure in a range is a used ALTA writer, the higher a new Mycronic SLX. **Against rush service, which is the fair comparison if speed is the goal, the shop pays from about 3,000 designs a year.** Tiny Tapeout closed 2,684 designs in 2026, but those are small and many share one chip.
+
+## Three ways to run the same shuttles
+
+Masks and wafers for each paid design, with each option's yearly fixed cost included:
+
+| Designs a year | Buy both, $1,600 masks | Buy both, $3,000 masks | **Own masks, buy wafers** | Own masks and fab |
+|---:|---:|---:|---:|---:|
+| 1,092 | $1,655 | $2,321 | **$3,608** | $28,624 |
+| 2,184 | $1,655 | $2,321 | **$2,372** | $14,567 |
+| 4,200 | $1,655 | $2,321 | **$1,938** | $7,980 |
+| 10,500 | $1,655 | $2,321 | **$1,457** | $3,498 |
+
+This uses the new SLX, wafers at $1,500, and shuttles only. Packaging is extra and the same for all. Production orders would lower the last column, because they help fill the fab.
+
+**Owning the mask shop makes the fab harder to justify on cost.** The shop captures most of the saving on masks, so the fab must pay for itself on cheaper wafers alone. That takes about **11,400 designs a year** with production orders as planned, or 26,700 wafers a year from any mix of customers. The case for a fab would rest on speed, open data and process research.
+
+## What it does for turnaround
+
+Days from a run closing to chips, with 24 mask layers:
+
+| Masks | Mask days | Line at 2 days a layer | Line at 0.75 days a layer |
+|---|---:|---:|---:|
+| Bought, standard | 35 | 89 | 59 |
+| Bought, rush | 21 | 75 | 45 |
+| **Ours, shipped to a partner** | **4** | **58** | **28** |
+| Ours, in our own fab | 2 | 56 | 26 |
+
+**At a normal line pace, our own masks are what bring a rented line under 60 days.** Owning the fab as well saves only two more days, unless it also runs faster or has shorter queues. These figures leave out waiting for a slot on the partner's line, which could be the longest step.
+
+## Would a foundry run our masks?
+
+**Probably some would, if we pass their checks. The idea is not unusual, but we would be an unusual supplier.** Published contracts show foundries accepting masks made elsewhere:
+
+| Foundry and customer | What the contract says about masks |
+|---|---|
+| [ASMC, for Monolithic Power, 2001](https://www.sec.gov/Archives/edgar/data/1280452/000119312504183868/dex105.htm) † | The customer supplies masks that meet ASMC's specification. Lots start only once they pass. |
+| [Sony, for Lanstar, 1996](https://lawinsider.com/contracts/9oijjFSgwVz) | The customer "shall provide Sony with a full reticle set compliant with Sony's requirements" |
+| [A seller of UMC wafers, for Pixelplus, 2005](https://contracts.onecle.com/pixelplus/united-microelectronics.mfg.2005.11.22.shtml) | The customer may deliver a mask set if the seller agrees, or pick a mask shop that "meets Seller's qualifications" |
+| [X-FAB, for Power Integrations, 2010](https://lawinsider.com/contracts/aHVQiZjPDCv) | X-FAB makes or buys the masks. If price or quality is not acceptable, the customer can name the vendor. |
+| [TSMC, for Altera, 1995](https://www.sec.gov/Archives/edgar/data/0000768251/000089161895000470/0000891618-95-000470.txt/seq-5) † | The customer picks from TSMC's list of acceptable mask vendors |
+| [GlobalFoundries, for Everspin, 2014](https://www.sec.gov/Archives/edgar/data/1438423/000119312516706479/d180963dex1020.htm) † | GlobalFoundries orders from a qualified mask maker "unless otherwise agreed" |
+
+† Read as search excerpts, not in full.
+
+**What this does not prove.** These deals are 12 to 30 years old. They are individual contracts, mostly with companies buying production wafers, and the masks probably came from established suppliers. We found no foundry's current public policy either way.
+
+**Research fabs are the easier start.** UCSB's Nanofab tells industrial users of its steppers, including an ASML PAS 5500/300, to [get quotes from mask vendors themselves](https://wiki.nanofab.ucsb.edu/wiki/Stepper_Mask-Making_Guidelines_(Generic)). It is not a 180 nm chip line, but it could show that our masks print correctly.
+
+**We would need data from the foundry, too.** A usable mask carries the foundry's alignment marks and test structures, and usually its corrections to the pattern. In the TSMC contract, TSMC sends some of this straight to the mask vendor. We would probably have to sign for it as a mask supplier and could not publish it.
+
+**A way to earn approval, in steps:**
+
+1. Measure our masks against a commercial supplier's, using an independent lab.
+2. Print them at a research fab.
+3. Ask a foundry to run **one coarse layer** of ours, in a lot where some wafers use the commercial mask for the same layer.
+4. Move to critical layers, then full sets.
+
+Each step needs a foundry's time and wafers, so expect to pay for it. We found no public figure for how long approval takes.
+
+**If no foundry agrees,** the shop could still serve labs, or an approved mask maker could sell us faster service. That second route might capture much of the time saving without owning a tool.
+
+## Bringing up an old mask writer first
+
+This is a good first hardware project: it tests reviving an old tool, writing open control software, and running a mask shop, all without a fab.
+
+1. **Start with a Heidelberg DWL-type writer,** ideally one still running. Write open control software, then publish measured line widths and placement errors. Its masks suit university labs, sensors and coarse chip layers. **It is not accurate enough for the critical layers of 180 nm chips** ([`mask-shop.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/mask-shop.md), Section 2).
+2. **Then try an ALTA-type writer,** which is accurate enough. Its argon laser tubes are discontinued. The prize is a modern solid-state laser and new controls. We do not know whether anyone has done this, and it is a hard optics project.
+
+A web search in December 2026 turned up used DWL200 and ALTA 4700i listings without prices. We have not contacted a seller.
+
+**A writer alone is not a mask shop.** Developing, etching, cleaning, inspection and placement measurement make up much of the $3–5M estimate for a used set-up.
+
+## Could it live by selling masks?
+
+Only at volume. With no chips of our own, it would need to sell about 1,400 plates a year at $2,400, or 2,500–3,100 at $1,600. Selling spare capacity to labs could still help cover costs.
+
+## A correction: 4-in-1 masks are not a cheap shortcut
+
+Earlier versions of our model priced 4-in-1 masks, which put four layers on one plate, at $400 a design. That was wrong. Each layer gets only a quarter of the plate, so about **14 tiles fit, not 63**. The mask cost is about **$1,870 for each paid design**, no better than a full set at rush prices.
+
+They still suit a small pilot, because the bill for the run is much smaller: $16,800 of masks instead of $40,000–75,000.
+
+## What would rule this out
+
+- **No foundry will approve us as a mask supplier,** or approval takes too long or costs too much. This is the first thing to ask.
+- **The partner's queue is longer than the days we save.**
+- **Bought masks are cheap and quick enough.** We need real quotes at our volume.
+- **An old writer cannot hold its accuracy,** or costs more to revive than a refurbished one.
+
+## Questions to ask first
+
+**A partner foundry:** Do you accept masks from outside suppliers today, and which ones? What would a new supplier have to show, how long does that take, and what does it cost? Would you give a mask supplier your alignment marks and pattern corrections? Would you try one coarse layer first? What does a priority slot cost, and how long is the queue?
+
+**A mask supplier:** What do 20 plates cost, on standard and rush service, if we order every week? **What is the fastest you could deliver, and at what price?** Which foundries have approved you?
+
+**Labs with an old writer:** Is it running? What fails most often? Would you share a machine, or your logs?
+
+```bash
+python3 models/mask_shop_model.py
+```
+
+
+---
+
+<!-- Chapter 22. The Low-Cost Silicon Ecosystem: Labs, Institutes & Shuttles — docs/ecosystem.md -->
 
 # The Low-Cost Silicon Ecosystem: Labs, Institutes and Shuttles
 
@@ -2263,7 +2506,7 @@ University labs mostly sell time on tools. Users make their own devices, and the
 | Shorter waits | Partly: priority lots, more frequent runs | Perhaps, for 30 days |
 | Changing a process step | Yes: university labs and IHP | No, at small scale |
 | A full production recipe with yield data | Only if a partner agrees | Probably |
-| Low prices at volume | Yes: existing foundries sell wafers cheaply | Only above about 7,800 designs a year ([`demand-test.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/demand-test.md)) |
+| Low prices at volume | Yes: existing foundries sell wafers cheaply | Only above about 7,800–9,900 designs a year ([`demand-test.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/demand-test.md)) |
 
 **The best case for a fab is the open production recipe, and possibly speed.** Cost alone needs far more volume than exists today. The rest can start now, with others.
 
@@ -2290,7 +2533,7 @@ Taiwan's, Japan's, Korea's and Canada's public chip-access programs, imec, CEA-L
 
 ---
 
-<!-- Chapter 22. Reviewing This Whitepaper with an LLM — docs/review-guide.md -->
+<!-- Chapter 23. Reviewing This Whitepaper with an LLM — docs/review-guide.md -->
 
 # Reviewing the Whitepaper with an LLM
 
@@ -2391,21 +2634,23 @@ Reticle: 63 tiles (3.48x3.48 mm) | 60 customer slots + 3 PCM | 25 wafers/shuttle
 Per-Shuttle Metric                     Merchant Full Set       Merchant 4x MLM   In-House SLX (Full)
 ----------------------------------------------------------------------------------------------------
 Mask turnaround (days)                              21 d                  10 d                   2 d
-Paid customer tiles                                   42                    42                    42
-Self-improvement exp. tiles                           21                    21                    21
-Shuttle gross revenue                           $105,000              $105,000              $105,000
-Effective revenue / wafer                         $4,200                $4,200                $4,200
+Paid customer tiles                                   42                     9                    42
+Self-improvement exp. tiles                           21                     5                    21
+Shuttle gross revenue                           $105,000               $22,500              $105,000
+Effective revenue / wafer                         $4,200               $900.00                $4,200
 Photomask cost / shuttle                         $75,000               $16,800                $9,200
 Internal wafer cost (25w)                        $11,250               $11,250               $11,250
-Tape-out + probe/pack cost                       $24,180               $24,180               $24,180
-Experiment metrology cost                         $5,250                $5,250                $5,250
-Total direct shuttle cost                       $115,680               $57,480               $49,880
-Shuttle contribution                            -$10,680               $47,520               $55,120
-Direct contribution margin                        -10.2%                 45.3%                 52.5%
-Breakeven paid tiles (of 60)                          47                    21                    18
-Free R&D shadow value / shuttle                  $42,000               $42,000               $42,000
+Tape-out + probe/pack cost                       $24,180                $6,360               $24,180
+Experiment metrology cost                         $5,250                $1,250                $5,250
+Total direct shuttle cost                       $115,680               $35,660               $49,880
+Shuttle contribution                            -$10,680              -$13,160               $55,120
+Direct contribution margin                        -10.2%                -58.5%                 52.5%
+Photomask cost / paid tile                        $1,786                $1,867               $219.05
+Direct cost / paid tile                           $2,754                $3,962                $1,188
+Breakeven paid tiles (of slots)                 47 of 60              15 of 13              18 of 60
+Free R&D shadow value / shuttle                  $42,000               $10,000               $42,000
 
---- Scale-Up Ramp (In-House Laser Mask Writer + 4x MLM + Small-Batch Graduation Reorders) ---
+--- Scale-Up Ramp (In-House Laser Mask Writer + Frozen Layers + Small-Batch Graduation Reorders) ---
 Shows physical WSPM consumed vs. contribution margin against right-sized 5k WSPM fab fixed-opex floors:
 
 Shuttles/yr Tapeouts/yr ExpTiles/yr Total WSPM   Total Rev     Contrib  vs OS 5kFab  vs US 5kFab
@@ -2422,11 +2667,11 @@ Note: 1 Mycronic SLX covers up to 1,850 plates/yr on 1 shift (4 FTEs); ALTA need
 
 Demand Tier          Plates/yr   Merch Std  Merch Rush   Used ALTA     New SLX
 ------------------------------------------------------------------------------
-12/yr (4x MLM)              84      $1,600      $2,400     $23,407     $32,653
+12/yr (4x MLM, 14 tiles)        84      $1,600      $2,400     $23,407     $32,653
 12/yr (Full set)           300      $1,600      $2,400      $6,950      $9,510
-52/yr (4x MLM)             364      $1,600      $2,400      $5,825      $7,928
+52/yr (4x MLM, 14 tiles)       364      $1,600      $2,400      $5,825      $7,928
 52/yr (Full set)         1,300      $1,600      $2,400      $2,581      $2,587
-250/yr (4x MLM)          1,750      $1,600      $2,400      $2,059      $2,053
+250/yr (4x MLM, 14 tiles)     1,750      $1,600      $2,400      $2,059      $2,053
 120/yr (Full set)        3,000      $1,600      $2,400      $1,833      $1,633
 250/yr (Full set)        6,250      $1,600      $2,400      $1,166      $1,049
 
@@ -2926,41 +3171,85 @@ Paid tape-outs a year, years 1-5:
 4 runs over 2 years; setup $350,000, overhead $650,000 a year.
 
 --- 1. Net Cost of the Whole Test, $M, by Paid Designs per Run (Wafers at $1,500) ---
-Paid/run    4-in-1 masks, $2,500  4-in-1 masks, $1,000 full mask set, $2,500 full mask set, $1,000
-0                           1.87                  1.87                  2.11                  2.11
-10                          1.79                  1.85                  2.03                  2.09
-20                          1.72                  1.84                  1.95                  2.07
-30                          1.64                  1.82                  1.87                  2.05
-42                          1.54                  1.80                  1.78                  2.03
+Paid/run     standard masks, $2,500   standard masks, $1,000       rush masks, $2,500       rush masks, $1,000
+0                              1.97                     1.97                     2.11                     2.11
+10                             1.89                     1.95                     2.03                     2.09
+20                             1.81                     1.93                     1.95                     2.07
+30                             1.73                     1.91                     1.87                     2.05
+42                             1.64                     1.89                     1.78                     2.03
+Paid designs at $2,500 that cover a run's direct cost: standard masks 41, rush masks 59 (of 60).
 
 --- 2. Designs a Year at Which Owning Beats Buying (share of fab capacity used) ---
 Merchant terms                           Overseas 5k               US 5k
-4-in-1 masks, $1,500 wafers             11,931 (46%)       26,004 (101%)
-4-in-1 masks, $1,000 wafers             21,437 (83%)       46,721 (182%)
-full mask set, $1,500 wafers             7,813 (30%)        17,029 (66%)
-full mask set, $1,000 wafers            11,011 (43%)        23,997 (93%)
+standard masks, $1,500 wafers            9,860 (38%)        21,489 (84%)
+standard masks, $1,000 wafers           15,562 (60%)       33,918 (132%)
+rush masks, $1,500 wafers                7,813 (30%)        17,029 (66%)
+rush masks, $1,000 wafers               11,011 (43%)        23,997 (93%)
 Counts 1.74 production wafers a year per yearly design. Over 100% does not fit.
 
 --- 3. Contracted Wafers a Year That Justify the Overseas Fab with Fewer Designs ---
 Merchant terms                       500 designs   1,000 designs   2,000 designs   4,000 designs
-4-in-1 masks, $1,500 wafers               28,624          27,372          24,868          19,860
-4-in-1 masks, $1,000 wafers               55,706          54,376          51,715          46,394
-full mask set, $1,500 wafers              27,964          26,052          22,229          14,581
-full mask set, $1,000 wafers              54,446          51,856          46,676          36,316
+standard masks, $1,500 wafers             28,361          26,846          23,816          17,756
+standard masks, $1,000 wafers             55,204          53,371          49,706          42,376
+rush masks, $1,500 wafers                 27,964          26,052          22,229          14,581
+rush masks, $1,000 wafers                 54,446          51,856          46,676          36,316
 x = does not fit a 5,000 wafer-a-month fab.
 
 --- 4. What Openness Costs: Owning Minus Buying, $M a Year, Wafers at $1,500 ---
 Fab, merchant masks                  500 designs   1,000 designs   2,000 designs   4,000 designs
-Overseas 5k, 4-in-1 masks                   30.1            28.7            26.1            20.9
-Overseas 5k, full mask set                  29.4            27.4            23.3            15.3
-US 5k, 4-in-1 masks                         67.1            65.7            63.1            57.9
-US 5k, full mask set                        66.4            64.4            60.3            52.3
+Overseas 5k, standard masks                 29.8            28.2            25.0            18.6
+Overseas 5k, rush masks                     29.4            27.4            23.3            15.3
+US 5k, standard masks                       66.8            65.2            62.0            55.6
+US 5k, rush masks                           66.4            64.4            60.3            52.3
 
 --- 5. Can the Test Tell 4.5% Conversion from 12%? ---
  Designs  Pass mark  Passes if 4.5%  Passes if 12%
       60          5             13%            86%
      120         10              4%            92%
      168         14              2%            95%
+```
+
+## E8. Own the Mask Shop, Rent the Wafer Line
+
+```text
+=== Own the Mask Shop, Rent the Wafer Line ===
+20 new plates and 42 paid designs a run; 25 wafers a run at $1,500 if bought.
+
+--- 1. Volume at Which Our Own Mask Shop Beats Buying Masks ---
+Bought mask price           Shop           Set-up  Plates/yr  Runs/yr  Designs/yr
+180 nm standard, $1,600     used ALTA        3.8M      2,515      126       5,282
+180 nm standard, $1,600     new SLX         12.0M      3,092      155       6,493
+180 nm rush, $2,400         used ALTA        3.8M      1,428       71       2,999
+180 nm rush, $2,400         new SLX         12.0M      1,429       71       3,001
+130 nm blended, $3,000      used ALTA        3.8M      1,078       54       2,264
+130 nm blended, $3,000      new SLX         12.0M      1,085       54       2,278
+
+--- 2. Masks and Wafers per Paid Design, $ (New SLX) ---
+Designs/yr (runs)     A: buy, standard  A: buy, 130 nm  B: own masks  C: own both
+504 (12)                         1,655           2,321         6,493       61,423
+1,092 (26)                       1,655           2,321         3,608       28,624
+2,184 (52)                       1,655           2,321         2,372       14,567
+4,200 (100)                      1,655           2,321         1,938        7,980
+6,300 (150)                      1,655           2,321         1,671        5,490
+10,500 (250)                     1,655           2,321         1,457        3,498
+14,700 (350)                     1,655           2,321         1,365        2,645
+Used ALTA in place of the SLX, option B: 1,092 designs $2,913, 2,184 designs $2,364, 4,200 designs $1,783.
+
+--- 3. With Our Own Mask Shop, When Does Owning the Fab Also Pay? ---
+At $1,500 a bought wafer: 26,667 wafers a year of our own demand, or about 11,437 designs a year if production orders follow as planned.
+At $1,000 a bought wafer: 50,909 wafers a year of our own demand, or about 21,834 designs a year if production orders follow as planned.
+
+--- 4. Selling Masks to Others, With No Chips of Our Own ---
+used ALTA: plates a year to cover full cost: 180 nm standard 2,515; 180 nm rush 1,428; 130 nm blended 1,078
+new SLX: plates a year to cover full cost: 180 nm standard 3,092; 180 nm rush 1,429; 130 nm blended 1,085
+
+--- 5. Days From a Run Closing to Chips ---
+Masks                          Mask days  Line at 2 days/layer  Line at 0.75
+Bought masks, standard                35                    89            59
+Bought masks, rush                    21                    75            45
+Our masks, shipped (2 days)            4                    58            28
+Our masks, our fab                     2                    56            26
+Includes 1 day of checks and 5 of test and packaging; 24 layers. No queue is included.
 ```
 
 ## F. 200 mm Fab Archetype Comparison & Sensitivity Sweeps

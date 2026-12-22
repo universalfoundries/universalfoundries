@@ -6,6 +6,18 @@ Before acquiring or financing a dedicated fab, the workflow — shared reticle, 
 
 Below are five progressive experiment archetypes, ordered from lowest process intervention (characterization & open IP validation) to novel device-layer integration.
 
+## First Test of the Thesis: Can an Open Group Beat the Lab?
+
+[`vision.md`](vision.md) claims that an open fab learns faster because everyone can help. This tests that without a fab.
+
+- **Set-up:** a partner lab publishes the recipe, sensor data and measurements from a set of wafers, and keeps the next run's results secret.
+- **Two contests:** predict the hidden results, then propose settings that improve the process.
+- **Who competes:** outside teams, AI agents working alone, and the lab's own engineers with the same data and deadline.
+- **Judging:** fix the measures in advance. Run the best proposals on real wafers, with repeats, and have a second team check the results.
+- **The thesis gains support if** outside entries beat the lab's engineers by more than the normal wafer-to-wafer variation. **It is in trouble if** they do not, or if few people take part.
+
+One contest is not proof. It would show whether open data attracts useful work, at the cost of a lab project. We have no partner or quote yet.
+
 ## 1. Closing an Open-PDK Transistor Model Gap (Characterization & Replication)
 
 - **Problem:** Open PDKs occasionally describe device variants in their design rules (for example, specific voltage or oxide-thickness native NMOS variants in mature 180 nm flows) that lack verified SPICE models in the open PDK release.

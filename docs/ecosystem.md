@@ -120,7 +120,7 @@ University labs mostly sell time on tools. Users make their own devices, and the
 | Shorter waits | Partly: priority lots, more frequent runs | Perhaps, for 30 days |
 | Changing a process step | Yes: university labs and IHP | No, at small scale |
 | A full production recipe with yield data | Only if a partner agrees | Probably |
-| Low prices at volume | Yes: existing foundries sell wafers cheaply | Only above about 7,800 designs a year ([`demand-test.md`](demand-test.md)) |
+| Low prices at volume | Yes: existing foundries sell wafers cheaply | Only above about 7,800–9,900 designs a year ([`demand-test.md`](demand-test.md)) |
 
 **The best case for a fab is the open production recipe, and possibly speed.** Cost alone needs far more volume than exists today. The rest can start now, with others.
 

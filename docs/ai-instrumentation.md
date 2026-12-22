@@ -58,6 +58,8 @@ Utilities (cleanroom HVAC/FFUs/MAUs, chillers, UPW, exhaust, sub-fab pumps) repr
 
 ## 4. Replacing vs. Wrapping Control Systems: The Strangler-Fig Architecture
 
+> **Longer-term aim:** open control software on every tool, replaced one type at a time after wrapping. See [`agent-architecture.md`](agent-architecture.md).
+
 No production-hardened pure open-source *semiconductor* MES exists today (generic open-source MES tools lack wafer genealogy, re-entrant split/merge, reticle tracking, and SEMI E10 state models). However, open-source edge and data-plane components (`secsgem`, `secs4net`, MQTT Sparkplug B / Kafka, TimescaleDB / ClickHouse, PyTorch / BoTorch, Ignition / Tulip HMIs) are mature.
 
 The cleanest path to an **AI-native control plane** in an acquired 200 mm fab is a **strangler-fig overlay** that progressively decouples intelligence from the legacy MES monolith:

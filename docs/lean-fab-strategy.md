@@ -20,6 +20,18 @@ When IDMs (NXP, Microchip, TI, Infineon, onsemi, Renesas) retire 200 mm lines or
   2. **Software & AI unification replaces mechanical uniformity:** Instead of forcing identical hardware, every heterogeneous tool is wrapped with a standardized SEMI E187 edge gateway (SECS-I/HSMS, PLC tap, or zero-touch KVM+OCR) and aftermarket FDC sensors (OES, RF V/I, RGA, pump vibration) feeding one on-prem Unified Namespace (see [`docs/ai-instrumentation.md`](ai-instrumentation.md)). The AI control plane tracks each individual chamber's baseline drift and calibration offsets explicitly.
   3. **Selective spares discipline:** Even with donated gear, maintain a realistic spares/refurb budget and prefer tool families with strong third-party ISP/refurbisher ecosystems (or accept paired "donor chassis" units for parts).
 
+### Bringing old equipment back to life
+
+If tools are not donated, reviving them is another way to get them cheaply. A machine that no longer runs is worth less to others than to a team that can fix it.
+
+- **What we would do:** replace obsolete computers and control software with open versions ([`agent-architecture.md`](agent-architecture.md)), add sensors, and publish repair guides, drawings of replacement parts and test results.
+- **How AI helps:** reading old manuals and circuit diagrams, working out undocumented signals, writing drivers and diagnosing faults.
+- **Who else gains:** any lab or small fab with the same model.
+
+**What software cannot fix:** worn vacuum parts, pumps, power supplies, lenses and contamination from earlier use. Restarting a whole idle fab has typically taken 12–24 months and $30–100M ([`fab-deals-and-targets.md`](fab-deals-and-targets.md)), so tools that are still running are worth more than cold ones. We also compete with refurbishers and other fabs for good machines.
+
+**The number to find:** the full cost and time to bring one dead tool back to its original specification, against the price of a refurbished one.
+
 ---
 
 ## 2. Skip Heavy Cassette/AMHS Automation — Stay Human-Ergonomic
@@ -71,6 +83,13 @@ Keeping the fab **human-ergonomic** rather than pouring CapEx into rigid 1990s-s
 - **Cleanroom engineering requirements to plan for:**
   - *Particle & ESD hygiene:* Standard factory humanoids shed particles from gearboxes and joints. Cleanroom deployment requires **sealed/low-outgassing joints, cleanroom shrouding/gaiters, ESD-dissipative grippers/chassis, and smooth low-turbulence motion** — far easier to qualify in a KGD-tolerant **ISO Class 5–6** 180 nm bay than an ISO Class 2–3 leading-edge fab.
   - *Safety & deterministic control:* Robots take high-level cassette-transfer dispatch orders from the AI MES/Unified Namespace while hardware force-limiting (ISO 10218 / ISO/TS 15066) and tool SEMI S2 interlocks remain hardwired and independent.
+- **Could we move faster than others?** Large chipmakers have already started. Samsung was [reported in November 2026](https://en.sedaily.com/finance/2026/11/08/robots-take-over-photoresist-swaps-wafer-tests-at-korean) to be testing two-armed humanoids, on wheels and on legs, for swapping photoresist containers, and is considering them for older wafer-cleaning equipment. They have more money and robotics staff than we will. Our possible advantages are narrower:
+  - *Cheaper mistakes:* a dropped 200 mm prototype wafer costs far less than one from a leading-edge line.
+  - *Fewer approvals:* no large customer has to sign off a change on the open research line.
+  - *Tools that talk:* with our own control software, a robot can ask a tool for its state instead of reading its screen.
+  - *Shared learning:* published tasks, data and failures could attract robot makers who need a real fab to test in.
+- **A robot must earn its place.** At our volumes, a person or a simple cart may be cheaper for years. The first use should be night shifts, where a waiting cassette adds directly to turnaround.
+- **It can be tested early:** a mock-up bay with one old tool and dummy wafers needs no cleanroom.
 - **Staged adoption (no day-one dependency):**
   - **Years 1–3:** Human operators + AI dispatch tablets run the floor, standardizing cassette barcodes, tool-loading SOPs, and physical bay clearances — and recording clean operational task traces.
   - **Years 3–5:** Introduce cleanroom-shrouded mobile manipulators / humanoids first on **repetitive night-shift cassette shuttling and furnace/wet-bench tending**, then expand to multi-bay tool loading as reliability and cleanroom particle ratings prove out.

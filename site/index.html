@@ -140,7 +140,7 @@
               <div class="pillar-num">04 · Photomask TCO</div>
               <h3>Automated Captive 180/130 nm Mask Shop</h3>
               <p>
-                Masks drive shuttle cost. Start with merchant 4× MLM (~$16.8k/shuttle), then cross over at ~1,300–1,750 plates/yr to a 1-shift Mycronic SLX + AI Automatic Defect Classification + scrap-and-rewrite + frozen layers + quartz blank reclamation.
+                Masks drive shuttle cost. Start with bought mask sets ($40k–$75k/shuttle), then cross over at ~1,300–1,750 plates/yr to a 1-shift Mycronic SLX + AI Automatic Defect Classification + scrap-and-rewrite + frozen layers + quartz blank reclamation.
               </p>
             </div>
             <a class="pillar-link" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/mask-shop.md" target="_blank" rel="noopener">docs/mask-shop.md →</a>
@@ -223,7 +223,7 @@
                 <span>Live Shuttle Simulator</span>
                 <div class="mode-toggle" role="group" aria-label="Photomask strategy">
                   <button type="button" class="mode-btn active" data-mode="slx">In-House SLX</button>
-                  <button type="button" class="mode-btn" data-mode="mlm">Merchant 4× MLM</button>
+                  <button type="button" class="mode-btn" data-mode="merchant">Bought Masks (Rush)</button>
                 </div>
               </div>
 
@@ -290,20 +290,21 @@
           <table class="data-table">
             <thead>
               <tr>
-                <th>Per-Shuttle Metric (25w Cassette, 63-Tile Reticle: 42 Paid + 21 Exp Tiles @ $2,500)</th>
+                <th>Per-Shuttle Metric (25w Cassette, $2,500 a Tile, 70% Paid Fill)</th>
                 <th class="num">Merchant Full Set</th>
-                <th class="num">Merchant 4× MLM</th>
+                <th class="num">Merchant 4× MLM (14 tiles)</th>
                 <th class="num">In-House SLX (Full)</th>
               </tr>
             </thead>
             <tbody>
               <tr><td>Mask turnaround time</td><td class="num">21 days</td><td class="num">10 days</td><td class="num">2 days</td></tr>
-              <tr><td>Shuttle gross revenue</td><td class="num">$105,000</td><td class="num">$105,000</td><td class="num">$105,000</td></tr>
+              <tr><td>Paid customer tiles</td><td class="num">42</td><td class="num">9</td><td class="num">42</td></tr>
+              <tr><td>Shuttle gross revenue</td><td class="num">$105,000</td><td class="num">$22,500</td><td class="num">$105,000</td></tr>
               <tr><td>Photomask cost / shuttle</td><td class="num">$75,000</td><td class="num">$16,800</td><td class="num">$9,200</td></tr>
-              <tr><td>Internal wafer cost (25w) + tape-out/probe/metrology</td><td class="num">$40,680</td><td class="num">$40,680</td><td class="num">$40,680</td></tr>
-              <tr class="highlight"><td><strong>Direct shuttle contribution (margin)</strong></td><td class="num">-$10,680 (-10.2%)</td><td class="num"><strong>$47,520 (45.3%)</strong></td><td class="num"><strong>$55,120 (52.5%)</strong></td></tr>
-              <tr><td>Breakeven paid tiles (out of 60 slots)</td><td class="num">47</td><td class="num">21</td><td class="num">18</td></tr>
-              <tr><td>Free self-improvement R&amp;D shadow value</td><td class="num">$42,000</td><td class="num">$42,000</td><td class="num">$42,000</td></tr>
+              <tr><td>Internal wafer cost (25w) + tape-out/probe/metrology</td><td class="num">$40,680</td><td class="num">$18,860</td><td class="num">$40,680</td></tr>
+              <tr class="highlight"><td><strong>Direct shuttle contribution (margin)</strong></td><td class="num">-$10,680 (-10.2%)</td><td class="num">-$13,160 (-58.5%)</td><td class="num"><strong>$55,120 (52.5%)</strong></td></tr>
+              <tr><td>Breakeven paid tiles (60 slots; 13 with MLM)</td><td class="num">47</td><td class="num">15 (only 13 slots)</td><td class="num">18</td></tr>
+              <tr><td>Free self-improvement R&amp;D shadow value</td><td class="num">$42,000</td><td class="num">$10,000</td><td class="num">$42,000</td></tr>
             </tbody>
           </table>
           </div>
@@ -324,10 +325,10 @@
               </tr>
             </thead>
             <tbody>
-              <tr><td>12 shuttles/yr (4× MLM)</td><td class="num">84</td><td class="num">$1,600</td><td class="num">$2,400</td><td class="num">$23,407</td><td class="num">$32,653</td></tr>
-              <tr><td>52 shuttles/yr (4× MLM)</td><td class="num">364</td><td class="num">$1,600</td><td class="num">$2,400</td><td class="num">$5,825</td><td class="num">$7,928</td></tr>
+              <tr><td>12 shuttles/yr (4× MLM, 14 tiles)</td><td class="num">84</td><td class="num">$1,600</td><td class="num">$2,400</td><td class="num">$23,407</td><td class="num">$32,653</td></tr>
+              <tr><td>52 shuttles/yr (4× MLM, 14 tiles)</td><td class="num">364</td><td class="num">$1,600</td><td class="num">$2,400</td><td class="num">$5,825</td><td class="num">$7,928</td></tr>
               <tr class="highlight"><td><strong>52 shuttles/yr (Full set) — Crossover</strong></td><td class="num">1,300</td><td class="num">$1,600</td><td class="num">$2,400</td><td class="num">$2,581 (24/7)</td><td class="num"><strong>$2,587 (1-shift)</strong></td></tr>
-              <tr class="highlight"><td><strong>250 shuttles/yr (4× MLM)</strong></td><td class="num">1,750</td><td class="num">$1,600</td><td class="num">$2,400</td><td class="num">$2,059 (24/7)</td><td class="num"><strong>$2,053 (1-shift)</strong></td></tr>
+              <tr class="highlight"><td><strong>250 shuttles/yr (4× MLM, 14 tiles)</strong></td><td class="num">1,750</td><td class="num">$1,600</td><td class="num">$2,400</td><td class="num">$2,059 (24/7)</td><td class="num"><strong>$2,053 (1-shift)</strong></td></tr>
               <tr><td>250 shuttles/yr (Full set)</td><td class="num">6,250</td><td class="num">$1,600</td><td class="num">$2,400</td><td class="num">$1,166 (2–3 ALTAs)</td><td class="num"><strong>$1,049 (1 SLX)</strong></td></tr>
             </tbody>
           </table>
@@ -402,12 +403,12 @@
               <div class="eyebrow">Auto-Compiled From GitHub</div>
               <h3>Universal Foundries Whitepaper (PDF)</h3>
               <p>
-                Complete 113-page technical &amp; economic dossier covering the standardized-tile MPW model, donated heterogeneous fab operations, captive 180/130 nm mask-shop physics &amp; TCO, AI control-plane modernization, live late-2026 fab acquisition targets, and live Python model appendices.
+                Complete 121-page technical &amp; economic dossier covering the standardized-tile MPW model, donated heterogeneous fab operations, captive 180/130 nm mask-shop physics &amp; TCO, AI control-plane modernization, live late-2026 fab acquisition targets, and live Python model appendices.
               </p>
             </div>
             <div>
               <div class="resource-meta" style="margin-bottom:14px;">
-                <span>113 pages · Letter PDF</span>
+                <span>121 pages · Letter PDF</span>
                 <span>·</span>
                 <span>CC-BY-4.0 / Apache-2.0</span>
                 <span>·</span>

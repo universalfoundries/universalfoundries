@@ -62,7 +62,7 @@ function computeMpwMetrics(paidFillPct, yieldPct, maskMode) {
   const shots = 26;
   const tilePrice = 2500;
   const waferCost = wafers * 450; // $11,250
-  const maskCost = maskMode === "slx" ? 9200 : 16800;
+  const maskCost = maskMode === "slx" ? 9200 : 75000;
 
   const paidTiles = Math.round(allocatable * (paidFillPct / 100));
   const expTiles = allocatable - paidTiles + pcm;
@@ -75,7 +75,7 @@ function computeMpwMetrics(paidFillPct, yieldPct, maskMode) {
   const goodDiesPerTile = Math.round(shots * wafers * (yieldPct / 100));
   const freeRdShadow = expTiles * 2000;
 
-    const leadDays = maskMode === "slx" ? 2 : 10;
+    const leadDays = maskMode === "slx" ? 2 : 21;
     const totalTatDays = 1 + leadDays + 18 + 5; // 1d MDP + masks + 18d hot-lot fab + 5d KGD probe/pack
     return {
       paidTiles,

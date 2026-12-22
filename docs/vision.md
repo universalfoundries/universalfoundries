@@ -1,31 +1,72 @@
-# Vision: An Agent-Native Open Foundry
+# Vision: A Fab Everyone Can Improve
 
-> **Status: Draft / Exploratory**
+> **Status: Draft / Exploratory (rewritten 22 December 2026).** The thesis below is a belief to test, not a result.
 
-## Why Now: AI Is Democratizing Silicon Engineering
+## The thesis
 
-For four decades, semiconductor engineering was too expensive and specialized for anyone outside large chip companies, so foundries evolved to serve a small number of massive-volume customers on 4–9 month turnaround cycles.
+> **A fab that is open, nonprofit and run with AI can learn faster and deliver chips sooner than a closed one, because everyone can help improve it.**
 
-**AI is inverting that constraint.** As AI-assisted EDA, verification, and layout tools collapse the barrier to designing real analog, mixed-signal, digital, and sensor chips, a huge **long tail of silicon creativity** is emerging — small teams, domain scientists, universities, and independent builders who can design custom silicon in days rather than years.
+We also believe nobody else is likely to build one. The closest we found is IHP in Germany, which has an open design kit but does not publish its recipe settings ([`ecosystem.md`](ecosystem.md)).
 
-When design becomes abundant, **physical fabrication becomes the bottleneck**. Potentiating this long tail requires two missing pieces:
-- **Fast, affordable, standardized-tile silicon (<30-day turnaround):** Full 25-wafer cassette MPW shuttles on an open PDK so designers can actually iterate and optimize on real hardware 10+ times per year.
-- **Open-access process innovation:** The ability not only to tape out fixed baseline designs, but to propose fabrication step changes, run bounded experiments through versioned equipment APIs, verify results independently, and publish forkable process recipes.
+## Why now
 
-The v2 working assumption follows from this: if AI does the design from a library of free, silicon-tested IP blocks, a customer's engineering cost approaches zero, and the decision to tape out comes down to whether a custom chip makes the whole product cheaper to build than off-the-shelf parts would. [`build-cost-comparison.md`](build-cost-comparison.md) tests that for three kinds of customer.
+AI is making chip design possible for small teams, scientists, students and individual builders. If AI does most of the design work from free, tested building blocks, making the chip becomes the slow part.
 
-Meanwhile, the same wave of AI that democratizes chip *design* on the outside also transforms *operating the fab* on the inside — letting a lean, donated-tool 200 mm facility instrument legacy equipment, automate defect classification and KGD selection, and fill every unsold shuttle slot with self-improvement experiments.
+## The problems, in order
 
-**The goal is access, and a fab is one means to it.** University labs, public institutes and shared shuttles already serve parts of this need. [`ecosystem.md`](ecosystem.md) sets out what they do, what is missing, and which gaps need a new fab.
+### 1. Chips take too long to come back
 
-## What Universal Foundries Explores
+Tiny Tapeout users wait roughly 6 to 13 months. At that pace a designer gets one or two tries a year. **Turnaround is our main measure of success.**
 
-Universal Foundries explores an open-access, public-interest foundry model built around four principles:
+| Step | v1 plan | At IHP's typical pace |
+|---|---:|---:|
+| Checks and mask data | 1 day | 1 day |
+| Masks, in our own shop | 2 days | 2 days |
+| Wafer processing, 24 mask layers | 18 days | 48 days |
+| Test, dicing, packaging, shipping | 5 days | 5 days |
+| **Total after a run closes** | **26 days** | **56 days** |
 
-1. **Standardized-tile MPW aggregation ("the JLCPCB of semiconductors").** Optimize the open PDK, automated tape-out pipeline, reticle tiling, probe, and packaging around fixed die tiles so thousands of long-tail customers can tape out affordably on a predictable clockwork cadence — and graduate into small-batch production reorders. See [`docs/mpw-business-model.md`](mpw-business-model.md).
-2. **Zero-idle-silicon flywheel (unsold slots improve the fab & build free open IP).** Never delay a shuttle waiting for 100% paid fill: automatically populate every unused reticle slot with AI-selected foundry self-improvement experiments (PDK compact-model extraction, process-window monitors, chamber calibration, shared process-variation splits) **and free, silicon-proven open IP blocks** (PLLs, ADCs, LDOs, SRAMs, I/O PHYs) that customers and AI EDA agents can drop straight into future tape-outs with zero IP royalties.
-3. **Forkable, open process recipes.** Collective experiments publish process flows, site-by-site metrology, and statistical variation under open licenses so the next researcher can fork a working baseline, change one step, and submit a follow-on run.
-4. **Agent-native experiment execution & independent replication.** Researchers submit versioned, machine-readable experiment plans. AI agents assist with DoE, pre-run prediction, bounded tool execution through fab-enforced APIs, and post-run analysis — while process engineers approve limits, hardware interlocks stay independent, operators retain halt authority, and independent teams verify key claims on held-out dies before baseline release.
+The v1 plan assumes 0.75 days a mask layer and gives no source for it. IHP's fact sheet gives about two. **We should aim for 60 days first and treat 30 as the ambition.** Both also need runs to close often, or people wait for the next one to start. One route to 60 days without owning a fab is our own mask shop feeding a rented line ([`mask-shop-first.md`](mask-shop-first.md)).
+
+### 2. Open process data and free IP are scarce
+
+Designers and their AI tools need accurate device models, real measurements and proven blocks: regulators, oscillators, converters, memory. We would publish these, including the failures. Faster turnaround helps here too, because each block improves by being made, measured and fixed.
+
+**The goal is access, and a fab is one means to it.** University labs, public institutes and shared shuttles already serve parts of this need. [`ecosystem.md`](ecosystem.md) sets out what they do and which gaps need a new fab.
+
+## Why open could work better
+
+Large chipmakers also use AI, with more data and money than we will have. AI alone is not our advantage. Being open could be:
+
+1. **More people on each problem.** Outside engineers, students and AI agents can study the data and propose fixes.
+2. **Customers can help.** Designers who see real process data can design around problems and report what failed.
+3. **Freedom to optimize for speed.** Commercial fabs are paid to keep tools full, which makes wafers queue. A nonprofit can keep spare capacity so chips move quickly. That costs money, and someone has to fund it.
+4. **Control software anyone can fix.** We want to replace the software on every tool with open software that people and AI can read and improve ([`agent-architecture.md`](agent-architecture.md)).
+
+5. **Old tools brought back to life.** Much 200 mm equipment is retired because its controls are obsolete or parts are scarce, not because the machine is worn out. Open software and shared repair knowledge could return it to use, here and at other labs.
+6. **Room to try robots early.** We would design the floor, tool software and data for robots from the start, and share what we learn.
+
+Points 5 and 6 are set out, with their limits, in [`lean-fab-strategy.md`](lean-fab-strategy.md).
+
+**Our models do not show this yet.** They credit AI with about $6–8M a year at an acquired fab, around 4% of its costs, mostly from better yield. They put no value on openness, faster turnaround, revived tools or robots.
+
+## What would prove us wrong
+
+- Outsiders look at the data but contribute little that helps.
+- Tool vendors, a seller's licences or customer confidentiality keep the important data closed.
+- Old tools, not slow decisions, turn out to limit the line.
+- A closed fab matches our turnaround at a similar price.
+
+**The first test needs no fab.** Publish a process dataset from a partner lab, then see whether outside teams and AI agents beat the lab's own engineers at predicting or improving the next run. See [`experiments.md`](experiments.md).
+
+## How it works
+
+1. **Shared shuttles on standard tiles,** closing on a fixed schedule ([`mpw-business-model.md`](mpw-business-model.md)).
+2. **Unused space does useful work:** test structures, process experiments and free IP blocks.
+3. **Published recipes others can copy and change,** with wafer data and independent checks.
+4. **AI agents plan and analyze; people and hardware keep control.** Engineers approve limits, operators can always stop the line, and safety interlocks stay independent ([`agent-architecture.md`](agent-architecture.md)).
+
+**Process development belongs here when it cuts the wait or improves the open data.** Research on new devices and materials may be worth supporting as a separate track. Whether it is a goal of this project is undecided.
 
 ## Three Paths to Physical Capacity
 

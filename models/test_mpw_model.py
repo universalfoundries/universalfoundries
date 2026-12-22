@@ -57,9 +57,15 @@ class MpwModelTests(unittest.TestCase):
         ext_mlm = evaluate_shuttle(self.data, "external_mlm")
         inhouse = evaluate_shuttle(self.data, "inhouse_mask_writer")
 
-        self.assertLess(ext_full.shuttle_contribution_usd, ext_mlm.shuttle_contribution_usd)
-        self.assertLess(ext_mlm.shuttle_contribution_usd, inhouse.shuttle_contribution_usd)
-        self.assertLess(inhouse.breakeven_paid_tiles, ext_mlm.breakeven_paid_tiles)
+        for r in (ext_full, ext_mlm):
+            self.assertLess(r.shuttle_contribution_usd, inhouse.shuttle_contribution_usd)
+            self.assertLess(inhouse.mask_cost_usd / inhouse.paid_tiles, r.mask_cost_usd / r.paid_tiles)
+
+    def test_shared_plate_gives_each_layer_a_quarter_of_the_field(self) -> None:
+        full = compute_geometry(self.data["reticle_and_tile"])
+        mlm = compute_geometry(self.data["reticle_and_tile"], layers_per_plate=4)
+        self.assertEqual(mlm.total_tiles_per_reticle, 14)  # 4 strips of 7 x 2 beat 4 quadrants of 3 x 4
+        self.assertLessEqual(mlm.total_tiles_per_reticle * 4, full.total_tiles_per_reticle)
 
     def test_unsold_tiles_become_self_improvement_experiments(self) -> None:
         low_fill = evaluate_shuttle(self.data, "inhouse_mask_writer", paid_fill_rate_override=0.25)

@@ -8,7 +8,7 @@ Models:
 2. Per-shuttle unit economics across three photomask strategies:
    - External mask shop (full 25-layer 180 nm set)
    - External mask shop (4-in-1 Multi-Layer Mask)
-   - Captive in-house laser mask writer + 4-in-1 MLM
+   - Captive in-house laser mask writer + frozen layers
 3. Zero-idle-silicon flywheel: automatic allocation of unsold shuttle slots to
    foundry self-improvement experiments
 4. Scale-up ramp (12 to 500 shuttles/year) including small-batch graduation
@@ -74,13 +74,24 @@ class ScaleScenario:
     net_vs_us_5k_fab_usd: float
 
 
-def compute_geometry(geom_cfg: dict[str, Any]) -> ReticleGeometry:
-    cols = math.floor(geom_cfg["reticle_width_mm"] / geom_cfg["tile_pitch_mm"])
-    rows = math.floor(geom_cfg["reticle_height_mm"] / geom_cfg["tile_pitch_mm"])
-    total_tiles = cols * rows
-    reserved_pcm = int(geom_cfg["reserved_pcm_tiles_per_reticle"])
+def compute_geometry(geom_cfg: dict[str, Any], layers_per_plate: int = 1, reserved_pcm_tiles: int | None = None) -> ReticleGeometry:
+    """Tiles per exposure. A plate carrying several layers gives each only a share of the field.
+
+    The shared-plate count is the best whole-tile split of the field. It leaves out the gaps
+    needed between layers, so it slightly favours shared plates.
+    """
+    pitch, w, h = geom_cfg["tile_pitch_mm"], geom_cfg["reticle_width_mm"], geom_cfg["reticle_height_mm"]
+    full_tiles = math.floor(w / pitch) * math.floor(h / pitch)
+    total_tiles = max(
+        math.floor(w / a / pitch) * math.floor(h * a / layers_per_plate / pitch)
+        for a in range(1, layers_per_plate + 1)
+        if layers_per_plate % a == 0
+    )
+    reserved_pcm = int(geom_cfg["reserved_pcm_tiles_per_reticle"] if reserved_pcm_tiles is None else reserved_pcm_tiles)
     allocatable = max(0, total_tiles - reserved_pcm)
-    gross_dies = int(geom_cfg["reticle_shots_per_200mm_wafer"] * geom_cfg["wafers_per_shuttle"])
+    # A smaller field is stepped more times, so the wafer still holds about the same number of tiles.
+    shots = geom_cfg["reticle_shots_per_200mm_wafer"] * full_tiles // total_tiles
+    gross_dies = int(shots * geom_cfg["wafers_per_shuttle"])
     good_dies = int(round(gross_dies * geom_cfg["electrical_die_yield"]))
     return ReticleGeometry(
         total_tiles_per_reticle=total_tiles,
@@ -96,9 +107,9 @@ def evaluate_shuttle(
     strategy_key: str,
     paid_fill_rate_override: float | None = None,
 ) -> ShuttleUnitEconomics:
-    geom = compute_geometry(data["reticle_and_tile"])
     econ = data["shuttle_economics"]
     strat = data["mask_strategies"][strategy_key]
+    geom = compute_geometry(data["reticle_and_tile"], strat.get("layers_per_plate", 1), strat.get("reserved_pcm_tiles"))
     wafers = int(data["reticle_and_tile"]["wafers_per_shuttle"])
 
     fill = econ["paid_fill_rate"] if paid_fill_rate_override is None else paid_fill_rate_override
@@ -247,6 +258,11 @@ def print_shuttle_comparison(data: dict[str, Any]) -> None:
     )
 
     results = [evaluate_shuttle(data, k) for k in ("external_full", "external_mlm", "inhouse_mask_writer")]
+
+    def slots(r: ShuttleUnitEconomics) -> int:
+        s = data["mask_strategies"][r.strategy_key]
+        return compute_geometry(data["reticle_and_tile"], s.get("layers_per_plate", 1), s.get("reserved_pcm_tiles")).allocatable_tiles
+
     label_w = 34
     col_w = 22
     print(f"{'Per-Shuttle Metric':<{label_w}}" + "".join(f"{r.short_label:>{col_w}}" for r in results))
@@ -265,7 +281,9 @@ def print_shuttle_comparison(data: dict[str, Any]) -> None:
         ("Total direct shuttle cost", [fmt_usd(r.total_direct_cost_usd) for r in results]),
         ("Shuttle contribution", [fmt_usd(r.shuttle_contribution_usd) for r in results]),
         ("Direct contribution margin", [f"{r.contribution_margin_pct*100:.1f}%" for r in results]),
-        (f"Breakeven paid tiles (of {geom.allocatable_tiles})", [f"{r.breakeven_paid_tiles}" for r in results]),
+        ("Photomask cost / paid tile", [fmt_usd(r.mask_cost_usd / r.paid_tiles) for r in results]),
+        ("Direct cost / paid tile", [fmt_usd(r.total_direct_cost_usd / r.paid_tiles) for r in results]),
+        ("Breakeven paid tiles (of slots)", [f"{r.breakeven_paid_tiles} of {slots(r)}" for r in results]),
         ("Free R&D shadow value / shuttle", [fmt_usd(r.self_improvement_shadow_value_usd) for r in results]),
     ]
     for metric, vals in rows:
@@ -302,11 +320,11 @@ def print_mask_tco_table(data: dict[str, Any]) -> None:
     print("\n--- Captive Mask-Shop TCO Crossover ($/plate, 180 nm binary 6025) ---")
     print("Note: 1 Mycronic SLX covers up to 1,850 plates/yr on 1 shift (4 FTEs); ALTA needs 24/7 (7 FTEs) above 700 plates/yr.\n")
     volumes = [
-        ("12/yr (4x MLM)", 84),
+        ("12/yr (4x MLM, 14 tiles)", 84),
         ("12/yr (Full set)", 300),
-        ("52/yr (4x MLM)", 364),
+        ("52/yr (4x MLM, 14 tiles)", 364),
         ("52/yr (Full set)", 1300),
-        ("250/yr (4x MLM)", 1750),
+        ("250/yr (4x MLM, 14 tiles)", 1750),
         ("120/yr (Full set)", 3000),
         ("250/yr (Full set)", 6250),
     ]
@@ -373,7 +391,7 @@ def print_kgd_table(data: dict[str, Any]) -> None:
 
 
 def print_scale_table(data: dict[str, Any]) -> None:
-    print("\n--- Scale-Up Ramp (In-House Laser Mask Writer + 4x MLM + Small-Batch Graduation Reorders) ---")
+    print("\n--- Scale-Up Ramp (In-House Laser Mask Writer + Frozen Layers + Small-Batch Graduation Reorders) ---")
     print("Shows physical WSPM consumed vs. contribution margin against right-sized 5k WSPM fab fixed-opex floors:\n")
     cadences = [12, 26, 52, 150, 250, 500]
     hdr = (

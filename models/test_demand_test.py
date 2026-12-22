@@ -17,7 +17,7 @@ class DemandTestTests(unittest.TestCase):
         self.data = json.loads(DEFAULT_MPW_ASSUMPTIONS_PATH.read_text(encoding="utf-8"))
 
     def test_run_cost_adds_up(self) -> None:
-        self.assertAlmostEqual(dt.run_cost(self.data, 30, "external_mlm", 1500), 16800 + 37500 + 1500 + 30 * 540)
+        self.assertAlmostEqual(dt.run_cost(self.data, 30, "external_full_std", 1500), 40000 + 37500 + 1500 + 30 * 540)
 
     def test_owning_and_buying_cost_the_same_at_the_crossover(self) -> None:
         # Independent total-cost check: masks + wafers bought, against fixed + own marginal cost.
@@ -28,8 +28,8 @@ class DemandTestTests(unittest.TestCase):
         self.assertAlmostEqual(buy, own, places=2)
 
     def test_no_contracted_wafers_needed_at_the_crossover(self) -> None:
-        n = dt.designs_to_own(self.data, OS, "external_mlm", 1500)
-        self.assertAlmostEqual(dt.contracted_wafers(self.data, OS, "external_mlm", 1500, n), 0, places=4)
+        n = dt.designs_to_own(self.data, OS, "external_full_std", 1500)
+        self.assertAlmostEqual(dt.contracted_wafers(self.data, OS, "external_full_std", 1500, n), 0, places=4)
 
     def test_binomial(self) -> None:
         self.assertAlmostEqual(dt.prob_at_least(1, 2, 0.5), 0.75)

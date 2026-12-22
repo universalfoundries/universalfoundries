@@ -92,13 +92,17 @@ def prob_at_least(k: int, n: int, p: float) -> float:
 def print_report(data: dict[str, Any], hosted: dict[str, Any]) -> None:
     t = data["demand_test"]
     cases = [(m, w) for m in t["mask_strategies"] for w in t["merchant_wafer_price_usd"]]
-    name = {"external_mlm": "4-in-1 masks", "external_full": "full mask set"}
+    name = {"external_full_std": "standard masks", "external_full": "rush masks"}
     print("=== Demand Test on Merchant Wafers ===")
     print(f"{t['runs']} runs over {t['years']} years; setup {fmt_usd(hosted['upfront_non_fab_capex_usd'])}, overhead {fmt_usd(hosted['annual_org_overhead_usd'])} a year.")
     print("\n--- 1. Net Cost of the Whole Test, $M, by Paid Designs per Run (Wafers at $1,500) ---")
-    print(f"{'Paid/run':<10}" + "".join(f"{f'{name[m]}, ${p:,}':>22}" for m in t["mask_strategies"] for p in (2500, 1000)))
+    print(f"{'Paid/run':<10}" + "".join(f"{f'{name[m]}, ${p:,}':>25}" for m in t["mask_strategies"] for p in (2500, 1000)))
     for paid in (0, 10, 20, 30, 42):
-        print(f"{paid:<10}" + "".join(f"{test_net_cost(data, hosted, paid, p, m, 1500) / 1e6:>22.2f}" for m in t["mask_strategies"] for p in (2500, 1000)))
+        print(f"{paid:<10}" + "".join(f"{test_net_cost(data, hosted, paid, p, m, 1500) / 1e6:>25.2f}" for m in t["mask_strategies"] for p in (2500, 1000)))
+
+    e = data["shuttle_economics"]
+    per_paid = e["tile_price_usd"] - e["automated_tapeout_var_cost_per_paid_tile_usd"] - e["backend_dice_probe_pack_per_paid_tile_usd"]
+    print("Paid designs at $2,500 that cover a run's direct cost: " + ", ".join(f"{name[m]} {ceil(run_cost(data, 0, m, 1500) / per_paid)}" for m in t["mask_strategies"]) + " (of 60).")
 
     print("\n--- 2. Designs a Year at Which Owning Beats Buying (share of fab capacity used) ---")
     print(f"{'Merchant terms':<32}" + "".join(f"{v:>20}" for v in FLOORS.values()))

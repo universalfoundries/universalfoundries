@@ -44,8 +44,9 @@ CHAPTERS: list[tuple[str, str]] = [
     ("18. Filling a Fab: Design Starts & Production Customers", "filling-a-fab.md"),
     ("19. Market Evidence: Demand, Conversion, Price & Bumping", "market-evidence.md"),
     ("20. Demand Test: Shuttles on Bought Wafers First", "demand-test.md"),
-    ("21. The Low-Cost Silicon Ecosystem: Labs, Institutes & Shuttles", "ecosystem.md"),
-    ("22. Reviewing This Whitepaper with an LLM", "review-guide.md"),
+    ("21. Mask Shop First: Own the Masks, Rent the Line", "mask-shop-first.md"),
+    ("22. The Low-Cost Silicon Ecosystem: Labs, Institutes & Shuttles", "ecosystem.md"),
+    ("23. Reviewing This Whitepaper with an LLM", "review-guide.md"),
 ]
 
 OUT_MD = ROOT / "site" / "downloads" / "Universal-Foundries-Whitepaper.md"
@@ -63,6 +64,7 @@ MODEL_RUNS: list[tuple[str, list[str]]] = [
     ("E5. Customer Mix & Break-Even Slot Price", ["models/customer_mix_model.py"]),
     ("E6. Five-Year Ramp with Multi-Year Reorders", ["models/reorder_ramp.py"]),
     ("E7. Merchant-Foundry Demand Test & Fab Gate", ["models/demand_test.py"]),
+    ("E8. Own the Mask Shop, Rent the Wafer Line", ["models/mask_shop_model.py"]),
     ("F. 200 mm Fab Archetype Comparison & Sensitivity Sweeps", ["models/foundry_model.py", "--sensitivity"]),
     ("G. Phase 1–2 AI Instrumentation & Control-Plane Uplift", ["models/foundry_model.py", "--ai-uplift"]),
 ]
@@ -199,7 +201,7 @@ def build_html(model_outputs: list[tuple[str, str]]) -> str:
         <ul>
           <li><strong>The "JLCPCB of Semiconductors" model:</strong> standardized-tile MPW, zero-idle-silicon experiment flywheel, and small-batch graduation ladder.</li>
           <li><strong>Lean heterogeneous fab operations:</strong> 501(c)(3) donated vintage 200 mm tools, low cassette automation, KGD probe sorting, and Year 3–5 cleanroom humanoids.</li>
-          <li><strong>Captive 180/130 nm photomask shop:</strong> real physics of template masks vs. frozen reusable layers + 4× MLM + Mycronic SLX shift-math TCO crossover.</li>
+          <li><strong>Captive 180/130 nm photomask shop:</strong> real physics of template masks vs. frozen reusable layers + Mycronic SLX shift-math TCO crossover.</li>
           <li><strong>AI control-plane modernization:</strong> strangler-fig overlay on legacy MES, aftermarket sensors, SEMI S2/E187 safety, and IATF 16949 boundaries.</li>
           <li><strong>Open decisions for v2:</strong> four ownership structures compared, the early-loading cash gap, and founding-member purchase commitments.</li>
           <li><strong>SEC-grounded M&amp;A precedents, live 2026 fab targets &amp; sovereign funding:</strong> SkyWater/Fab 25, onsemi divestitures, Tempe Fab 2, NXP, EU FOAK, Korea &amp; Malaysia.</li>

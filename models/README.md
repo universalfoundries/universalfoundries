@@ -17,7 +17,7 @@ Evaluates three capacity archetypes on a consistent annual accounting basis:
    - Models an overseas government-backed 30k WSPM 200 mm facility (baseline calibrated to SE Asia / X-FAB Kuching / SilTerra / VIS cost levels, with regional sensitivity sweeps for Taiwan, Japan, and Western Europe) where public grants cover 80% of upfront capex and provide a multi-year operating subsidy, enabling a 40% open-research capacity share.
 
 ### 2. Standardized-Tile MPW ("JLCPCB of Semiconductors") Model (`mpw_model.py` + `mpw_assumptions.json`)
-Models reticle tile geometry, three photomask strategies (external full set vs. external 4× MLM vs. captive in-house laser mask writer), the zero-idle-silicon self-improvement flywheel (unsold tiles → foundry experiments), and scale-up ramps from 12 to 500 shuttles/year including small-batch graduation reorders. See [`docs/mpw-business-model.md`](../docs/mpw-business-model.md).
+Models reticle tile geometry, three photomask strategies (external full set vs. external 4× MLM, which fits about 14 tiles, vs. captive in-house laser mask writer), the zero-idle-silicon self-improvement flywheel (unsold tiles → foundry experiments), and scale-up ramps from 12 to 500 shuttles/year including small-batch graduation reorders. See [`docs/mpw-business-model.md`](../docs/mpw-business-model.md).
 
 ### 3. Standardized Die-Size & Packaging Trade Study (`die_size_trade.py`)
 Evaluates 2.0–6.0 mm square die candidates across 22×22 steppers, 25×33 Nikon scanners, and 26×33 ASML/Canon scanners (with 80 µm saw street), JEDEC QFN-32/48/64/88 exposed-pad & wire-bond geometry, Stapper Negative Binomial yield, and 25-wafer KGD economics. See [`docs/die-size-trade-study.md`](../docs/die-size-trade-study.md).
@@ -48,6 +48,9 @@ Re-runs the early-loading ramp with each year's designs tracked as a cohort: low
 
 ### 12. Merchant-Foundry Demand Test (`demand_test.py`)
 Costs a two-year test of four bought shuttles, then finds the design volume or contracted wafers at which owning a fab beats buying. Inputs live under `demand_test` in [`mpw_assumptions.json`](mpw_assumptions.json). See [`docs/demand-test.md`](../docs/demand-test.md).
+
+### 13. Own Mask Shop, Rented Wafer Line (`mask_shop_model.py`)
+Compares buying masks and wafers, owning a mask shop but buying wafers, and owning both. Reports break-even volumes, cost per design and days saved, using the mask-shop figures in [`mpw_assumptions.json`](mpw_assumptions.json). See [`docs/mask-shop-first.md`](../docs/mask-shop-first.md).
 
 ## Running the Models
 
@@ -93,6 +96,9 @@ python3 models/reorder_ramp.py
 
 # Merchant-foundry demand test: cost, and when a fab beats buying wafers
 python3 models/demand_test.py
+
+# Own the mask shop, rent the wafer line: break-even volumes and days saved
+python3 models/mask_shop_model.py
 
 # Output JSON for plotting or notebooks
 python3 models/foundry_model.py --json

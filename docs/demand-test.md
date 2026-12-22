@@ -4,13 +4,13 @@
 
 ## Why own a fab at all
 
-**Because an open fab can publish what a commercial foundry normally will not:** full process recipes, wafer histories, in-line measurements, yield and defect data, and failed experiments. Researchers could change a step on a real production line and publish the result. That is the mission in [`vision.md`](vision.md), and buying wafers does not deliver it.
+**Because an open fab can publish what a commercial foundry normally will not:** full process recipes, wafer histories, in-line measurements, yield and defect data, and failed experiments. Researchers could change a step on a real production line and publish the result. [`vision.md`](vision.md) argues that this openness is also what would make the fab learn faster. Buying wafers does not deliver it.
 
 This document does not argue against a fab. It separates two questions that need different evidence: **will enough people buy chips, and who will pay for open process research?** The first phase tests both.
 
 ## The proposal
 
-Sell the product we plan to make, on wafers bought from an existing foundry. Run **four shuttles in the first year**, then spend the second year seeing who comes back. The whole test costs **about $1.5–2.1M**, against $28M a year to keep the overseas fab open.
+Sell the product we plan to make, on wafers bought from an existing foundry. Run **four shuttles in the first year**, then spend the second year seeing who comes back. The whole test costs **about $1.6–2.1M**, against $28M a year to keep the overseas fab open.
 
 It tests whether people buy, at what price, and whether they reorder. Bought wafers cannot deliver an under-30-day turnaround or open process data, so those need their own checks (below). Alongside the shuttles, run one open process experiment from [`experiments.md`](experiments.md) at a partner lab. Its cost is not in the figures here: the hosted model budgets about $45,000 for measurement and $35,000 for independent replication per run, plus masks and wafers.
 
@@ -29,13 +29,15 @@ It tests whether people buy, at what price, and whether they reorder. Bought waf
 
 Four runs of 25 wafers at $1,500 a wafer, $350,000 of setup and $650,000 a year of overhead (the hosted-shuttle figures in [`assumptions.json`](../models/assumptions.json)), less slot sales:
 
-| Paid designs per run | 4-in-1 masks, $2,500 a slot | 4-in-1 masks, $1,000 a slot | Full mask set, $2,500 a slot |
+| Paid designs per run | Standard masks, $2,500 a slot | Standard masks, $1,000 a slot | Rush masks, $2,500 a slot |
 |---:|---:|---:|---:|
-| 0 | $1.87M | $1.87M | $2.11M |
-| 20 | $1.72M | $1.84M | $1.95M |
-| 42 | $1.54M | $1.80M | $1.78M |
+| 0 | $1.97M | $1.97M | $2.11M |
+| 20 | $1.81M | $1.93M | $1.95M |
+| 42 | $1.64M | $1.89M | $1.78M |
 
-Most of the cost is people, so a poor result costs little more than a good one. With 4-in-1 masks, a $2,500 slot covers a run's direct cost at about 29 paid designs.
+Most of the cost is people, so a poor result costs little more than a good one. At $2,500 a slot, a run covers its direct cost at **41 paid designs** with standard masks ($40,000) and 59 of the 60 slots with rush masks ($75,000).
+
+> **Corrected 22 December 2026.** This section used to assume 4-in-1 masks with up to 42 designs a run. Only about 14 tiles fit on a mask shared by four layers, so those figures were wrong. See [`mask-shop-first.md`](mask-shop-first.md).
 
 ## What it measures
 
@@ -57,14 +59,16 @@ A fab replaces bought masks and wafers with fixed cost. It is cheaper than buyin
 
 | What the merchant foundry charges | Designs a year, overseas fab | Designs a year, US fab |
 |---|---:|---:|
-| Full mask set, $1,500 a wafer | 7,800 | 17,000 |
-| Full mask set, $1,000 a wafer | 11,000 | 24,000 |
-| 4-in-1 masks, $1,500 a wafer | 11,900 | does not fit |
-| 4-in-1 masks, $1,000 a wafer | 21,400 | does not fit |
+| Rush masks, $1,500 a wafer | 7,800 | 17,000 |
+| Rush masks, $1,000 a wafer | 11,000 | 24,000 |
+| Standard masks, $1,500 a wafer | 9,900 | 21,500 |
+| Standard masks, $1,000 a wafer | 15,600 | does not fit |
 
 This assumes each design brings about 1.7 production wafers a year. It ignores purchase price, qualification and ramp-up losses, all of which raise the bar. **Europractice handled 837 designs in 2024.**
 
-Large wafer contracts can stand in for designs. With 2,000 designs a year, the overseas fab needs about **22,000 to 25,000 contracted production wafers a year** if the merchant price is $1,500, or about twice that at $1,000.
+There is a step in between: own the mask shop and keep buying wafers. That pays at a lower volume and saves weeks, but it makes the fab itself harder to justify on cost ([`mask-shop-first.md`](mask-shop-first.md)).
+
+Large wafer contracts can stand in for designs. With 2,000 designs a year, the overseas fab needs about **22,000 to 24,000 contracted production wafers a year** if the merchant price is $1,500, or about twice that at $1,000.
 
 **So a fab will not pay for itself on wafer cost for a long time.** It has to be justified, and funded, by what only an open fab can do.
 
@@ -75,9 +79,9 @@ Below those volumes, the extra cost of owning is the price of openness. For wafe
 | Designs a year | Overseas fab, a year | US fab, a year |
 |---:|---:|---:|
 | 500 | $29–30M | $66–67M |
-| 1,000 | $27–29M | $64–66M |
-| 2,000 | $23–26M | $60–63M |
-| 4,000 | $15–21M | $52–58M |
+| 1,000 | $27–28M | $64–65M |
+| 2,000 | $23–25M | $60–62M |
+| 4,000 | $15–19M | $52–56M |
 
 **This is the number to put in front of funders:** roughly $25–30M a year for an open overseas fab in its early years, less whatever anchor wafer contracts and faster service bring in. For scale, our sovereign-fab model already assumes $20M a year of public and philanthropic operating support, for a larger fab ([`assumptions.json`](../models/assumptions.json)).
 
@@ -101,7 +105,7 @@ This table is our expectation, not a survey. Terms vary and need checking with e
 
 - 120 or more paid designs across the four runs;
 - at least a quarter from commercial teams;
-- the last run at 30 or more paid designs, enough to cover its direct cost.
+- the last run at 41 or more paid designs, enough to cover its direct cost with standard masks.
 
 **Gate 2, month 24 or later: start fab diligence.** Any one route, or a mix that covers the yearly cost:
 

@@ -11,14 +11,14 @@
 | Path | What's inside |
 |---|---|
 | [`SCOPE.md`](SCOPE.md) | Public vs. confidential/NDA boundary, citation discipline, and what never enters this repo |
-| [`docs/vision.md`](docs/vision.md) | Core thesis: shared process-variation shuttles, forkable recipes, and independent replication |
+| [`docs/vision.md`](docs/vision.md) | **Core thesis:** an open, nonprofit, AI-run fab can learn faster and deliver sooner; turnaround first, open data and free IP second, and what would prove it wrong |
 | [`docs/mpw-business-model.md`](docs/mpw-business-model.md) | **"JLCPCB of Semiconductors" model:** standardized-tile MPW aggregation, zero-idle-silicon self-improvement flywheel, mask-writer economics, graduation ladder, and the JLC prospectus evidence on where small-order profit comes from |
 | [`docs/die-size-trade-study.md`](docs/die-size-trade-study.md) | **Die-size & packaging trade study:** cross-fleet 200 mm stepper/scanner packing, JEDEC QFN-48 wire-bond geometry, saw kerf, gate/SRAM density, and yield (`3.48 × 3.48 mm` optimum) |
 | [`docs/cost-per-die.md`](docs/cost-per-die.md) | **Complete cost per QFN-48 die (<30-day turn):** itemized GDS-to-packaged-chip cost stack across order qty, yield, and shuttle scale |
 | [`docs/gtm-production-ladder.md`](docs/gtm-production-ladder.md) | **Go-To-Market production ladder (10k-drone example):** Trickle-Fill in unsold shuttle slots ($1.38 direct / $4/chip price) → shared production reticles → dedicated full-cassette re-orders ($2.03 direct) |
 | [`docs/lean-fab-strategy.md`](docs/lean-fab-strategy.md) | **Lean heterogeneous fab strategy:** donated vintage tools, low cassette automation, KGD-tolerant yield math, and Year 3–5 cleanroom humanoid tending |
 | [`docs/mask-shop.md`](docs/mask-shop.md) | Captive 180/130 nm photomask shop physics, BOM, AI ADC / scrap-and-rewrite automation, template-mask analysis, and Merchant vs. ALTA vs. Mycronic SLX TCO crossover |
-| [`docs/agent-architecture.md`](docs/agent-architecture.md) | Agent-native fab control plane: versioned experiment plans, bounded equipment APIs, independent safety interlocks, and wafer-lineage metrology |
+| [`docs/agent-architecture.md`](docs/agent-architecture.md) | Agent-native fab control plane and open control software for every tool: versioned experiment plans, bounded equipment APIs, independent safety interlocks, and wafer-lineage metrology |
 | [`docs/ai-instrumentation.md`](docs/ai-instrumentation.md) | Deep research memo: retrofitting legacy 200 mm fabs with sensors/edge gateways, strangler-fig MES/APC modernization, and SEMI S2/E187/IATF 16949 rules |
 | [`docs/fab-deals-and-targets.md`](docs/fab-deals-and-targets.md) | Research memo: 2017–2026 SEC-verified fab M&A precedents, live late-2026 acquisition targets, sovereign co-funding landscape, and cold-fab/PFAS risks |
 | [`docs/economics-benchmarks.md`](docs/economics-benchmarks.md) | Primary-source 200 mm foundry opex benchmarks (SkyWater, X-FAB, Tower, VIS, Hua Hong, Polar, regional labor/utility/ASP/mask tables) |
@@ -30,6 +30,7 @@
 | [`docs/filling-a-fab.md`](docs/filling-a-fab.md) | **How many design starts fill a fab:** a reconstruction of Tim 'mithro' Ansell's GlobalFoundries wafer spreadsheet, checked against reported results and compared with our conversion assumptions; plus which customer mix pays for low-cost access |
 | [`docs/market-evidence.md`](docs/market-evidence.md) | **What public sources say about our weakest numbers:** shuttle demand, prototype-to-production conversion, reorder life, wafer price and bumping cost, and what they do to the five-year cash gap |
 | [`docs/demand-test.md`](docs/demand-test.md) | **Proposed first phase:** four shuttles on bought wafers for about $2M, testing demand and who will fund open process research, with what an open fab costs beyond buying wafers |
+| [`docs/mask-shop-first.md`](docs/mask-shop-first.md) | **Option under study:** own the mask shop and rent the wafer line, with break-even volumes, days saved, and reviving an old mask writer as the first hardware project |
 | [`docs/ecosystem.md`](docs/ecosystem.md) | **Who already does this:** university labs, public institutes and shared shuttles compared on price, speed, demand and funding, and which gaps need a new fab |
 | [`docs/review-guide.md`](docs/review-guide.md) | **How to review v1:** load the single-file Markdown whitepaper into an LLM, argue with it, and send back a structured feedback memo |
 | [`docs/experiments.md`](docs/experiments.md) | Concrete starter process-experiment archetypes (transistor model gaps, post-CMOS thin-film layers, antifuse memory, optical sensing) |
