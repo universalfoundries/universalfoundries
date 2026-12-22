@@ -91,6 +91,13 @@
       "Asian": 600
     }
   },
+  "demand_test": {
+    "description": "Merchant-foundry demand test (models/demand_test.py, docs/demand-test.md). Merchant wafer prices: $1,500 is reviewer-reported and unverified; $1,000 is about what one large fabless buyer paid in 2022 (docs/market-evidence.md). Setup and yearly overhead come from hosted_shuttle in assumptions.json.",
+    "runs": 4,
+    "years": 2,
+    "merchant_wafer_price_usd": [1500, 1000],
+    "mask_strategies": ["external_mlm", "external_full"]
+  },
   "fab_fixed_cost_benchmarks": {
     "overseas_dedicated_mpw_fab_5k_wspm_annual_fixed_usd": 28000000,
     "us_dedicated_mpw_fab_5k_wspm_annual_fixed_usd": 65000000,

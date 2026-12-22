@@ -29,6 +29,7 @@ jobs:
           python3 models/gf_fill_model.py
           python3 models/customer_mix_model.py
           python3 models/reorder_ramp.py
+          python3 models/demand_test.py
       - name: Verify website & whitepaper artifacts
         run: |
           python3 -m py_compile whitepaper/build_pdf.py

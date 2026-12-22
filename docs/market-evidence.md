@@ -112,7 +112,7 @@ Five-year gap for the overseas fab, with the year it first breaks even:
 
 ## What this means for the plan
 
-1. **Prove demand before anything else.** Buying merchant-foundry shuttles would test it without a fab, as [`subtile-carrier-plan.md`](subtile-carrier-plan.md) §6 already suggests.
+1. **Prove demand before anything else.** [`demand-test.md`](demand-test.md) proposes four shuttles on bought wafers, for about $2M.
 2. **Sell speed, testing and packaging.** Cheap 180 nm silicon is already on sale.
 3. **Recruit commercial customers deliberately.** Conversion depends far more on who submits a design than on how many do.
 4. **Raise more early cash, or start smaller.** With later, longer reorders the overseas five-year gap is $73–89M, not $59M, even if demand arrives in full.

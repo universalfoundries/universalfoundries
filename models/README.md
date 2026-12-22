@@ -46,6 +46,9 @@ Prices wafer customers by size and solves for the shuttle slot price that covers
 ### 11. Five-Year Ramp with Multi-Year Reorders (`reorder_ramp.py`)
 Re-runs the early-loading ramp with each year's designs tracked as a cohort: lower conversion, a delay before the first order, several years of reorders, a fab capacity cap, and demand shortfalls. See [`docs/market-evidence.md`](../docs/market-evidence.md) §7.
 
+### 12. Merchant-Foundry Demand Test (`demand_test.py`)
+Costs a two-year test of four bought shuttles, then finds the design volume or contracted wafers at which owning a fab beats buying. Inputs live under `demand_test` in [`mpw_assumptions.json`](mpw_assumptions.json). See [`docs/demand-test.md`](../docs/demand-test.md).
+
 ## Running the Models
 
 ```bash
@@ -87,6 +90,9 @@ python3 models/customer_mix_model.py
 
 # Five-year ramp with later, multi-year reorders and demand shortfalls
 python3 models/reorder_ramp.py
+
+# Merchant-foundry demand test: cost, and when a fab beats buying wafers
+python3 models/demand_test.py
 
 # Output JSON for plotting or notebooks
 python3 models/foundry_model.py --json

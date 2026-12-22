@@ -1,6 +1,6 @@
 # Universal Foundries — Technical & Economic Whitepaper (Markdown edition)
 
-> Generated 2026-12-22 from https://github.com/universalfoundries/universalfoundries (rev `8233ad9`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
+> Generated 2026-12-22 from https://github.com/universalfoundries/universalfoundries (rev `a38ca8a`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
 
 > Reviewing this with an LLM? Start at the last chapter, "Reviewing This Whitepaper with an LLM".
 
@@ -25,7 +25,8 @@
 - 17. Custom Chip or Catalogue Parts: The Customer's Decision
 - 18. Filling a Fab: Design Starts & Production Customers
 - 19. Market Evidence: Demand, Conversion, Price & Bumping
-- 20. Reviewing This Whitepaper with an LLM
+- 20. Demand Test: Shuttles on Bought Wafers First
+- 21. Reviewing This Whitepaper with an LLM
 - Appendix: Live Python Model Outputs
 
 
@@ -1154,7 +1155,7 @@ To move from concept to a real first run without large upfront capex, a small cr
 2. Written open-publication and IP-hygiene terms signed off by all participants, and
 3. A concrete independent-replication plan with named validation metrics.
 
-**An alternative Phase 0 raised in review (v2):** a reviewer who runs a shuttle through a commercial foundry points out that the customer-facing half of this plan already works without owning a fab, and that the open question is what changes when a fab is run for that kind of shuttle. A paying shuttle through a merchant foundry, on the standard tile, would test demand, price and the intake pipeline before any process experiment does. It is not scoped here yet; see [`v2-disagreement-map.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/v2-disagreement-map.md), row 9.
+**An alternative Phase 0 raised in review (v2):** a reviewer who runs a shuttle through a commercial foundry points out that the customer-facing half of this plan already works without owning a fab, and that the open question is what changes when a fab is run for that kind of shuttle. A paying shuttle through a merchant foundry, on the standard tile, would test demand, price and the intake pipeline before any process experiment does. It is now scoped in [`demand-test.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/demand-test.md); see also [`v2-disagreement-map.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/v2-disagreement-map.md), row 9.
 
 
 ---
@@ -1982,7 +1983,7 @@ Five-year gap for the overseas fab, with the year it first breaks even:
 
 ## What this means for the plan
 
-1. **Prove demand before anything else.** Buying merchant-foundry shuttles would test it without a fab, as [`subtile-carrier-plan.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/subtile-carrier-plan.md) §6 already suggests.
+1. **Prove demand before anything else.** [`demand-test.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/demand-test.md) proposes four shuttles on bought wafers, for about $2M.
 2. **Sell speed, testing and packaging.** Cheap 180 nm silicon is already on sale.
 3. **Recruit commercial customers deliberately.** Conversion depends far more on who submits a design than on how many do.
 4. **Raise more early cash, or start smaller.** With later, longer reorders the overseas five-year gap is $73–89M, not $59M, even if demand arrives in full.
@@ -1997,7 +1998,141 @@ Five-year gap for the overseas fab, with the year it first breaks even:
 
 ---
 
-<!-- Chapter 20. Reviewing This Whitepaper with an LLM — docs/review-guide.md -->
+<!-- Chapter 20. Demand Test: Shuttles on Bought Wafers First — docs/demand-test.md -->
+
+# Demand Test: Run Shuttles on Bought Wafers First
+
+> **Status: Proposal (December 2026).** A first phase that tests demand before anyone commits to a fab. It answers row 9 of the [`v2-disagreement-map.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/v2-disagreement-map.md) and the main risk in [`market-evidence.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/market-evidence.md). Costs come from [`models/demand_test.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/demand_test.py). The pass marks are our proposals, not industry standards, and no foundry has quoted these terms.
+
+## Why own a fab at all
+
+**Because an open fab can publish what a commercial foundry normally will not:** full process recipes, wafer histories, in-line measurements, yield and defect data, and failed experiments. Researchers could change a step on a real production line and publish the result. That is the mission in [`vision.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/vision.md), and buying wafers does not deliver it.
+
+This document does not argue against a fab. It separates two questions that need different evidence: **will enough people buy chips, and who will pay for open process research?** The first phase tests both.
+
+## The proposal
+
+Sell the product we plan to make, on wafers bought from an existing foundry. Run **four shuttles in the first year**, then spend the second year seeing who comes back. The whole test costs **about $1.5–2.1M**, against $28M a year to keep the overseas fab open.
+
+It tests whether people buy, at what price, and whether they reorder. Bought wafers cannot deliver an under-30-day turnaround or open process data, so those need their own checks (below). Alongside the shuttles, run one open process experiment from [`experiments.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/experiments.md) at a partner lab. Its cost is not in the figures here: the hosted model budgets about $45,000 for measurement and $35,000 for independent replication per run, plus masks and wafers.
+
+## Timeline
+
+| Months | What happens |
+|---|---|
+| 0–3 | Sign foundry terms, open the intake pipeline, publish the tile and carrier, take paid reservations for run 1 |
+| 3, 6, 9, 12 | Four runs close, one a quarter |
+| 7–18 | Chips ship, about four to six months after each run closes |
+| 9–24 | Follow every customer: does it work, do they revise, do they order more? |
+| 12 | **Gate 1:** move to monthly, then weekly, bought shuttles? |
+| 24 | **Gate 2:** start fab diligence? |
+
+## What it costs
+
+Four runs of 25 wafers at $1,500 a wafer, $350,000 of setup and $650,000 a year of overhead (the hosted-shuttle figures in [`assumptions.json`](https://github.com/universalfoundries/universalfoundries/blob/main/models/assumptions.json)), less slot sales:
+
+| Paid designs per run | 4-in-1 masks, $2,500 a slot | 4-in-1 masks, $1,000 a slot | Full mask set, $2,500 a slot |
+|---:|---:|---:|---:|
+| 0 | $1.87M | $1.87M | $2.11M |
+| 20 | $1.72M | $1.84M | $1.95M |
+| 42 | $1.54M | $1.80M | $1.78M |
+
+Most of the cost is people, so a poor result costs little more than a good one. With 4-in-1 masks, a $2,500 slot covers a run's direct cost at about 29 paid designs.
+
+## What it measures
+
+| Question | How | Our plan needs |
+|---|---|---|
+| Will enough people buy? | Paid designs per run, not sign-ups | 42 a run |
+| What will they pay? | Offer different prices in different runs | $2,500 a full slot |
+| Who are they? | Share with a commercial product in mind | About a quarter, for 12% conversion |
+| Do they come back? | Second tape-out, and paid production orders | 12% to production, or 4–5% with repeat orders |
+| **Is speed worth paying for?** | Refundable deposits for a 30-day service at a higher price | Enough to justify a fab below the levels in the next section |
+| **Who will pay for openness?** | Written commitments from funders, universities and tool makers; use of the first published dataset | The yearly cost in "What openness costs" |
+| Which package? | Let customers choose module, WLCSP or bare die | A clear default |
+
+**Conversion can be measured roughly.** With 120 paid designs and a pass mark of 10 production customers, a true 12% rate passes 92% of the time and a true 4.5% rate passes 4%. With 60 designs, the wrong answer comes up about one time in seven. Some production orders will come after month 24, so a miss is weaker evidence than a pass.
+
+## When a fab is cheaper than buying
+
+A fab replaces bought masks and wafers with fixed cost. It is cheaper than buying only above a certain volume:
+
+| What the merchant foundry charges | Designs a year, overseas fab | Designs a year, US fab |
+|---|---:|---:|
+| Full mask set, $1,500 a wafer | 7,800 | 17,000 |
+| Full mask set, $1,000 a wafer | 11,000 | 24,000 |
+| 4-in-1 masks, $1,500 a wafer | 11,900 | does not fit |
+| 4-in-1 masks, $1,000 a wafer | 21,400 | does not fit |
+
+This assumes each design brings about 1.7 production wafers a year. It ignores purchase price, qualification and ramp-up losses, all of which raise the bar. **Europractice handled 837 designs in 2024.**
+
+Large wafer contracts can stand in for designs. With 2,000 designs a year, the overseas fab needs about **22,000 to 25,000 contracted production wafers a year** if the merchant price is $1,500, or about twice that at $1,000.
+
+**So a fab will not pay for itself on wafer cost for a long time.** It has to be justified, and funded, by what only an open fab can do.
+
+## What openness costs
+
+Below those volumes, the extra cost of owning is the price of openness. For wafers at $1,500:
+
+| Designs a year | Overseas fab, a year | US fab, a year |
+|---:|---:|---:|
+| 500 | $29–30M | $66–67M |
+| 1,000 | $27–29M | $64–66M |
+| 2,000 | $23–26M | $60–63M |
+| 4,000 | $15–21M | $52–58M |
+
+**This is the number to put in front of funders:** roughly $25–30M a year for an open overseas fab in its early years, less whatever anchor wafer contracts and faster service bring in. For scale, our sovereign-fab model already assumes $20M a year of public and philanthropic operating support, for a larger fab ([`assumptions.json`](https://github.com/universalfoundries/universalfoundries/blob/main/models/assumptions.json)).
+
+Funders will ask what that buys that a partner lab cannot. The answer should be specific:
+
+| | Bought wafers | Partner lab | Our own fab |
+|---|---|---|---|
+| Open designs and test-chip measurements | Yes | Yes | Yes |
+| Publish an experimental step | Rarely | Usually | Yes |
+| Publish the full production flow | No | Partly: research flows, not production | Yes, if we hold the rights |
+| Wafer history and yield data at volume | No | Small numbers | Yes |
+| Others can change a step and rerun it | No | Limited by lab access | Yes |
+
+This table is our expectation, not a survey. Terms vary and need checking with each foundry and lab.
+
+**Owning the building is not enough.** A bought fab usually comes with the seller's process under licence, and customers' designs stay confidential. To publish recipes we need the right to do so written into the purchase, or a process developed openly from the start. This belongs on the diligence list from day one. Export-control rules also need checking before process details are published.
+
+## Proposed gates
+
+**Gate 1, month 12: more frequent bought shuttles.** All three:
+
+- 120 or more paid designs across the four runs;
+- at least a quarter from commercial teams;
+- the last run at 30 or more paid designs, enough to cover its direct cost.
+
+**Gate 2, month 24 or later: start fab diligence.** Any one route, or a mix that covers the yearly cost:
+
+- **Openness:** multi-year commitments from public or philanthropic funders covering the cost of openness, with publication rights secured for the process; or
+- **Volume:** a paid run rate of 2,000 designs a year and signed contracts for about 25,000 production wafers a year; or
+- **Speed:** deposits for a 30-day service that cover the same gap.
+
+**If the four runs bring in fewer than 60 paid designs,** the shuttle business does not support a fab. The research case may still stand, but it would need to be funded as a research facility, not as a foundry with customers.
+
+## Work with existing shuttles
+
+wafer.space, Tiny Tapeout and ChipFoundry already serve these customers. A joint run would cost less, avoid splitting a small market, and start with an existing customer base. Before planning our own runs we should ask them three things: whether their runs were limited by demand or by slots, how many customers want production, and whether they would share a pilot.
+
+## What is not known
+
+- Real merchant terms for a buyer our size, including minimum orders and the right to resell slots.
+- Whether a foundry would allow a shared production reorder on shuttle masks.
+- What a 30-day turnaround is worth to a customer.
+- Who would fund open process research at this scale, and for how long.
+- Which fabs for sale come with a process we would be allowed to publish.
+
+```bash
+python3 models/demand_test.py
+```
+
+
+---
+
+<!-- Chapter 21. Reviewing This Whitepaper with an LLM — docs/review-guide.md -->
 
 # Reviewing the Whitepaper with an LLM
 
@@ -2624,6 +2759,50 @@ Paid tape-outs a year, years 1-5:
    50% demand: 144, 858, 3,150, 5,250, 10,500
    25% demand: 72, 429, 1,596, 2,604, 5,250
    10% demand: 24, 165, 630, 1,050, 2,100
+```
+
+## E7. Merchant-Foundry Demand Test & Fab Gate
+
+```text
+=== Demand Test on Merchant Wafers ===
+4 runs over 2 years; setup $350,000, overhead $650,000 a year.
+
+--- 1. Net Cost of the Whole Test, $M, by Paid Designs per Run (Wafers at $1,500) ---
+Paid/run    4-in-1 masks, $2,500  4-in-1 masks, $1,000 full mask set, $2,500 full mask set, $1,000
+0                           1.87                  1.87                  2.11                  2.11
+10                          1.79                  1.85                  2.03                  2.09
+20                          1.72                  1.84                  1.95                  2.07
+30                          1.64                  1.82                  1.87                  2.05
+42                          1.54                  1.80                  1.78                  2.03
+
+--- 2. Designs a Year at Which Owning Beats Buying (share of fab capacity used) ---
+Merchant terms                           Overseas 5k               US 5k
+4-in-1 masks, $1,500 wafers             11,931 (46%)       26,004 (101%)
+4-in-1 masks, $1,000 wafers             21,437 (83%)       46,721 (182%)
+full mask set, $1,500 wafers             7,813 (30%)        17,029 (66%)
+full mask set, $1,000 wafers            11,011 (43%)        23,997 (93%)
+Counts 1.74 production wafers a year per yearly design. Over 100% does not fit.
+
+--- 3. Contracted Wafers a Year That Justify the Overseas Fab with Fewer Designs ---
+Merchant terms                       500 designs   1,000 designs   2,000 designs   4,000 designs
+4-in-1 masks, $1,500 wafers               28,624          27,372          24,868          19,860
+4-in-1 masks, $1,000 wafers               55,706          54,376          51,715          46,394
+full mask set, $1,500 wafers              27,964          26,052          22,229          14,581
+full mask set, $1,000 wafers              54,446          51,856          46,676          36,316
+x = does not fit a 5,000 wafer-a-month fab.
+
+--- 4. What Openness Costs: Owning Minus Buying, $M a Year, Wafers at $1,500 ---
+Fab, merchant masks                  500 designs   1,000 designs   2,000 designs   4,000 designs
+Overseas 5k, 4-in-1 masks                   30.1            28.7            26.1            20.9
+Overseas 5k, full mask set                  29.4            27.4            23.3            15.3
+US 5k, 4-in-1 masks                         67.1            65.7            63.1            57.9
+US 5k, full mask set                        66.4            64.4            60.3            52.3
+
+--- 5. Can the Test Tell 4.5% Conversion from 12%? ---
+ Designs  Pass mark  Passes if 4.5%  Passes if 12%
+      60          5             13%            86%
+     120         10              4%            92%
+     168         14              2%            95%
 ```
 
 ## F. 200 mm Fab Archetype Comparison & Sensitivity Sweeps

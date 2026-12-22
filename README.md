@@ -29,6 +29,7 @@
 | [`docs/build-cost-comparison.md`](docs/build-cost-comparison.md) | **The customer's decision:** custom chip against off-the-shelf parts for five example products, the chip price that wins, and which free IP blocks to build first |
 | [`docs/filling-a-fab.md`](docs/filling-a-fab.md) | **How many design starts fill a fab:** a reconstruction of Tim 'mithro' Ansell's GlobalFoundries wafer spreadsheet, checked against reported results and compared with our conversion assumptions; plus which customer mix pays for low-cost access |
 | [`docs/market-evidence.md`](docs/market-evidence.md) | **What public sources say about our weakest numbers:** shuttle demand, prototype-to-production conversion, reorder life, wafer price and bumping cost, and what they do to the five-year cash gap |
+| [`docs/demand-test.md`](docs/demand-test.md) | **Proposed first phase:** four shuttles on bought wafers for about $2M, testing demand and who will fund open process research, with what an open fab costs beyond buying wafers |
 | [`docs/review-guide.md`](docs/review-guide.md) | **How to review v1:** load the single-file Markdown whitepaper into an LLM, argue with it, and send back a structured feedback memo |
 | [`docs/experiments.md`](docs/experiments.md) | Concrete starter process-experiment archetypes (transistor model gaps, post-CMOS thin-film layers, antifuse memory, optical sensing) |
 | [`models/`](models/README.md) | Parameterized Python operating & business models comparing hosted runs, acquired 200 mm legacy fabs, and government-backed public R&D fabs |
@@ -79,6 +80,9 @@ python3 models/customer_mix_model.py
 
 # Five-year ramp with later, multi-year reorders and demand shortfalls
 python3 models/reorder_ramp.py
+
+# Merchant-foundry demand test: cost, and when a fab beats buying wafers
+python3 models/demand_test.py
 
 # Output machine-readable JSON
 python3 models/foundry_model.py --json
