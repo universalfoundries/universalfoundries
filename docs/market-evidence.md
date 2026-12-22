@@ -21,6 +21,8 @@
 
 Our ramp assumes 1,716 paid tape-outs in year 2 and 10,500 in year 4: about 2 and 12.5 times Europractice's annual total. Faster, cheaper runs may bring in new designers, and these runs may have been limited by capacity or awareness. But nothing found shows demand at that scale.
 
+**Demand for much smaller, cheaper designs is growing quickly.** Tiny Tapeout, at €70 a tile, took 2,684 designs in 2026 against 1,233 in 2025. All of them fitted on 17 chips, so they show interest rather than wafer volume. See [`ecosystem.md`](ecosystem.md).
+
 ### The price to beat
 
 [wafer.space's Run 3](https://wafer.space/) lists 1,000 bare dies per slot:

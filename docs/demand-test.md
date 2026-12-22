@@ -113,6 +113,8 @@ This table is our expectation, not a survey. Terms vary and need checking with e
 
 ## Work with existing shuttles
 
+[`ecosystem.md`](ecosystem.md) describes the shuttles, institutes and university labs already doing parts of this, and suggests selling one of the four runs as a faster, higher-priced service.
+
 wafer.space, Tiny Tapeout and ChipFoundry already serve these customers. A joint run would cost less, avoid splitting a small market, and start with an existing customer base. Before planning our own runs we should ask them three things: whether their runs were limited by demand or by slots, how many customers want production, and whether they would share a pilot.
 
 ## What is not known

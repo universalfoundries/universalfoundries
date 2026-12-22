@@ -44,7 +44,8 @@ CHAPTERS: list[tuple[str, str]] = [
     ("18. Filling a Fab: Design Starts & Production Customers", "filling-a-fab.md"),
     ("19. Market Evidence: Demand, Conversion, Price & Bumping", "market-evidence.md"),
     ("20. Demand Test: Shuttles on Bought Wafers First", "demand-test.md"),
-    ("21. Reviewing This Whitepaper with an LLM", "review-guide.md"),
+    ("21. The Low-Cost Silicon Ecosystem: Labs, Institutes & Shuttles", "ecosystem.md"),
+    ("22. Reviewing This Whitepaper with an LLM", "review-guide.md"),
 ]
 
 OUT_MD = ROOT / "site" / "downloads" / "Universal-Foundries-Whitepaper.md"

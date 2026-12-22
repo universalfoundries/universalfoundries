@@ -16,6 +16,8 @@ The v2 working assumption follows from this: if AI does the design from a librar
 
 Meanwhile, the same wave of AI that democratizes chip *design* on the outside also transforms *operating the fab* on the inside — letting a lean, donated-tool 200 mm facility instrument legacy equipment, automate defect classification and KGD selection, and fill every unsold shuttle slot with self-improvement experiments.
 
+**The goal is access, and a fab is one means to it.** University labs, public institutes and shared shuttles already serve parts of this need. [`ecosystem.md`](ecosystem.md) sets out what they do, what is missing, and which gaps need a new fab.
+
 ## What Universal Foundries Explores
 
 Universal Foundries explores an open-access, public-interest foundry model built around four principles:
