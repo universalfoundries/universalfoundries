@@ -28,7 +28,7 @@ Universal Foundries is a nonprofit. We treat yearly support as funding for a pub
 
 **An existing cleanroom would cut this to about $210–660M,** after paying to refit it.
 
-The earlier plan was to buy a running 5,000-wafer fab for $70–100M, which we put at $155–322M to open and $32–37M a year to run. That estimate has not had the same review and is probably too low as well. We found [no suitable fab for sale](fab-shortlist.md) at our size.
+The earlier plan was to buy a running 5,000-wafer fab for $70–100M, which we put at $155–322M to open and $32–37M a year to run. That estimate has not had the same review and is probably too low as well. We found [no suitable running fab for sale](fab-shortlist.md) at our size.
 
 ## Running cost a year
 

@@ -12,7 +12,7 @@
 
 ## Why this size
 
-We found [no suitable fab for sale](fab-shortlist.md) at our size. One mask writer supports about 375 runs a year, or about 1,560 wafers a month at 50 wafers a run. A larger fab would sit mostly idle at first.
+We found [no suitable running fab for sale](fab-shortlist.md) at our size. One mask writer supports about 375 runs a year, or about 1,560 wafers a month at 50 wafers a run. A larger fab would sit mostly idle at first.
 
 360 runs carry about 15,000 full-size designs a year, more than twice our plan's five-year average of about 6,800. Shared runs would fill the fab, so **production orders go to a partner fab.** Our process should match theirs closely enough to transfer.
 

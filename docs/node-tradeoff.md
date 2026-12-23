@@ -7,7 +7,7 @@
 1. **The curve has a step in it.** From 180 to 90 nm, used 200 mm fabs and tools exist, and the money to open rises gradually. At 65 nm most fabs move to 300 mm wafers, and the low estimate triples.
 2. **Finer chips do not make small runs cheaper.** Masks cost so much more that each unit of logic in a shared run costs more at every node below 180 nm, not less.
 3. **Speed suffers below 130 nm** if we have to buy masks: about 55 days, against 27.
-4. **180 nm remains the best start,** with tools that could later reach 130 nm; 90 nm would also need a separate copper line. We found [no fab for sale](fab-shortlist.md) that offers this at our size, so it may mean fitting out a cleanroom with used tools.
+4. **180 nm remains the best start,** with tools that could later reach 130 nm; 90 nm would also need a separate copper line. We found [no running fab for sale](fab-shortlist.md) that offers this at our size, so it may mean fitting out a cleanroom with used tools.
 
 ## The curve
 
