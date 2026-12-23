@@ -18,7 +18,7 @@
 | **Magnachip**, Gumi, South Korea | [130 nm](https://www.sec.gov/Archives/edgar/data/1325702/000119312526108435/mx-20251231.htm) | 36,000 | Whole company was for sale in 2025; no deal found | Partner lead; about 20% was reported idle in 2026 |
 | **SilTerra**, Kulim, Malaysia | [110 nm](https://www.silterra.com/technology) | About 46,000 | No. Owners [settled in October](https://theedgemalaysia.com/node/821148) and plan to expand | Partner lead, right location |
 | **Microchip Fab 2**, Tempe, US | 250 nm | Not found | Yes, but shut since May 2025 | Too coarse |
-| **LA Semiconductor**, Pocatello, US | 180 nm; [sellers say](https://www.semiconductor-digest.com/la-semiconductor-launches-sale-process-for-domestic-wafer-fabrication-facility/) its lithography can reach 130 nm | Not found | In receivership; closed in 2026 | Right process, but idle; tools and ownership unclear |
+| **LA Semiconductor**, Pocatello, US | 180 nm; [sellers say](https://www.semiconductor-digest.com/la-semiconductor-launches-sale-process-for-domestic-wafer-fabrication-facility/) its lithography can reach 130 nm | Not found | In receivership; closed in 2026 | Right process, but idle; tools and ownership unclear ([more](pocatello-site.md)) |
 | **Former SK hynix**, Eugene, US | None; no process tools confirmed | – | [Yes](https://evertiq.com/design/2026-10-14-former-sk-hynix-200mm-fab-in-oregon-up-for-sale) | A shell, for used tools |
 
 **Size is the real problem.** LFoundry has about 1,300 employees. Our budget assumes about 270, plus an open-data team. We could not afford to run a fab like that, even if someone gave it to us.

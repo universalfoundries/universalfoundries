@@ -36,6 +36,7 @@
 | [`docs/maker-demand.md`](docs/maker-demand.md) | **Who could fill the fab:** demand from the top down as AI makes design easier, how few people it takes, and when the fab runs out of room |
 | [`docs/node-tradeoff.md`](docs/node-tradeoff.md) | **Money against ambition:** what each process node from 180 to 28 nm costs to open and run, and what it buys |
 | [`docs/fab-shortlist.md`](docs/fab-shortlist.md) | **Which fab could we get:** what each candidate can make, whether it is available, and three ways forward |
+| [`docs/pocatello-site.md`](docs/pocatello-site.md) | **An empty 180 nm fab in Idaho:** what is there, what we don't know, and what would worry us |
 | [`docs/used-tool-fab.md`](docs/used-tool-fab.md) | **Building from used tools:** what a 1,500 wafer-a-month fab needs and costs, and how it compares with real projects |
 | [`docs/ecosystem.md`](docs/ecosystem.md) | **Who already does this:** university labs, public institutes and shared shuttles compared on price, speed, demand and funding, and which gaps need a new fab |
 | [`docs/review-guide.md`](docs/review-guide.md) | **How to review v1:** load the single-file Markdown whitepaper into an LLM, argue with it, and send back a structured feedback memo |
