@@ -1,6 +1,6 @@
 # Universal Foundries — Technical & Economic Whitepaper (Markdown edition)
 
-> Generated 2026-12-22 from https://github.com/universalfoundries/universalfoundries (rev `9f1cdbc`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
+> Generated 2026-12-23 from https://github.com/universalfoundries/universalfoundries (rev `c70dbd2`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
 
 > Reviewing this with an LLM? Start at the last chapter, "Reviewing This Whitepaper with an LLM".
 
@@ -2602,7 +2602,7 @@ Taiwan's, Japan's, Korea's and Canada's public chip-access programs, imec, CEA-L
 
 ## Why this size
 
-We found [no suitable fab for sale](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-shortlist.md) at our size. One mask writer supports about 375 runs a year, or about 1,560 wafers a month at 50 wafers a run. A larger fab would sit mostly idle at first.
+We found [no suitable running fab for sale](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-shortlist.md) at our size. One mask writer supports about 375 runs a year, or about 1,560 wafers a month at 50 wafers a run. A larger fab would sit mostly idle at first.
 
 360 runs carry about 15,000 full-size designs a year, more than twice our plan's five-year average of about 6,800. Shared runs would fill the fab, so **production orders go to a partner fab.** Our process should match theirs closely enough to transfer.
 
@@ -2737,7 +2737,7 @@ Universal Foundries is a nonprofit. We treat yearly support as funding for a pub
 
 **An existing cleanroom would cut this to about $210–660M,** after paying to refit it.
 
-The earlier plan was to buy a running 5,000-wafer fab for $70–100M, which we put at $155–322M to open and $32–37M a year to run. That estimate has not had the same review and is probably too low as well. We found [no suitable fab for sale](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-shortlist.md) at our size.
+The earlier plan was to buy a running 5,000-wafer fab for $70–100M, which we put at $155–322M to open and $32–37M a year to run. That estimate has not had the same review and is probably too low as well. We found [no suitable running fab for sale](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-shortlist.md) at our size.
 
 ## Running cost a year
 
@@ -3006,7 +3006,7 @@ We count each paid design at $9,762, its cost on bought wafers ([`demand-test.md
 1. **The curve has a step in it.** From 180 to 90 nm, used 200 mm fabs and tools exist, and the money to open rises gradually. At 65 nm most fabs move to 300 mm wafers, and the low estimate triples.
 2. **Finer chips do not make small runs cheaper.** Masks cost so much more that each unit of logic in a shared run costs more at every node below 180 nm, not less.
 3. **Speed suffers below 130 nm** if we have to buy masks: about 55 days, against 27.
-4. **180 nm remains the best start,** with tools that could later reach 130 nm; 90 nm would also need a separate copper line. We found [no fab for sale](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-shortlist.md) that offers this at our size, so it may mean fitting out a cleanroom with used tools.
+4. **180 nm remains the best start,** with tools that could later reach 130 nm; 90 nm would also need a separate copper line. We found [no running fab for sale](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-shortlist.md) that offers this at our size, so it may mean fitting out a cleanroom with used tools.
 
 ## The curve
 
@@ -3089,7 +3089,7 @@ python3 models/node_tradeoff.py
 
 ## What we found
 
-1. **We found no fab for sale that fits our plan.** The ones that reach 130 or 90 nm are six to ten times our size, and none is openly listed. The ones that are listed are too coarse, or are empty buildings.
+1. **We found no running fab for sale that fits our plan.** The ones that reach 130 or 90 nm are six to ten times our size, and none is openly listed. The ones that are listed are too coarse, closed, or empty buildings.
 2. **The market has tightened.** Used 200 mm fabs are fuller than last year, so our $70–100M price may be too low.
 3. **Tools may be easier to get than a fab.** Samsung is leaving 200 mm chipmaking by 2030, and sold about 300 tools from one closed line this autumn.
 4. **South Korea is giving used 200 mm tools to public chip labs for free.** That is the closest thing we have seen to our own idea.
@@ -3103,7 +3103,7 @@ python3 models/node_tradeoff.py
 | **Magnachip**, Gumi, South Korea | [130 nm](https://www.sec.gov/Archives/edgar/data/1325702/000119312526108435/mx-20251231.htm) | 36,000 | Whole company was for sale in 2025; no deal found | Partner lead; about 20% was reported idle in 2026 |
 | **SilTerra**, Kulim, Malaysia | [110 nm](https://www.silterra.com/technology) | About 46,000 | No. Owners [settled in October](https://theedgemalaysia.com/node/821148) and plan to expand | Partner lead, right location |
 | **Microchip Fab 2**, Tempe, US | 250 nm | Not found | Yes, but shut since May 2025 | Too coarse |
-| **LA Semiconductor**, Pocatello, US | 180 nm | Not found | Yes, in receivership | No room to go finer |
+| **LA Semiconductor**, Pocatello, US | 180 nm; [sellers say](https://www.semiconductor-digest.com/la-semiconductor-launches-sale-process-for-domestic-wafer-fabrication-facility/) its lithography can reach 130 nm | Not found | In receivership; closed in 2026 | Right process, but idle; tools and ownership unclear |
 | **Former SK hynix**, Eugene, US | None; no process tools confirmed | – | [Yes](https://evertiq.com/design/2026-10-14-former-sk-hynix-200mm-fab-in-oregon-up-for-sale) | A shell, for used tools |
 
 **Size is the real problem.** LFoundry has about 1,300 employees. Our budget assumes about 270, plus an open-data team. We could not afford to run a fab like that, even if someone gave it to us.
