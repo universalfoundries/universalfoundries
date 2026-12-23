@@ -83,7 +83,7 @@ Below those volumes, the extra cost of owning is the price of openness. For wafe
 | 2,000 | $23–25M | $60–62M |
 | 4,000 | $15–19M | $52–56M |
 
-**This is the number to put in front of funders:** roughly $25–30M a year for an open overseas fab in its early years, less whatever anchor wafer contracts and faster service bring in. For scale, our sovereign-fab model already assumes $20M a year of public and philanthropic operating support, for a larger fab ([`assumptions.json`](../models/assumptions.json)).
+**This is the number to put in front of funders:** roughly $25–30M a year for an open overseas fab in its early years, less whatever anchor wafer contracts and faster service bring in. **Update:** adding tool replacement and an open-data team raises this to about $35–40M in Southeast Asia for a 5,000-wafer fab. The smaller 1,500-wafer fab we now plan needs about $30–50M there, and more elsewhere ([`public-fab-budget.md`](public-fab-budget.md)). For scale, our sovereign-fab model already assumes $20M a year of public and philanthropic operating support, for a larger fab ([`assumptions.json`](../models/assumptions.json)).
 
 Funders will ask what that buys that a partner lab cannot. The answer should be specific:
 

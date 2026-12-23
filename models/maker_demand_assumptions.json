@@ -1,0 +1,32 @@
+{
+  "_meta": {"notes": "Top-down demand for the open fab in the years it would operate. basis: 'sourced' or 'placeholder'. See docs/maker-demand.md."},
+  "world_population": 8200000000,
+  "groups": [
+    {"group": "Software developers", "people": 48400000, "basis": "sourced", "source": "SlashData, Q3 2025"},
+    {"group": "Arduino users", "people": 33000000, "basis": "sourced", "source": "Qualcomm announcement, October 2025; company figure"},
+    {"group": "Engineering students", "people": 40000000, "basis": "placeholder", "source": "269M students worldwide (UNESCO, 2024) at a guessed 15% in engineering"},
+    {"group": "Researchers", "people": 8854000, "basis": "sourced", "source": "UNESCO, 2018, full-time equivalent"}
+  ],
+  "overlap_discount": {"value": 0.5, "basis": "placeholder"},
+  "off_the_shelf_share": {"value": 0.9, "basis": "placeholder", "note": "People whose ideas work on a chip they can already buy"},
+  "market": {
+    "base_year": 2026,
+    "designs_by_year": {"2023": 417, "2024": 957, "2025": 1233, "2026": 2684},
+    "next_year_forecast": 4000,
+    "source": "Tiny Tapeout public shuttle table and its forecast, docs/ecosystem.md",
+    "ceiling_share_of_pool": {"value": 0.01, "basis": "placeholder", "note": "Designs a year at which growth stops, as a share of the pool"}
+  },
+  "first_operating_year": 2030,
+  "operating_years": 5,
+  "extra_tries_from_speed": {"value": 2.0, "basis": "placeholder", "note": "A team could try 3.5 times as often at 60 days; not all will"},
+  "our_share": {"value": 0.5, "basis": "placeholder"},
+  "step_up": {
+    "full_tile": {"value": 0.03, "basis": "sourced", "note": "54 whole-die slots on wafer.space Run 2 is 2-4% of a year of Tiny Tapeout designs"},
+    "quarter_tile": {"value": 0.10, "basis": "placeholder"}
+  },
+  "small_designs_per_tile": 158,
+  "small_designs_per_tile_note": "2,684 designs on 17 Tiny Tapeout chips in 2026; chip sizes differ from our tile",
+  "minimum_runs_per_year": 52,
+  "mask_writers": 1,
+  "location": "Southeast Asia"
+}

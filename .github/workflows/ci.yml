@@ -31,6 +31,11 @@ jobs:
           python3 models/reorder_ramp.py
           python3 models/demand_test.py
           python3 models/mask_shop_model.py
+          python3 models/public_fab_budget.py
+          python3 models/maker_demand.py
+          python3 models/chip_offers.py
+          python3 models/node_tradeoff.py
+          python3 models/used_tool_fab.py
       - name: Verify website & whitepaper artifacts
         run: |
           python3 -m py_compile whitepaper/build_pdf.py

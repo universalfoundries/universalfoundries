@@ -9,7 +9,7 @@ import sys
 import unittest
 from pathlib import Path
 
-from cost_per_die import CostConfig, STEPPER_22X22_OVERRIDES, compute_cost_per_die
+from cost_per_die import CostConfig, STEPPER_22X22_OVERRIDES, all_good_chips, compute_cost_per_die
 
 
 class CostPerDieTests(unittest.TestCase):
@@ -79,6 +79,15 @@ class CostPerDieTests(unittest.TestCase):
         self.assertLess(quarter.direct_cost_per_die_usd, full.direct_cost_per_die_usd)
         with self.assertRaises(ValueError):
             compute_cost_per_die(100, 0.90, 250, tile_fraction=0.3)
+
+    def test_shipping_every_good_chip_from_fifty_wafers(self) -> None:
+        small, large = all_good_chips(0.80, 25), all_good_chips(0.80, 50)
+        for b in (small, large):
+            self.assertEqual(b.cassettes_needed, 1)
+        self.assertEqual(large.wafers_run, 50)
+        self.assertAlmostEqual(large.order_qty_chips / small.order_qty_chips, 2, places=1)
+        self.assertLess(2500 / large.order_qty_chips, 2.50)
+        self.assertLess(large.slot_direct_total_usd - small.slot_direct_total_usd, 400)
 
     def test_cli_runs_cleanly(self) -> None:
         script = Path(__file__).with_name("cost_per_die.py")

@@ -89,9 +89,9 @@ For someone iterating with AI, this matters more than the price. A design that t
 | Shared runs | 10 |
 | Outside partners using its services | about 50 |
 
-- **Our cost of openness is realistic.** [`demand-test.md`](demand-test.md) estimates $25–30M a year for an overseas fab. IHP's core funding is in the same range, and IHP says it does not cover the full running of the facility. IHP also pays for research departments we may not need, so its total is not a like-for-like cost.
+- **Our cost of openness is realistic.** [`public-fab-budget.md`](public-fab-budget.md) estimates about $30–50M a year at first for a 1,500 wafer-a-month fab in Southeast Asia. IHP's core funding, about $40M, is in the same range, and IHP says it does not cover the full running of the facility. IHP also pays for research departments we may not need, so its total is not a like-for-like cost.
 - **Free runs drew modest numbers.** Six free open-source runs from May 2024 to September 2025 took 95 submissions. Three were Tiny Tapeout chips, which carried 723 designs between them.
-- **It is already very open.** Designs on its open runs must be published, along with measurements. Its [process specification](https://github.com/IHP-GmbH/IHP-Open-PDK) gives the order of the main steps, layer thicknesses and pass limits. It does not give the recipe settings needed to run those steps.
+- **It is already very open.** Designs on its open runs must be published, along with measurements, though we [found no clear chip measurements](public-value-evidence.md) in the run repositories. Its [process specification](https://github.com/IHP-GmbH/IHP-Open-PDK) gives the order of the main steps, layer thicknesses and pass limits. It does not give the recipe settings needed to run those steps.
 
 **SCL Mohali**, a government 180 nm line, makes chips for India's student design program. It has handled [122 submissions from 46 institutions over six shared runs](https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jan/doc2026117760001.pdf), with 56 chips delivered by January 2026.
 

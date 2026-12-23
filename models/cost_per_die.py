@@ -378,6 +378,7 @@ def print_report(cfg: CostConfig, shuttles_per_year: int, raw_yield: float) -> N
 
     print_fulfillment_options(cfg, shuttles_per_year)
     print_subtile_modules(cfg, shuttles_per_year)
+    print_all_good_chips(cfg, shuttles_per_year)
 
 
 def print_fulfillment_options(cfg: CostConfig, shuttles_per_year: int, order_qty: int = 1000) -> None:
@@ -433,6 +434,27 @@ def print_subtile_modules(cfg: CostConfig, shuttles_per_year: int) -> None:
         "Yield from the Stapper model at each die area. Loaded cost assumes the extra slots sell at the\n"
         "same 70% fill. The carrier price is reviewer-reported, not a quote."
     )
+
+
+def all_good_chips(raw_yield: float, wafers: int, shuttles_per_year: int = 250, cfg: CostConfig = CostConfig(), fulfillment: str = "bare_die") -> DieCostBreakdown:
+    """Ship every good chip from one load of wafers, not a fixed 100."""
+    c = replace(cfg, wafers_per_cassette=wafers)
+    keep = {"bare_die": c.bare_die_handling_yield, "qfn48": c.packaging_yield}[fulfillment]
+    # The small margin stops rounding from triggering a second load of wafers.
+    qty = int(c.shots_per_200mm_wafer * wafers * raw_yield * keep) - 2
+    return compute_cost_per_die(qty, raw_yield, shuttles_per_year, c, fulfillment)
+
+
+def print_all_good_chips(cfg: CostConfig, shuttles_per_year: int, price: float = 2500.0) -> None:
+    print(f"\n--- 7. Ship Every Good Chip for ${price:,.0f} (Full Tile, 180 nm) ---")
+    print(f"{'Wafers':>6}{'Delivered as':>14}{'Yield':>7}{'Chips':>8}{'Price each':>12}{'Direct each':>13}{'Direct/slot':>13}")
+    for wafers in (25, 50):
+        for f in ("bare_die", "qfn48"):
+            for y in (0.59, 0.80):
+                b = all_good_chips(y, wafers, shuttles_per_year, cfg, f)
+                print(f"{wafers:>6}{f:>14}{y:>7.0%}{b.order_qty_chips:>8,}{f'${price / b.order_qty_chips:,.2f}':>12}"
+                      f"{f'${b.direct_cost_per_die_usd:,.2f}':>13}{f'${b.slot_direct_total_usd:,.0f}':>13}")
+    print("Bare-die handling costs are placeholders. Fab running costs are not included.")
 
 
 def main() -> int:

@@ -61,7 +61,7 @@ class Year:
     gap_by_floor_usd: dict[str, float]
 
 
-def run(data: dict[str, Any], s: Scenario, demand: float = 1.0) -> list[Year]:
+def run(data: dict[str, Any], s: Scenario, demand: float = 1.0, capacity_wafers: int = CAPACITY_WAFERS) -> list[Year]:
     cfg, floors = data["early_loading"], data["fab_fixed_cost_benchmarks"]
     shuttle_only = with_conversion(data, 0.0)
     margin = customer_contribution(data, s.wafers_per_year, s.price_case) / s.wafers_per_year
@@ -76,7 +76,7 @@ def run(data: dict[str, Any], s: Scenario, demand: float = 1.0) -> list[Year]:
         ages = ((n, i - j - s.lag_years) for j, n in enumerate(tapeouts))
         products = sum(n * s.conversion * s.retention**a for n, a in ages if a >= 0)
         wanted = products * s.wafers_per_year
-        made = min(wanted, CAPACITY_WAFERS - sc.mpw_wafers_per_year)
+        made = min(wanted, max(0, capacity_wafers - sc.mpw_wafers_per_year))
         contribution = sc.total_contribution_before_fab_fixed_usd + made * margin
         years.append(
             Year(

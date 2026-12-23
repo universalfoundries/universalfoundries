@@ -1,0 +1,63 @@
+{
+  "_meta": {
+    "status": "DRAFT - budget for buying a 5,000 wafer-a-month fab. The main plan replaces several lines using used_tool_fab_assumptions.json. Low and high ends of planning ranges, not quotes.",
+    "currency": "USD",
+    "basis": "sourced = taken from another document or model in this repository; placeholder = our guess, no source yet"
+  },
+  "capital": [
+    {"item": "Buy a running 200 mm fab", "low_usd": 70000000, "high_usd": 100000000, "basis": "sourced", "source": "docs/governance.md"},
+    {"item": "Working capital", "low_usd": 10000000, "high_usd": 18000000, "basis": "placeholder", "source": "High end is the 30k wafer-a-month sovereign fab in assumptions.json; low end is a guess for a smaller line"},
+    {"item": "Environmental reserve", "low_usd": 5000000, "high_usd": 8000000, "basis": "sourced", "source": "models/assumptions.json"},
+    {"item": "Sensors and open control software", "low_usd": 10000000, "high_usd": 15000000, "basis": "sourced", "source": "docs/governance.md"},
+    {"item": "Mask shop", "low_usd": 4000000, "high_usd": 12000000, "basis": "sourced", "source": "docs/mask-shop-first.md"},
+    {"item": "Test and packaging line", "low_usd": 5000000, "high_usd": 15000000, "basis": "placeholder", "source": "Never priced before"},
+    {"item": "Bring up and qualify the open process", "low_usd": 10000000, "high_usd": 30000000, "basis": "placeholder", "source": "Never priced before; excludes staff, which are in running costs"}
+  ],
+  "contingency": {"low": 0.15, "high": 0.25, "basis": "placeholder"},
+  "cold_fab_restart_usd": {"low": 30000000, "high": 100000000, "basis": "sourced", "source": "docs/fab-deals-and-targets.md section 4"},
+  "running": {
+    "staff": 300,
+    "staff_note": "Low end of 300-550 for 5-10k wafers a month in docs/economics-benchmarks.md",
+    "non_staff_fixed_usd": 16000000,
+    "non_staff_note": "Backed out: the $28M overseas benchmark less 300 staff at $40,000",
+    "regions_loaded_salary_usd": {"Southeast Asia": 40000, "Taiwan": 68000, "Japan": 85000, "Western Europe": 120000},
+    "us_fixed_usd": 65000000,
+    "tool_replacement_usd": {"low": 2000000, "high": 5000000, "basis": "placeholder"},
+    "open_team_usd": {"low": 2000000, "high": 4000000, "basis": "placeholder", "note": "People who publish data, maintain the design kit and software, and support outside contributors"}
+  },
+  "build_phase": {
+    "years": {"low": 1, "high": 2},
+    "share_of_running_cost": {"low": 0.75, "high": 1.0},
+    "basis": "placeholder"
+  },
+  "iteration": {
+    "redesign_days": 30,
+    "today_wait_for_run_days": 45,
+    "today_close_to_chip_days": [183, 396],
+    "basis": "Redesign time is a placeholder; 45 days is the average wait for a quarterly run; 6-13 months from docs/ecosystem.md"
+  },
+  "offers": {
+    "wafers_per_run": 50,
+    "price_usd": {"full": 2500, "quarter": 500, "small": 100},
+    "full_yield": {"early": 0.59, "mature": 0.80},
+    "quarter_yield": {"early": 0.87, "mature": 0.94},
+    "yield_note": "Early yields are the D0 = 5 figures in docs/die-size-trade-study.md. Mature quarter-tile yield uses the same formula at the defect level that gives 80% on a full tile",
+    "quarter_chips": 100,
+    "small": {
+      "designs_per_chip": 158,
+      "checks_usd": 5,
+      "breakout_board_usd": 10,
+      "demo_board_usd": 40,
+      "postage_usd": 25,
+      "basis": "placeholder",
+      "note": "Tiny Tapeout sells full kits at EUR 150-300 and an FPGA kit at EUR 90 (its store, 22 December 2026), and has charged EUR 25 for shipping. Retail prices, not costs"
+    }
+  },
+  "public_value": {
+    "access_value_per_design_usd": 9762,
+    "access_note": "Cost per design on bought wafers, 42 designs a run, docs/demand-test.md. A replacement cost, not proof that designers would pay it",
+    "value_per_user_usd": {"low": 2573, "high": 4500},
+    "value_per_user_note": "Yearly stated willingness to pay by users of open biology data: $2,573 (Protein Data Bank study, 2016 dollars) and GBP 3,352 (EMBL-EBI, 2025), at an assumed $1.34 a pound. No chip-data survey exists",
+    "opening_cost_spread_years": 20
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "_meta": {"notes": "Money needed and what it buys at each process node, 5,000 wafers a month, Southeast Asia. Fab prices are anchored to sales; other rows are mostly guesses. See docs/node-tradeoff.md."},
+  "nodes": [
+    {"nm": 180, "wafer_mm": 200, "fab_usd": [70e6, 100e6], "fab_basis": "docs/governance.md; similar fabs sold for $66M-$236M", "qualify_usd": [10e6, 30e6], "staff": 300, "non_staff_usd": 16e6, "own_masks": true, "mask_set_usd": [9200, 9200], "masks": 25, "open_kit": "GlobalFoundries"},
+    {"nm": 130, "wafer_mm": 200, "fab_usd": [70e6, 130e6], "fab_basis": "SilTerra about $67M (2021); upper end is a guess", "qualify_usd": [15e6, 45e6], "staff": 320, "non_staff_usd": 18e6, "own_masks": true, "mask_set_usd": [18400, 18400], "masks": 30, "open_kit": "SkyWater, IHP"},
+    {"nm": 90, "wafer_mm": 200, "fab_usd": [87e6, 200e6], "fab_basis": "Infineon Fab 25, 65-130 nm, $86.5M (2025), with a supply contract; upper end is a guess", "qualify_usd": [30e6, 80e6], "staff": 360, "non_staff_usd": 22e6, "own_masks": false, "mask_set_usd": [150000, 600000], "masks": 37, "open_kit": "None we confirmed"},
+    {"nm": 65, "wafer_mm": 300, "fab_usd": [430e6, 700e6], "fab_basis": "East Fishkill: $430M price, about $700M with later spending (2019)", "qualify_usd": [50e6, 150e6], "staff": 500, "non_staff_usd": 40e6, "own_masks": false, "mask_set_usd": [200000, 900000], "masks": 37, "open_kit": "ICsprout, 55 nm"},
+    {"nm": 40, "wafer_mm": 300, "fab_usd": [600e6, 900e6], "fab_basis": "Mie Fujitsu: $506M for 84.1%, or $602M for all of it (2019); upper end is a guess", "qualify_usd": [80e6, 200e6], "staff": 600, "non_staff_usd": 50e6, "own_masks": false, "mask_set_usd": [500000, 2000000], "masks": 37, "open_kit": "None we found"},
+    {"nm": 28, "wafer_mm": 300, "fab_usd": [930e6, 1500e6], "fab_basis": "No used sale found. CSET new-fab cost of $8,144 per yearly wafer, raised 1.9 times for a small fab; upper end is a guess", "qualify_usd": [150e6, 400e6], "staff": 750, "non_staff_usd": 70e6, "own_masks": false, "mask_set_usd": [800000, 4000000], "masks": 37, "open_kit": "None we found"}
+  ],
+  "new_fab_usd_per_yearly_wafer": {"90": 4649, "65": 5456, "40": 6404, "28": 8144},
+  "small_fab": {"reference_wspm": 25000, "scale_exponent": 0.6, "basis": "placeholder"},
+  "paid_designs_per_run": 42,
+  "days_per_mask_layer": 0.75,
+  "bought_mask_days": 21,
+  "own_mask_days": 2,
+  "other_days": 6
+}

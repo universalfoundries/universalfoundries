@@ -31,6 +31,12 @@
 | [`docs/market-evidence.md`](docs/market-evidence.md) | **What public sources say about our weakest numbers:** shuttle demand, prototype-to-production conversion, reorder life, wafer price and bumping cost, and what they do to the five-year cash gap |
 | [`docs/demand-test.md`](docs/demand-test.md) | **Proposed first phase:** four shuttles on bought wafers for about $2M, testing demand and who will fund open process research, with what an open fab costs beyond buying wafers |
 | [`docs/mask-shop-first.md`](docs/mask-shop-first.md) | **Option under study:** own the mask shop and rent the wafer line, with break-even volumes, days saved, and reviving an old mask writer as the first hardware project |
+| [`docs/public-fab-budget.md`](docs/public-fab-budget.md) | **What the open fab costs and buys:** one budget by location and demand, treating yearly support as funding for a public good |
+| [`docs/public-value-evidence.md`](docs/public-value-evidence.md) | **Evidence of public value:** what open design kits have produced, how other fields value open data, and how many users we would need |
+| [`docs/maker-demand.md`](docs/maker-demand.md) | **Who could fill the fab:** demand from the top down as AI makes design easier, how few people it takes, and when the fab runs out of room |
+| [`docs/node-tradeoff.md`](docs/node-tradeoff.md) | **Money against ambition:** what each process node from 180 to 28 nm costs to open and run, and what it buys |
+| [`docs/fab-shortlist.md`](docs/fab-shortlist.md) | **Which fab could we get:** what each candidate can make, whether it is available, and three ways forward |
+| [`docs/used-tool-fab.md`](docs/used-tool-fab.md) | **Building from used tools:** what a 1,500 wafer-a-month fab needs and costs, and how it compares with real projects |
 | [`docs/ecosystem.md`](docs/ecosystem.md) | **Who already does this:** university labs, public institutes and shared shuttles compared on price, speed, demand and funding, and which gaps need a new fab |
 | [`docs/review-guide.md`](docs/review-guide.md) | **How to review v1:** load the single-file Markdown whitepaper into an LLM, argue with it, and send back a structured feedback memo |
 | [`docs/experiments.md`](docs/experiments.md) | Concrete starter process-experiment archetypes (transistor model gaps, post-CMOS thin-film layers, antifuse memory, optical sensing) |
@@ -86,6 +92,9 @@ python3 models/reorder_ramp.py
 
 # Merchant-foundry demand test: cost, and when a fab beats buying wafers
 python3 models/demand_test.py
+
+# Open fab budget by location, and what the support buys
+python3 models/public_fab_budget.py
 
 # Output machine-readable JSON
 python3 models/foundry_model.py --json

@@ -1,0 +1,60 @@
+{
+  "_meta": {"notes": "Fitting out a 1,500 wafer-a-month, 200 mm, 180 nm fab with used tools. Revised 22 December 2026 after two independent AI reviews. Nearly all values are engineering estimates, not quotes. See docs/used-tool-fab.md."},
+  "wspm": 1500,
+  "useful_hours_share": {"value": 0.55, "note": "Uptime times loading. Spares, not this share, set most counts"},
+  "min_note": "Tools are kept apart by process and contamination, with a spare for most groups",
+  "tools": [
+    {"tool": "KrF scanner", "steps": 14, "wafers_per_hour": 50, "min": 3, "price_usd": [300000, 700000]},
+    {"tool": "i-line scanner, full field", "steps": 11, "wafers_per_hour": 50, "min": 2, "price_usd": [200000, 500000]},
+    {"tool": "Coat and develop track", "steps": 25, "wafers_per_hour": 50, "min": 4, "price_usd": [150000, 400000]},
+    {"tool": "Line-width microscope", "steps": 2, "wafers_per_hour": 25, "min": 2, "price_usd": [100000, 300000]},
+    {"tool": "Overlay metrology", "steps": 2, "wafers_per_hour": 40, "min": 2, "price_usd": [50000, 150000]},
+    {"tool": "Dry etcher", "steps": 19, "wafers_per_hour": 15, "min": 7, "price_usd": [90000, 220000]},
+    {"tool": "Resist strip", "steps": 26, "wafers_per_hour": 40, "min": 3, "price_usd": [50000, 120000]},
+    {"tool": "Wet bench", "steps": 45, "wafers_per_hour": 100, "min": 8, "price_usd": [150000, 400000]},
+    {"tool": "Ion implanter", "steps": 19, "wafers_per_hour": 40, "min": 5, "price_usd": [300000, 900000]},
+    {"tool": "Furnace tube", "steps": 13, "wafers_per_hour": 17, "min": 11, "price_usd": [40000, 185000]},
+    {"tool": "Rapid heating", "steps": 5, "wafers_per_hour": 20, "min": 3, "price_usd": [100000, 250000]},
+    {"tool": "Metal deposition", "steps": 14, "wafers_per_hour": 15, "min": 4, "price_usd": [200000, 500000]},
+    {"tool": "Insulator deposition", "steps": 19, "wafers_per_hour": 15, "min": 6, "price_usd": [150000, 320000]},
+    {"tool": "Tungsten deposition", "steps": 6, "wafers_per_hour": 15, "min": 2, "price_usd": [150000, 300000]},
+    {"tool": "Polisher", "steps": 13, "wafers_per_hour": 20, "min": 5, "price_usd": [90000, 600000]},
+    {"tool": "Film thickness metrology", "steps": 6, "wafers_per_hour": 30, "min": 2, "price_usd": [100000, 300000]},
+    {"tool": "Defect inspection", "steps": 2, "wafers_per_hour": 10, "min": 2, "price_usd": [200000, 600000]},
+    {"tool": "Defect review microscope and particle counter", "steps": 0, "wafers_per_hour": 1, "min": 2, "price_usd": [30000, 400000]},
+    {"tool": "Wafer sorters, laser marker and scrubbers", "steps": 0, "wafers_per_hour": 1, "min": 5, "price_usd": [30000, 400000]},
+    {"tool": "Resistance, stress and electrical test", "steps": 0, "wafers_per_hour": 1, "min": 4, "price_usd": [30000, 400000]}
+  ],
+  "refurbish_share_of_price": [0.5, 1.0],
+  "move_and_install_per_tool_usd": [250000, 500000],
+  "gas_and_chemical_systems_usd": [12000000, 35000000],
+  "cleanroom": {"square_feet": [25000, 35000], "usd_per_square_foot": [1000, 2500], "basis": "Area includes the mask shop, test and support. Contractor guides: $700-1,800 a square foot for ISO 5, $1,650 and up for ISO 4"},
+  "utilities_usd": [20000000, 50000000],
+  "building_usd": [20000000, 45000000],
+  "site_design_permits_usd": [8000000, 25000000],
+  "first_spares_usd": [5000000, 15000000],
+  "other_capital_usd": {
+    "Mask shop": [12000000, 25000000],
+    "Bring up and qualify the open process": [20000000, 50000000]
+  },
+  "mask_note": "The $12M writer is the smallest that can make masks for 360 runs a year. The $4M one stops at about 145",
+  "contingency": [0.25, 0.40],
+  "running": {
+    "staff": 270,
+    "non_staff_usd": [15000000, 30000000],
+    "us_fixed_usd": 60000000,
+    "note": "Staff exclude the open-data team, which has its own budget line. US: 270 staff at $135,000, plus other costs scaled up from overseas"
+  },
+  "build": {
+    "new_site": {"years": [4, 6], "share_of_running_cost": [0.5, 0.65]},
+    "existing_cleanroom": {"years": [3, 5], "share_of_running_cost": [0.5, 0.65]}
+  },
+  "ai": {
+    "speedup": 10,
+    "note": "Our belief, not evidence: AI and robots cut headcount and build time tenfold. It does not change tools, buildings, power or gases",
+    "us_salary_usd": 135000,
+    "labor_heavy": ["Refurbish", "Move and install", "Site, design and permits", "Bring up and qualify the open process"],
+    "labor_heavy_note": "Upper bound: these lines also fall tenfold, though they include parts, freight, fees and test wafers"
+  },
+  "existing_cleanroom_retrofit_share": [0.25, 0.35]
+}

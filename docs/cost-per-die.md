@@ -2,6 +2,45 @@
 
 > **Status: Quantitative Unit-Economics Analysis (December 2026).** Computed from [`models/cost_per_die.py`](../models/cost_per_die.py), grounded in our standardized `3.48 × 3.48 mm` QFN-48 trade study ([`docs/die-size-trade-study.md`](die-size-trade-study.md)), captive Mycronic SLX mask-shop model ([`docs/mask-shop.md`](mask-shop.md)), and SEC-benchmarked 200 mm fab opex ([`docs/economics-benchmarks.md`](economics-benchmarks.md)).
 
+## Proposed Standard Offer: 180 nm, 50 Wafers, Every Good Chip
+
+> **Added 22 December 2026,** after reviewer feedback. The baseline below still describes the earlier offer: 25 wafers and 100 packaged chips. The budget and demand models use this offer; the older models still use the earlier one.
+
+$2,500 for 100 packaged chips is $25 each. That rules out most products, and it throws away most of the good chips on the wafers. Shipping all of them, bare and tested, changes the price:
+
+| Wafers | Yield | Chips | Price each at $2,500 | Direct cost each |
+|---:|---:|---:|---:|---:|
+| 25 | 59% (early) | 377 | $6.63 | $2.68 |
+| 50 | 59% (early) | 757 | $3.30 | $1.83 |
+| **50** | **80%** | **1,027** | **$2.43** | **$1.36** |
+
+- **The second 25 wafers add about $370–380 per design** and double the chips.
+- **Packaging has to cost extra.** Packaging every chip costs us about $3.30 each at 80% yield.
+- **Wafers and masks run out together.** The 1,500 wafer-a-month fab we plan can make 360 runs of 50 wafers a year; one mask writer supports 375.
+- **It earns a little less.** If nobody buys packaging, each full-size design brings in about $200 less than under the earlier offer. Over the first five years at full demand, about 34,000 designs, that is roughly $7M.
+- **Not yet checked:** bare-chip handling costs are placeholders, and 50 wafers may add processing days.
+
+### Smaller and cheaper options
+
+From [`models/chip_offers.py`](../models/chip_offers.py), on the same 50-wafer runs:
+
+| Offer | Price | Chips | Direct cost | Left over |
+|---|---:|---:|---:|---:|
+| Quarter tile, bare | $500 | 100 | $489 | $11 |
+| Quarter tile, packaged | $500 | 100 | $719 | −$219 |
+| Quarter tile, every good chip, bare | $500 | about 1,100 | $645 | −$145 |
+| Small design on a shared chip, with demo board | $100 | 1 | $91 | $9 |
+| Small design, small board only | $100 | 1 | $51 | $49 |
+
+- **$500 covers 100 bare chips and no more.** At about $650, a customer could have all 1,100 or so, under $0.60 each.
+- **$100 works if about 80 or more designs share the chip.** At 40 designs it costs us $116 with a demo board.
+- **People coming back need no second demo board,** so a repeat design could cost them less.
+- **The $100 costs are mostly guesses:** $40 for a demo board, $25 for postage, $10 for a small board and $5 for checks. For comparison, [Tiny Tapeout's store](https://store.tinytapeout.com/) sells complete kits at €150–300 and an FPGA kit at €90.
+
+"Direct cost" leaves out keeping the fab and mask shop open. These two offers help pay for almost none of that.
+
+**Why 180 nm:** it needs cheaper masks than 130 nm ($40k a set at standard prices, against about $75k), and still fits far more logic than coarser processes. wafer.space and some Tiny Tapeout runs already use an open 180 nm kit from GlobalFoundries. Designs made for the open 130 nm kits from SkyWater and IHP would need to be moved over.
+
 ## Baseline Configuration
 
 - **Standardized Die & Package:** `3.48 × 3.48 mm` die (`3.56 mm` step pitch w/ 80 µm saw street) in JEDEC **QFN-48 (7×7 mm, 0.50 mm pitch)** with fixed 48-pad coordinates

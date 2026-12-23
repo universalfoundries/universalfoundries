@@ -4,6 +4,8 @@
 
 ---
 
+> **Update, 22 December 2026:** [`fab-shortlist.md`](fab-shortlist.md) checks which of these fabs can reach 180, 130 or 90 nm, and adds Samsung's exit from 200 mm.
+
 ## Executive Summary
 
 1. **Operating 200 mm fabs trade at 2%–10% of greenfield replacement cost ($20M–$100M cash).** Greenfield 300 mm mature-node capacity costs billions (e.g., VIS/NXP VSMC at $7.8B for 44k WSPM), yet operating 200 mm fabs routinely clear for $20M–$100M cash (and occasionally nominal cash) because sellers value shedding fixed opex, severance ($50M–$150M+), and environmental decommissioning liabilities while keeping multi-year wafer supply continuity.
