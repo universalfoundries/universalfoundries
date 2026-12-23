@@ -46,7 +46,13 @@ CHAPTERS: list[tuple[str, str]] = [
     ("20. Demand Test: Shuttles on Bought Wafers First", "demand-test.md"),
     ("21. Mask Shop First: Own the Masks, Rent the Line", "mask-shop-first.md"),
     ("22. The Low-Cost Silicon Ecosystem: Labs, Institutes & Shuttles", "ecosystem.md"),
-    ("23. Reviewing This Whitepaper with an LLM", "review-guide.md"),
+    ("23. The Plan: A Small Fab Built from Used Tools", "used-tool-fab.md"),
+    ("24. Open Fab Budget: What It Costs & What It Buys", "public-fab-budget.md"),
+    ("25. Who Could Fill the Fab", "maker-demand.md"),
+    ("26. Evidence of Public Value", "public-value-evidence.md"),
+    ("27. Which Process Node", "node-tradeoff.md"),
+    ("28. Which Fab Could We Actually Get", "fab-shortlist.md"),
+    ("29. Reviewing This Whitepaper with an LLM", "review-guide.md"),
 ]
 
 OUT_MD = ROOT / "site" / "downloads" / "Universal-Foundries-Whitepaper.md"
@@ -65,6 +71,12 @@ MODEL_RUNS: list[tuple[str, list[str]]] = [
     ("E6. Five-Year Ramp with Multi-Year Reorders", ["models/reorder_ramp.py"]),
     ("E7. Merchant-Foundry Demand Test & Fab Gate", ["models/demand_test.py"]),
     ("E8. Own the Mask Shop, Rent the Wafer Line", ["models/mask_shop_model.py"]),
+    ("E9. The Plan: Small Fab from Used Tools", ["models/used_tool_fab.py"]),
+    ("E10. Open Fab Budget at Today's Pace", ["models/public_fab_budget.py"]),
+    ("E11. Open Fab Budget with a Tenfold AI Gain", ["models/public_fab_budget.py", "--speedup", "10"]),
+    ("E12. Demand from the Top Down", ["models/maker_demand.py"]),
+    ("E13. Three Chip Offers", ["models/chip_offers.py"]),
+    ("E14. Money by Process Node", ["models/node_tradeoff.py"]),
     ("F. 200 mm Fab Archetype Comparison & Sensitivity Sweeps", ["models/foundry_model.py", "--sensitivity"]),
     ("G. Phase 1–2 AI Instrumentation & Control-Plane Uplift", ["models/foundry_model.py", "--ai-uplift"]),
 ]
@@ -173,38 +185,36 @@ def build_html(model_outputs: list[tuple[str, str]]) -> str:
     <div>
       <div class="cover-eyebrow">Universal Foundries · Exploratory Whitepaper · {html.escape(today)}</div>
       <h1>An Open, Agent-Native Semiconductor Foundry</h1>
-      <p class="cover-sub">
-        AI is democratizing silicon engineering and unleashing a long tail of hardware creativity. Universal Foundries explores how to potentiate it with a 100% open, agent-native 200 mm foundry optimized for &lt;30-day, 25-wafer standardized-tile MPW runs — where automated KGD selection embraces lower initial yield and every unused reticle slot runs experiments that improve the fab.
-      </p>
+      <p class="cover-sub">AI is making chips easy to design. We want to make them easy to build, in a nonprofit fab run as a global community resource, where what the fab learns is shared with everyone.</p>
 
       <div class="cover-metrics">
         <div class="cover-metric">
-          <span class="val">&lt;30 Days</span>
-          <span class="lbl">Target turnaround (~26 d w/ in-house SLX) for real silicon design iteration</span>
+          <span class="val">60, then 30</span>
+          <span class="lbl">Days from a run closing to finished chips: our goal, not counting any queue</span>
         </div>
         <div class="cover-metric">
-          <span class="val">25 Wafers</span>
-          <span class="lbl">1 full cassette/shuttle = 650 raw dies/tile; a 50-chip order still ships at 10% yield</span>
+          <span class="val">1,500</span>
+          <span class="lbl">Wafers a month at 180 nm, in a small fab built from used tools</span>
         </div>
         <div class="cover-metric">
-          <span class="val">63 Tiles</span>
-          <span class="lbl">Standard 3.48×3.48 mm QFN-48 tile, 7×9 per reticle; unsold slots auto-fill with fab experiments</span>
+          <span class="val">$2.50</span>
+          <span class="lbl">Target price for a bare chip: 50-wafer runs, 80% yield</span>
         </div>
         <div class="cover-metric">
           <span class="val">100% Open</span>
-          <span class="lbl">Open PDK, forkable process recipes, metrology, AI control plane &amp; models</span>
+          <span class="lbl">Our own process, published: recipes, data, design kit and models</span>
         </div>
       </div>
 
       <div class="cover-pillars">
         <h3>Inside This Document</h3>
         <ul>
+          <li><strong>The current plan (chapters 23–28):</strong> a 1,500 wafer-a-month, 180 nm fab built from used tools, with our own open process. Earlier chapters describe larger, acquired fabs.</li>
           <li><strong>The "JLCPCB of Semiconductors" model:</strong> standardized-tile MPW, zero-idle-silicon experiment flywheel, and small-batch graduation ladder.</li>
           <li><strong>Lean heterogeneous fab operations:</strong> 501(c)(3) donated vintage 200 mm tools, low cassette automation, KGD probe sorting, and Year 3–5 cleanroom humanoids.</li>
           <li><strong>Captive 180/130 nm photomask shop:</strong> real physics of template masks vs. frozen reusable layers + Mycronic SLX shift-math TCO crossover.</li>
           <li><strong>AI control-plane modernization:</strong> strangler-fig overlay on legacy MES, aftermarket sensors, SEMI S2/E187 safety, and IATF 16949 boundaries.</li>
-          <li><strong>Open decisions for v2:</strong> four ownership structures compared, the early-loading cash gap, and founding-member purchase commitments.</li>
-          <li><strong>SEC-grounded M&amp;A precedents, live 2026 fab targets &amp; sovereign funding:</strong> SkyWater/Fab 25, onsemi divestitures, Tempe Fab 2, NXP, EU FOAK, Korea &amp; Malaysia.</li>
+          <li><strong>Evidence and precedents:</strong> fab sales, operating costs, demand, ownership options and public funding.</li>
         </ul>
       </div>
     </div>

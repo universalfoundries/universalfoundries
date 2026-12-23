@@ -2,6 +2,8 @@
 
 > **Status: Draft / Exploratory (rewritten 22 December 2026).** The thesis below is a belief to test, not a result.
 
+> **Current plan:** a nonprofit, 1,500 wafer-a-month, 180 nm fab [built from used tools](used-tool-fab.md), with an open process we develop ourselves.
+
 ## The thesis
 
 > **A fab that is open, nonprofit and run with AI can learn faster and deliver chips sooner than a closed one, because everyone can help improve it.**
@@ -48,7 +50,7 @@ Large chipmakers also use AI, with more data and money than we will have. AI alo
 
 Points 5 and 6 are set out, with their limits, in [`lean-fab-strategy.md`](lean-fab-strategy.md).
 
-**Our models do not show this yet.** They credit AI with about $6–8M a year at an acquired fab, around 4% of its costs, mostly from better yield. They put no value on openness, faster turnaround, revived tools or robots.
+**Our models do not show this yet.** They credit AI with about $6–8M a year at an acquired fab, around 4% of its costs, mostly from better yield. They put no value on openness, faster turnaround, revived tools or robots. Our newer model adds a scenario, not a result, in which AI cuts staff and build time tenfold ([`used-tool-fab.md`](used-tool-fab.md)).
 
 ## What would prove us wrong
 
@@ -75,5 +77,7 @@ Owning a 200 mm fab is a multi-year capital undertaking, not a prerequisite for 
 1. **Hosted / Shuttle Process Runs (Near-term, 90-day validation):** Partner with existing open-silicon shuttle coordinators and academic/commercial prototyping labs to run bounded shared process experiments with public metrology and replication.
 2. **Acquired 200 mm Legacy Fab (~100–180 nm planar CMOS):** Acquire an operating mature-node line with its existing staff and anchor commercial wafer contracts, reserving a defined share of wafer starts for open process research.
 3. **Sovereign / Overseas Government-Backed Public R&D Facility:** Partner with a national or multilateral public R&D initiative willing to fund capital acquisition and baseline operating subsidies in exchange for open scientific infrastructure, workforce training, and domestic/international researcher access.
+
+These were our first three options. **We now plan a fourth:** build a smaller fab from used tools.
 
 See [`models/README.md`](../models/README.md) for the quantitative comparison across all three paths, and [`docs/governance.md`](governance.md) for the governance and publication trade-offs of each.

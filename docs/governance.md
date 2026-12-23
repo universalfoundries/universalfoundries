@@ -38,6 +38,8 @@ Beyond governance alignment, a credible public-interest nonprofit mission create
 
 ### Exploratory Capital Roadmap ($2M → $150M–$300M)
 
+> **Update, 22 December 2026:** this roadmap describes our earlier plan to buy a fab. The current plan builds a smaller one from used tools, at a higher cost: see [`used-tool-fab.md`](used-tool-fab.md).
+
 Unlike leading-edge greenfield fabs ($10B+), acquiring and modernizing an existing mature-node 200 mm facility with a captive automated mask shop and AI control plane fits inside a realistic **few-hundred-million-dollar** public-interest capital envelope:
 
 | Phase | Indicative Envelope | Primary Uses of Funds | Natural Capital Sources |

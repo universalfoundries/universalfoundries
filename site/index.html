@@ -5,7 +5,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Universal Foundries — An Open, Agent-Native Semiconductor Foundry</title>
-  <meta name="description" content="Exploring an open-access, agent-native 200 mm semiconductor foundry: standardized-tile MPW shuttles, self-improving unused reticle slots, lean donated-tool operations, and public-interest governance." />
+  <meta name="description" content="An open source chip foundry: a nonprofit 200 mm fab, run as a global community resource, that develops and publishes its own process." />
   <link rel="stylesheet" href="./css/styles.css?v=20261218b" />
   <link rel="stylesheet" href="./css/themes.css?v=20261218b" />
   <script type="module" src="./js/themes.js?v=20261218b"></script>
@@ -69,9 +69,9 @@
         <div class="hero-header" style="margin-bottom: 0;">
           <div class="hero-copy">
             <div class="eyebrow"><span class="dot"></span> AI Is Democratizing Silicon Engineering · universalfoundries.org</div>
-            <h1>The <span class="gradient-text">JLCPCB of Semiconductors</span>, Built in the Open</h1>
+            <h1>The <span class="gradient-text">Open Source Foundry</span></h1>
             <p class="hero-lead">
-              For 40 years chip design was the bottleneck, so foundries only served high-volume giants. Now AI is democratizing silicon engineering and unleashing a long tail of creative hardware that needs <strong>fast, open, &lt;30-day physical silicon</strong> to potentiate it — built on <strong>25-wafer standardized-tile MPW runs</strong>, automated KGD selection, and unused reticle slots that continuously improve the fab.
+              AI is making chips easy to design. We want to make them easy to build, in a <strong>nonprofit fab run as a global community resource</strong>, where what the fab learns is shared with everyone.
             </p>
           </div>
           <div class="hero-actions">
@@ -87,14 +87,62 @@
       </div>
     </section>
 
+    <!-- The plan -->
+    <section class="band" id="plan" style="padding-top: 36px; border-top: none;">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">The Plan</div>
+          <h2>The fab we want to build</h2>
+          <p>
+            A nonprofit 200 mm fab built from used tools, making 180 nm chips, about 1,500 wafers a month to start. We develop our own process and publish it: recipes, yield data, failures, software, the design kit and tested circuit blocks. Customers' designs stay private.
+          </p>
+        </div>
+
+        <div class="roadmap-grid">
+          <div class="roadmap-card featured">
+            <div class="pillar-num">Turnaround goal</div>
+            <div class="roadmap-amount">60, then 30 days</div>
+            <h3>From a run closing to finished chips</h3>
+            <p>
+              Not counting any queue. Tiny Tapeout users now wait roughly 6 to 13 months, including queues. Masks, wafers, testing and packaging sit under one roof.
+            </p>
+          </div>
+
+          <div class="roadmap-card">
+            <div class="pillar-num">Price target</div>
+            <div class="roadmap-amount">About $2.50 a chip</div>
+            <h3>$2,500 for about 1,000 bare chips</h3>
+            <p>
+              That is at 80% yield on 50-wafer runs, and about $3.30 a chip early on. We also plan $100 for a spot on a shared chip, and $500 for 100 small chips.
+            </p>
+          </div>
+
+          <div class="roadmap-card">
+            <div class="pillar-num">Demand</div>
+            <div class="roadmap-amount">1 in a million</div>
+            <h3>People making one design a year</h3>
+            <p>
+              That would fill our plan of about 6,800 full-size designs a year. The plan is optimistic, but AI is making chips easier to design: Tiny Tapeout took 2,684 small designs in 2026, up from 1,233.
+            </p>
+          </div>
+        </div>
+
+        <div class="hero-actions" style="margin-top:22px;">
+          <a class="btn btn-outline" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/maker-demand.md" target="_blank" rel="noopener">Who could fill the fab</a>
+          <a class="btn btn-outline" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/cost-per-die.md" target="_blank" rel="noopener">How chips are priced</a>
+          <a class="btn btn-outline" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/node-tradeoff.md" target="_blank" rel="noopener">Why 180 nm</a>
+        </div>
+      </div>
+    </section>
+
     <!-- Six Core Pillars (Architecture & Strategy) -->
-    <section class="band" id="pillars" style="padding-top: 36px; border-top: none;">
+    <section class="band" id="pillars">
       <div class="container">
         <div class="section-head">
           <div class="eyebrow">Architecture &amp; Strategy</div>
           <h2>Six ideas that make an open 200 mm foundry viable</h2>
           <p>
-            Every design choice below is documented in the open GitHub repository and backed by primary SEC filings, OEM tool specs, and reproducible Python models.
+            These ideas are documented in the open GitHub repository, with sources and Python models. Some figures below come from our earlier 25-wafer plan.
           </p>
         </div>
 
@@ -274,7 +322,7 @@
           <div class="eyebrow">Open, Auditable Numbers</div>
           <h2>Grounded in SEC filings — fork the models and poke holes</h2>
           <p>
-            All figures below come straight from our zero-dependency Python models (<code>models/mpw_model.py</code> and <code>models/foundry_model.py</code>), calibrated against FY24–FY25 filings from SkyWater, X-FAB, Tower, VIS, Hua Hong, and Polar Semiconductor.
+            These tables show our earlier 25-wafer plan and larger fabs; the <a href="#plan">current plan</a> uses 50-wafer runs in a smaller fab. All figures below come straight from our zero-dependency Python models (<code>models/mpw_model.py</code> and <code>models/foundry_model.py</code>), calibrated against FY24–FY25 filings from SkyWater, X-FAB, Tower, VIS, Hua Hong, and Polar Semiconductor.
           </p>
         </div>
 
@@ -403,12 +451,12 @@
               <div class="eyebrow">Auto-Compiled From GitHub</div>
               <h3>Universal Foundries Whitepaper (PDF)</h3>
               <p>
-                Complete 121-page technical &amp; economic dossier covering the standardized-tile MPW model, donated heterogeneous fab operations, captive 180/130 nm mask-shop physics &amp; TCO, AI control-plane modernization, live late-2026 fab acquisition targets, and live Python model appendices.
+                Complete 150-page technical &amp; economic dossier covering the standardized-tile MPW model, donated heterogeneous fab operations, captive 180/130 nm mask-shop physics &amp; TCO, AI control-plane modernization, the current budget for a small fab built from used tools, and live Python model appendices.
               </p>
             </div>
             <div>
               <div class="resource-meta" style="margin-bottom:14px;">
-                <span>121 pages · Letter PDF</span>
+                <span>150 pages · Letter PDF</span>
                 <span>·</span>
                 <span>CC-BY-4.0 / Apache-2.0</span>
                 <span>·</span>
@@ -469,7 +517,7 @@
             <div class="roadmap-amount">$59M – $194M</div>
             <h3>What pays for the loss-making years?</h3>
             <p>
-              Experiments in unsold slots keep shuttles on schedule but earn no cash. Under an illustrative five-year ramp the fixed-cost gap is $59M for a right-sized overseas fab and $194M for a US one. We size the founding-member purchase commitments that would cover it, on the model of the studios that keep Kodak's film line running.
+              Experiments in unsold slots keep shuttles on schedule but earn no cash. Under an illustrative five-year ramp the fixed-cost gap is $59M for a 5,000-wafer overseas fab and $194M for a US one, under our earlier plan. We size the founding-member purchase commitments that would cover it, on the model of the studios that keep Kodak's film line running.
             </p>
           </div>
 
@@ -495,47 +543,53 @@
       </div>
     </section>
 
-    <!-- Capital Roadmap -->
+    <!-- What it takes -->
     <section class="band" id="funding">
       <div class="container">
         <div class="section-head">
-          <div class="eyebrow">Philanthropic, Sovereign &amp; Anchor Capital</div>
-          <h2>A few $100M builds permanent open silicon infrastructure</h2>
+          <div class="eyebrow">What It Takes</div>
+          <h2>A small open fab, run as a public good</h2>
           <p>
-            Unlike a $10B+ leading-edge greenfield fab, acquiring and modernizing an operating 200 mm facility with a captive automated mask shop and AI control plane fits inside a realistic <strong>$150M–$300M</strong> public-interest capital envelope — offsettable by 501(c)(3) tool donations and sovereign R&amp;D grants.
+            Our earlier plan was to buy a running fab for $150M–$300M. We found none for sale at the right size, and outside figures showed our costs were too low. We now plan to build a smaller fab from used tools and develop our own open process.
           </p>
         </div>
 
         <div class="roadmap-grid">
-          <div class="roadmap-card">
-            <div class="pillar-num">Phase 0–1 · Launch &amp; Proof</div>
-            <div class="roadmap-amount">$2M – $5M</div>
-            <h3>Nonprofit, Tile Spec &amp; First Shuttles</h3>
-            <p>
-              Incorporate the nonprofit parent + taxable operating subsidiary, publish the standardized 3.48×3.48 mm QFN-48 tile &amp; BIST harness spec, build automated open-PDK tape-out CI/CD, and run initial hosted 25-wafer MPW + process-experiment shuttles.
-            </p>
-          </div>
-
           <div class="roadmap-card featured">
-            <div class="pillar-num">Phase 2 · Dedicated 200 mm Fab</div>
-            <div class="roadmap-amount">$120M – $180M</div>
-            <h3>Acquired Fab + SLX Mask Cell + AI Stack</h3>
+            <div class="pillar-num">To open</div>
+            <div class="roadmap-amount">$240M – $700M</div>
+            <h3>If AI cuts staff and time tenfold</h3>
             <p>
-              Acquire an existing 200 mm fab (warm carve-out or equipped brownfield w/ environmental ring-fencing), install a captive Mycronic SLX mask cell ($12M), deploy Phase 1–2 AI sensor/edge instrumentation ($10M–$15M), and fund 24 months of operating runway.
+              Covers the fab, mask shop and team until the first customer run. At today's staffing and speed we estimate $290M–$880M. An existing cleanroom would cut either figure by roughly a quarter.
             </p>
           </div>
 
           <div class="roadmap-card">
-            <div class="pillar-num">Phase 3 · Sub-30-Day Scale</div>
-            <div class="roadmap-amount">$200M – $300M</div>
-            <h3>Full Cadence &amp; Federated Sites</h3>
+            <div class="pillar-num">Each year at first</div>
+            <div class="roadmap-amount">$20M – $40M</div>
+            <h3>Public and philanthropic support</h3>
             <p>
-              Scale to weekly/daily 25-wafer shuttles (&lt;30-day turnaround), automated KGD probe/sort &amp; standard packaging lines, open process-fork libraries, and sovereign/overseas co-funded sister fabs.
+              At today's pace, $30M–$50M. Income from chips goes back into the fab. Breaking even is a long-term hope, not the test of success.
+            </p>
+          </div>
+
+          <div class="roadmap-card">
+            <div class="pillar-num">Why we expect tenfold</div>
+            <div class="roadmap-amount">13 instead of 200</div>
+            <h3>Experiments to find an etch recipe</h3>
+            <p>
+              One vendor reports that result. Separately, AI agents designed a Linux-capable processor in 12 hours, by their authors' account. We found no fab that has cut staff tenfold yet, and AI does not make tools or buildings cheaper.
             </p>
           </div>
         </div>
+
+        <div class="hero-actions" style="margin-top:22px;">
+          <a class="btn btn-primary" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/used-tool-fab.md" target="_blank" rel="noopener">How we costed the fab</a>
+          <a class="btn btn-outline" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/public-fab-budget.md" target="_blank" rel="noopener">The full budget</a>
+          <a class="btn btn-outline" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-shortlist.md" target="_blank" rel="noopener">Fabs we looked at</a>
+        </div>
         <p class="table-note" style="margin-top:16px;">
-          <em>Exploratory public-interest capital roadmap for philanthropic grants, sovereign R&amp;D co-funding, tax-deductible equipment donations, and anchor capacity commitments — not a securities offering.</em>
+          <em>For a 1,500 wafer-a-month fab in Southeast Asia. These are planning estimates, not quotes, and no fab engineer has checked them yet. Source: <code>python3 models/used_tool_fab.py</code>. Not a securities offering.</em>
         </p>
       </div>
     </section>
