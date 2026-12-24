@@ -1342,10 +1342,24 @@ function initFabTour() {
     const specsEl = document.getElementById("insp-spec-grid");
     const sensorsEl = document.getElementById("insp-sensors");
     const notesEl = document.getElementById("insp-notes");
+    const acHeadEl = document.getElementById("insp-ac-header");
+    const acLimitEl = document.getElementById("insp-ac-limit");
+    const acStackEl = document.getElementById("insp-ac-stack");
+    const acGainEl = document.getElementById("insp-ac-gain");
+    const acBoundEl = document.getElementById("insp-ac-bound");
     const stdEl = document.getElementById("insp-vs-std");
     const ufEl = document.getElementById("insp-vs-uf");
     const qEl = document.getElementById("insp-eng-question");
     const issueBtn = document.getElementById("btn-challenge-issue");
+
+    function fillAgentBox(label, ac) {
+      if (!ac) return;
+      if (acHeadEl) acHeadEl.textContent = `Agent-Native Open Control · ${label}`;
+      if (acLimitEl) acLimitEl.textContent = ac.legacy_limit;
+      if (acStackEl) acStackEl.textContent = ac.open_stack;
+      if (acGainEl) acGainEl.textContent = ac.performance_gain;
+      if (acBoundEl) acBoundEl.textContent = ac.safety_bound;
+    }
 
     if (state.floor === "B1") {
       selectionRing.visible = false;
@@ -1375,11 +1389,12 @@ function initFabTour() {
       }
       if (sensorsEl) sensorsEl.innerHTML = `<span class="sensor-tag">Clamp-on MCSA / Vibration PdM</span><span class="sensor-tag">Hardwired SEMI S2 Gas/EMO PLC</span><span class="sensor-tag">Supervisory HVAC/UPW AI (-10–15% kWh)</span>`;
       if (notesEl) notesEl.textContent = z.detail;
+      fillAgentBox(z.short, z.agent_control);
       if (stdEl) stdEl.textContent = "Multi-story sub-fab sized for 30k–100k WSPM + multi-MW EUV Sn-droplet CO2 drive lasers.";
       if (ufEl) ufEl.textContent = "Right-sized 1,500 WSPM utility spine; retrofitting an existing cleanroom shell cuts cleanroom/utility/building CapEx ~65–75%.";
       const subQ = "In our 10× AI scenario (27 total staff = ~5–6 crew on site per shift 24/7), what is the real EHS minimum shift crew for toxic gas cabinets, scrubbers, and UPW?";
       if (qEl) qEl.textContent = subQ;
-      if (issueBtn) issueBtn.href = buildChallengeIssueUrl(null, { num: z.num, short: z.short, name: z.name, floor: "B1", tool_count_in_82: "Sub-Fab", engineer_question: subQ });
+      if (issueBtn) issueBtn.href = buildChallengeIssueUrl(z, { num: z.num, short: z.short, name: z.name, floor: "B1", tool_count_in_82: "Sub-Fab", engineer_question: subQ });
       renderMinimap();
       return;
     }
@@ -1448,6 +1463,7 @@ function initFabTour() {
         ].join("");
       }
       if (notesEl) notesEl.textContent = activeItem.notes;
+      fillAgentBox(activeItem.tool, activeItem.agent_control);
     } else if (activeItem) {
       if (specsEl) {
         specsEl.innerHTML = `
@@ -1457,6 +1473,7 @@ function initFabTour() {
       }
       if (sensorsEl) sensorsEl.innerHTML = `<span class="sensor-tag">Co-located under one roof</span><span class="sensor-tag">Open-PDK CI/CD integrated</span>`;
       if (notesEl) notesEl.textContent = activeItem.role;
+      fillAgentBox(activeItem.name.split(" (")[0], activeItem.agent_control);
     }
 
     if (stdEl) stdEl.textContent = bay.vs_standard.standard;
@@ -1516,6 +1533,14 @@ function initFabTour() {
     document.getElementById("shuttle-layer").textContent = st.mask_layer;
     document.getElementById("shuttle-title").textContent = st.title;
     document.getElementById("shuttle-summary").textContent = st.summary;
+    if (st.agent_control) {
+      const sStack = document.getElementById("shuttle-ac-stack");
+      const sGain = document.getElementById("shuttle-ac-gain");
+      const sBound = document.getElementById("shuttle-ac-bound");
+      if (sStack) sStack.textContent = st.agent_control.open_stack;
+      if (sGain) sGain.textContent = st.agent_control.performance_gain;
+      if (sBound) sBound.textContent = st.agent_control.safety_bound;
+    }
 
     document.querySelectorAll(".step-dot").forEach((b, i) => {
       b.classList.toggle("active", i === state.stopIdx);
@@ -1574,6 +1599,130 @@ function initFabTour() {
     `;
     tbody.appendChild(totalTr);
   }
+
+  // =========================================================================
+  // 9b. Populate Agent-Native Open-Control Directory (Stages, Tools, Cells/B1)
+  // =========================================================================
+  const acGrid = document.getElementById("ac-directory-grid");
+  function renderAcDirectory(tabKey) {
+    if (!acGrid) return;
+    acGrid.innerHTML = "";
+    let entries = [];
+    if (tabKey === "stages") {
+      entries = FAB_TOUR_DATA.shuttle_stops.map((st) => ({
+        tag: `Stage ${String(st.step).padStart(2, "0")} · ${st.day} · ${st.mask_layer}`,
+        title: st.title,
+        ac: st.agent_control,
+        showLimit: false,
+        onInspect: () => {
+          state.tourMode = "shuttle";
+          state.xray = true;
+          goToShuttleStop(st.step - 1);
+          document.getElementById("top")?.scrollIntoView({ behavior: "smooth" });
+        },
+      }));
+    } else if (tabKey === "tools") {
+      entries = FAB_TOUR_DATA.tool_groups.map((t) => {
+        const bay = bayMap.get(t.bay_id);
+        return {
+          tag: `${bay ? `${bay.num} (${bay.short})` : t.bay_id} · ×${t.count} of 82 · ${t.open_control_stage}`,
+          title: t.tool,
+          ac: t.agent_control,
+          showLimit: true,
+          onInspect: () => {
+            state.tourMode = "explore";
+            state.floor = "L1";
+            state.xray = true;
+            state.selectedBayId = t.bay_id;
+            state.selectedItemId = t.id;
+            state.selectedUnitIndex = 1;
+            applyVisibilityStates();
+            updateInspector();
+            const inst = (instanceRegistry.get(t.id) || [])[0];
+            if (inst) {
+              const p = inst.group.position;
+              flyTo([p.x + 2.6, 6.0, p.z + (p.z < 0 ? 7.2 : -7.2)], [p.x, 1.0, p.z]);
+            }
+            document.getElementById("top")?.scrollIntoView({ behavior: "smooth" });
+          },
+        };
+      });
+    } else {
+      const cellEntries = FAB_TOUR_DATA.special_cells.map((c) => {
+        const bay = bayMap.get(c.bay_id);
+        return {
+          tag: `${bay ? `${bay.num} (${bay.short})` : c.bay_id} · Co-Located Cell`,
+          title: c.name,
+          ac: c.agent_control,
+          showLimit: true,
+          onInspect: () => {
+            state.tourMode = "explore";
+            state.floor = "L1";
+            state.xray = true;
+            state.selectedBayId = c.bay_id;
+            state.selectedItemId = c.id;
+            state.selectedUnitIndex = 1;
+            applyVisibilityStates();
+            updateInspector();
+            const inst = (instanceRegistry.get(c.id) || [])[0];
+            if (inst) {
+              const p = inst.group.position;
+              flyTo([p.x + 2.6, 6.0, p.z + (p.z < 0 ? 7.2 : -7.2)], [p.x, 1.0, p.z]);
+            }
+            document.getElementById("top")?.scrollIntoView({ behavior: "smooth" });
+          },
+        };
+      });
+      const subEntries = FAB_TOUR_DATA.subfab_zones.map((z) => ({
+        tag: `${z.num} · ${z.capex_label}`,
+        title: z.name,
+        ac: z.agent_control,
+        showLimit: true,
+        onInspect: () => {
+          state.tourMode = "explore";
+          selectSubfabZone(z.id, true);
+          document.getElementById("top")?.scrollIntoView({ behavior: "smooth" });
+        },
+      }));
+      entries = [...cellEntries, ...subEntries];
+    }
+
+    entries.forEach((e) => {
+      const card = document.createElement("article");
+      card.className = "ac-card";
+      card.innerHTML = `
+        <div>
+          <div class="ac-card-top"><span class="ac-card-tag"></span></div>
+          <h3></h3>
+          <div class="agent-box" style="margin-bottom:0;">
+            ${e.showLimit ? `<div class="agent-item ac-limit"><strong>Closed Legacy Bottleneck</strong><span class="f-limit"></span></div>` : ""}
+            <div class="agent-item ac-stack"><strong>Open Control &amp; Sensor Stack</strong><span class="f-stack"></span></div>
+            <div class="agent-item ac-gain"><strong>How Agent Control Improves Performance</strong><span class="f-gain"></span></div>
+            <div class="agent-item ac-bound"><strong>Hardwired Safety &amp; Approval Bound</strong><span class="f-bound"></span></div>
+          </div>
+        </div>
+        <div>
+          <button type="button" class="btn btn-outline btn-sm ac-jump-btn">Inspect in 3D + X-Ray ↑</button>
+        </div>
+      `;
+      card.querySelector(".ac-card-tag").textContent = e.tag;
+      card.querySelector("h3").textContent = e.title;
+      if (e.showLimit) card.querySelector(".f-limit").textContent = e.ac.legacy_limit;
+      card.querySelector(".f-stack").textContent = e.ac.open_stack;
+      card.querySelector(".f-gain").textContent = e.ac.performance_gain;
+      card.querySelector(".f-bound").textContent = e.ac.safety_bound;
+      card.querySelector(".ac-jump-btn").addEventListener("click", e.onInspect);
+      acGrid.appendChild(card);
+    });
+  }
+
+  document.querySelectorAll("[data-ac-tab]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-ac-tab]").forEach((b) => b.classList.toggle("active", b === btn));
+      renderAcDirectory(btn.dataset.acTab);
+    });
+  });
+  renderAcDirectory("stages");
 
   // =========================================================================
   // 10. Pointer Picking, UI Controls & Keyboard Navigation

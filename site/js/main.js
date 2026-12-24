@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import { SITE_CONFIG } from "./config.js";
-import { initExplainer } from "./explainer.js?v=20261220a";
+import { initExplainer } from "./explainer.js?v=20261224c";
 
 document.addEventListener("DOMContentLoaded", () => {
   initExplainer();

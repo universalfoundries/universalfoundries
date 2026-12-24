@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Verify 1-to-1 parity between site/js/fab-tour-data.js and models/used_tool_fab.py."""
+"""Verify 1-to-1 parity between site/js/fab-tour-data.js and models/used_tool_fab.py,
+and verify complete agent-native open-control coverage across every stage and instrument."""
 
 from __future__ import annotations
 
@@ -96,6 +97,23 @@ class FabTourSyncTests(unittest.TestCase):
             self.assertIn(stop["bay_id"], valid_zones)
             self.assertEqual(len(stop["cam"]["pos"]), 3)
             self.assertEqual(len(stop["cam"]["target"]), 3)
+
+    def test_every_stage_and_instrument_has_agent_open_control_section(self) -> None:
+        for stop in self.tour["shuttle_stops"]:
+            ac = stop.get("agent_control")
+            self.assertIsInstance(ac, dict, msg=f"Missing agent_control on shuttle stop {stop['step']}")
+            for field in ("open_stack", "performance_gain", "safety_bound"):
+                self.assertTrue(ac.get(field, "").strip(), msg=f"Empty {field} on shuttle stop {stop['step']}")
+
+        for collection_name in ("tool_groups", "special_cells", "subfab_zones"):
+            items = self.tour[collection_name]
+            self.assertGreater(len(items), 0)
+            for item in items:
+                label = item.get("tool") or item.get("name")
+                ac = item.get("agent_control")
+                self.assertIsInstance(ac, dict, msg=f"Missing agent_control on {label}")
+                for field in ("legacy_limit", "open_stack", "performance_gain", "safety_bound"):
+                    self.assertTrue(ac.get(field, "").strip(), msg=f"Empty {field} on {label}")
 
 
 if __name__ == "__main__":

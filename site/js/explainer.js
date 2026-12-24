@@ -11,6 +11,7 @@ const STAGES = [
     tag: "Stage 01 · Standardized-Tile Reticle",
     title: "Standardized Tiles — Unsold Slots Improve the Fab & Build Free IP",
     body: "A single 6025 photomask packs 63 standardized 3.48 mm tiles (7 × 9) on a clockwork cadence. Paid customer tiles glow cyan; every unsold slot automatically fills in emerald with AI-scheduled PDK sweeps, process experiments, and free silicon-proven open IP test chips (PLLs, ADCs, LDOs, SRAMs, PHYs).",
+    agent: "Open-PDK CI/CD (KLayout/OASIS) + BoTorch Bayesian slot planner cuts weeks of manual CAD/fracturing + mask D2DB review to <48 hrs with captive AI-ADC scrap-and-rewrite.",
     camPos: [0.0, 3.6, 5.2],
     camTarget: [0.0, 1.35, 0.0],
   },
@@ -19,6 +20,7 @@ const STAGES = [
     tag: "Stage 02 · Full 25-Wafer Cassette",
     title: "One Full 25-Wafer Cassette = 650 Raw Dies per Tile",
     body: "200 mm furnaces and wet benches are built around 25-wafer cassettes. Running one full cassette per shuttle avoids dummy-wafer waste and prints 650 raw dies per customer tile — while photomasks (not silicon wafers) drive shuttle cost.",
+    agent: "Open SEMI T7 OCR wafer genealogy + event-driven RL Q-time dispatcher guides operator tablets (and Year 4 night-shift humanoids) across bays with zero $20–50M ceiling OHT.",
     camPos: [4.6, 3.1, 4.9],
     camTarget: [0.0, 0.1, 0.0],
   },
@@ -27,6 +29,7 @@ const STAGES = [
     tag: "Stage 03 · Lean Heterogeneous Fab + AI Control Plane",
     title: "Donated Legacy Tools Unified by Streaming Sensor Telemetry",
     body: "Skip $20M–$50M of rigid OHT cassette rails. Mismatched donated 200 mm tools stream OES plasma, RF V/I, and pump-vibration data into one Unified Namespace — while a hardwired SEMI S2 safety interlock ring stays air-gapped from AI software.",
+    agent: "Open secsgem / SEMI E179 gateways + 20–50 Hz OES/RF/RGA DAQ match mismatched chambers, cut send-ahead pilot wafers & metrology queues via GAT Virtual Metrology, and catch pump/arc faults early.",
     camPos: [-5.2, 4.4, 5.6],
     camTarget: [0.0, 0.4, 0.0],
   },
@@ -35,6 +38,7 @@ const STAGES = [
     tag: "Stage 04 · Automated Wafer Probe & KGD Sorting",
     title: "Live at 20%–50% Raw Yield, Ship 100% Tested Known Good Dies",
     body: "Because every tile shares a standard padring & BIST harness, one automated wafer prober tests every design on the 63-tile reticle and picks only verified emerald Known Good Dies into customer waffle trays. Drag the Yield slider below to see the surplus live.",
+    agent: "Open Stage 3 FPGA/SCPI shared-padring prober + OASIS tartan saw compiler + KLARF-driven KGD wire-bonder zero out per-project test/assembly NRE and avoid packaging dead dies.",
     camPos: [3.2, 4.2, 4.8],
     camTarget: [0.9, 0.1, 0.0],
   },
@@ -43,6 +47,7 @@ const STAGES = [
     tag: "Stage 05 · Self-Improving Open Foundry Flywheel",
     title: "Defect Maps & Telemetry Feed the Next Shuttle's Experiments",
     body: "Every random die failure and chamber drift trace flows back into the AI planner to design the next shuttle's emerald tiles — driving PDK accuracy and yield upward over time while publishing open process recipes and a growing library of free, silicon-proven IP blocks for every customer.",
+    agent: "Public Parquet/KLARF/STDF wafer-genealogy + automated BSIM/PSP model extraction lets external researchers and AI agents worldwide pinpoint yield loss and propose next week's bounded splits.",
     camPos: [0.0, 3.2, 6.8],
     camTarget: [0.0, 0.85, 0.0],
   },
@@ -573,10 +578,12 @@ export function initExplainer() {
     const tagEl = document.getElementById("stage-tag");
     const titleEl = document.getElementById("stage-title");
     const bodyEl = document.getElementById("stage-body");
+    const agentEl = document.getElementById("stage-agent");
     const badgeEl = document.getElementById("viewport-badge-text");
     if (tagEl) tagEl.textContent = s.tag;
     if (titleEl) titleEl.textContent = s.title;
     if (bodyEl) bodyEl.textContent = s.body;
+    if (agentEl) agentEl.textContent = s.agent;
     if (badgeEl) badgeEl.textContent = s.tag;
 
     document.querySelectorAll(".stage-pill").forEach((btn, i) => {

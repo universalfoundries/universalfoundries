@@ -467,6 +467,90 @@
     .compare-std strong { color: var(--rose); }
     .compare-uf strong { color: var(--emerald); }
 
+    .agent-box {
+      background: var(--bg-elev);
+      border: 1px solid var(--border-grid, var(--border));
+      border-left: 3px solid var(--cyan);
+      padding: 10px 12px;
+      margin: 10px 0 11px;
+      font-size: 12.4px;
+      line-height: 1.48;
+    }
+    .agent-box-hd {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--cyan);
+      margin-bottom: 6px;
+    }
+    .agent-item + .agent-item {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+    }
+    .agent-item strong {
+      font-family: var(--mono);
+      font-size: 10.2px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: block;
+      margin-bottom: 1px;
+      color: var(--ink);
+    }
+    .agent-item.ac-limit strong { color: var(--rose); }
+    .agent-item.ac-stack strong { color: var(--cyan); }
+    .agent-item.ac-gain strong { color: var(--emerald); }
+    .agent-item.ac-bound strong { color: var(--gold); }
+    .agent-item span {
+      color: var(--muted);
+    }
+    .agent-item.ac-gain span {
+      color: var(--ink);
+    }
+
+    .ac-directory-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .ac-card {
+      background: var(--card);
+      border: 1px solid var(--border-grid, var(--border));
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+    .ac-card-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .ac-card-tag {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+    }
+    .ac-card h3 {
+      margin: 4px 0 0;
+      font-size: 16.5px;
+      line-height: 1.28;
+    }
+    @media (max-width: 820px) {
+      .ac-directory-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .review-cta-box {
       background: var(--bg-elev);
       border: 1px solid var(--border-grid, var(--border));
@@ -714,6 +798,21 @@
               <div class="step-strip" id="shuttle-step-strip" role="tablist" aria-label="30-day shuttle stops"></div>
               <h2 id="shuttle-title">Clockwork Shuttle Freeze &amp; Zero-Idle-Silicon Tiling</h2>
               <p id="shuttle-summary"></p>
+              <div class="agent-box" id="shuttle-agent-box">
+                <div class="agent-box-hd">Agent-Native Control on Open Systems · Stage Uplift</div>
+                <div class="agent-item ac-stack">
+                  <strong>Open Stack</strong>
+                  <span id="shuttle-ac-stack"></span>
+                </div>
+                <div class="agent-item ac-gain">
+                  <strong>How Performance Improves</strong>
+                  <span id="shuttle-ac-gain"></span>
+                </div>
+                <div class="agent-item ac-bound">
+                  <strong>Hard Safety &amp; Approval Bound</strong>
+                  <span id="shuttle-ac-bound"></span>
+                </div>
+              </div>
               <div class="shuttle-controls">
                 <button type="button" class="btn btn-outline btn-sm" id="btn-prev-stop">← Prev</button>
                 <button type="button" class="btn btn-primary btn-sm" id="btn-play-stop">▶ Auto-Tour</button>
@@ -735,6 +834,26 @@
               <div class="spec-grid" id="insp-spec-grid"></div>
               <div class="sensor-tags" id="insp-sensors"></div>
               <p id="insp-notes" style="margin:0; font-size:12.7px; color:var(--muted); line-height:1.5;"></p>
+
+              <div class="agent-box" id="insp-agent-box">
+                <div class="agent-box-hd" id="insp-ac-header">Agent-Native Open Control · Instrument Performance</div>
+                <div class="agent-item ac-limit">
+                  <strong>Closed Legacy Bottleneck</strong>
+                  <span id="insp-ac-limit"></span>
+                </div>
+                <div class="agent-item ac-stack">
+                  <strong>Open Control &amp; Sensor Stack</strong>
+                  <span id="insp-ac-stack"></span>
+                </div>
+                <div class="agent-item ac-gain">
+                  <strong>How Agent Control Improves Performance</strong>
+                  <span id="insp-ac-gain"></span>
+                </div>
+                <div class="agent-item ac-bound">
+                  <strong>Hardwired Safety &amp; Envelope Bound</strong>
+                  <span id="insp-ac-bound"></span>
+                </div>
+              </div>
 
               <div class="compare-box" id="insp-compare-box">
                 <div class="compare-row compare-std">
@@ -766,6 +885,27 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Agent-Native Open-Control Directory Across Every Stage & Instrument -->
+    <section class="band" id="open-control">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Open Systems + Bounded Agents</div>
+          <h2>How agent-native control improves every stage and instrument</h2>
+          <p>
+            Replacing black-box 1990s controllers and 0.5 Hz RS-232 silos with open gateways (<code>secsgem</code> / SEMI E179), 20–50 Hz side-channel sensors (OES, RF V/I, RGA, MCSA), and eventually 100% open tool software turns a mixed fleet of used 200 mm tools into one closed-loop learning system — while hardwired SEMI S2 safety PLCs stay air-gapped.
+          </p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Agent-native open control directory">
+          <button type="button" class="tab-btn active" data-ac-tab="stages">10 Shuttle Stages (Day 0 → Day 29)</button>
+          <button type="button" class="tab-btn" data-ac-tab="tools">20 Process &amp; Metrology Instruments (82 Tools)</button>
+          <button type="button" class="tab-btn" data-ac-tab="cells">10 Mask, KGD/Carrier &amp; B1 Sub-Fab Systems</button>
+        </div>
+
+        <div class="ac-directory-grid" id="ac-directory-grid"></div>
       </div>
     </section>
 
@@ -870,6 +1010,6 @@
   </footer>
 
   <script type="module" src="./js/nav.js?v=20261218b"></script>
-  <script type="module" src="./js/fab-tour.js?v=20261224b"></script>
+  <script type="module" src="./js/fab-tour.js?v=20261224c"></script>
 </body>
 </html>
