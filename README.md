@@ -38,11 +38,12 @@
 | [`docs/fab-shortlist.md`](docs/fab-shortlist.md) | **Which fab could we get:** what each candidate can make, whether it is available, and three ways forward |
 | [`docs/pocatello-site.md`](docs/pocatello-site.md) | **An empty 180 nm fab in Idaho:** what is there, what we don't know, and what would worry us |
 | [`docs/used-tool-fab.md`](docs/used-tool-fab.md) | **Building from used tools:** what a 1,500 wafer-a-month fab needs and costs, and how it compares with real projects |
+| [`docs/fab-walkthrough.md`](docs/fab-walkthrough.md) | **Walking through the concept fab:** bay-by-bay `L1` cleanroom and `B1` sub-fab layout for all 82 used tools, the 30-day re-entrant shuttle loop, and how every zone differs from a standard 300 mm mega-fab |
 | [`docs/ecosystem.md`](docs/ecosystem.md) | **Who already does this:** university labs, public institutes and shared shuttles compared on price, speed, demand and funding, and which gaps need a new fab |
 | [`docs/review-guide.md`](docs/review-guide.md) | **How to review v1:** load the single-file Markdown whitepaper into an LLM, argue with it, and send back a structured feedback memo |
 | [`docs/experiments.md`](docs/experiments.md) | Concrete starter process-experiment archetypes (transistor model gaps, post-CMOS thin-film layers, antifuse memory, optical sensing) |
 | [`models/`](models/README.md) | Parameterized Python operating & business models comparing hosted runs, acquired 200 mm legacy fabs, and government-backed public R&D fabs |
-| [`site/`](site/README.md) | Static Three.js 5-stage 3D explainer landing page for `universalfoundries.org` (live Fill/Yield simulator, economics tables, PDF link, and collaborator form) |
+| [`site/`](site/README.md) | Static Three.js landing page and interactive 82-tool 3D Concept-Fab Walkthrough (`site/fab-tour.html`) for `universalfoundries.org` (live Fill/Yield simulator, economics tables, PDF link, and collaborator form) |
 | [`whitepaper/`](whitepaper/build_pdf.py) | Reproducible Pandoc + WeasyPrint pipeline compiling `docs/*.md` and live Python model outputs into [`Universal-Foundries-Whitepaper.pdf`](site/downloads/Universal-Foundries-Whitepaper.pdf) |
 | [`.claude/`](.claude/skills/repo/SKILL.md), `.agents/` | Third-party repository-maintenance commands for coding agents, installed from [2AMLogic/repo](https://github.com/2AMLogic/repo); not part of the foundry work |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | How fab engineers, shuttle operators, researchers, and policy/funding contributors can challenge assumptions or propose RFCs |

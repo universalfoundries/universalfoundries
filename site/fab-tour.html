@@ -1,0 +1,779 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>3D Concept-Fab Walkthrough — Universal Foundries</title>
+  <meta name="description" content="Walk through Universal Foundries' 1,500 WSPM, 200 mm, 180 nm open concept fab: 82 used tools, captive mask cell, vacuum cluster telemetry, B1 sub-fab utilities, and 0.1-inch carrier assembly." />
+  <link rel="stylesheet" href="./css/styles.css?v=20261218b" />
+  <link rel="stylesheet" href="./css/themes.css?v=20261218b" />
+  <script type="module" src="./js/themes.js?v=20261218b"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <style>
+    .tour-hero {
+      padding: 28px 0 18px;
+    }
+    .tour-hero h1 {
+      font-size: clamp(28px, 3.8vw, 44px);
+      margin-bottom: 8px;
+    }
+    .tour-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      padding: 12px 14px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border-grid, var(--border));
+      margin-bottom: 14px;
+    }
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .toolbar-lbl {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--dim);
+      margin-right: 4px;
+      font-weight: 600;
+    }
+    .t-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 11px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+    }
+    .t-btn:hover {
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+    .t-btn.active {
+      background: var(--accent-btn-bg, #2563eb);
+      border-color: var(--accent-btn-bg, #2563eb);
+      color: var(--accent-btn-fg, #ffffff);
+    }
+    .t-btn.toggle-on {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: var(--emerald);
+      color: var(--emerald);
+    }
+    :root[data-mode="dark"] .t-btn.toggle-on {
+      color: #6ee7b7;
+    }
+    .t-btn .kbd {
+      font-size: 9.5px;
+      opacity: 0.78;
+      padding: 1px 4px;
+      border: 1px solid currentColor;
+    }
+
+    .tour-workbench {
+      display: grid;
+      grid-template-columns: minmax(0, 1.58fr) minmax(330px, 0.96fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .tour-left {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+    .tour-viewport {
+      position: relative;
+      height: 560px;
+      background: #070b13;
+      border: 1px solid var(--border-grid, var(--border));
+      overflow: hidden;
+    }
+    #fab-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+    }
+    #fab-canvas:active {
+      cursor: grabbing;
+    }
+    .vp-top-bar {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .vp-top-left {
+      background: rgba(7, 11, 19, 0.88);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 6px 11px;
+      font-family: var(--mono);
+      font-size: 11px;
+      min-width: 0;
+      flex: 0 1 auto;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .vp-top-right {
+      background: rgba(7, 11, 19, 0.84);
+      color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 5px 10px;
+      font-family: var(--mono);
+      font-size: 10.2px;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+    .vp-bottom-bar {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .vp-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: rgba(7, 11, 19, 0.88);
+      color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 5px 10px;
+      font-family: var(--mono);
+      font-size: 10px;
+    }
+    .vp-cam-btns {
+      display: flex;
+      gap: 5px;
+      pointer-events: auto;
+    }
+    .vp-mini-btn {
+      background: rgba(7, 11, 19, 0.9);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 4px 8px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      cursor: pointer;
+    }
+    .vp-mini-btn:hover {
+      border-color: #38bdf8;
+      color: #38bdf8;
+    }
+
+    /* Interactive 2D Floorplan Minimap below canvas (zero overlap!) */
+    .minimap-card {
+      background: var(--card);
+      border: 1px solid var(--border-grid, var(--border));
+      padding: 12px 14px;
+    }
+    .minimap-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px 12px;
+      margin-bottom: 8px;
+    }
+    .minimap-title {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+    }
+    .minimap-note {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+    #minimap-svg {
+      width: 100%;
+      height: auto;
+      max-height: 175px;
+      display: block;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+    }
+    #minimap-svg .mm-zone {
+      cursor: pointer;
+      transition: opacity 0.14s ease, stroke-width 0.14s ease;
+    }
+    #minimap-svg .mm-zone:hover {
+      opacity: 0.92;
+    }
+
+    /* Right Inspector Column */
+    .tour-right {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+    .panel-card {
+      background: var(--card);
+      border: 1px solid var(--border-grid, var(--border));
+      padding: 15px 16px;
+    }
+    .shuttle-box {
+      border-left: 3px solid var(--cyan);
+    }
+    .step-strip {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 4px;
+      margin: 8px 0 10px;
+    }
+    .step-dot {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 5px 0;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+    .step-dot:hover {
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+    .step-dot.active {
+      background: var(--accent-btn-bg, #2563eb);
+      border-color: var(--accent-btn-bg, #2563eb);
+      color: var(--accent-btn-fg, #ffffff);
+    }
+    .shuttle-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--cyan);
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+    .shuttle-box h2 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      line-height: 1.25;
+    }
+    .shuttle-box p {
+      margin: 0 0 11px;
+      font-size: 13.2px;
+      color: var(--muted);
+      line-height: 1.52;
+    }
+    .shuttle-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .insp-eyebrow {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--cyan);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .insp-title {
+      margin: 0 0 6px;
+      font-size: 18px;
+      line-height: 1.24;
+    }
+    .insp-headline {
+      margin: 0 0 10px;
+      font-size: 13.2px;
+      color: var(--muted);
+    }
+    .tool-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin: 10px 0 12px;
+    }
+    .tool-chip {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      padding: 4px 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .tool-chip:hover {
+      border-color: var(--border-strong);
+    }
+    .tool-chip.active {
+      background: var(--accent-btn-bg, #2563eb);
+      border-color: var(--accent-btn-bg, #2563eb);
+      color: var(--accent-btn-fg, #ffffff);
+      font-weight: 600;
+    }
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .spec-cell {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      padding: 7px 9px;
+    }
+    .spec-cell span {
+      display: block;
+      font-family: var(--mono);
+      font-size: 9.8px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--dim);
+    }
+    .spec-cell strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 12.8px;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+    .sensor-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin: 8px 0 10px;
+    }
+    .sensor-tag {
+      font-family: var(--mono);
+      font-size: 10.2px;
+      padding: 3px 7px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      color: var(--emerald);
+    }
+
+    .compare-box {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-size: 12.5px;
+    }
+    .compare-box.emphasized {
+      border-color: var(--cyan);
+      background: var(--highlight-row);
+    }
+    .compare-row + .compare-row {
+      margin-top: 7px;
+      padding-top: 7px;
+      border-top: 1px dashed var(--border);
+    }
+    .compare-row strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 2px;
+    }
+    .compare-std strong { color: var(--rose); }
+    .compare-uf strong { color: var(--emerald); }
+
+    .review-cta-box {
+      background: var(--bg-elev);
+      border: 1px solid var(--border-grid, var(--border));
+      border-left: 3px solid var(--emerald);
+      padding: 11px 13px;
+    }
+    .review-cta-box .q-lbl {
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--emerald);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .review-cta-box p {
+      margin: 0 0 9px;
+      font-size: 12.6px;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    .review-cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    tr.clickable-tool-row {
+      cursor: pointer;
+    }
+    tr.clickable-tool-row:hover td {
+      background: var(--surface-hover);
+    }
+
+    @media (max-width: 1040px) {
+      .tour-workbench {
+        grid-template-columns: 1fr;
+      }
+      .tour-viewport {
+        height: 430px;
+      }
+      .vp-top-right {
+        display: none;
+      }
+    }
+    @media (max-width: 640px) {
+      .tour-viewport {
+        height: 310px;
+      }
+      .t-btn {
+        font-size: 10.8px;
+        padding: 6px 8px;
+      }
+      .t-btn .kbd {
+        display: none;
+      }
+      .spec-grid {
+        grid-template-columns: 1fr;
+      }
+      .vp-legend {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="./">
+        <svg viewBox="0 0 36 36" width="30" height="30" fill="none" aria-hidden="true">
+          <circle cx="18" cy="18" r="15.5" stroke="#38bdf8" stroke-width="1.8" />
+          <rect x="9.5" y="9.5" width="7" height="7" rx="1.2" fill="#38bdf8" fill-opacity="0.32" stroke="#38bdf8" stroke-width="1.2" />
+          <rect x="19.5" y="9.5" width="7" height="7" rx="1.2" fill="#34d399" fill-opacity="0.35" stroke="#34d399" stroke-width="1.2" />
+          <rect x="9.5" y="19.5" width="7" height="7" rx="1.2" fill="#fbbf24" fill-opacity="0.32" stroke="#fbbf24" stroke-width="1.2" />
+          <rect x="19.5" y="19.5" width="7" height="7" rx="1.2" fill="#38bdf8" fill-opacity="0.32" stroke="#38bdf8" stroke-width="1.2" />
+        </svg>
+        <span>Universal Foundries</span>
+      </a>
+      <nav class="nav" id="primary-nav" aria-label="Primary">
+        <a href="./fab-tour.html" class="active" aria-current="page">Fab Tour</a>
+        <a href="./#explainer">Shuttle Sim</a>
+        <a href="./die-size.html">Die Trade Study</a>
+        <a href="./die-size.html#cost-per-die">Cost / Die</a>
+        <a href="./gtm.html">Go-To-Market</a>
+        <a href="./#economics">Economics</a>
+        <a href="./#resources">Whitepaper &amp; GitHub</a>
+        <a href="./#collaborate" class="btn btn-primary btn-sm">Get Involved</a>
+      </nav>
+      <div class="header-controls">
+        <button type="button" class="mode-switch" id="mode-switch" aria-label="Toggle color mode" title="Toggle light/dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+          <span>Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="tour-hero" id="top">
+      <div class="container">
+        <div class="eyebrow">3D Concept-Fab Walkthrough · 1,500 WSPM · 200 mm · 180 nm · 82 Used Tools</div>
+        <h1>Walk the <span class="gradient-text">Open Concept Fab</span></h1>
+        <p class="hero-lead" style="max-width: 880px;">
+          Explore how our planned <strong>25,000–35,000 sq ft bay-and-chase cleanroom (<code>L1</code>) and sub-fab utility spine (<code>B1</code>)</strong> differ from a standard 300 mm mega-fab — from the co-located 2-day mask cell and dual-load-lock vacuum clusters to shared-padring KGD probing and 0.1-inch breadboard carrier assembly. Every count and price is live-synced to <a href="https://github.com/universalfoundries/universalfoundries/blob/main/models/used_tool_fab_assumptions.json" target="_blank" rel="noopener"><code>used_tool_fab_assumptions.json</code></a>.
+        </p>
+      </div>
+    </section>
+
+    <section style="padding-bottom: 48px;">
+      <div class="container">
+        <!-- Mode, Floor & Contrast Command Bar -->
+        <div class="tour-toolbar" role="toolbar" aria-label="Fab walkthrough controls">
+          <div class="toolbar-group" role="group" aria-label="Tour mode">
+            <span class="toolbar-lbl">Mode</span>
+            <button type="button" class="t-btn active" id="btn-mode-shuttle">▶ 30-Day Shuttle (10 Stops)</button>
+            <button type="button" class="t-btn" id="btn-mode-explore">Explore 82-Tool Floor</button>
+          </div>
+
+          <div class="toolbar-group" role="group" aria-label="Building level">
+            <span class="toolbar-lbl">Level</span>
+            <button type="button" class="t-btn active" id="btn-floor-l1">L1 Cleanroom (8 Bays)</button>
+            <button type="button" class="t-btn" id="btn-floor-b1">B1 Sub-Fab Utilities</button>
+          </div>
+
+          <div class="toolbar-group" role="group" aria-label="Engineering overlays">
+            <span class="toolbar-lbl">Overlays</span>
+            <button type="button" class="t-btn" id="btn-toggle-xray" aria-pressed="false" title="Peel back tool skins to inspect load locks, vacuum robots, OES/RF/RGA telemetry, and air-gapped SEMI S2 safety loops">
+              X-Ray &amp; Sensors <span class="kbd">X</span>
+            </button>
+            <button type="button" class="t-btn" id="btn-toggle-humanoid" aria-pressed="false" title="Toggle corridor tending between Year 1–3 human operators with AI tablets and Year 3–5 night-shift cleanroom humanoids">
+              Aisle: <span id="humanoid-lbl">Yr 1 Operators</span> <span class="kbd">H</span>
+            </button>
+            <button type="button" class="t-btn" id="btn-toggle-compare" aria-pressed="false" title="Overlay ghosted 300 mm ceiling OHT rails and high-WIP FOUP queues that our lean fab eliminates">
+              vs. 300 mm Fab <span class="kbd">C</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Main Two-Column Workbench -->
+        <div class="tour-workbench">
+          <!-- Left: 3D WebGL Canvas + Non-Overlapping Interactive SVG Floorplan -->
+          <div class="tour-left">
+            <div class="tour-viewport">
+              <canvas id="fab-canvas" aria-label="Interactive 3D floor walkthrough of the Universal Foundries 200 mm concept fab"></canvas>
+              <div class="vp-top-bar">
+                <div class="vp-top-left" id="vp-badge">L1 · Bay 0 · Captive 180/130 nm Photomask Cell</div>
+                <div class="vp-top-right">Drag orbit · Scroll zoom · Click any machine · WASD walk</div>
+              </div>
+              <div class="vp-bottom-bar">
+                <div class="vp-legend">
+                  <span class="legend-item"><span class="swatch" style="background:#38bdf8"></span>Mask / UNS Telemetry</span>
+                  <span class="legend-item"><span class="swatch" style="background:#fbbf24"></span>580 nm Litho / SEMI S2 Safety</span>
+                  <span class="legend-item"><span class="swatch" style="background:#34d399"></span>Vacuum Etch / KGD / Open IP</span>
+                  <span class="legend-item"><span class="swatch" style="background:#a78bfa"></span>Films &amp; Ion Implant</span>
+                </div>
+                <div class="vp-cam-btns">
+                  <button type="button" class="vp-mini-btn" id="btn-cam-overview" title="Bird's-eye floor overview">Overview</button>
+                  <button type="button" class="vp-mini-btn" id="btn-cam-corridor" title="Eye-level central corridor view">Aisle Eye-Level</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="minimap-card">
+              <div class="minimap-head">
+                <span class="minimap-title" id="minimap-title">L1 Floorplan · 76 × 36 m (~29,450 sq ft Bay-and-Chase) · Click Any Bay to Jump</span>
+                <span class="minimap-note">Walking route ≠ wafer order: a 24-mask shuttle loops re-entrantly across Bays 1–6 ~24×</span>
+              </div>
+              <svg id="minimap-svg" viewBox="0 0 760 360" role="img" aria-label="Clickable floorplan map of the concept fab"></svg>
+            </div>
+          </div>
+
+          <!-- Right: 30-Day Shuttle Storyboard + Bay/Tool Inspector + Engineer Challenge Hook -->
+          <div class="tour-right">
+            <!-- 30-Day Guided Storyboard Box -->
+            <div class="panel-card shuttle-box" id="shuttle-panel">
+              <div class="shuttle-meta">
+                <span id="shuttle-day">Stop 1 / 10 · Day 0 · Tue 24:00</span>
+                <span id="shuttle-layer">Mask 0 / 24</span>
+              </div>
+              <div class="step-strip" id="shuttle-step-strip" role="tablist" aria-label="30-day shuttle stops"></div>
+              <h2 id="shuttle-title">Clockwork Shuttle Freeze &amp; Zero-Idle-Silicon Tiling</h2>
+              <p id="shuttle-summary"></p>
+              <div class="shuttle-controls">
+                <button type="button" class="btn btn-outline btn-sm" id="btn-prev-stop">← Prev</button>
+                <button type="button" class="btn btn-primary btn-sm" id="btn-play-stop">▶ Auto-Tour</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-next-stop">Next →</button>
+              </div>
+            </div>
+
+            <!-- Selected Bay / Tool Inspector Card -->
+            <div class="panel-card" id="inspector-panel">
+              <div class="insp-eyebrow">
+                <span id="insp-zone-tag">L1 · Bay 0 · ISO Class 4 / 5</span>
+                <span id="insp-count-badge">$12–25M Mask Line</span>
+              </div>
+              <h3 class="insp-title" id="insp-title">Captive 180/130 nm Photomask Cell</h3>
+              <p class="insp-headline" id="insp-headline"></p>
+
+              <div class="tool-chips" id="insp-tool-chips" aria-label="Tools in selected bay"></div>
+
+              <div class="spec-grid" id="insp-spec-grid"></div>
+              <div class="sensor-tags" id="insp-sensors"></div>
+              <p id="insp-notes" style="margin:0; font-size:12.7px; color:var(--muted); line-height:1.5;"></p>
+
+              <div class="compare-box" id="insp-compare-box">
+                <div class="compare-row compare-std">
+                  <strong>Standard 300 mm Mega-Fab</strong>
+                  <span id="insp-vs-std"></span>
+                </div>
+                <div class="compare-row compare-uf">
+                  <strong>Our 200 mm Open Concept Fab</strong>
+                  <span id="insp-vs-uf"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Engineer Critique / Peer-Review Hook -->
+            <div class="review-cta-box">
+              <div class="q-lbl">Fab &amp; Equipment Engineer Peer Review (Unchecked Draft)</div>
+              <p id="insp-eng-question"></p>
+              <div class="review-cta-actions">
+                <a class="btn btn-primary btn-sm" id="btn-challenge-issue" href="https://github.com/universalfoundries/universalfoundries/issues/new" target="_blank" rel="noopener">
+                  Challenge This Bay on GitHub →
+                </a>
+                <a class="btn btn-outline btn-sm" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-walkthrough.md" target="_blank" rel="noopener">
+                  Read Walkthrough Chapter
+                </a>
+                <a class="btn btn-outline btn-sm" href="./review.html">
+                  Guided /review
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Complete 82-Tool Inventory Table (Click any row to focus in 3D) -->
+    <section class="band" id="inventory">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Model-Synced Equipment Roster</div>
+          <h2>All 82 used 200 mm tools across Bays 1–6 (click any row to inspect in 3D)</h2>
+          <p>
+            Counts are computed live from process step load, throughput, 55% useful-hours share (keeping spare capacity so shuttle cassettes do not queue), and contamination-segregation minimums in <a href="https://github.com/universalfoundries/universalfoundries/blob/main/models/used_tool_fab.py" target="_blank" rel="noopener"><code>models/used_tool_fab.py</code></a>. Bay 0 (Captive Mask Cell, $12–25M) and Bay 7 (KGD &amp; Carrier Cell) are budgeted on their own capital lines.
+          </p>
+        </div>
+
+        <div class="tab-panel active">
+          <div class="table-scroll">
+            <table class="data-table" id="tool-roster-table">
+              <thead>
+                <tr>
+                  <th>Bay</th>
+                  <th>Tool Group</th>
+                  <th class="num">Count</th>
+                  <th class="num">Steps</th>
+                  <th class="num">WPH</th>
+                  <th class="num">Used Unit Price</th>
+                  <th>Contamination Split &amp; Open-Control Stage</th>
+                </tr>
+              </thead>
+              <tbody id="tool-roster-tbody"></tbody>
+            </table>
+          </div>
+          <p class="table-note">
+            Planning estimates (not vendor quotes): $10–32M used tools + $5–32M refurbishment + $20–41M move &amp; install + $5–15M first spares. Parity enforced by <code>models/test_fab_tour_sync.py</code>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sub-Fab & Architectural Differences Summary -->
+    <section class="band" id="differences">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Why This Building Looks Different</div>
+          <h2>What AI changes on the floor — and the $125–362M of physical plant it does not</h2>
+          <p>
+            Even if AI and open control software cut headcount and build time tenfold (from 270 to 27 staff, ~5–6 per shift), tools, cleanroom air, ultra-pure water, toxic gas safety, and buildings remain almost the entire capital budget.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <div>
+              <div class="pillar-num">01 · Authentic Vacuum Clusters, Open Brain</div>
+              <h3>Dual Load Locks + Strangler-Fig Sensors</h3>
+              <p>
+                Etch and CVD/PVD chambers still run behind dual atmospheric-to-vacuum cassette load locks and central vacuum robots. What changes is wrapping aging controllers with 20–50 Hz OES, RF V/I, RGA, and SECS/KVM gateways while hardwired SEMI S2 safety PLCs keep absolute veto.
+              </p>
+            </div>
+            <a class="pillar-link" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/agent-architecture.md" target="_blank" rel="noopener">docs/agent-architecture.md →</a>
+          </article>
+
+          <article class="pillar-card">
+            <div>
+              <div class="pillar-num">02 · Zero Ceiling OHT</div>
+              <h3>Human-Ergonomic Cassettes → Night-Shift Humanoids</h3>
+              <p>
+                At 1,500 WSPM (about one 50-wafer shuttle start a day), $20–50M of 300 mm ceiling tracks is upside down. Wide aisles let operators with AI dispatch tablets roll mismatched tools in weeks and test cleanroom-shrouded mobile manipulators on night shifts in Years 3–5.
+              </p>
+            </div>
+            <a class="pillar-link" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/lean-fab-strategy.md" target="_blank" rel="noopener">docs/lean-fab-strategy.md →</a>
+          </article>
+
+          <article class="pillar-card">
+            <div>
+              <div class="pillar-num">03 · Masks + KGD + Carrier Under One Roof</div>
+              <h3>2-Day SLX Reticles to 0.1" Breadboard Modules</h3>
+              <p>
+                Co-locating a 1-shift Mycronic SLX mask cell (with auto-scrap-and-rewrite instead of FIB repair) at Bay 0 and shared-padring KGD probe + mixed sub-tile dicing + 0.1" castellated carrier bonding at Bay 7 removes two multi-week external vendor queues.
+              </p>
+            </div>
+            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+              <a class="pillar-link" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/mask-shop.md" target="_blank" rel="noopener">docs/mask-shop.md →</a>
+              <a class="pillar-link" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/subtile-carrier-plan.md" target="_blank" rel="noopener">docs/subtile-carrier-plan.md →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>Universal Foundries</strong> · <code>universalfoundries.org</code> · Exploratory open-infrastructure initiative.
+      </div>
+      <div>
+        Licensed under <a href="https://github.com/universalfoundries/universalfoundries/blob/main/LICENSE" target="_blank" rel="noopener">CC-BY-4.0 (docs) &amp; Apache-2.0 (code)</a> ·
+        <a href="https://github.com/universalfoundries/universalfoundries/blob/main/SCOPE.md" target="_blank" rel="noopener">Public Scope &amp; NDA Boundary</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/nav.js?v=20261218b"></script>
+  <script type="module" src="./js/fab-tour.js?v=20261224a"></script>
+</body>
+</html>

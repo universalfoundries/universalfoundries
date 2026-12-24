@@ -78,7 +78,7 @@ The reviewer did not take a position on the four ownership structures, on member
 
 ---
 
-## Informal discussion: packaging and volume (December 2026)
+## Informal discussion: packaging, volume and wafer size (December 2026)
 
 **Who:** two participants in a group chat, one with shuttle experience and one speaking as a potential hardware customer. These are brief remarks, not review interviews, and may overlap with earlier rounds. They are ideas to test; none changes the plan yet.
 
@@ -88,3 +88,5 @@ The reviewer did not take a position on the four ownership structures, on member
 | Castellated modules are awkward for pick-and-place services; DIP would be popular | Potential customer | Disputed: castellated radio modules are routinely machine-placed. Board size and tray or reel supply may be the real issue | An assembly house's answer for the 21 × 51 mm carrier |
 | WLCSP and DFN are attractive because one chip can replace many discretes and save board space | Potential customer | A plausible reason to buy that [`build-cost-comparison.md`](build-cost-comparison.md), which compares build cost, does not capture | A real example: parts replaced, area saved, volume and price |
 | Supply parts on reels quickly, and integrate with a PCB assembly service so boards can be ordered directly | Potential customer | Worth exploring; not priced | An assembly service's terms for customer-supplied parts |
+| TSMC told customers in August 2025 it is closing 150 mm Fab 2 and 200 mm Fab 5 by the end of 2027 and consolidating 8-inch capacity | Shuttle experience | Confirmed in public reporting and added to [`fab-shortlist.md`](fab-shortlist.md). Alongside Samsung's 200 mm exit by 2030 and NXP's ten-year exit, it supports tool supply — unless TSMC shifts most 200 mm gear to affiliates such as VIS | Whether tools from TSMC's Fab 2 and Fab 5 closures reach brokers or public/nonprofit programs rather than moving internally or to VIS |
+| Consider a 150 mm (6-inch) fab instead of 200 mm | Shuttle experience | Plausible if an intact 150 mm line is offered cheaply or if 250–350 nm i-line is enough; weaker when building a 180 nm line from bought tools. Used 200 mm tools are only $10–32M of our $240–880M budget ([`used-tool-fab.md`](used-tool-fab.md)), while buildings, utilities, the 6025 mask shop and 24/7 staff barely shrink; 150 mm halves dies per wafer, has scarcer KrF/CMP tools for 180/130 nm, and breaks 200 mm partner-fab transfer ([`fab-shortlist.md`](fab-shortlist.md)) | Broker availability and prices for 150 mm vs. 200 mm tools at 180 nm; whether a warm 150 mm site is available; whether 250–350 nm still wins in [`build-cost-comparison.md`](build-cost-comparison.md) |

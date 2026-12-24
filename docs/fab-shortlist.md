@@ -26,7 +26,7 @@
 ## The market has moved
 
 - Samsung's S7 line stopped this autumn, removing about 50,000 wafers a month. It [reportedly plans to close](https://www.thelec.net/news/articleView.html?idxno=15285) its last two 200 mm lines by the end of 2030.
-- TSMC plans to close its 200 mm Fab 5 by the end of 2027.
+- TSMC told customers in August 2025 that it will phase out 150 mm (6-inch) production and "further consolidate 8-inch capacity" ([Reuters / The Star](https://www.thestar.com.my/tech/tech-news/2025/08/12/tsmc-to-phase-out-6-inch-wafer-production-over-two-years)), closing 150 mm Fab 2 and 200 mm Fab 5 by the end of 2027 ([TrendForce](https://www.trendforce.com/news/2025/08/13/news-tsmc-reportedly-phases-out-legacy-production-closing-6-inch-fab-2-and-8-inch-fab-5-by-2027/)). Some 200 mm work and tools may move to its affiliate VIS ([TrendForce](https://www.trendforce.com/news/2026/02/10/news-tsmc-reportedly-set-to-shift-80-of-8-inch-output-to-affiliate-vis-doubling-its-capacity/)) rather than the open market.
 - The average 200 mm fab was [expected to run](https://www.thelec.net/news/articleView.html?idxno=5549) 85–90% full in 2026, up from 75–80% in 2025. Some foundries planned price rises of 5–20%.
 
 Closures free up tools, but strong demand means others want them too.
@@ -40,6 +40,14 @@ Closures free up tools, but strong demand means others want them too.
 | **C. Buy a small, coarse fab** | A site like the ones onsemi sold | A working team from day one | Little chance of going finer. Several such buyers went bankrupt |
 
 **B looks like the best match for the fab we describe.** It is the only one that gives us control and the right size. It also lets us develop our own open process. A could start sooner and avoid most of the opening cost, but we would depend on the partner to publish.
+
+## What about a 150 mm fab?
+
+TSMC's exit from 150 mm (6-inch) wafers, and slack demand elsewhere — X-FAB ran its 150 mm lines about half full in 2025 while its 200 mm lines were nearly full ([`economics-benchmarks.md`](economics-benchmarks.md)) — raise the question of going smaller.
+
+- **For:** an intact 150 mm line or cleanroom may be easier to get than a 200 mm one. At roughly half the area (about 13–14 full scanner fields per wafer instead of 26), a 50-wafer shared run still prints 650–700 raw full-size dies per slot, enough for prototypes.
+- **Against:** used 200 mm tools are only $10–32M of a $240–880M budget ([`used-tool-fab.md`](used-tool-fab.md)); buildings, gases, water, the 6025 mask shop and round-the-clock staff shrink little with wafer size. Most KrF scanners and polishers for 180 and 130 nm were built for 200 mm, as were the open design kits and the partner foundries that would take production orders. Two 150 mm fabs sold by onsemi (Oudenaarde and Niigata) also went bankrupt ([`fab-deals-and-targets.md`](fab-deals-and-targets.md)).
+- **When to reconsider:** if an equipped, working 150 mm line is offered cheaply or donated intact, or if a coarser 250–350 nm i-line process turns out to serve our customers well enough.
 
 ## Why South Korea stands out
 
