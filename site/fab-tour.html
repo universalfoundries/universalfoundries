@@ -236,6 +236,49 @@
     #minimap-svg .mm-zone:hover {
       opacity: 0.92;
     }
+    .mobile-bay-grid {
+      display: none;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .mob-bay-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      padding: 8px 10px;
+      min-height: 44px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--cyan);
+      color: var(--ink);
+      font-family: var(--mono);
+      text-align: left;
+      cursor: pointer;
+    }
+    .mob-bay-btn strong {
+      font-size: 11.5px;
+      line-height: 1.2;
+    }
+    .mob-bay-btn span {
+      font-size: 10px;
+      color: var(--muted);
+    }
+    .mob-bay-btn.active {
+      background: var(--highlight-row);
+      border-color: var(--cyan);
+    }
+    .mobile-swipe-hint {
+      display: none;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--cyan);
+      margin-bottom: 8px;
+    }
+    #tool-roster-table {
+      min-width: 720px;
+    }
 
     /* Right Inspector Column */
     .tour-right {
@@ -470,21 +513,72 @@
       }
     }
     @media (max-width: 640px) {
-      .tour-viewport {
-        height: 310px;
+      .tour-hero {
+        padding: 20px 0 14px;
       }
-      .t-btn {
-        font-size: 10.8px;
-        padding: 6px 8px;
+      .tour-toolbar {
+        padding: 10px;
+        gap: 10px;
+      }
+      .toolbar-group {
+        width: 100%;
+        gap: 6px;
+      }
+      .toolbar-lbl {
+        flex-basis: 100%;
+        margin-right: 0;
+        margin-bottom: 1px;
+      }
+      .toolbar-group .t-btn {
+        flex: 1 1 calc(50% - 4px);
+        justify-content: center;
+        min-height: 38px;
+        font-size: 11px;
+        padding: 7px 8px;
       }
       .t-btn .kbd {
         display: none;
       }
+      .tour-viewport {
+        height: 275px;
+      }
+      .vp-mini-btn {
+        min-height: 32px;
+        padding: 5px 10px;
+        font-size: 11px;
+      }
+      .mobile-bay-grid {
+        display: grid;
+      }
+      .step-strip {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 5px;
+      }
+      .step-dot {
+        min-height: 36px;
+        font-size: 11.5px;
+      }
+      .shuttle-controls .btn {
+        flex: 1 1 0;
+        min-height: 38px;
+      }
+      .tool-chip {
+        min-height: 34px;
+        padding: 6px 10px;
+        font-size: 11.2px;
+      }
       .spec-grid {
         grid-template-columns: 1fr;
       }
+      .review-cta-actions .btn {
+        flex: 1 1 auto;
+        min-height: 38px;
+      }
       .vp-legend {
         display: none;
+      }
+      .mobile-swipe-hint {
+        display: block;
       }
     }
   </style>
@@ -605,6 +699,7 @@
                 <span class="minimap-note">Walking route ≠ wafer order: a 24-mask shuttle loops re-entrantly across Bays 1–6 ~24×</span>
               </div>
               <svg id="minimap-svg" viewBox="0 0 760 360" role="img" aria-label="Clickable floorplan map of the concept fab"></svg>
+              <div class="mobile-bay-grid" id="mobile-bay-grid" aria-label="Quick bay selector"></div>
             </div>
           </div>
 
@@ -686,6 +781,7 @@
         </div>
 
         <div class="tab-panel active">
+          <div class="mobile-swipe-hint">↔ Swipe table horizontally for unit prices &amp; open-control sensor stages</div>
           <div class="table-scroll">
             <table class="data-table" id="tool-roster-table">
               <thead>
@@ -774,6 +870,6 @@
   </footer>
 
   <script type="module" src="./js/nav.js?v=20261218b"></script>
-  <script type="module" src="./js/fab-tour.js?v=20261224a"></script>
+  <script type="module" src="./js/fab-tour.js?v=20261224b"></script>
 </body>
 </html>

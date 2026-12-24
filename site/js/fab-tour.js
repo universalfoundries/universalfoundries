@@ -1183,15 +1183,17 @@ function initFabTour() {
 
   function renderMinimap() {
     const svg = document.getElementById("minimap-svg");
+    const mobGrid = document.getElementById("mobile-bay-grid");
     const titleEl = document.getElementById("minimap-title");
     if (!svg) return;
     svg.innerHTML = "";
+    if (mobGrid) mobGrid.innerHTML = "";
 
     const toX = (xm) => (xm + 38) * 10;
     const toY = (zm) => (zm + 18) * 10;
 
     if (state.floor === "L1") {
-      if (titleEl) titleEl.textContent = "L1 Floorplan · 76 × 36 m (~29,450 sq ft Bay-and-Chase) · Click Any Bay to Jump";
+      if (titleEl) titleEl.textContent = "L1 Floorplan · 76 × 36 m (~29,450 sq ft Bay-and-Chase) · Tap Any Bay to Jump";
       // Central corridor
       const corr = document.createElementNS(SVG_NS, "rect");
       corr.setAttribute("x", "10");
@@ -1203,15 +1205,16 @@ function initFabTour() {
 
       const corrTxt = document.createElementNS(SVG_NS, "text");
       corrTxt.setAttribute("x", "380");
-      corrTxt.setAttribute("y", "184");
+      corrTxt.setAttribute("y", "185");
       corrTxt.setAttribute("text-anchor", "middle");
       corrTxt.setAttribute("fill", "currentColor");
-      corrTxt.setAttribute("opacity", "0.55");
-      corrTxt.setAttribute("font-size", "11");
+      corrTxt.setAttribute("opacity", "0.65");
+      corrTxt.setAttribute("font-size", "14");
+      corrTxt.setAttribute("font-weight", "600");
       corrTxt.setAttribute("font-family", "IBM Plex Mono, monospace");
       corrTxt.textContent = state.humanoid
-        ? "6.4 m Spine Corridor · Night-Shift Cleanroom Humanoids (Zero Ceiling OHT)"
-        : "6.4 m Spine Corridor · 50-Wafer Cassette Carts + AI Dispatch Tablets (Zero Ceiling OHT)";
+        ? "6.4 m Spine Corridor · Night-Shift Cleanroom Humanoids (Zero OHT)"
+        : "6.4 m Spine Corridor · 50w Cassette Carts + AI Tablets (Zero OHT)";
       svg.appendChild(corrTxt);
 
       FAB_TOUR_DATA.bays.forEach((bay) => {
@@ -1229,17 +1232,17 @@ function initFabTour() {
         r.setAttribute("width", String(w));
         r.setAttribute("height", String(h));
         r.setAttribute("fill", bay.color);
-        r.setAttribute("fill-opacity", isSel ? "0.32" : "0.14");
+        r.setAttribute("fill-opacity", isSel ? "0.34" : "0.15");
         r.setAttribute("stroke", bay.color);
-        r.setAttribute("stroke-width", isSel ? "3" : "1.4");
+        r.setAttribute("stroke-width", isSel ? "3.5" : "1.6");
         g.appendChild(r);
 
         const t1 = document.createElementNS(SVG_NS, "text");
         t1.setAttribute("x", String(x + w / 2));
-        t1.setAttribute("y", String(y + h / 2 - 6));
+        t1.setAttribute("y", String(y + h / 2 - 5));
         t1.setAttribute("text-anchor", "middle");
         t1.setAttribute("fill", "currentColor");
-        t1.setAttribute("font-size", "12");
+        t1.setAttribute("font-size", "13.2");
         t1.setAttribute("font-weight", "700");
         t1.setAttribute("font-family", "IBM Plex Mono, monospace");
         t1.textContent = `${bay.num} · ${bay.short}`;
@@ -1247,17 +1250,27 @@ function initFabTour() {
 
         const t2 = document.createElementNS(SVG_NS, "text");
         t2.setAttribute("x", String(x + w / 2));
-        t2.setAttribute("y", String(y + h / 2 + 12));
+        t2.setAttribute("y", String(y + h / 2 + 14));
         t2.setAttribute("text-anchor", "middle");
         t2.setAttribute("fill", "currentColor");
-        t2.setAttribute("opacity", "0.72");
-        t2.setAttribute("font-size", "10.5");
+        t2.setAttribute("opacity", "0.8");
+        t2.setAttribute("font-size", "11.5");
         t2.setAttribute("font-family", "IBM Plex Mono, monospace");
         t2.textContent = bay.tool_count_in_82 ? `${bay.tool_count_in_82} tools` : "Co-located cell";
         g.appendChild(t2);
 
         g.addEventListener("click", () => selectBay(bay.id, true));
         svg.appendChild(g);
+
+        if (mobGrid) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `mob-bay-btn ${isSel ? "active" : ""}`;
+          btn.style.borderLeftColor = bay.color;
+          btn.innerHTML = `<strong>${bay.num} · ${bay.short}</strong><span>${bay.tool_count_in_82 ? `${bay.tool_count_in_82} of 82 tools` : "Co-located cell"}</span>`;
+          btn.addEventListener("click", () => selectBay(bay.id, true));
+          mobGrid.appendChild(btn);
+        }
       });
     } else {
       if (titleEl) titleEl.textContent = "B1 Sub-Fab & Facility Spine · $77–218M Physical Infrastructure ('Things AI Doesn't Cut')";
@@ -1276,9 +1289,9 @@ function initFabTour() {
         r.setAttribute("width", String(w));
         r.setAttribute("height", String(h));
         r.setAttribute("fill", z.color);
-        r.setAttribute("fill-opacity", isSel ? "0.32" : "0.14");
+        r.setAttribute("fill-opacity", isSel ? "0.34" : "0.15");
         r.setAttribute("stroke", z.color);
-        r.setAttribute("stroke-width", isSel ? "3" : "1.4");
+        r.setAttribute("stroke-width", isSel ? "3.5" : "1.6");
         g.appendChild(r);
 
         const t1 = document.createElementNS(SVG_NS, "text");
@@ -1286,7 +1299,7 @@ function initFabTour() {
         t1.setAttribute("y", String(y + h / 2 - 4));
         t1.setAttribute("text-anchor", "middle");
         t1.setAttribute("fill", "currentColor");
-        t1.setAttribute("font-size", "12");
+        t1.setAttribute("font-size", "15.5");
         t1.setAttribute("font-weight", "700");
         t1.setAttribute("font-family", "IBM Plex Mono, monospace");
         t1.textContent = `${z.num} · ${z.short}`;
@@ -1294,17 +1307,27 @@ function initFabTour() {
 
         const t2 = document.createElementNS(SVG_NS, "text");
         t2.setAttribute("x", String(x + w / 2));
-        t2.setAttribute("y", String(y + h / 2 + 13));
+        t2.setAttribute("y", String(y + h / 2 + 16));
         t2.setAttribute("text-anchor", "middle");
         t2.setAttribute("fill", "currentColor");
-        t2.setAttribute("opacity", "0.75");
-        t2.setAttribute("font-size", "10.5");
+        t2.setAttribute("opacity", "0.8");
+        t2.setAttribute("font-size", "13");
         t2.setAttribute("font-family", "IBM Plex Mono, monospace");
         t2.textContent = z.capex_label;
         g.appendChild(t2);
 
         g.addEventListener("click", () => selectSubfabZone(z.id, true));
         svg.appendChild(g);
+
+        if (mobGrid) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `mob-bay-btn ${isSel ? "active" : ""}`;
+          btn.style.borderLeftColor = z.color;
+          btn.innerHTML = `<strong>${z.num} · ${z.short}</strong><span>${z.capex_label}</span>`;
+          btn.addEventListener("click", () => selectSubfabZone(z.id, true));
+          mobGrid.appendChild(btn);
+        }
       });
     }
   }
