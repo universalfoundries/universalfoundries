@@ -1,6 +1,16 @@
 # Universal Foundries Website (`universalfoundries.org`)
 
-Static Three.js landing page and collaborator interest site with zero build step required.
+Static Three.js landing page, interactive 12-bay 3D concept-fab walkthrough, trade-study calculators, and collaborator interest site with zero build step required.
+
+## Pages
+
+| Page | Purpose |
+|---|---|
+| [`index.html`](index.html) | Main landing page: 5-stage 3D shuttle simulator, economics benchmarks, whitepaper PDF download, and collaborator interest form |
+| [`fab-tour.html`](fab-tour.html) | Interactive 12-bay 3D Concept-Fab Simulacrum (`L1` plant + `B1` sub-fab), Tartan straight-scribe & 0.1" COB castellated carrier workbench, and agent-native open-control directory |
+| [`die-size.html`](die-size.html) | Standardized die-size, reticle-packing, yield, and end-to-end cost-per-die trade study |
+| [`gtm.html`](gtm.html) | Go-to-market small-volume production ladder (Trickle-Fill → shared production reticles → dedicated cassettes) |
+| [`review.html`](review.html) | Invited LLM-assisted whitepaper review interview (`/review` + Cloudflare Workers AI + D1) |
 
 ## Preview Locally
 

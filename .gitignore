@@ -9,6 +9,7 @@ venv/
 *.local.json
 private/
 .wrangler/
+.squad/
 node_modules/
 
 # Repo Skills machine-local install metadata (absolute source path + timestamp)
