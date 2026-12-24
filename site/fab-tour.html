@@ -5,7 +5,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>3D Concept-Fab Walkthrough — Universal Foundries</title>
-  <meta name="description" content="Walk through Universal Foundries' 1,500 WSPM, 200 mm, 180 nm open concept fab: 82 used tools, captive mask cell, vacuum cluster telemetry, B1 sub-fab utilities, and 0.1-inch carrier assembly." />
+  <meta name="description" content="Walk through Universal Foundries' end-to-end 1,500 WSPM, 200 mm, 180 nm open concept fab simulacrum: inbound receiving, N2 reticle library, $12–25M in-house mask shop, 82 used tools, tartan full/half/quad straight-scribe dicing, 0.1-inch COB castellated carrier assembly, and outbound shipping." />
   <link rel="stylesheet" href="./css/styles.css?v=20261218b" />
   <link rel="stylesheet" href="./css/themes.css?v=20261218b" />
   <script type="module" src="./js/themes.js?v=20261218b"></script>
@@ -297,7 +297,7 @@
     }
     .step-strip {
       display: grid;
-      grid-template-columns: repeat(10, minmax(0, 1fr));
+      grid-template-columns: repeat(12, minmax(0, 1fr));
       gap: 4px;
       margin: 8px 0 10px;
     }
@@ -578,6 +578,55 @@
       gap: 8px;
     }
 
+    .tartan-cob-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .tc-card {
+      background: var(--card);
+      border: 1px solid var(--border-grid, var(--border));
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      min-width: 0;
+    }
+    .tc-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .tc-svg-wrap {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      padding: 8px;
+    }
+    .tc-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .tc-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+    .tc-note {
+      margin: 0;
+      font-size: 12.6px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    #plant-wings-table {
+      min-width: 720px;
+    }
+
     tr.clickable-tool-row {
       cursor: pointer;
     }
@@ -586,7 +635,8 @@
     }
 
     @media (max-width: 1040px) {
-      .tour-workbench {
+      .tour-workbench,
+      .tartan-cob-grid {
         grid-template-columns: 1fr;
       }
       .tour-viewport {
@@ -635,8 +685,14 @@
         display: grid;
       }
       .step-strip {
-        grid-template-columns: repeat(5, minmax(0, 1fr));
+        grid-template-columns: repeat(6, minmax(0, 1fr));
         gap: 5px;
+      }
+      .tc-bar .t-btn {
+        flex: 1 1 calc(50% - 4px);
+        justify-content: center;
+        min-height: 36px;
+        font-size: 10.8px;
       }
       .step-dot {
         min-height: 36px;
@@ -715,10 +771,10 @@
   <main>
     <section class="tour-hero" id="top">
       <div class="container">
-        <div class="eyebrow">3D Concept-Fab Walkthrough · 1,500 WSPM · 200 mm · 180 nm · 82 Used Tools</div>
+        <div class="eyebrow">End-to-End Foundry Simulacrum · 1,500 WSPM · 200 mm · 180 nm · 12 Plant Bays</div>
         <h1>Walk the <span class="gradient-text">Open Concept Fab</span></h1>
-        <p class="hero-lead" style="max-width: 880px;">
-          Explore how our planned <strong>25,000–35,000 sq ft bay-and-chase cleanroom (<code>L1</code>) and sub-fab utility spine (<code>B1</code>)</strong> differ from a standard 300 mm mega-fab — from the co-located 2-day mask cell and dual-load-lock vacuum clusters to shared-padring KGD probing and 0.1-inch breadboard carrier assembly. Every count and price is live-synced to <a href="https://github.com/universalfoundries/universalfoundries/blob/main/models/used_tool_fab_assumptions.json" target="_blank" rel="noopener"><code>used_tool_fab_assumptions.json</code></a>.
+        <p class="hero-lead" style="max-width: 920px;">
+          Walk every wing of the foundry we want to build — from <strong>West-wing receiving, N<sub>2</sub> reticle vaults, and our budgeted $12–25M in-house mask shop</strong> across <strong>all 82 used 200 mm wafer tools (<code>L1</code>) and sub-fab utilities (<code>B1</code>)</strong> to <strong>tartan straight-scribe full/half/quad dicing, 0.1-inch Chip-on-Board (COB) castellated packaging ($5–15M), and ESD outbound courier shipping</strong>. Every tool count and capital line is live-synced to <a href="https://github.com/universalfoundries/universalfoundries/blob/main/models/used_tool_fab_assumptions.json" target="_blank" rel="noopener"><code>used_tool_fab_assumptions.json</code></a> and <a href="https://github.com/universalfoundries/universalfoundries/blob/main/models/public_fab_budget.py" target="_blank" rel="noopener"><code>public_fab_budget.py</code></a>.
         </p>
       </div>
     </section>
@@ -729,13 +785,13 @@
         <div class="tour-toolbar" role="toolbar" aria-label="Fab walkthrough controls">
           <div class="toolbar-group" role="group" aria-label="Tour mode">
             <span class="toolbar-lbl">Mode</span>
-            <button type="button" class="t-btn active" id="btn-mode-shuttle">▶ 30-Day Shuttle (10 Stops)</button>
-            <button type="button" class="t-btn" id="btn-mode-explore">Explore 82-Tool Floor</button>
+            <button type="button" class="t-btn active" id="btn-mode-shuttle">▶ 30-Day Shuttle (12 Stops)</button>
+            <button type="button" class="t-btn" id="btn-mode-explore">Explore 12-Bay Plant</button>
           </div>
 
           <div class="toolbar-group" role="group" aria-label="Building level">
             <span class="toolbar-lbl">Level</span>
-            <button type="button" class="t-btn active" id="btn-floor-l1">L1 Cleanroom (8 Bays)</button>
+            <button type="button" class="t-btn active" id="btn-floor-l1">L1 Full Plant (12 Bays)</button>
             <button type="button" class="t-btn" id="btn-floor-b1">B1 Sub-Fab Utilities</button>
           </div>
 
@@ -779,10 +835,10 @@
 
             <div class="minimap-card">
               <div class="minimap-head">
-                <span class="minimap-title" id="minimap-title">L1 Floorplan · 76 × 36 m (~29,450 sq ft Bay-and-Chase) · Click Any Bay to Jump</span>
-                <span class="minimap-note">Walking route ≠ wafer order: a 24-mask shuttle loops re-entrantly across Bays 1–6 ~24×</span>
+                <span class="minimap-title" id="minimap-title">L1 Full-Plant Map · 96 × 36 m (~37,200 sq ft Plant · ~29,450 sq ft Cleanroom) · Tap Any Bay</span>
+                <span class="minimap-note">West Receiving &amp; Mask Shop → Re-entrant 24-mask wafer core → East Tartan Saw, COB &amp; Shipping</span>
               </div>
-              <svg id="minimap-svg" viewBox="0 0 760 360" role="img" aria-label="Clickable floorplan map of the concept fab"></svg>
+              <svg id="minimap-svg" viewBox="0 0 960 360" role="img" aria-label="Clickable 12-bay floorplan map of the concept fab"></svg>
               <div class="mobile-bay-grid" id="mobile-bay-grid" aria-label="Quick bay selector"></div>
             </div>
           </div>
@@ -888,6 +944,90 @@
       </div>
     </section>
 
+    <!-- Interactive Tartan Half/Quad Straight-Scribe & 0.1" COB Castellated Carrier Workbench -->
+    <section class="band" id="tartan-cob">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Bay 7 Tartan Straight-Scribe + Bay 8 0.1&quot; COB Castellated Carrier</div>
+          <h2>How full, half, and quad sub-tiles stay cheap to scribe — and arrive breadboard-ready</h2>
+          <p>
+            Arbitrary mixed-size MPW floorplans break standard diamond-blade dicing because a circular saw blade cannot stop mid-reticle without cutting into neighboring dies. Splitting <strong>entire reticle columns and rows</strong> from our <code>3.56 mm</code> full pitch to <code>1.78 mm</code> half-pitch produces a <strong>tartan grid</strong> of <strong>full (<code>3.48×3.48 mm</code>), half (<code>1.70×3.48 mm</code>), and quad (<code>1.70×1.70 mm</code>) cells</strong> where <strong>100% of <code>80 µm</code> saw streets run straight edge-to-edge across the 200 mm wafer</strong> — zero stop-cuts, zero laser-scribe NRE, and direct Chip-on-Board (COB) wire-bonding onto one universal 40-pin 0.1&quot; castellated carrier.
+          </p>
+        </div>
+
+        <div class="tartan-cob-grid">
+          <!-- Left: Interactive Tartan Reticle & Straight-Through Saw Simulator -->
+          <article class="tc-card">
+            <div>
+              <div class="insp-eyebrow">
+                <span>Bay 0 / Bay 2 Reticle → Bay 7 Wafer Saw</span>
+                <span>Click C1–C7 or R1–R9 to Split Pitch ÷2</span>
+              </div>
+              <h3 class="insp-title" style="margin-bottom:4px;">7 × 9 Tartan Reticle &amp; Edge-to-Edge Saw Streets</h3>
+              <p class="tc-note" id="tartan-preset-note"></p>
+            </div>
+
+            <div class="tc-bar" id="tartan-preset-bar" role="group" aria-label="Tartan reticle presets"></div>
+
+            <div class="tc-svg-wrap">
+              <svg id="tartan-reticle-svg" viewBox="0 0 462 478" role="img" aria-label="Interactive tartan reticle grid showing straight edge-to-edge saw cuts across full, half, and quad sub-tiles"></svg>
+            </div>
+
+            <div class="tc-legend">
+              <span class="legend-item"><span class="swatch" style="background:#38bdf8"></span>Full (3.48×3.48 mm)</span>
+              <span class="legend-item"><span class="swatch" style="background:#a78bfa"></span>Half (1.70×3.48 mm)</span>
+              <span class="legend-item"><span class="swatch" style="background:#fbbf24"></span>Quad (1.70×1.70 mm)</span>
+              <span class="legend-item"><span class="swatch" style="background:#34d399"></span>Excess Ramp Slots: Agent OPC/ILT + Open IP/SPICE</span>
+              <span class="legend-item"><span class="swatch" style="background:#f43f5e"></span>1.78 mm Half-Pitch Saw Pass</span>
+            </div>
+
+            <div class="spec-grid" id="tartan-kpi-strip" style="margin-bottom:0;"></div>
+
+            <div class="review-cta-actions">
+              <button type="button" class="btn btn-outline btn-sm" id="btn-jump-tartan-saw">Inspect Bay 7 Tartan Saw in 3D ↑</button>
+              <a class="btn btn-outline btn-sm" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/subtile-carrier-plan.md" target="_blank" rel="noopener">Read Sub-Tile &amp; Carrier Plan →</a>
+            </div>
+          </article>
+
+          <!-- Right: Interactive 21 x 51 mm 40-Pin 0.1" COB Castellated Carrier Module -->
+          <article class="tc-card">
+            <div>
+              <div class="insp-eyebrow">
+                <span>Bay 8 COB Wire-Bond, Glob-Top &amp; 40-Pin Socket Test</span>
+                <span>Breadboard + SMT Castellated +Reel</span>
+              </div>
+              <h3 class="insp-title" style="margin-bottom:4px;">21 × 51 mm 40-Pin 0.1&quot; Castellated COB Module</h3>
+              <p class="tc-note">
+                Instead of waiting 3–6 weeks for external QFN packaging (which still forces customers to spin a custom PCB before powering up chip #1), Bay 8 wire-bonds verified green KGDs directly onto a panelized 40-pin 0.1&quot; castellated carrier with onboard discrete system ESD, optional QSPI flash &amp; MEMS clock, and protective liquid glob-top epoxy.
+              </p>
+            </div>
+
+            <div class="tc-bar">
+              <div class="tc-bar" id="cob-tier-bar" role="group" aria-label="Select silicon sub-tile size on COB carrier" style="flex:1 1 auto;"></div>
+              <button type="button" class="t-btn" id="btn-cob-cutaway">Peel Glob-Top</button>
+            </div>
+
+            <div class="tc-svg-wrap">
+              <svg id="cob-carrier-svg" viewBox="0 0 520 256" role="img" aria-label="Scale diagram of 21 by 51 mm 40-pin 0.1 inch castellated Chip-on-Board carrier module"></svg>
+            </div>
+
+            <div class="tc-legend">
+              <span class="legend-item"><span class="swatch" style="background:#fbbf24"></span>40 × 0.1&quot; Castellated &amp; Header Pins (32 I/O)</span>
+              <span class="legend-item"><span class="swatch" style="background:#10b981"></span>Carrier System ESD (Unlocks 0.15 mm Slim Ring)</span>
+              <span class="legend-item"><span class="swatch" style="background:#38bdf8"></span>Outputs: Breadboard Tube · 44 mm SMT Reel · Bare Waffle</span>
+            </div>
+
+            <div class="spec-grid" id="cob-spec-grid" style="margin-bottom:0;"></div>
+
+            <div class="review-cta-actions">
+              <button type="button" class="btn btn-outline btn-sm" id="btn-jump-cob-bay">Inspect Bay 8 COB Line in 3D ↑</button>
+              <a class="btn btn-outline btn-sm" href="./die-size.html">Compare Die Economics →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- Agent-Native Open-Control Directory Across Every Stage & Instrument -->
     <section class="band" id="open-control">
       <div class="container">
@@ -900,28 +1040,45 @@
         </div>
 
         <div class="tabs" role="tablist" aria-label="Agent-native open control directory">
-          <button type="button" class="tab-btn active" data-ac-tab="stages">10 Shuttle Stages (Day 0 → Day 29)</button>
-          <button type="button" class="tab-btn" data-ac-tab="tools">20 Process &amp; Metrology Instruments (82 Tools)</button>
-          <button type="button" class="tab-btn" data-ac-tab="cells">10 Mask, KGD/Carrier &amp; B1 Sub-Fab Systems</button>
+          <button type="button" class="tab-btn active" data-ac-tab="stages">12 Shuttle Stages (Day -1 → Day 29)</button>
+          <button type="button" class="tab-btn" data-ac-tab="tools">20 Wafer-Line Instruments (82 Tools)</button>
+          <button type="button" class="tab-btn" data-ac-tab="cells">19 Mask, Tartan/COB, Logistics &amp; B1 Systems</button>
         </div>
 
         <div class="ac-directory-grid" id="ac-directory-grid"></div>
       </div>
     </section>
 
-    <!-- Complete 82-Tool Inventory Table (Click any row to focus in 3D) -->
+    <!-- Full-Plant Wings + Complete 82-Tool Inventory Table -->
     <section class="band" id="inventory">
       <div class="container">
         <div class="section-head">
-          <div class="eyebrow">Model-Synced Equipment Roster</div>
-          <h2>All 82 used 200 mm tools across Bays 1–6 (click any row to inspect in 3D)</h2>
+          <div class="eyebrow">Model-Synced Plant &amp; Equipment Roster</div>
+          <h2>Every wing of the 12-bay plant &amp; all 82 used 200 mm wafer tools (click any row to inspect in 3D)</h2>
           <p>
-            Counts are computed live from process step load, throughput, 55% useful-hours share (keeping spare capacity so shuttle cassettes do not queue), and contamination-segregation minimums in <a href="https://github.com/universalfoundries/universalfoundries/blob/main/models/used_tool_fab.py" target="_blank" rel="noopener"><code>models/used_tool_fab.py</code></a>. Bay 0 (Captive Mask Cell, $12–25M) and Bay 7 (KGD &amp; Carrier Cell) are budgeted on their own capital lines.
+            Our main capital budget (<a href="https://github.com/universalfoundries/universalfoundries/blob/main/models/public_fab_budget.py" target="_blank" rel="noopener"><code>models/public_fab_budget.py</code></a>, $240–700M to open) explicitly funds the <strong>$12–25M in-house photomask shop</strong>, <strong>$5–15M in-house test &amp; COB packaging line</strong>, <strong>$10–18M working capital</strong> (wafer/blank/carrier vaults), and <strong>82 used 200 mm wafer-line tools</strong> (<a href="https://github.com/universalfoundries/universalfoundries/blob/main/models/used_tool_fab.py" target="_blank" rel="noopener"><code>models/used_tool_fab.py</code></a>). Click any wing or tool row below to fly the 3D camera straight to it.
           </p>
         </div>
 
+        <div class="tab-panel active" style="margin-bottom: 22px;">
+          <div class="mobile-swipe-hint">↔ Swipe tables horizontally for budget mappings, unit prices &amp; open-control sensor stages</div>
+          <div class="table-scroll">
+            <table class="data-table" id="plant-wings-table">
+              <thead>
+                <tr>
+                  <th>Plant Wing</th>
+                  <th>Stations &amp; Scope Under One Roof</th>
+                  <th class="num">Stations</th>
+                  <th>Budget Line in <code>public_fab_budget.py</code></th>
+                  <th>Why Co-Locating It Matters</th>
+                </tr>
+              </thead>
+              <tbody id="plant-wings-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
         <div class="tab-panel active">
-          <div class="mobile-swipe-hint">↔ Swipe table horizontally for unit prices &amp; open-control sensor stages</div>
           <div class="table-scroll">
             <table class="data-table" id="tool-roster-table">
               <thead>
@@ -981,10 +1138,10 @@
 
           <article class="pillar-card">
             <div>
-              <div class="pillar-num">03 · Masks + KGD + Carrier Under One Roof</div>
-              <h3>2-Day SLX Reticles to 0.1" Breadboard Modules</h3>
+              <div class="pillar-num">03 · Dock-to-Dock Simulacrum</div>
+              <h3>Vaults + $12–25M Mask Shop + Tartan COB</h3>
               <p>
-                Co-locating a 1-shift Mycronic SLX mask cell (with auto-scrap-and-rewrite instead of FIB repair) at Bay 0 and shared-padring KGD probe + mixed sub-tile dicing + 0.1" castellated carrier bonding at Bay 7 removes two multi-week external vendor queues.
+                From West-wing receiving and N<sub>2</sub> frozen/reorder reticle vaults through our 2-day Mycronic SLX mask shop, straight-scribe full/half/quad tartan dicing, 40-pin 0.1&quot; COB castellated carrier assembly, and QR-provenance dry-pack shipping — every external queue that makes custom silicon slow is brought under one open roof.
               </p>
             </div>
             <div style="display:flex; gap:12px; flex-wrap:wrap;">
@@ -1010,6 +1167,6 @@
   </footer>
 
   <script type="module" src="./js/nav.js?v=20261218b"></script>
-  <script type="module" src="./js/fab-tour.js?v=20261224c"></script>
+  <script type="module" src="./js/fab-tour.js?v=20261224e"></script>
 </body>
 </html>

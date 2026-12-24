@@ -4,7 +4,7 @@
 
 Before acquiring or financing a dedicated fab, the workflow — shared reticle, bounded process split, automated wafer-history capture, and independent replication — can be validated on partner nanofabs and existing open-silicon shuttles.
 
-Below are five progressive experiment archetypes, ordered from lowest process intervention (characterization & open IP validation) to novel device-layer integration.
+Below are six progressive experiment archetypes, ordered from lowest process intervention (characterization, open IP validation, and closed-loop mask OPC) to novel device-layer integration.
 
 ## First Test of the Thesis: Can an Open Group Beat the Lab?
 
@@ -33,19 +33,25 @@ One contest is not proof. It would show whether open data attracts useful work, 
 - **Which blocks first, and FPGA models (v2):** [`build-cost-comparison.md`](build-cost-comparison.md) ranks blocks by how much cost and how many parts they remove from customers' off-the-shelf builds: regulator, power-on reset and oscillator across the most products, the data converter and FPGA-replacement logic for the most dollars. Each published block should also ship an FPGA model, so a customer can prove a design on the bench before taping out.
 - **Why this compounds:** Every shuttle that runs at <100% paid fill expands the foundry's free silicon-proven IP catalog, making the next shuttle dramatically easier and lower-risk for long-tail customers to tape out on.
 
-## 3. Post-CMOS Thin-Film Resistor Split (First Shared Process Variation)
+## 3. Closed-Loop Agentic Mask Optimization (Open OPC / ILT Calibrated to Real Steppers)
+
+- **Problem:** Pushing mature 248 nm KrF and 365 nm i-line scanners to tight yield windows at 180 nm — and shrinking toward 130 nm — relies on Optical Proximity Correction (OPC) and sub-resolution assist features (SRAFs), which normally require million-dollar closed EDA licenses and ignore the individual lens-aberration and etch-loading signatures of used tools.
+- **Experiment:** Use excess unsold ramp-up shuttle slots to run structured 2D litho/etch calibration gauges (dense-iso pitch sweeps, line-end pull-back arrays, contact sidelobe monitors, Bossung focus-exposure verniers, and electrical Kelvin CD ladders), then pit agent-generated model-OPC and curvilinear Inverse Lithography Technology (ILT) mask variants against baseline rule-OPC side by side on the next shuttle. Because a raster SLM laser mask writer (Mycronic SLX) writes a 6025 plate in ~35–45 minutes regardless of polygon or curve complexity, complex ILT/OPC test tiles add zero mask write-time cost.
+- **Public output:** The first open, silicon-calibrated computational-lithography corpus (paired mask OASIS clips, scanner focus/dose logs, top-down CD-SEM contours, and post-etch electrical CDs) plus open differentiable OPC/ILT recipes validated to widen 180 nm depth-of-focus, shift borderline layers from KrF to cheaper i-line, and bridge the 180 nm → 130 nm node shrink.
+
+## 4. Post-CMOS Thin-Film Resistor Split (First Shared Process Variation)
 
 - **Question:** Can a deposited thin-film resistor layer above CMOS hold stable sheet resistance across temperature, and how do geometry and film thickness trade off?
 - **Shared masks:** Multiple participating teams contribute distinct resistor layouts on one shared reticle alongside common Van der Pauw / Kelvin test structures so results are directly comparable.
 - **Wafer split:** A partner prototyping lab runs a baseline film and one thickness variant on separate wafers, with repeat wafers per condition.
 - **Public output:** Sheet resistance and temperature coefficient of resistance (TCR) by wafer and die site, paired with the full process flow needed to reproduce the result.
 
-## 4. Non-Volatile / One-Time-Programmable Antifuse Memory
+## 5. Non-Volatile / One-Time-Programmable Antifuse Memory
 
 - **Question:** How reliably can a small-area antifuse element store fixed weights (e.g., for compact neural-network inference) across wafer position and programming voltage?
 - **Process fork:** Fork an established baseline flow, vary a single dielectric thickness or contact-interface step across split wafers, and publish programming yield, retention, and failure distributions openly.
 
-## 5. Optical / Photonic Sensing Layer Above CMOS Readout
+## 6. Optical / Photonic Sensing Layer Above CMOS Readout
 
 - **Question:** How does adding a post-processed optical sensing or waveguide layer above a standard CMOS readout chip affect sensitivity and uniformity across a 200 mm wafer?
 - **Process fork:** Academic or independent photonics groups share a CMOS readout base wafer lot and run a controlled backend deposition/patterning split, publishing full wafer-map sensitivity and dark-current data.
