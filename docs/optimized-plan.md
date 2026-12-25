@@ -6,6 +6,8 @@
 
 **The change in this version:** we now plan around two cases, because [public sources](engineer-question-research.md) suggest our repair guesses were cautious. We also gave the higher-voltage PMOS their own mask plate and count the time implanters take to change over.
 
+**A weakness we found later:** the days below leave out setup time for each lot at each tool. With 15 minutes of it, these 90 tools average 107 days on 50-wafer runs, but 37 days on [10-wafer runs](run-size.md). We now suggest 10 wafers as the normal run.
+
 ## The plan
 
 **Open with about 90 tools, and leave room for 111.** Buy the rest only if our own tools prove less reliable than we hope.
@@ -100,7 +102,7 @@ We simulated every run through all 301 tool visits, with random breakdowns:
 
 **Real fabs were slower.** Our plan takes about 1.5 days a mask layer. Most fabs in a [Berkeley survey](https://people.eecs.berkeley.edu/~hodges/CSM_final_rept.pdf) took 2 to 2.5, which would put us at about 70–85 days. We should not promise 60 days until we have measured our own line.
 
-**Tools are not the biggest lever.** Runs of 25 wafers save more, for much less money, and could bring the average well under 60 days. Chips that need only one voltage [could be quicker still](voltage-menu.md). See [what would shorten turnaround most](turnaround-levers.md). Adding tools alone will not reach thirty days. The [26-day figure](vision.md) in our older plan needs replacing.
+**Tools are not the biggest lever.** [Runs of 10 wafers](run-size.md) save more, for much less money, and could bring the average well under 60 days. Chips that need only one voltage [could be quicker still](voltage-menu.md). See [what would shorten turnaround most](turnaround-levers.md). Adding tools alone will not reach thirty days. The [26-day figure](vision.md) in our older plan needs replacing.
 
 ## Masks
 

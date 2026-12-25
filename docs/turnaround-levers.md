@@ -2,6 +2,8 @@
 
 > **Status: Draft for critique (25 December 2026).** Simulated with [`models/turnaround_levers.py`](../models/turnaround_levers.py) on the 90-tool plan with good upkeep, which averages 55 days. It was written by AI, and no fab engineer has checked it. Our simulated line is faster than most real fabs, so trust the order of the levers more than the exact days.
 
+**Correction:** this page leaves out setup time for each lot at each tool. With 15 minutes of it, our 50-wafer plan averages 107 days, not 55, while 10-wafer runs average 37. See [how small a run should be](run-size.md).
+
 ## What we found
 
 1. **Tools work on the wafers for only about 23% of the time.** The rest is waiting, moving, holds and work outside the line.
@@ -83,11 +85,11 @@ The slower columns simply stretch the time in the line. They are a stress test, 
 | Service | Aim, once proven | Good for |
 |---|---|---|
 | Express full process, one run in ten | About 4–6 weeks | Teams on a second or third try |
-| Standard, 25 wafers | Promise 60 days, aim for 45 | Everyone else |
+| Standard, 10 wafers | Promise 60 days, aim for 45 | Everyone else |
 
-2. **Make 25 wafers the normal run while the fab is young,** and offer 50 to people who need more chips. Promise 60 days, aim for 45, and shorten the promise only when our own records support it. We have not simulated a mix of both sizes.
+2. **Make 10 wafers the normal run,** then let customers order more from the same masks. See [how small a run should be](run-size.md). Promise 60 days, aim for 45, and shorten the promise only when our own records support it.
 3. **Pay for people before tools.** Two more operators on every shift is about 10 staff. That costs about $0.4M a year in Southeast Asia. If it brings moves down to 15 minutes, it saves about four days, far more per dollar than extra tools. We should test this as soon as tools are running.
-4. **Offer a quick option for chips that need only 3.3 V.** It could average about 31 days in 25-wafer runs. See [a menu by voltage](voltage-menu.md).
+4. **Offer a quick option for chips that need only 3.3 V.** It could average about 31 days in 10-wafer runs. See [a menu by voltage](voltage-menu.md).
 5. **Start wafers before all the masks are done.** The first steps need only the first few plates.
 6. **Track waiting time from the first day,** by tool and by cause.
 7. **Keep the fab a little empty.** At 80% full, everyone's chips come back about six days sooner. That fits a nonprofit better than a business.

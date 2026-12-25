@@ -187,7 +187,7 @@ def results(cases: dict[str, tuple[Counts, dict[str, Any]]], reps: int = 8, year
                 for name, (counts, change) in cases.items()}
         out = {}
         for name, js in jobs.items():
-            days = sorted(d for j in js for d in j.result())
+            days = sorted(d for j in js for d in j.result()) or [float("inf")]  # an overloaded line may finish nothing
             out[name] = {"mean": sum(days) / len(days), "p90": days[int(0.9 * len(days))], "in_60": sum(d <= 60 for d in days) / len(days)}
     return out
 

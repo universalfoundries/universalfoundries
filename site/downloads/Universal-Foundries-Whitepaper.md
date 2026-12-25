@@ -1,6 +1,6 @@
 # Universal Foundries — Technical & Economic Whitepaper (Markdown edition)
 
-> Generated 2026-12-25 from https://github.com/universalfoundries/universalfoundries (rev `3d749b1`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
+> Generated 2026-12-25 from https://github.com/universalfoundries/universalfoundries (rev `143f78d`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
 
 > Reviewing this with an LLM? Start at the last chapter, "Reviewing This Whitepaper with an LLM".
 
@@ -32,17 +32,18 @@
 - 24. The Optimized Fab Plan
 - 25. What Would Shorten Turnaround Most
 - 26. A Menu by Voltage
-- 27. How Many People the Fab Needs
-- 28. Our Process Flow: A First Draft
-- 29. Walking Through the Concept Fab
-- 30. Open Fab Budget: What It Costs & What It Buys
-- 31. Who Could Fill the Fab
-- 32. Evidence of Public Value
-- 33. Which Process Node
-- 34. Which Fab Could We Actually Get
-- 35. Questions for a Fab Engineer
-- 36. What Public Sources Say About Those Questions
-- 37. Reviewing This Whitepaper with an LLM
+- 27. How Small Should a Run Be?
+- 28. How Many People the Fab Needs
+- 29. Our Process Flow: A First Draft
+- 30. Walking Through the Concept Fab
+- 31. Open Fab Budget: What It Costs & What It Buys
+- 32. Who Could Fill the Fab
+- 33. Evidence of Public Value
+- 34. Which Process Node
+- 35. Which Fab Could We Actually Get
+- 36. Questions for a Fab Engineer
+- 37. What Public Sources Say About Those Questions
+- 38. Reviewing This Whitepaper with an LLM
 - Appendix: Live Python Model Outputs
 
 
@@ -2780,6 +2781,8 @@ python3 models/used_tool_fab.py
 
 **The change in this version:** we now plan around two cases, because [public sources](https://github.com/universalfoundries/universalfoundries/blob/main/docs/engineer-question-research.md) suggest our repair guesses were cautious. We also gave the higher-voltage PMOS their own mask plate and count the time implanters take to change over.
 
+**A weakness we found later:** the days below leave out setup time for each lot at each tool. With 15 minutes of it, these 90 tools average 107 days on 50-wafer runs, but 37 days on [10-wafer runs](https://github.com/universalfoundries/universalfoundries/blob/main/docs/run-size.md). We now suggest 10 wafers as the normal run.
+
 ## The plan
 
 **Open with about 90 tools, and leave room for 111.** Buy the rest only if our own tools prove less reliable than we hope.
@@ -2874,7 +2877,7 @@ We simulated every run through all 301 tool visits, with random breakdowns:
 
 **Real fabs were slower.** Our plan takes about 1.5 days a mask layer. Most fabs in a [Berkeley survey](https://people.eecs.berkeley.edu/~hodges/CSM_final_rept.pdf) took 2 to 2.5, which would put us at about 70–85 days. We should not promise 60 days until we have measured our own line.
 
-**Tools are not the biggest lever.** Runs of 25 wafers save more, for much less money, and could bring the average well under 60 days. Chips that need only one voltage [could be quicker still](https://github.com/universalfoundries/universalfoundries/blob/main/docs/voltage-menu.md). See [what would shorten turnaround most](https://github.com/universalfoundries/universalfoundries/blob/main/docs/turnaround-levers.md). Adding tools alone will not reach thirty days. The [26-day figure](https://github.com/universalfoundries/universalfoundries/blob/main/docs/vision.md) in our older plan needs replacing.
+**Tools are not the biggest lever.** [Runs of 10 wafers](https://github.com/universalfoundries/universalfoundries/blob/main/docs/run-size.md) save more, for much less money, and could bring the average well under 60 days. Chips that need only one voltage [could be quicker still](https://github.com/universalfoundries/universalfoundries/blob/main/docs/voltage-menu.md). See [what would shorten turnaround most](https://github.com/universalfoundries/universalfoundries/blob/main/docs/turnaround-levers.md). Adding tools alone will not reach thirty days. The [26-day figure](https://github.com/universalfoundries/universalfoundries/blob/main/docs/vision.md) in our older plan needs replacing.
 
 ## Masks
 
@@ -2967,6 +2970,8 @@ python3 models/fab_line_sim.py    # simulated turnaround, about 15 seconds
 
 > **Status: Draft for critique (25 December 2026).** Simulated with [`models/turnaround_levers.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/turnaround_levers.py) on the 90-tool plan with good upkeep, which averages 55 days. It was written by AI, and no fab engineer has checked it. Our simulated line is faster than most real fabs, so trust the order of the levers more than the exact days.
 
+**Correction:** this page leaves out setup time for each lot at each tool. With 15 minutes of it, our 50-wafer plan averages 107 days, not 55, while 10-wafer runs average 37. See [how small a run should be](https://github.com/universalfoundries/universalfoundries/blob/main/docs/run-size.md).
+
 ## What we found
 
 1. **Tools work on the wafers for only about 23% of the time.** The rest is waiting, moving, holds and work outside the line.
@@ -3048,11 +3053,11 @@ The slower columns simply stretch the time in the line. They are a stress test, 
 | Service | Aim, once proven | Good for |
 |---|---|---|
 | Express full process, one run in ten | About 4–6 weeks | Teams on a second or third try |
-| Standard, 25 wafers | Promise 60 days, aim for 45 | Everyone else |
+| Standard, 10 wafers | Promise 60 days, aim for 45 | Everyone else |
 
-2. **Make 25 wafers the normal run while the fab is young,** and offer 50 to people who need more chips. Promise 60 days, aim for 45, and shorten the promise only when our own records support it. We have not simulated a mix of both sizes.
+2. **Make 10 wafers the normal run,** then let customers order more from the same masks. See [how small a run should be](https://github.com/universalfoundries/universalfoundries/blob/main/docs/run-size.md). Promise 60 days, aim for 45, and shorten the promise only when our own records support it.
 3. **Pay for people before tools.** Two more operators on every shift is about 10 staff. That costs about $0.4M a year in Southeast Asia. If it brings moves down to 15 minutes, it saves about four days, far more per dollar than extra tools. We should test this as soon as tools are running.
-4. **Offer a quick option for chips that need only 3.3 V.** It could average about 31 days in 25-wafer runs. See [a menu by voltage](https://github.com/universalfoundries/universalfoundries/blob/main/docs/voltage-menu.md).
+4. **Offer a quick option for chips that need only 3.3 V.** It could average about 31 days in 10-wafer runs. See [a menu by voltage](https://github.com/universalfoundries/universalfoundries/blob/main/docs/voltage-menu.md).
 5. **Start wafers before all the masks are done.** The first steps need only the first few plates.
 6. **Track waiting time from the first day,** by tool and by cause.
 7. **Keep the fab a little empty.** At 80% full, everyone's chips come back about six days sooner. That fits a nonprofit better than a business.
@@ -3077,6 +3082,8 @@ python3 models/turnaround_outlook.py   # can we beat 60 days?
 # A Menu by Voltage
 
 > **Status: Draft for critique (25 December 2026).** Simulated with [`models/voltage_menu.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/voltage_menu.py) on the 90-tool plan with good upkeep. It was written by AI. Which steps each option can drop is our judgment, and no process engineer has checked it.
+
+**Newer:** these figures leave out setup time for each lot. We now suggest [runs of 10 wafers](https://github.com/universalfoundries/universalfoundries/blob/main/docs/run-size.md), which average 31 days for 3.3 V only and 37 for everything, with setup included.
 
 **The idea:** a chip that needs only one voltage should not wait for steps that make the others.
 
@@ -3140,7 +3147,74 @@ python3 models/voltage_menu.py   # about 20 seconds on a fast desktop
 
 ---
 
-<!-- Chapter 27. How Many People the Fab Needs — docs/fab-staffing.md -->
+<!-- Chapter 27. How Small Should a Run Be? — docs/run-size.md -->
+
+# How Small Should a Run Be?
+
+> **Status: Draft for critique (25 December 2026).** Simulated with [`models/run_size.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/run_size.py) on the 90-tool plan with good upkeep. It was written by AI, and no fab engineer has checked it.
+
+**We suggest 10 wafers as the normal run.** It is much faster than 50, still gives a customer about 150 good full-tile chips, and costs us less per design. A customer who likes the chips can then order more wafers from the same masks.
+
+## What we found
+
+1. **Runs of 10 average 31 days** for 3.3 V-only chips, and 37 for chips with every voltage.
+2. **With better habits, that falls to 21 and 26 days.** Better habits means faster moves, fewer holds, and four days outside the line instead of eight.
+3. **Going from 10 wafers to 5 saves only about three more days,** and halves the chips. One broken wafer would also cost a fifth of the run.
+4. **Small runs leave room for more customers.** At 10 wafers, the 90 tools could handle 540 runs a year, not 360. That needs a second mask writer.
+5. **Our 50-wafer plan is fragile.** Adding 15 minutes of setup for each lot at each tool pushes its average from 55 days to 107.
+
+## The numbers
+
+Average days, then the day by which nine runs in ten are back:
+
+| Wafers | 3.3 V only | Every voltage | Every voltage, better habits | Every voltage, 540 runs a year |
+|---:|---:|---:|---:|---:|
+| 50 | 57 / 63 | 107 / 119 | 86 / 95 | Overloaded |
+| 25 | 38 / 42 | 52 / 56 | 38 / 42 | Overloaded |
+| **10** | **31 / 33** | **37 / 41** | **26 / 29** | **44 / 48** |
+| 5 | 28 / 31 | 34 / 38 | 24 / 26 | 39 / 43 |
+
+The first three columns assume 360 runs a year. All include 15 minutes of setup for each lot at each tool, except furnaces. **That number is our guess, and it matters a lot.** Our earlier pages left setup out, so their days are too low, especially for 50 wafers.
+
+If time in the line were 30% longer, nearer to real fabs, the two 10-wafer averages would be about 38 and 46 days.
+
+## What a customer gets
+
+Early yields, with every voltage:
+
+| Wafers | Good full-tile chips | Our direct cost | Good quarter-tile chips | Our direct cost |
+|---:|---:|---:|---:|---:|
+| 50 | 757 | $1,447 | 1,117 | $661 |
+| 25 | 377 | $1,078 | 557 | $501 |
+| **10** | **149** | **$856** | **221** | **$406** |
+| 5 | 73 | $782 | 109 | $374 |
+
+- **Direct cost leaves out running the fab.** In Southeast Asia that is $30–50M a year, or about $1,300–2,200 for each full tile at 360 full runs a year. At 540 runs it falls by a third. Run size barely changes it.
+- **Each chip costs more:** about $5.70 in direct costs at 10 wafers, against $1.90 at 50.
+- **Follow-on orders fix that.** Once a chip works, a customer can order more wafers without new masks. But the masks hold everyone's designs, so the other chips on those wafers need buyers too, or go to waste.
+
+## Will people pay more for speed?
+
+**We think so, but we have no evidence yet.** Speed matters most to teams on a deadline, or on their second or third try. A cheap test is to ask people using today's shuttles which they would choose:
+
+- 150 chips in about 5 weeks
+- 750 chips in about 10 weeks, at the same price
+
+## What this leaves out
+
+- Test wafers. We add 25% to the load, but small runs may need more, because each needs some however small it is.
+- Fewer wafers also means less data to spot problems with.
+- Tools must change recipes more often, which may add drift.
+- Two small runs could share a furnace, which would help. We have not modeled it.
+
+```bash
+python3 models/run_size.py   # a few seconds on a fast desktop
+```
+
+
+---
+
+<!-- Chapter 28. How Many People the Fab Needs — docs/fab-staffing.md -->
 
 # How Many People the Fab Needs
 
@@ -3223,7 +3297,7 @@ python3 models/fab_staffing.py
 
 ---
 
-<!-- Chapter 28. Our Process Flow: A First Draft — docs/process-flow.md -->
+<!-- Chapter 29. Our Process Flow: A First Draft — docs/process-flow.md -->
 
 # Our Process Flow: A First Draft
 
@@ -3651,7 +3725,7 @@ python3 models/process_flow.py --write  # refresh the tables above
 
 ---
 
-<!-- Chapter 29. Walking Through the Concept Fab — docs/fab-walkthrough.md -->
+<!-- Chapter 30. Walking Through the Concept Fab — docs/fab-walkthrough.md -->
 
 # Walking Through the Concept Fab
 
@@ -3886,7 +3960,7 @@ No veteran 200 mm integration, equipment, mask, or packaging engineer has audite
 
 ---
 
-<!-- Chapter 30. Open Fab Budget: What It Costs & What It Buys — docs/public-fab-budget.md -->
+<!-- Chapter 31. Open Fab Budget: What It Costs & What It Buys — docs/public-fab-budget.md -->
 
 # Open Fab Budget: What It Costs and What It Buys
 
@@ -3990,7 +4064,7 @@ python3 models/public_fab_budget.py --buy-5000   # the earlier plan
 
 ---
 
-<!-- Chapter 31. Who Could Fill the Fab — docs/maker-demand.md -->
+<!-- Chapter 32. Who Could Fill the Fab — docs/maker-demand.md -->
 
 # Who Could Fill the Fab
 
@@ -4097,7 +4171,7 @@ python3 models/maker_demand.py
 
 ---
 
-<!-- Chapter 32. Evidence of Public Value — docs/public-value-evidence.md -->
+<!-- Chapter 33. Evidence of Public Value — docs/public-value-evidence.md -->
 
 # Public Value: What the Evidence Shows So Far
 
@@ -4178,7 +4252,7 @@ We count each paid design at $9,762, its cost on bought wafers ([`demand-test.md
 
 ---
 
-<!-- Chapter 33. Which Process Node — docs/node-tradeoff.md -->
+<!-- Chapter 34. Which Process Node — docs/node-tradeoff.md -->
 
 # Money Against Ambition: Which Process Node
 
@@ -4264,7 +4338,7 @@ python3 models/node_tradeoff.py
 
 ---
 
-<!-- Chapter 34. Which Fab Could We Actually Get — docs/fab-shortlist.md -->
+<!-- Chapter 35. Which Fab Could We Actually Get — docs/fab-shortlist.md -->
 
 # Which Fab Could We Actually Get?
 
@@ -4345,7 +4419,7 @@ Korean press puts the Samsung sale at several tens of billions of won for about 
 
 ---
 
-<!-- Chapter 35. Questions for a Fab Engineer — docs/engineer-questions.md -->
+<!-- Chapter 36. Questions for a Fab Engineer — docs/engineer-questions.md -->
 
 # Questions for a Fab Engineer
 
@@ -4394,7 +4468,7 @@ We will change the assumptions, rerun the [simulation](https://github.com/univer
 
 ---
 
-<!-- Chapter 36. What Public Sources Say About Those Questions — docs/engineer-question-research.md -->
+<!-- Chapter 37. What Public Sources Say About Those Questions — docs/engineer-question-research.md -->
 
 # What Public Sources Say About Our Engineer Questions
 
@@ -4502,7 +4576,7 @@ Patents may still be in force or may limit what we can use. We cite them as publ
 
 ---
 
-<!-- Chapter 37. Reviewing This Whitepaper with an LLM — docs/review-guide.md -->
+<!-- Chapter 38. Reviewing This Whitepaper with an LLM — docs/review-guide.md -->
 
 # Reviewing the Whitepaper with an LLM
 
@@ -5513,6 +5587,26 @@ Option               Whole fab on it    All side by side        Three metals
 1.8 and 3.3 V           34 / 38 (42)        34 / 38 (42)        30 / 33 (36)
 3.3 to 10 V             34 / 37 (41)        34 / 37 (41)        29 / 32 (35)
 Everything              37 / 41 (46)        37 / 41 (45)        33 / 36 (40)
+```
+
+## E9d4. Run Size
+
+```text
+=== 3.3 V only: 18 new plates, one mask writer supplies 417 runs a year ===
+                             Average days / nine in ten back by, at this many runs a year                      Full tile        Quarter tile   
+Wafers        360, no setup     360, habits              52             360             540             720    Chips     Cost    Chips     Cost
+50                  44 / 48         45 / 50         40 / 43         57 / 63      overloaded      overloaded      757   $1,360    1,117     $639
+25                  31 / 34         28 / 31         33 / 36         38 / 42         52 / 56      overloaded      377     $990      557     $479
+10                  27 / 30         21 / 24         29 / 32         31 / 33         34 / 37         57 / 68      149     $768      221     $384
+5                   25 / 27         19 / 21         27 / 30         28 / 31         31 / 34         64 / 74       73     $694      109     $352
+
+=== Everything: 26 new plates, one mask writer supplies 288 runs a year ===
+                             Average days / nine in ten back by, at this many runs a year                      Full tile        Quarter tile   
+Wafers        360, no setup     360, habits              52             360             540             720    Chips     Cost    Chips     Cost
+50                  55 / 59         86 / 95         48 / 52       107 / 119      overloaded      overloaded      757   $1,447    1,117     $661
+25                  38 / 41         38 / 42         40 / 43         52 / 56      overloaded      overloaded      377   $1,078      557     $501
+10                  32 / 35         26 / 29         35 / 38         37 / 41         44 / 48        99 / 112      149     $856      221     $406
+5                   29 / 32         24 / 26         32 / 35         34 / 38         39 / 43        93 / 106       73     $782      109     $374
 ```
 
 ## E9e. Staff by Role

@@ -88,6 +88,7 @@ class Line:
         self.repair = change.get("repair_hours", opt["repair_hours"]["value"])
         self.wspm = change.get("wspm", tools["wspm"])
         self.spare_rule = int(change.get("fewest_per_group", opt["fewest_per_group"]["value"]))
+        self.setup = change.get("setup_hours", 0.0)  # loading, pumping down and first-wafer checks for each lot
         self.split = int(change.get("lots_per_run", opt["lots_per_run"]["value"]))
         self.grows = opt["grows_with_tools"]["value"]
         room = tools["cleanroom"]
@@ -97,7 +98,7 @@ class Line:
 
     def lot_hours(self, pool: str) -> float:
         tool = self.tool_of[pool]
-        return self.opt["whole_run_hours"].get(tool) or self.sampled[pool] * self.opt["wafers_per_run"] / self.split / self.by_tool[tool]["wafers_per_hour"]
+        return self.opt["whole_run_hours"].get(tool) or self.setup + self.sampled[pool] * self.opt["wafers_per_run"] / self.split / self.by_tool[tool]["wafers_per_hour"]
 
     def changeover_hours(self, pool: str) -> float:
         """Average changeover time a lot meets if lots of each element arrive at random."""
