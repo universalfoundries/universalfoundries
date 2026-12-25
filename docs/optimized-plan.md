@@ -1,91 +1,111 @@
 # The Optimized Fab Plan
 
-> **Status: Draft for critique (24 December 2026).** Our recommended tool set and choices, from [`models/fab_optimizer.py`](../models/fab_optimizer.py). It rests on guesses about repairs and waiting, listed below. No fab engineer has checked it.
+> **Status: Draft for critique (revised 24 December 2026).** Our recommended tool set and choices, from [`models/fab_optimizer.py`](../models/fab_optimizer.py), tested in [`models/fab_line_sim.py`](../models/fab_line_sim.py). It rests on guesses about repairs and waiting, listed below. No fab engineer has checked it.
 
-**The goal we optimized:** chips back 45 days after a run closes, at 1,500 wafers a month, for the least money to open. Turnaround is our [main measure of success](vision.md). Planning for 45 days leaves room to keep a 60-day promise.
+**The goal we optimized:** nine runs in ten back within 60 days of closing, at 1,500 wafers a month, for the least money to open. Turnaround is our [main measure of success](vision.md).
+
+**Correction:** our first version, earlier the same day, promised 45 days from 99 tools and one mask writer. An AI review found that its formula was too optimistic, and that one writer cannot make enough masks. This version replaces it.
 
 ## The plan
 
 | Choice | Recommendation | Effect |
 |---|---|---|
-| Site | An existing cleanroom | Saves about $89–237M |
-| Moving wafers | Split each 50-wafer run into two halves that move side by side | About 13 days faster, for no extra tools |
-| Tools | 99, not 82 | About 36 days faster, for about $20–62M to open and $2–4M a year |
-| Voltages | 1.8, 3.3, 5, 6 and 10 V together | Costs about 5 days, or 8 more tools, against leaving out 1.8 V |
-| Masks | 26 plates for 30 exposures, using four plates twice | About 40 more runs a year from one mask writer |
-| Donations | Ask for them, but do not budget for them | Perhaps $3–12M |
+| Site | An existing cleanroom | Saves about $92–247M |
+| Tools | 110, not 82 | Average turnaround about 51 days, down from about 118 |
+| Mask writers | Two, not one | One can supply only 300 of the 360 runs a year |
+| Moving wafers | Split each 50-wafer run into two halves that move side by side | About 8 days faster, for no extra tools |
+| Voltages | 1.8, 3.3, 5, 6 and 10 V together | Nine more tools than leaving out 1.8 V |
+| Masks | 26 plates for 30 exposures, using four plates twice | About 32 more runs a year from each writer |
+| Donations | Ask for them, but do not budget for them | Perhaps $4–13M |
 
 **Money to open, $M:**
 
 | | Today's staffing | With 10× AI |
 |---|---:|---:|
-| Current tools, new cleanroom | 295–889 | 239–708 |
-| Best tools, new cleanroom | 315–951 | 254–756 |
-| **Best tools, existing cleanroom** | **226–714** | **180–551** |
+| Current tools, new cleanroom | 295–888 | 239–707 |
+| Best tools, new cleanroom | 334–1,014 | 270–809 |
+| **Best tools, existing cleanroom** | **242–767** | **193–596** |
+
+The extra tools and mask writer cost about $39–126M to open. **An existing cleanroom more than pays for them.** They also add about $4–7M a year and about 46 staff.
+
+**The 10× AI column has a catch.** The turnaround assumes about 28 tools are down at any time, with 28 new breakdowns a day. About 32 people could not keep up with that. The AI case also needs tools that break less often, or robots that repair them.
 
 ## The current tool set is too slow
 
-By this model, today's set would take about 81 days, even with split runs. Two groups cause most of the waiting:
-
-- **General insulator deposition after metal:** about 16 days of waiting. Two tools handle eight visits per wafer.
-- **Resist strip before metal:** about 9 days.
-
-The 82 tools also cannot quite carry 1,500 wafers a month once test wafers and repairs are counted. They need a fourth resist stripper, so "now" below is 83.
+With today's 82 tools plus one resist stripper, which the load requires, runs average about 118 days. The worst queues are general insulator deposition after metal and resist strip before metal.
 
 | Tool | Now | Best |
 |---|---:|---:|
-| KrF scanner | 3 | 2 |
-| i-line scanner | 2 | 3 |
+| KrF scanner | 3 | 3 |
+| i-line scanner | 2 | 4 |
 | Coat and develop track | 4 | 5 |
 | Dry etcher | 7 | 10 |
 | Resist strip | 4 | 7 |
 | Wet bench | 8 | 8 |
 | Medium-current implanter | 2 | 3 |
-| High-energy and high-current implanter, combined type | 3 | 2 |
-| Furnace tube | 11 | 12 |
+| High-current implanter | 1 | 2 |
+| High-energy implanter | 2 | 2 |
+| Furnace tube | 11 | 14 |
 | Rapid heating | 3 | 4 |
-| Metal deposition | 4 | 4 |
+| Metal deposition | 4 | 7 |
 | General insulator deposition | 3 | 6 |
 | Gap-fill oxide deposition | 3 | 5 |
 | Tungsten deposition | 2 | 3 |
 | Polisher | 5 | 6 |
-| Measurement and inspection | 8 | 8 |
+| Measurement and inspection | 8 | 10 |
 | Support tools | 11 | 11 |
-| **Total** | **83** | **99** |
+| **Total** | **83** | **110** |
 
-Every group kept apart for cleanliness has at least two tools, so one breakdown cannot stop the line. Today seven groups depend on one machine.
+Every process and measurement group in the model has at least two tools. High-current implanters now have their own backup, because we have no proof that one machine type can do both jobs. Line width and overlay are sampled after every exposure.
 
-## Why 45 days
+## How sure is the turnaround?
 
-| Goal, days | Tools | To open, $M | If tools are ready 65% of the time | If repairs take 72 hours |
-|---:|---:|---:|---:|---:|
-| 60 | 88 | 300–905 | 84 | 93 |
-| 50 | 93 | 307–925 | 69 | 74 |
-| **45** | **99** | **315–951** | **58** | **61** |
-| 40 | 109 | 329–998 | 48 | 48 |
-| 36 | 139 | 369–1,125 | 40 | 38 |
+We simulated every run through all 301 tool visits, with random breakdowns:
 
-**A set built for exactly 60 days misses badly when things go wrong.** The 45-day set stays near 60 in both bad cases. Below 40 days, cost climbs quickly.
+| Case | Average, days | Nine in ten back by | Within 60 days |
+|---|---:|---:|---:|
+| Current tools | 118 | 136 | 0% |
+| 101 tools | 58 | 66 | 65% |
+| **110 tools, recommended** | **51** | **58** | **94%** |
+| 125 tools | 46 | 53 | 99% |
+| 110 tools, runs not split | 59 | 66 | 61% |
+| 110 tools, each ready 65% of the time, not 75% | 71 | 81 | 5% |
+| 110 tools, repairs take 72 hours, not 24 | 63 | 79 | 44% |
+| 110 tools, both | 111 | 133 | 0% |
+| 110 tools, each ready 85% of the time | 41 | 46 | 100% |
 
-**Thirty days is out of reach by buying tools.** The floor is about 35. Getting lower means faster handling, fewer holds, smaller runs or fewer steps. The [26-day figure](vision.md) in our older plan needs replacing.
+**Reliability matters more than tool count.** Keeping tools ready 85% of the time saves about 10 days, twice what 15 more tools would. If repairs go badly, we miss the 60-day promise.
+
+**So buy tools we can keep running:** common models, spare parts on the shelf, and people or partners who can fix them. We should not promise 60 days until we have measured our own tools.
+
+**Thirty days is out of reach by adding tools.** It would take faster handling, fewer holds, smaller runs or fewer steps. The [26-day figure](vision.md) in our older plan needs replacing.
+
+## Masks
+
+At 360 runs a year and 25 new plates a run, we need about 9,000 plates. One writer tops out at about 7,500, running around the clock, and has no backup. We count only the pad plate as the same in every run.
+
+- **Two writers** cover the plan. We allow $3–9M for the second, from a used writer to a new one.
+- **With one writer,** the ceiling is 300 runs a year, or 1,250 wafers a month. Planning for less would be wise, because masks would queue.
+
+Starting with one writer is reasonable while the fab fills up.
 
 ## Keeping 1.8 V
 
-We keep 1.8 V in the main flow, so one process serves dense logic and higher voltages. Drawn simply, that takes 29 plates, and one mask writer could then supply only about 300 runs a year.
+We keep 1.8 V in the main flow, so one process serves dense logic and higher voltages. Drawn simply it adds five plates.
 
-**Reusing plates recovers most of that.** The plate that opens the 1.8 V NMOS areas for the threshold implant can open them again for the extension implant. The same works for 1.8 V PMOS and 3.3 V NMOS. That gives 26 plates and about 341 runs a year, or 1,420 wafers a month. Without 1.8 V it would be 395 runs.
+**Reusing plates helps.** The plate that opens the 1.8 V NMOS areas for the threshold implant can open them again for the extension implant. The same works for 1.8 V PMOS and 3.3 V NMOS. Each writer can then supply 300 runs a year, not 268.
 
-A process engineer should confirm the reuse. To fill 1,500 wafers a month we would need one plate fewer on average, some repeat runs, or a second writer.
+A process engineer should confirm the reuse, and the [shared PMOS extension](process-flow.md), which may hurt the 1.8 V PMOS.
 
 ## What might be donated
 
-**We expect some gifts, but they change little.** A free tool saves only about 27–30% of its installed cost, because we still refurbish, move and install it.
+**We expect some gifts, but they change little.** A free tool saves only about 28–30% of its installed cost, because we still refurbish, move and install it.
 
-| Case | Tools given, of 99 | Saves, $M |
+| Case | Tools given, of 110 | Saves, $M |
 |---|---:|---:|
-| Few | 14 | 2–6 |
-| **Likely** | **28** | **3–12** |
-| Many | 45 | 5–19 |
+| Few | 15 | 2–7 |
+| **Likely** | **30** | **4–13** |
+| Many | 49 | 6–21 |
 
 These chances are our guesses, not data:
 
@@ -93,14 +113,14 @@ These chances are our guesses, not data:
 |---|---|---|
 | About 35–45% | Furnace tubes, resist strip, film measurement, electrical test, dry etchers, sorters | Low resale value, common in closing fabs. Furnace, etch and film-measurement tools have been given before |
 | About 20–30% | Wet benches, tracks, insulator, tungsten, polishers, rapid heating, line-width and overlay measurement | Useful, but costly to move or worth selling |
-| About 15% | i-line scanners, metal deposition, medium-current implanters | Buyers compete for them |
+| About 15% | i-line scanners, metal deposition, medium- and high-current implanters | Buyers compete for them |
 | 10% or less | KrF scanners, high-energy implanters, defect inspection | Highest resale value. Plan to buy |
 
 **What has been given before:**
 
-- DB HiTek gave South Korean public labs [a furnace and two etch tools](https://www.thelec.net/news/articleView.html?idxno=12885) in August 2026. A government program [pays for moving and installing](https://www.digitaltoday.co.kr/en/view/89896/db-hitek-to-transfer-used-equipment-free-of-charge-to-public-nanofabs).
+- DB HiTek gave South Korean public labs [a heat-treatment tool and two etchers](https://www.thelec.net/news/articleView.html?idxno=12885), for research on tiny mechanical devices, in August 2026. A government program [pays for moving and installing](https://www.digitaltoday.co.kr/en/view/89896/db-hitek-to-transfer-used-equipment-free-of-charge-to-public-nanofabs).
 - Samsung passed [a film-measurement tool](https://view.asiae.co.kr/en/article/2026111017340386941) for 200 mm wafers to another Korean public lab in November 2026.
-- SPTS, a toolmaker, gave Virginia Tech [$3M of equipment](https://news.vt.edu/articles/2024/09/eng-ece-virginia-tech-semiconductor-fabrication-kevin-crofton.html).
+- SPTS, a toolmaker, gave Virginia Tech [$3M of equipment in 2019](https://news.vt.edu/articles/2024/09/eng-ece-virginia-tech-semiconductor-fabrication-kevin-crofton.html). The article does not say whether it was used.
 
 All three went to public labs or a university, a few tools at a time. We found no gift of a whole tool set, and we may not qualify for the Korean program.
 
@@ -115,27 +135,28 @@ We should turn down a free tool that duplicates what we have or has no source of
 
 ## What this rests on
 
-| Guess | Value | If it is wrong |
-|---|---|---|
-| Share of time a tool is ready | 75% | At 65%, 58 days |
-| Average repair | 24 hours | At 72 hours, 61 days |
-| Moving and loading | 30 minutes a visit | At one hour, 51 days |
-| Holds and staffing gaps | Add 25% | At 60%, 55 days |
-| Space, services, spares and running costs that grow with the number of tools | Half | If none do, the extra tools cost $8–21M |
-| Test wafers and rework | Add 25% | At 40%, 48 days |
+These are all guesses, and none has a source:
 
-Waiting comes from a standard queueing formula, not a simulation of the line. It treats tool groups as independent, and does not count the wait when one half of a run falls behind the other. The costs above include more space, power, spares and about 26 more staff (three with 10× AI) for the larger tool set.
+- Tools are ready 75% of the time, and an average repair takes 24 hours.
+- Moving and loading a lot takes 30 minutes a visit.
+- Holds and staffing gaps add 25% to the time in the line.
+- Test wafers and rework add 25% to the load.
+- Half of the cleanroom, power, gas, spares and staff cost grows with the number of tools.
+
+**The simulation leaves out things that would slow us down:** changing implant species, scheduled maintenance, checking a tool after repair, first-wafer checks for each new mask set, and time limits between cleaning and furnace steps. It also treats some groups as more interchangeable than they are, especially wet benches, and lets tracks run separately from scanners. So 110 tools is more likely too few than too many.
 
 ## What we have not changed yet
 
-The [main budget](public-fab-budget.md) and the [fab tour](fab-walkthrough.md) still show 82 tools. We should switch them once a fab engineer has checked this list. The shuttle prices still assume 20 new plates a run; this flow needs about 22.
+The [main budget](public-fab-budget.md) and the [fab tour](fab-walkthrough.md) still show 82 tools and one mask writer. We should switch them once a fab engineer has checked this list. Shuttle prices still assume 20 new plates a run; this flow needs 25.
 
 ## What to do next
 
-1. **Pursue an existing cleanroom.** It saves about four times what the extra tools cost.
+1. **Pursue an existing cleanroom.**
 2. **Ask a fab engineer** to check the tool groups, the repair guesses and the plate reuse.
-3. **Send a donation request** with the list above to companies closing 200 mm lines.
+3. **Collect real uptime and repair figures** for used 200 mm tools. Nothing else would improve this plan as much.
+4. **Send a donation request** with the list above to companies closing 200 mm lines.
 
 ```bash
-python3 models/fab_optimizer.py
+python3 models/fab_optimizer.py   # tool list, cost, masks and donations
+python3 models/fab_line_sim.py    # simulated turnaround, about 20 seconds
 ```

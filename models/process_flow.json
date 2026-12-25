@@ -79,7 +79,7 @@
     {"id": "WELLRTA", "module": "Wells", "name": "Well anneal", "status": "kept", "sky130": [34], "tools": ["Wet bench", "Rapid heating"]},
     {"id": "TKOX", "module": "Gate", "name": "Thick gate oxide, 5 to 10 V", "status": "changed", "sky130": [43], "tools": ["Wet bench", "Furnace tube"], "note": "About 15 nm, against 11 nm in SKY130"},
     {"id": "TGO", "module": "Gate", "name": "Thick oxide mask", "status": "kept", "sky130": [44], "tools": ["Coat and develop track", "i-line scanner, full field"], "mask": true, "gf180": "38"},
-    {"id": "TGOE", "module": "Gate", "name": "Remove thick oxide from 3.3 V areas", "status": "kept", "sky130": [46], "tools": ["Wet bench", "Resist strip"]},
+    {"id": "TGOE", "module": "Gate", "name": "Remove thick oxide from 1.8 and 3.3 V areas", "status": "kept", "sky130": [46], "tools": ["Wet bench", "Resist strip"]},
     {"id": "TNOX", "module": "Gate", "name": "Thin gate oxide, 3.3 V", "status": "new", "sky130": [], "tools": ["Wet bench", "Furnace tube"], "note": "About 8 nm. SKY130 has two gate oxides; we need three", "berkeley": [29]},
     {"id": "LVG", "module": "Gate", "name": "1.8 V oxide mask", "status": "new", "sky130": [], "tools": ["Coat and develop track", "i-line scanner, full field"], "mask": true},
     {"id": "LVGE", "module": "Gate", "name": "Remove oxide from 1.8 V areas", "status": "new", "sky130": [], "tools": ["Wet bench", "Resist strip"]},

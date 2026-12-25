@@ -12,7 +12,7 @@
 
 ## Why this size
 
-We found [no suitable running fab for sale](fab-shortlist.md) at our size. One mask writer supports about 375 runs a year, or about 1,560 wafers a month at 50 wafers a run. A larger fab would sit mostly idle at first.
+We found [no suitable running fab for sale](fab-shortlist.md) at our size. We first sized it to one mask writer, at 375 runs a year. Our current flow needs more plates, so one writer now supports [about 300](optimized-plan.md). A larger fab would sit mostly idle at first.
 
 360 runs carry about 15,000 full-size designs a year, more than twice our plan's five-year average of about 6,800. Shared runs would fill the fab, so **production orders go to a partner fab.** Our process should match theirs closely enough to transfer.
 
@@ -22,7 +22,7 @@ We found [no suitable running fab for sale](fab-shortlist.md) at our size. One m
 
 It is also where AI could help most: planning experiments, reading measurements and tuning recipes. Publishing as we go lets others help too.
 
-The [first draft of the process flow](process-flow.md) lists 146 steps and 26 mask plates, for transistors from 1.8 to 10 V. Tool visits in the cost model now come from it. This tool list was sized for cost, not speed: **our [optimized plan](optimized-plan.md) recommends 99 tools** to reach 45-day turnaround.
+The [first draft of the process flow](process-flow.md) lists 146 steps and 26 mask plates, for transistors from 1.8 to 10 V. Tool visits in the cost model now come from it. This tool list was sized for cost, not speed: **our [optimized plan](optimized-plan.md) recommends 110 tools and a second mask writer** to bring nine runs in ten back within 60 days.
 
 ## What a tenfold gain from AI would change
 
@@ -30,7 +30,7 @@ We plan around a tenfold gain in headcount and build time. No fab has shown that
 
 | Work | Reported gain | Source |
 |---|---|---|
-| Designing a Linux-capable processor | 12 hours, by AI agents | [Design Conductor](https://arxiv.org/abs/2605.05170), its authors |
+| Designing a Linux-capable processor | 12 hours, by AI agents | [Design Conductor](https://arxiv.org/abs/2605.05170), its authors, describing earlier work |
 | Finding a deep etch recipe | 13 experiments, not 200+ | [SandBox Semiconductor](https://sandboxsemiconductor.com/research/case-studies/optimizing-high-aspect-ratio-channel-etch), a vendor |
 | Collecting materials data in a self-driving lab | At least 10 times more | [NC State](https://www.sciencedaily.com/releases/2025/07/250714052105.htm), compared with earlier self-driving labs |
 | Finding an etch recipe in a simulated contest | Half the cost | [Lam Research, *Nature*, 2023](https://www.nature.com/articles/s41586-023-05773-7) |
@@ -115,7 +115,7 @@ None is a close match. Conversions are approximate.
 - **90 nm:** we removed two scanners bought for later. That step also needs a separate copper line and finer masks. 130 nm is the realistic next step.
 - **Mask shop:** the low estimate used a writer that stops at about 145 runs a year. We need 360.
 - **Build time:** two to three years became four to six, because we are developing our own process.
-- **Turnaround:** one review expects about 33 days from run close, and 40–60 in the first two years. Our older model says 26–27; the [optimized plan](optimized-plan.md) aims for 45.
+- **Turnaround:** one review expects about 33 days from run close, and 40–60 in the first two years. Our older model says 26–27; our [simulation](optimized-plan.md) gives about 118 for this tool list, and 51 for a larger one.
 
 We used lower figures than the cost review in places. Its own range was $305–958M to open, and $30–55M a year.
 

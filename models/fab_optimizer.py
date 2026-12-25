@@ -53,6 +53,7 @@ class Line:
     def __init__(self, opt: dict[str, Any], tools: dict[str, Any], flow: dict[str, Any], **change: float) -> None:
         self.opt, self.cfg, self.visits = opt, tools, pool_visits(opt, flow)
         self.by_tool = {t["tool"]: t for t in tools["tools"]}
+        self.sampled = {p["pool"]: p.get("sampled", 1) for p in opt["pools"]}
         self.tool_of = {p["pool"]: p["tool"] for p in opt["pools"]}
         self.availability = change.get("availability", opt["availability"]["value"])
         self.repair = change.get("repair_hours", opt["repair_hours"]["value"])
@@ -67,7 +68,7 @@ class Line:
 
     def lot_hours(self, pool: str) -> float:
         tool = self.tool_of[pool]
-        return self.opt["whole_run_hours"].get(tool) or self.opt["wafers_per_run"] / self.split / self.by_tool[tool]["wafers_per_hour"]
+        return self.opt["whole_run_hours"].get(tool) or self.sampled[pool] * self.opt["wafers_per_run"] / self.split / self.by_tool[tool]["wafers_per_hour"]
 
     def arrivals(self, pool: str) -> float:
         """Visits per hour. Some tools treat the whole run at once; elsewhere each lot is a visit."""
@@ -155,7 +156,6 @@ def with_tools(cfg: dict[str, Any], tools: Counts, grows: float = 0) -> dict[str
 
 def current(line: Line) -> Counts:
     totals = {t["tool"]: tool_count(line.cfg, t) for t in line.cfg["tools"]}
-    totals["High-energy implanter"] += totals.pop("High-current implanter")
     return line.best_split(totals)
 
 
@@ -168,8 +168,11 @@ def donations(line: Line, tools: Counts, scale: float) -> tuple[float, tuple[flo
     return gifts, saved
 
 
-def opening(cfg: dict[str, Any], tools: Counts, grows: float = 0, **kw: Any) -> tuple[float, float]:
-    b = plan(with_tools(cfg, tools, grows), base_plan(), **kw)
+def opening(cfg: dict[str, Any], tools: Counts, grows: float = 0, writer: tuple[float, float] = (0, 0), **kw: Any) -> tuple[float, float]:
+    c = with_tools(cfg, tools, grows)
+    shop = c["other_capital_usd"]["Mask shop"]
+    c["other_capital_usd"]["Mask shop"] = [shop[i] + writer[i] for i in (0, 1)]
+    b = plan(c, base_plan(), **kw)
     return opening_cost(b, REGION, "low"), opening_cost(b, REGION, "high")
 
 
@@ -185,42 +188,40 @@ def without_low_voltage(flow: dict[str, Any]) -> dict[str, Any]:
 
 def main() -> int:
     opt, cfg, flow = load()
-    goal = opt["goal"]["days_from_run_close"]
-    line, whole = Line(opt, cfg, flow), Line(opt, cfg, flow, fewest_per_group=1, lots_per_run=1)
+    goal = opt["goal"]["formula_days"]
+    line = Line(opt, cfg, flow)
     now, best = current(Line(opt, cfg, flow, fewest_per_group=1)), line.optimize(goal)
     now_t, best_t = by_tool(line, now), by_tool(line, best)
-    print(f"=== Cheapest Tool Set for {goal} Days, {line.wspm:,} Wafers a Month ===")
+    writer = tuple(opt["second_mask_writer_usd"]["value"])
+    print(f"=== Cheapest Tool Set for {goal} Days by the Formula, {line.wspm:,} Wafers a Month ===")
+    print("The formula runs optimistic. fab_line_sim.py gives the turnaround to expect.")
     print(f"{'':<48}{'Now':>5}{'Best':>6}")
-    for t in (t["tool"] for t in cfg["tools"] if t["tool"] in best_t):
+    for t in (t["tool"] for t in cfg["tools"]):
         print(f"{t:<48}{now_t[t]:>5}{best_t[t]:>6}")
     print(f"{'Total':<48}{sum(now_t.values()):>5}{sum(best_t.values()):>6}")
-    print(f"{'Days, each run kept whole':<48}{whole.days(now):>5.0f}{whole.days(best):>6.0f}")
-    print(f"{'Days, each run split in two':<48}{line.days(now):>5.0f}{line.days(best):>6.0f}")
-    print("Longest waits now, days: " + ", ".join(
-        f"{p} {line.visits[p] * line.wait_hours(p, now[p]) * opt['hold_factor']['value'] / 24:.0f}"
-        for p in sorted(now, key=lambda p: -line.visits[p] * line.wait_hours(p, now[p]))[:4]))
 
-    print("\n--- What Speed Costs: cheapest set for each goal ---")
-    print(f"{'Days':>6}{'Tools':>7}{'To open, $M':>14}{'If ready 65%':>14}{'If repairs take 72 h':>22}")
-    poor, slow = Line(opt, cfg, flow, availability=0.65), Line(opt, cfg, flow, repair_hours=72)
-    for g in (60, 55, 50, 45, 42, 40, 38, 36, 34):
+    print("\n--- Cheapest Set for Each Formula Goal, second mask writer included ---")
+    print(f"{'Days':>6}{'Tools':>7}{'To open, $M':>14}")
+    for g in (55, 50, 46, 44, 42, 40, 38, 36):
         try:
-            s = line.optimize(g)
+            tools = by_tool(line, line.optimize(g))
         except ValueError as e:
             print(f"{g:>6}   {e}")
             continue
-        tools = by_tool(line, s)
-        print(f"{g:>6}{sum(tools.values()):>7}{r(*opening(cfg, tools, line.grows)):>14}{poor.days(s):>14.0f}{slow.days(s):>22.0f}")
+        print(f"{g:>6}{sum(tools.values()):>7}{r(*opening(cfg, tools, line.grows, writer)):>14}")
 
     print("\n--- What 1.8 V Costs ---")
     for label, f in (("With 1.8 V", flow), ("Without", without_low_voltage(flow))):
         x = Line(opt, cfg, f)
-        new = plates(f["steps"]) - opt["goal"]["new_plates_reused"]
+        new = plates(f["steps"]) - opt["goal"]["plates_kept_between_runs"]
         tools = by_tool(x, x.optimize(goal))
-        print(f"{label:<12}{plates(f['steps'])} plates, {exposures(f['steps'])} exposures, {x.days(best):.1f} days with the best set, "
-              f"{sum(tools.values())} tools for {goal} days, {runs_a_year(opt, new):.0f} runs a year from one mask writer")
-    unshared = exposures(flow["steps"]) - 1 - opt["goal"]["new_plates_reused"]
+        print(f"{label:<12}{plates(f['steps'])} plates, {exposures(f['steps'])} exposures, {sum(tools.values())} tools, "
+              f"{runs_a_year(opt, new):.0f} runs a year from one mask writer")
+    unshared = exposures(flow["steps"]) - 1 - opt["goal"]["plates_kept_between_runs"]
     print(f"Without reusing the three threshold plates: {runs_a_year(opt, unshared):.0f} runs a year")
+    print(f"The plan needs {cfg['wspm'] * 12 / opt['wafers_per_run']:.0f} runs a year, so it needs a second mask writer")
+    down = sum(best_t.values()) * (1 - line.availability)
+    print(f"\nRepairs: about {down:.0f} tools down at a time, and {down * 24 / line.repair:.0f} new breakdowns a day")
 
     print("\n--- Donations: expected gifts among the best set ---")
     for name, scale in opt["donation"]["scenarios"].items():
@@ -237,9 +238,9 @@ def main() -> int:
     print("\n--- Money to Open, $M ---")
     ai = cfg["ai"]["speedup"]
     print(f"{'':<34}{'Today':>10}{f'AI {ai}x':>10}")
-    for label, tools in (("Now", now_t), ("Best", best_t)):
+    for label, tools, extra in (("Now", now_t, (0, 0)), ("Best", best_t, writer)):
         for case, site in CASES.items():
-            print(f"{label + ', ' + site.lower():<34}{r(*opening(cfg, tools, line.grows, case=case)):>10}{r(*opening(cfg, tools, line.grows, case=case, speedup=ai)):>10}")
+            print(f"{label + ', ' + site.lower():<34}{r(*opening(cfg, tools, line.grows, extra, case=case)):>10}{r(*opening(cfg, tools, line.grows, extra, case=case, speedup=ai)):>10}")
     return 0
 
 

@@ -8,9 +8,9 @@ We plan to develop our own process in the 130–180 nm class and publish all of 
 
 1. **One process for 1.8, 3.3, 5, 6 and 10 V.** It serves dense logic, sensors, power and analog on the same wafer.
 2. **The draft has 146 steps, 30 exposures and 26 mask plates,** with five layers of aluminum wiring.
-3. **Reusing plates keeps 1.8 V affordable.** Drawn simply, it adds five plates. Using three threshold plates twice cuts the net cost to two.
+3. **Reusing plates keeps 1.8 V affordable.** Drawn simply, it adds five plates. Using two threshold plates twice cuts that to three.
 4. **10 V may cost no extra mask.** GlobalFoundries offers 10 V transistors, and its published mask list has no mask just for them.
-5. **1.8 V costs time as well.** It adds about five days to a run, or eight tools to keep the same speed ([`optimized-plan.md`](optimized-plan.md)).
+5. **1.8 V costs time as well.** It takes about nine more tools to keep the same speed ([`optimized-plan.md`](optimized-plan.md)).
 
 ## Why all five voltages
 
@@ -83,7 +83,7 @@ From Berkeley's [2012 run](https://www2.eecs.berkeley.edu/Pubs/TechRpts/2012/EEC
 |---|---|---:|---:|
 | `NWI1` N-well implant, deep | Phosphorus | 1×10¹³ | 150 |
 | `PWI1` P-well implant, deep | Boron | 5×10¹² | 60 |
-| `PWI2` P-well implant, shallow | Boron | 2×10¹³ | 80 |
+| `PWI2` P-well implant, shallow (Berkeley's is a field implant with its own mask, so only a rough guide) | Boron | 2×10¹³ | 80 |
 | `TNI` 3.3 V NMOS threshold implant | BF₂ | 3×10¹² | 50 |
 | `TPI` 3.3 V PMOS threshold implant | Phosphorus | 2×10¹² | 30 |
 | `PLDDI` PMOS extension implant | BF₂ | 1×10¹⁴ | 10 |
@@ -114,7 +114,7 @@ Of our 146 steps, 88 match its kind of step, 26 change it and 32 are new.
 | General insulator deposition | 6, not split by type | 3 | 10 |
 | Gap-fill oxide deposition (HDP-CVD) | | 3 | 6 |
 
-- **One high-current implanter has no twin.** We rely on buying high-energy implanters that also reach high doses. [SkyWater lists one](https://sky130-process-tech.readthedocs.io/en/latest/machines/high-energy-implanter.html) covering 10 to 3,000 keV and doses up to 5×10¹⁵ per cm². If we cannot find that type, we need a sixth implanter, at roughly $1–3M installed.
+- **One high-current implanter has no twin.** We rely on buying high-energy implanters that also reach high doses. That is unproven: [Tim's site](https://sky130-process-tech.readthedocs.io/en/latest/machines/high-energy-implanter.html) quotes a SkyWater entry covering both ranges, but it may describe more than one machine. The [optimized plan](optimized-plan.md) adds a second high-current implanter.
 - **Prices are the old allowance, divided up.** We need broker quotes for each type.
 - **Coarser scanners now do more.** The draft puts 19 exposures on i-line scanners and 11 on KrF. That makes the i-line field-size risk in [`used-tool-fab.md`](used-tool-fab.md) more important.
 - **One tool may be missing.** Tim's site expects a single-wafer spin tool to clean the back of the wafer. We assume a wet bench for now.
@@ -128,10 +128,12 @@ SKY130 shows that a 130 nm-class process can use aluminum wiring, KrF scanners a
 ## Decisions to make
 
 1. **Can the threshold plates be used twice?** If not, 1.8 V costs three more plates, and one mask writer supports fewer runs.
-2. **How are the 10 V transistors built?** We found no public description. We need to find a drain design that uses only the masks we have.
-3. **Cobalt or titanium silicide?** Cobalt now looks better, because 1.8 V gates are narrow. Titanium is the fallback.
-4. **Do we need a mask to help polish the trench fill?** GlobalFoundries has one; our draft does not.
-5. **Do capacitors belong in the first version?**
+2. **Does 1.8 V PMOS need its own extension?** Our P+ plate gives every PMOS the same extension first, which may be too deep for a 0.18 µm gate. Fixing it could take another plate.
+3. **How do we keep the 4 nm oxide sound?** Boron from the p+ gates can pass through it, so it probably needs added nitrogen. The oxide etches before it also need care.
+4. **How are the 10 V transistors built?** We found no public description. We need to find a drain design that uses only the masks we have.
+5. **Cobalt or titanium silicide?** Cobalt now looks better, because 1.8 V gates are narrow. Titanium is the fallback.
+6. **Do we need a mask to help polish the trench fill?** GlobalFoundries has one; our draft does not.
+7. **Do capacitors belong in the first version?**
 
 ## What to do next
 
@@ -199,7 +201,7 @@ SKY130 shows that a 130 nm-class process can use aluminum wiring, KrF scanners a
 |---|---|---|---|---|---|---|
 | `TKOX` | Thick gate oxide, 5 to 10 V | changed | [43 GOX100](https://sky130-process-tech.readthedocs.io/en/latest/steps/043-gox100.html) | – | – | About 15 nm, against 11 nm in SKY130 |
 | `TGO` | **Thick oxide mask** | kept | [44 LVOM](https://sky130-process-tech.readthedocs.io/en/latest/steps/044-lvom.html) | 38 | – |  |
-| `TGOE` | Remove thick oxide from 3.3 V areas | kept | [46 GOXETCH](https://sky130-process-tech.readthedocs.io/en/latest/steps/046-goxetch.html) | – | – |  |
+| `TGOE` | Remove thick oxide from 1.8 and 3.3 V areas | kept | [46 GOXETCH](https://sky130-process-tech.readthedocs.io/en/latest/steps/046-goxetch.html) | – | – |  |
 | `TNOX` | Thin gate oxide, 3.3 V | new | – | – | 29 | About 8 nm. SKY130 has two gate oxides; we need three |
 | `LVG` | **1.8 V oxide mask** | new | – | – | – |  |
 | `LVGE` | Remove oxide from 1.8 V areas | new | – | – | – |  |

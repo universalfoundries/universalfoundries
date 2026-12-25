@@ -2446,7 +2446,7 @@ function initFabTour() {
         scope: "Thermal/RTP (14), Amber Litho (13), Plasma Etch (10), Films/Implant (17), Wet/CMP (18) & Metrology (10)",
         stations: "82 tools (23 groups)",
         budget: "$9.8–31.7M buy + $4.9–31.7M refurb + $20.5–41M install + $10–15M open control",
-        why: "1,500 WSPM at 55% useful-hours share so 50-wafer shuttle cassettes flow re-entrantly across 26 masks without queuing",
+        why: "1,500 WSPM at 55% useful-hours share so 50-wafer shuttle cassettes flow re-entrantly across 26 masks",
         onClick: () => jumpToStation("bay-2", "krf-scanner"),
       },
       {

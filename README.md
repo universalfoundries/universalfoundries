@@ -38,7 +38,7 @@
 | [`docs/fab-shortlist.md`](docs/fab-shortlist.md) | **Which fab could we get:** what each candidate can make, whether it is available, and three ways forward |
 | [`docs/pocatello-site.md`](docs/pocatello-site.md) | **An empty 180 nm fab in Idaho:** what is there, what we don't know, and what would worry us |
 | [`docs/used-tool-fab.md`](docs/used-tool-fab.md) | **Building from used tools:** what a 1,500 wafer-a-month fab needs and costs, and how it compares with real projects |
-| [`docs/optimized-plan.md`](docs/optimized-plan.md) | **The optimized fab plan:** the cheapest tool set for 45-day turnaround, what 1.8 V costs, and what might be donated |
+| [`docs/optimized-plan.md`](docs/optimized-plan.md) | **The optimized fab plan:** the cheapest tool set that brings nine runs in ten back within 60 days, simulated run by run, and what might be donated |
 | [`docs/process-flow.md`](docs/process-flow.md) | **Our process flow, first draft:** 146 steps and 26 mask plates for transistors from 1.8 to 10 V, checked against SKY130, GF180MCU and Berkeley, and the decisions still open |
 | [`docs/fab-walkthrough.md`](docs/fab-walkthrough.md) | **Walking through the concept fab:** dock-to-dock 12-bay `L1` plant and `B1` sub-fab walkthrough covering receiving, N₂ reticle vaults, the $12–25M in-house mask shop, all 82 used 200 mm tools, tartan full/half/quad straight-scribe dicing, 0.1" COB castellated packaging, and outbound shipping |
 | [`docs/ecosystem.md`](docs/ecosystem.md) | **Who already does this:** university labs, public institutes and shared shuttles compared on price, speed, demand and funding, and which gaps need a new fab |
