@@ -1,6 +1,6 @@
 # Universal Foundries — Technical & Economic Whitepaper (Markdown edition)
 
-> Generated 2026-12-25 from https://github.com/universalfoundries/universalfoundries (rev `8c5b439`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
+> Generated 2026-12-25 from https://github.com/universalfoundries/universalfoundries (rev `c5f041f`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
 
 > Reviewing this with an LLM? Start at the last chapter, "Reviewing This Whitepaper with an LLM".
 
@@ -3683,7 +3683,7 @@ Here is what it does to turnaround, on the [85 tools with spare parts](https://g
 
 **If the higher voltages need their own mask, each one adds a plate and about a day and a half.**
 
-**Why we do not copy the thesis's doses here:** it allows copying only for non-commercial use, and it seems to describe a company's real process. We take the general idea of which implants are shared, and link to the rest. We need legal advice before using more of it.
+**The thesis is a starting point, not our process.** It is openly published, and we use it to learn and to test our simulator. Its implant settings are in [UF180](https://github.com/universalfoundries/uf180/blob/main/physics/rit.json), with credit. We plan to develop our own settings from our own wafers.
 
 ## Why all five voltages
 
@@ -3815,7 +3815,7 @@ SKY130 shows that a 130 nm-class process can use aluminum wiring, KrF scanners a
 1. **Ask Tim and the wafer.space team** which voltages their customers need most, and which parts of the SKY130 site to trust least.
 2. **Have a process engineer** mark what is missing or out of order.
 3. **Fix the simulator.** It came close on Berkeley's 0.35 µm process and failed on the thesis's 0.18 µm one. Until it passes both, use it only to compare small changes.
-4. **Get legal advice** on building from the thesis.
+4. **Check patents** before we settle any step, including the ones we learned from the thesis.
 5. **Turn unknown steps into experiments.** The 5 to 10 V transistors in shared wells, silicide and thick gate oxide come first, then the third gate oxide for 1.8 V. See [`experiments.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/experiments.md).
 
 ## The full flow

@@ -5,7 +5,7 @@
       "thesis": {
         "name": "0.18 um high performance CMOS process optimization for manufacturability",
         "author": "Zeki B. Gurcan, Rochester Institute of Technology, 2005",
-        "license": "Reproduction for non-commercial use only. We take the general structure and copy no doses",
+        "license": "Openly published; the author permits non-commercial reproduction. We cite facts and take the general structure",
         "report": "https://repository.rit.edu/theses/7154/"
       },
       "sky130": {
