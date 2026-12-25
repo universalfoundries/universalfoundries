@@ -1,6 +1,6 @@
 # Universal Foundries — Technical & Economic Whitepaper (Markdown edition)
 
-> Generated 2026-12-25 from https://github.com/universalfoundries/universalfoundries (rev `f70271f`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
+> Generated 2026-12-25 from https://github.com/universalfoundries/universalfoundries (rev `c96b5fc`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
 
 > Reviewing this with an LLM? Start at the last chapter, "Reviewing This Whitepaper with an LLM".
 
@@ -2789,6 +2789,8 @@ None is a close match. Conversions are approximate.
 - **Build time:** three to five years in an existing cleanroom (four to six for a new building), because we are developing our own process.
 - **Turnaround:** on 5-wafer runs of 3.3 V chips, our [evidence-checked simulation](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md) averages 26 days from run close, with nine runs in ten back by day 29 (and 38 to 44 days with every voltage). Because no 200 mm fab like ours has published sub-day-per-layer averages for every lot, we promise 60 days first and work toward 30.
 
+We used lower figures than the cost review in places. For our earlier 82-tool plan in a new building, its own range was $305–958M to open and $30–55M a year, against our $294–884M and $30–50M.
+
 ## What we are least sure of
 
 - **Installed cost of each tool, and extra spares.** We assume about $0.4–1.3M installed per tool (one review suggests $0.6–1.5M), and we have not yet priced the donor tools or extra spare parts that cap long outages at one week.
@@ -4549,6 +4551,8 @@ Open tiles are slots left for experiments and circuit blocks. They exclude the t
 
 **No income from production orders is counted.** Shared runs keep the 85-tool line busy enough that we plan for larger production orders to go to a partner fab.
 
+**These figures assume 5-wafer runs sell at the old prices.** A $2,500 design now gets about 73 chips instead of about 760 ([`maker-demand.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/maker-demand.md)). If fewer people buy at that price, we need more support.
+
 **Full demand is optimistic.** It averages about 6,800 full-size designs a year. Our fastest growth case in [`maker-demand.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/maker-demand.md) averages about 4,600.
 
 **Speed.** With 30 days to redesign, one team gets about one try a year today (0.8–1.4). At 60 days and weekly runs it gets 3.9, and at 30 days 5.7, if there is no queue.
@@ -4643,6 +4647,8 @@ On 5-wafer runs of 3.3 V chips (18 new plates a run, [`chip_offers.py`](https://
 | Full tile | $2,500 | About 73 tested bare chips early on, 100 at 80% yield | about $694 |
 
 Direct costs cover wafers, masks, probing, dicing and delivery at 70% slot fill, before the cost of running the fab ([`small-fab-evidence.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md); underlying die and board math in [`cost-per-die.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/cost-per-die.md)).
+
+**The biggest untested guess here is the price.** The same $2,500 used to buy about 760 chips from a 50-wafer run. It now buys about 73, or roughly $34 a chip instead of $3. We assume people will pay that for speed, and we use the same demand as before. If they do not, income falls and the support figures above are too low.
 
 ## The guesses that matter
 

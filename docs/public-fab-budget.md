@@ -79,6 +79,8 @@ Open tiles are slots left for experiments and circuit blocks. They exclude the t
 
 **No income from production orders is counted.** Shared runs keep the 85-tool line busy enough that we plan for larger production orders to go to a partner fab.
 
+**These figures assume 5-wafer runs sell at the old prices.** A $2,500 design now gets about 73 chips instead of about 760 ([`maker-demand.md`](maker-demand.md)). If fewer people buy at that price, we need more support.
+
 **Full demand is optimistic.** It averages about 6,800 full-size designs a year. Our fastest growth case in [`maker-demand.md`](maker-demand.md) averages about 4,600.
 
 **Speed.** With 30 days to redesign, one team gets about one try a year today (0.8–1.4). At 60 days and weekly runs it gets 3.9, and at 30 days 5.7, if there is no queue.

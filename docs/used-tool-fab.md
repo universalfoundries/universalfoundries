@@ -121,6 +121,8 @@ None is a close match. Conversions are approximate.
 - **Build time:** three to five years in an existing cleanroom (four to six for a new building), because we are developing our own process.
 - **Turnaround:** on 5-wafer runs of 3.3 V chips, our [evidence-checked simulation](small-fab-evidence.md) averages 26 days from run close, with nine runs in ten back by day 29 (and 38 to 44 days with every voltage). Because no 200 mm fab like ours has published sub-day-per-layer averages for every lot, we promise 60 days first and work toward 30.
 
+We used lower figures than the cost review in places. For our earlier 82-tool plan in a new building, its own range was $305–958M to open and $30–55M a year, against our $294–884M and $30–50M.
+
 ## What we are least sure of
 
 - **Installed cost of each tool, and extra spares.** We assume about $0.4–1.3M installed per tool (one review suggests $0.6–1.5M), and we have not yet priced the donor tools or extra spare parts that cap long outages at one week.

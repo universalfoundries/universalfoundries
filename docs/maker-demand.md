@@ -67,6 +67,8 @@ On 5-wafer runs of 3.3 V chips (18 new plates a run, [`chip_offers.py`](../model
 
 Direct costs cover wafers, masks, probing, dicing and delivery at 70% slot fill, before the cost of running the fab ([`small-fab-evidence.md`](small-fab-evidence.md); underlying die and board math in [`cost-per-die.md`](cost-per-die.md)).
 
+**The biggest untested guess here is the price.** The same $2,500 used to buy about 760 chips from a 50-wafer run. It now buys about 73, or roughly $34 a chip instead of $3. We assume people will pay that for speed, and we use the same demand as before. If they do not, income falls and the support figures above are too low.
+
 ## The guesses that matter
 
 Runs needed in 2034 on the three-year average, against 355 as modeled:
