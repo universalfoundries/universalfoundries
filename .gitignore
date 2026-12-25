@@ -20,3 +20,4 @@ node_modules/
 
 # Session handoff notes from /repo:handoff (session state, never committed)
 .claude/handoff.md
+.claude/skills/squad/.install-local.json

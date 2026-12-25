@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "squad": {
+      "command": "node",
+      "args": [
+        ".claude/hooks/squad-mcp.mjs"
+      ],
+      "env": {
+        "SQUAD_DIR": ".squad",
+        "SQUAD_RUNTIME": "/opt/2amlogic/squad/stable/dist/index.js",
+        "SQUAD_PERSONA": "claude-uf"
+      }
+    }
+  }
+}
