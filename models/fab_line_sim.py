@@ -17,31 +17,42 @@ from concurrent.futures import ProcessPoolExecutor
 from itertools import count
 from typing import Any
 
-from fab_optimizer import Counts, Line, by_tool, current, load, two_sets
+from fab_optimizer import Counts, Line, by_tool, current, load, load_case, two_sets
 
 YEAR = 8760.0
 WARM_UP = YEAR / 2  # several times longer than a run spends in the line
 
 
-def route(line: Line) -> list[tuple[str, str]]:
-    """The pool used at each visit, in order, and the element for implants. Measurement visits are spread evenly along the line."""
+def route(line: Line) -> list[tuple[str, str, str]]:
+    """The pool used at each visit, in order, with the element for implants and the step. Measurement visits are spread evenly along the line."""
     front, seq = set(line.opt["front_end"]), []
-    for s in load()[2]["steps"]:
+    for s in line.flow["steps"]:
         zone = "front" if s["module"] in front else "back"
         for tool in s["tools"]:
-            seq += [(p["pool"], s.get("source", "")) for p in line.opt["pools"] if p["tool"] == tool and "visits" not in p
+            seq += [(p["pool"], s.get("source", ""), s["id"]) for p in line.opt["pools"] if p["tool"] == tool and "visits" not in p
                     and s["id"] in p.get("steps", [s["id"]]) and p.get("zone", zone) == zone]
     placed = [(i + 0.5, v) for i, v in enumerate(seq)]
     for p in line.opt["pools"]:
         n = p.get("visits", 0)
-        placed += [((k + 0.75) / n * len(seq), (p["pool"], "")) for k in range(n)]
+        placed += [((k + 0.75) / n * len(seq), (p["pool"], "", "")) for k in range(n)]
     return [v for _, v in sorted(placed)]
 
 
-def simulate(counts: Counts, change: dict[str, float], seed: int, years: float, random_starts: bool = False) -> list[float]:
-    """Days from run close to chips shipped, for each run started after the warm-up."""
-    line, rng = Line(*load(), **change), random.Random(seed)
-    opt, seq = line.opt, route(line)
+def simulate(counts: Counts, change: dict[str, Any], seed: int, years: float, random_starts: bool = False) -> list[float]:
+    """Days from run close to chips shipped, for each run started after the warm-up.
+
+    express: share of runs that go to the front of every queue. Only their days are returned,
+    or only the other runs' days if show_rest is set.
+    from_step: start the clock when a run reaches this step, for wafers made ahead of time.
+    """
+    change = dict(change)
+    express, from_step = change.pop("express", 0), change.pop("from_step", None)
+    show_rest = change.pop("show_rest", False)
+    opt, cfg, flow, rest = load_case(change)
+    line, rng = Line(opt, cfg, flow, **rest), random.Random(seed)
+    seq = route(line)
+    clock = next(k for k, v in enumerate(seq) if from_step in (None, v[2]))
+    fast: set[int] = set()
     up = line.repair * line.availability / (1 - line.availability)
     cv2, handling = opt["run_variability"], opt["handling_hours"]["value"]
     whole = {p: line.tool_of[p] in opt["whole_run_hours"] for p in counts}
@@ -64,7 +75,7 @@ def simulate(counts: Counts, change: dict[str, float], seed: int, years: float, 
             lot, extra = queue[pool][0], 0.0
             if line.sources[pool]:
                 ready = {setup.get((pool, i)): i for i in idle[pool]}
-                lot = next((x for x in queue[pool] if seq[x[1]][1] in ready), lot)
+                lot = lot if lot[0] in fast else next((x for x in queue[pool] if seq[x[1]][1] in ready), lot)
                 need = seq[lot[1]][1]
                 tool = (pool, ready[need] if need in ready else min(idle[pool]))
                 extra = 0.0 if need in ready else line.changeover
@@ -89,16 +100,20 @@ def simulate(counts: Counts, change: dict[str, float], seed: int, years: float, 
         if kind == "start":
             run = data[0]
             left[run] = [now, line.split]
+            if express and rng.random() < express:
+                fast.add(run)
             for _ in range(line.split):
                 at(now, "arrive", run, 0)
             at(now + (rng.expovariate(line.runs_per_hour) if random_starts else 1 / line.runs_per_hour), "start", run + 1)
         elif kind == "arrive":
             run, k = data
+            if k == clock > 0:
+                left[run][0] = now  # the last lot to arrive sets it
             if k == len(seq):
                 left[run][1] -= 1
                 if not left[run][1]:
                     begun = left.pop(run)[0]
-                    if begun >= WARM_UP:
+                    if begun >= WARM_UP and (not express or (run in fast) != show_rest):
                         out.append(opt["goal"]["days_outside_line"] + (now - begun) * opt["hold_factor"]["value"] / 24)
                 continue
             pool, lots = seq[k][0], 1
@@ -108,7 +123,11 @@ def simulate(counts: Counts, change: dict[str, float], seed: int, years: float, 
                     continue
                 lots = line.split
                 del joining[run, k]
-            queue[pool].append((run, k, lots))
+            if run in fast:
+                ahead = sum(x[0] in fast for x in queue[pool])
+                queue[pool].insert(ahead, (run, k, lots))
+            else:
+                queue[pool].append((run, k, lots))
             feed(now, pool)
         elif kind == "done":
             tool, tag = data
@@ -140,7 +159,7 @@ def simulate(counts: Counts, change: dict[str, float], seed: int, years: float, 
     return out
 
 
-def results(cases: dict[str, tuple[Counts, dict[str, float]]], reps: int = 8, years: float = 2, random_starts: bool = False) -> dict[str, dict[str, float]]:
+def results(cases: dict[str, tuple[Counts, dict[str, Any]]], reps: int = 8, years: float = 2, random_starts: bool = False) -> dict[str, dict[str, float]]:
     """Mean, 90th percentile and share within 60 days for each case, all run side by side."""
     with ProcessPoolExecutor() as pool:
         jobs = {name: [pool.submit(simulate, counts, change, seed, years, random_starts) for seed in range(reps)]

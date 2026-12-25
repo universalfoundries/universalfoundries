@@ -34,6 +34,32 @@ def load() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
     return tuple(json.loads(p.read_text(encoding="utf-8")) for p in (DEFAULT_PATH, TOOL_PATH)) + (load_flow(),)
 
 
+def load_case(change: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any], dict[str, float]]:
+    """The settings with some of them changed, plus the changes that Line handles itself.
+
+    set: new values for entries in fab_optimizer_assumptions.json. skip: steps to leave out.
+    """
+    opt, tools, flow = load()
+    change = dict(change)
+    for key, value in change.pop("set", {}).items():
+        if key in opt["goal"]:
+            opt["goal"][key] = value
+        elif isinstance(opt[key], dict) and "value" in opt[key]:
+            opt[key]["value"] = value
+        elif isinstance(opt[key], dict):
+            opt[key].update(value)
+        else:
+            opt[key] = value
+    skip = set(change.pop("skip", ()))
+    if skip:
+        before = exposures(flow["steps"])
+        flow["steps"] = [s for s in flow["steps"] if s["id"] not in skip]
+        for p in opt["pools"]:
+            if p.get("visits") == before:  # measured once after each exposure
+                p["visits"] = exposures(flow["steps"])
+    return opt, tools, flow, change
+
+
 def pool_visits(opt: dict[str, Any], flow: dict[str, Any]) -> dict[str, int]:
     front = set(opt["front_end"])
     visits = {}
@@ -52,7 +78,7 @@ def pool_visits(opt: dict[str, Any], flow: dict[str, Any]) -> dict[str, int]:
 
 class Line:
     def __init__(self, opt: dict[str, Any], tools: dict[str, Any], flow: dict[str, Any], **change: float) -> None:
-        self.opt, self.cfg, self.visits = opt, tools, pool_visits(opt, flow)
+        self.opt, self.cfg, self.flow, self.visits = opt, tools, flow, pool_visits(opt, flow)
         self.by_tool = {t["tool"]: t for t in tools["tools"]}
         self.sources = {p["pool"]: Counter(s["source"] for s in flow["steps"] if "source" in s and p["tool"] in s["tools"]) for p in opt["pools"]}
         self.changeover = change.get("changeover_hours", opt["changeover_hours"]["value"])

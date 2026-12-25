@@ -90,7 +90,7 @@ Patents may still be in force or may limit what we can use. We cite them as publ
 2. **The simulation now includes implanter changeovers.** It still leaves out the gate-oxide time limit.
 3. **The flow has one more mask plate,** for the PMOS extension.
 
-**Still to do:** recheck staffing by role, and do not promise 60 days yet. Few fabs in the survey were that quick per layer.
+**Since then** we have [counted staff by role](fab-staffing.md). Do not promise 60 days yet. Few fabs in the survey were that quick per layer.
 
 ## What we could not find
 

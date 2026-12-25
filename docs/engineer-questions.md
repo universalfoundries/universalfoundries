@@ -14,7 +14,7 @@
 
 **Q3. Which used tools should we avoid,** because parts are gone, the software is locked, or only the maker can fix them? Which models would you buy?
 
-**Q4. How many maintenance people would 90 to 111 tools need?** Our assumptions imply 28 to 43 breakdowns a day.
+**Q4. How many hours of hands-on work does an old tool need each week, and how many maintenance people would 90 to 111 tools need?** Our assumptions imply 28 to 43 breakdowns a day.
 
 ## The tool list
 
@@ -24,7 +24,7 @@
 
 **Q7. How much time goes to things we left out?** We allow one hour each time an implanter changes element. We leave out scheduled maintenance, first-wafer checks, and time limits between cleaning and furnace steps.
 
-**Q8. Is 30 minutes a visit fair for moving and loading a lot** without automated handling? Each run makes 301 tool visits in our model.
+**Q8. Is 30 minutes a visit fair for moving and loading a lot** without automated handling? Could more operators halve it? Each run makes 301 tool visits in our model.
 
 ## The process
 

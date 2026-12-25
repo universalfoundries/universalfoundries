@@ -1,6 +1,6 @@
 # Universal Foundries — Technical & Economic Whitepaper (Markdown edition)
 
-> Generated 2026-12-25 from https://github.com/universalfoundries/universalfoundries (rev `f3a1740`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
+> Generated 2026-12-25 from https://github.com/universalfoundries/universalfoundries (rev `007a7f7`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
 
 > Reviewing this with an LLM? Start at the last chapter, "Reviewing This Whitepaper with an LLM".
 
@@ -30,16 +30,18 @@
 - 22. The Low-Cost Silicon Ecosystem: Labs, Institutes & Shuttles
 - 23. The Plan: A Small Fab Built from Used Tools
 - 24. The Optimized Fab Plan
-- 25. Our Process Flow: A First Draft
-- 26. Walking Through the Concept Fab
-- 27. Open Fab Budget: What It Costs & What It Buys
-- 28. Who Could Fill the Fab
-- 29. Evidence of Public Value
-- 30. Which Process Node
-- 31. Which Fab Could We Actually Get
-- 32. Questions for a Fab Engineer
-- 33. What Public Sources Say About Those Questions
-- 34. Reviewing This Whitepaper with an LLM
+- 25. What Would Shorten Turnaround Most
+- 26. How Many People the Fab Needs
+- 27. Our Process Flow: A First Draft
+- 28. Walking Through the Concept Fab
+- 29. Open Fab Budget: What It Costs & What It Buys
+- 30. Who Could Fill the Fab
+- 31. Evidence of Public Value
+- 32. Which Process Node
+- 33. Which Fab Could We Actually Get
+- 34. Questions for a Fab Engineer
+- 35. What Public Sources Say About Those Questions
+- 36. Reviewing This Whitepaper with an LLM
 - Appendix: Live Python Model Outputs
 
 
@@ -77,7 +79,7 @@ Tiny Tapeout users wait roughly 6 to 13 months. At that pace a designer gets one
 | Test, dicing, packaging, shipping | 5 days | 5 days |
 | **Total after a run closes** | **26 days** | **56 days** |
 
-The v1 plan assumes 0.75 days a mask layer and gives no source for it. IHP's fact sheet gives about two. **We should aim for 60 days first and treat 30 as the ambition.** These figures count 24 layers. Our [current draft](https://github.com/universalfoundries/universalfoundries/blob/main/docs/process-flow.md) needs 30 exposures, and our [simulation](https://github.com/universalfoundries/universalfoundries/blob/main/docs/optimized-plan.md) averages about 55 days in our own fab with 90 reliable tools, or 52 with 111 less reliable ones. All of this needs runs to close often, or people wait for the next one to start. One route to 60 days without owning a fab is our own mask shop feeding a rented line ([`mask-shop-first.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/mask-shop-first.md)).
+The v1 plan assumes 0.75 days a mask layer and gives no source for it. IHP's fact sheet gives about two. **We should aim for 60 days first and treat 30 as the ambition.** The [biggest levers](https://github.com/universalfoundries/universalfoundries/blob/main/docs/turnaround-levers.md) are express runs, wafers partly made in advance, and less waiting. These figures count 24 layers. Our [current draft](https://github.com/universalfoundries/universalfoundries/blob/main/docs/process-flow.md) needs 30 exposures, and our [simulation](https://github.com/universalfoundries/universalfoundries/blob/main/docs/optimized-plan.md) averages about 55 days in our own fab with 90 reliable tools, or 52 with 111 less reliable ones. All of this needs runs to close often, or people wait for the next one to start. One route to 60 days without owning a fab is our own mask shop feeding a rented line ([`mask-shop-first.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/mask-shop-first.md)).
 
 ### 2. Open process data and free IP are scarce
 
@@ -2788,7 +2790,7 @@ python3 models/used_tool_fab.py
 | **Tools needed** | **90** | **111** |
 | Average turnaround | 55 days | 52 days |
 | Back within 60 days | 91% | 92% |
-| Extra staff over our 270 | about 13 | about 48 |
+| Extra staff over our 270, by this cost model | about 13 | about 48 |
 
 **The risk is slow repairs.** If the 90 tools perform only as well as the cautious case, runs average 90 days and none make 60. Even at 80% ready, 24-hour repairs leave only 12% on time.
 
@@ -2871,7 +2873,7 @@ We simulated every run through all 301 tool visits, with random breakdowns:
 
 **Real fabs were slower.** Our plan takes about 1.5 days a mask layer. Most fabs in a [Berkeley survey](https://people.eecs.berkeley.edu/~hodges/CSM_final_rept.pdf) took 2 to 2.5, which would put us at about 70–85 days. We should not promise 60 days until we have measured our own line.
 
-**Thirty days is out of reach by adding tools.** It would take faster handling, fewer holds, smaller runs or fewer steps. The [26-day figure](https://github.com/universalfoundries/universalfoundries/blob/main/docs/vision.md) in our older plan needs replacing.
+**Tools are not the biggest lever.** Express runs and wafers partly made in advance save more, for much less money. See [what would shorten turnaround most](https://github.com/universalfoundries/universalfoundries/blob/main/docs/turnaround-levers.md). Adding tools alone will not reach thirty days. The [26-day figure](https://github.com/universalfoundries/universalfoundries/blob/main/docs/vision.md) in our older plan needs replacing.
 
 ## Masks
 
@@ -2935,7 +2937,7 @@ These are mostly guesses:
 - Moving and loading a lot takes 30 minutes a visit.
 - Holds and staffing gaps add 25% to the time in the line.
 - Test wafers and rework add 25% to the load.
-- Half of the cleanroom, power, gas, spares and staff cost grows with the number of tools.
+- Half of the cleanroom, power, gas, spares and staff cost grows with the number of tools. A [count by role](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-staffing.md) gives fewer staff, about 207 and 242, but with a wide range.
 
 **The simulation leaves out things that would slow us down:** scheduled maintenance, checking a tool after repair, first-wafer checks for each new mask set, and time limits between cleaning and furnace steps. It also treats some groups as more interchangeable than they are, especially wet benches, and lets tracks run separately from scanners. So both tool counts are more likely too low than too high.
 
@@ -2958,7 +2960,180 @@ python3 models/fab_line_sim.py    # simulated turnaround, about 15 seconds
 
 ---
 
-<!-- Chapter 25. Our Process Flow: A First Draft — docs/process-flow.md -->
+<!-- Chapter 25. What Would Shorten Turnaround Most — docs/turnaround-levers.md -->
+
+# What Would Shorten Turnaround Most
+
+> **Status: Draft for critique (25 December 2026).** Simulated with [`models/turnaround_levers.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/turnaround_levers.py) on the 90-tool plan with good upkeep, which averages 55 days. It was written by AI, and no fab engineer has checked it. Our simulated line is faster than most real fabs, so trust the order of the levers more than the exact days.
+
+## What we found
+
+1. **Tools work on the wafers for only about 23% of the time.** The rest is waiting, moving, holds and work outside the line.
+2. **The biggest lever is making part of the chip before the run closes.** It cuts about 24 days, but only suits designs that can use ready-made transistors.
+3. **The cheapest big lever is an express lane.** Letting one run in ten go first saves it about 10 days and costs the others about one.
+4. **Better habits could do almost as much as buying tools.** Faster moves and fewer holds save about 9 days. The 21 extra tools in our cautious plan save about 12, for $22–70M.
+5. **Thirty days looks possible on paper.** It takes five changes working together to average 30, and we should not promise it.
+
+## Where the days go
+
+| | Days | Share |
+|---|---:|---:|
+| Waiting for a tool, a repair or the other half of the run | 19 | 34% |
+| Tools working on the wafers | 12 | 23% |
+| Holds, reviews and staffing gaps | 9 | 17% |
+| Outside the line: checks, masks, test, shipping | 8 | 15% |
+| Moving and loading | 6 | 11% |
+
+## Each lever alone
+
+| Change | Average, days | Saves | What it costs |
+|---|---:|---:|---|
+| Wafers finished up to the wiring in advance | 30 | 24 | Designers get fixed transistors and choose only the wiring |
+| 25-wafer runs, same number of runs | 37 | 17 | Half the chips for the same mask cost |
+| Three metal layers, not five | 43 | 12 | Less room for wiring, so bigger chips |
+| 21 more tools | 43 | 12 | About $22–70M, and $4–5M a year |
+| Express: one run in ten goes first | 45 | 10 | About one day more for the other nine |
+| Tools ready 85%, not 80% | 47 | 8 | Better tools, more spare parts |
+| Leave out 1.8 V | 48 | 6 | Loses dense logic. We have decided to keep it |
+| Fill the fab to only 80% | 49 | 6 | A fifth fewer runs |
+| Repairs take 5 hours, not 10 | 49 | 6 | Technicians and parts always on site |
+| Holds add 10%, not 25% | 49 | 6 | Engineers on every shift, or automatic checks |
+| Five lots of 10 wafers, not two of 25 | 50 | 5 | Over twice the loading work, about 45 more staff |
+| Moving a lot takes 15 minutes, not 30 | 51 | 4 | More operators, or robots |
+| Test wafers and rework add 10%, not 25% | 51 | 4 | A stable process, so probably not in the first years |
+| Four days outside the line, not eight | 51 | 4 | Start wafers while later masks are written; ship chips untested or tested faster |
+| Furnace batches take 4 hours, not 6 | 53 | 2 | Smaller batches or hotter ramps |
+
+**The early years should be faster.** At one run a week the line is nearly empty, and runs average about 42 days. But people then wait up to a week for the next run to close, 3.5 days on average. A full fab closes about one run a day.
+
+## Adding them up
+
+| Changes, one after another | Average, days | Nine in ten back by |
+|---|---:|---:|
+| 90 tools, good upkeep | 55 | 60 |
+| Add 15-minute moves and fewer holds | 45 | 50 |
+| Add four days outside the line | 41 | 46 |
+| Add five small lots a run | 37 | 41 |
+| Add tools ready 85% of the time | 30 | 33 |
+| **Express runs on top of that** | **25** | **28** |
+| **Wafers made in advance, on top of that instead** | **15** | **18** |
+
+Most fabs in a [Berkeley survey](https://people.eecs.berkeley.edu/~hodges/CSM_final_rept.pdf) were about 30–60% slower per mask layer than our starting case. If we are like them, these totals would be longer too.
+
+## What we recommend
+
+1. **Offer three speeds from the start:**
+
+| Service | Aim, once proven | Good for |
+|---|---|---|
+| Wiring only, on ready-made wafers | About 2–4 weeks | First tries, digital logic, teaching |
+| Express full process, one run in ten | About 4–6 weeks | Teams on a second or third try |
+| Standard | 60 days | Everyone else |
+
+2. **Start with a wiring-only tile.** It needs only about 10 new plates a run, not 26, so one mask writer could supply over twice as many runs. The transistors are laid out in advance, as in a gate array. We need to design that tile, and [the mask shop study](https://github.com/universalfoundries/universalfoundries/blob/main/docs/mask-shop.md) already suggests one.
+3. **Pay for people before tools.** Two more operators on every shift is about 10 staff. That costs about $0.4M a year in Southeast Asia. If it brings moves down to 15 minutes, it saves about four days, far more per dollar than extra tools. We should test this as soon as tools are running.
+4. **Start wafers before all the masks are done.** The first steps need only the first few plates.
+5. **Track waiting time from the first day,** by tool and by cause.
+6. **Keep the fab a little empty.** At 80% full, everyone's chips come back about six days sooner. That fits a nonprofit better than a business.
+
+## What this leaves out
+
+- Express runs also need spare capacity at mask, test and shipping, which we have not simulated.
+- The cost of each lever is our judgment, except tools.
+- Scheduled maintenance, and the time limit between cleaning and gate oxide, are not in the simulation.
+- Wafers made in advance would sit in storage. We have not checked how long they stay good.
+
+```bash
+python3 models/turnaround_levers.py   # about half a minute on a fast desktop
+```
+
+
+---
+
+<!-- Chapter 26. How Many People the Fab Needs — docs/fab-staffing.md -->
+
+# How Many People the Fab Needs
+
+> **Status: Draft for critique (25 December 2026).** Staff by role, from [`models/fab_staffing.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/fab_staffing.py). We worked up from the jobs to be done, because we found no published staffing plan for a small 200 mm fab. Most inputs are our guesses. It was written by AI, and no fab engineer has checked it.
+
+## What we found
+
+1. **Our budget of 270 staff looks about right.** The middle estimate is about 207 people for 90 tools and 242 for 111. The range is wide: about 120 to 430.
+2. **Maintenance technicians are the biggest group and the biggest unknown.** They range from about 26 to 197.
+3. **Reliable tools save people too.** Going from 80% to 90% ready saves about 31 technicians.
+4. **A tenfold cut leaves only the emergency team.** With 27 staff, five or six people are on site at a time. Answering a gas release takes about five.
+
+## Staff by role
+
+| Role | 90 tools, middle | 90 tools, range | 111 tools, middle |
+|---|---:|---:|---:|
+| Maintenance technicians | 63 | 26–128 | 97 |
+| Operators | 33 | 19–62 | 33 |
+| Process engineers | 20 | 14–28 | 20 |
+| Customers, quality, buying, finance, management | 18 | 12–26 | 18 |
+| Test and packaging | 14 | 9–26 | 14 |
+| Power, gas, water and air, around the clock | 10 | 9–16 | 10 |
+| Equipment engineers and parts | 10 | 6–16 | 10 |
+| Integration, yield and device engineers | 9 | 6–14 | 9 |
+| Facilities and safety, days | 9 | 6–12 | 9 |
+| Planning, software and tool control | 9 | 6–14 | 9 |
+| Mask shop | 7 | 4–10 | 7 |
+| Shift leaders | 5 | 4–10 | 5 |
+| **Total** | **207** | **122–362** | **242** |
+
+The open-data team is extra and has its own budget line.
+
+**Every job that must be covered day and night takes about five people.** That is four crews, plus leave, sickness and training. It is why small fabs need so many staff.
+
+## How we worked it out
+
+- **Operators:** the line loads about 670 lots a day. At 12 minutes of hands-on work each, that keeps about six people busy at any moment.
+- **Technicians:** about 18 of 90 tools are down at a time. We guess that hands-on work fills about a third of that. The rest is waiting for parts, pumping down, heating and test wafers.
+- **Spare time is needed.** People who are busy all the time keep tools waiting. [One staffing study](https://sst.semiconductor-digest.com/issue/?id=18533) puts typical workloads at 40–70% for technicians and 70–90% for operators.
+- **Everyone else:** our guesses, by area.
+
+## Checking it against real fabs
+
+| Source | What it suggests for us |
+|---|---|
+| [Berkeley survey](https://people.eecs.berkeley.edu/~hodges/CSM_final_rept.pdf) of 200 mm fabs, 1996–2000 | 33–148 staff for our 1,480 mask layers a day, of whom 17–74 operators |
+| [Two fabs offered for sale](https://github.com/universalfoundries/universalfoundries/blob/main/docs/engineer-question-research.md) | About one person per tool: 90–111 |
+| [Our earlier review of foundries](https://github.com/universalfoundries/universalfoundries/blob/main/docs/economics-benchmarks.md) | At least 250–350 to run every shift |
+| **This estimate, middle** | **207–242** |
+
+- **Our operator count fits the survey.** Our total is higher, which we would expect: those fabs were far larger, so each engineer and shift leader covered more wafers.
+- **The fabs for sale look leaner.** They ran simpler processes, and may not have counted masks, test or support done elsewhere.
+
+**We are keeping 270 in the budget.** It sits a little above the middle, which is sensible for a new team with old tools. A lean 122 would save about $6M a year in Southeast Asia.
+
+## Safety sets the minimum
+
+We will handle gases that are toxic or catch fire in air. US rules say an emergency team must [work in pairs, with back-up standing by](https://www.law.cornell.edu/cfr/text/29/1910.120), and recommend at least two people as back-up. With one person in charge, that is five trained people.
+
+They can be operators or technicians with extra training, so this costs little at 200 staff. **At 27 staff they would be nearly everyone on site.** So the tenfold case needs robots for loading and repairs, plus a local fire service or neighboring plant that can answer gas releases. We have not checked the rules in other countries.
+
+A twofold or threefold cut, to about 90–135 people, looks much easier to defend.
+
+## People and turnaround
+
+**More hands may be the cheapest way to get chips back sooner.** Moving and loading takes 30 minutes a visit in our model, but only about 12 of those are work. Cutting it to 15 minutes would save about four days. See [what would shorten turnaround most](https://github.com/universalfoundries/universalfoundries/blob/main/docs/turnaround-levers.md).
+
+Running five small lots instead of two saves about five days, but needs about 45 more people.
+
+## What to find out next
+
+1. **How many hours technicians really spend on an old tool each week.** This matters more than every other number here.
+2. **How many people cover a night shift** at a fab with about 100 tools.
+3. **What local rules require** for gas emergencies where we build.
+
+```bash
+python3 models/fab_staffing.py
+```
+
+
+---
+
+<!-- Chapter 27. Our Process Flow: A First Draft — docs/process-flow.md -->
 
 # Our Process Flow: A First Draft
 
@@ -3386,7 +3561,7 @@ python3 models/process_flow.py --write  # refresh the tables above
 
 ---
 
-<!-- Chapter 26. Walking Through the Concept Fab — docs/fab-walkthrough.md -->
+<!-- Chapter 28. Walking Through the Concept Fab — docs/fab-walkthrough.md -->
 
 # Walking Through the Concept Fab
 
@@ -3621,7 +3796,7 @@ No veteran 200 mm integration, equipment, mask, or packaging engineer has audite
 
 ---
 
-<!-- Chapter 27. Open Fab Budget: What It Costs & What It Buys — docs/public-fab-budget.md -->
+<!-- Chapter 29. Open Fab Budget: What It Costs & What It Buys — docs/public-fab-budget.md -->
 
 # Open Fab Budget: What It Costs and What It Buys
 
@@ -3712,7 +3887,7 @@ We have no measured value for what open recipes and data save other people, how 
 ## What to find out next
 
 1. **A price for the test and packaging line,** and for qualifying an open process on used tools. These are among the largest guesses.
-2. **A staffing plan by role.** Every 50 people add $2M a year in Southeast Asia and $6M in Western Europe.
+2. **Real technician hours on old tools.** Our first [staffing plan by role](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-staffing.md) supports 270 staff, but technicians could be half or twice our estimate. Every 50 people add $2M a year in Southeast Asia and $6M in Western Europe.
 3. **A location shortlist.** It changes the ask more than demand does.
 4. **A survey of open design kit users:** what they used, and what it saved them. The [first look](https://github.com/universalfoundries/universalfoundries/blob/main/docs/public-value-evidence.md) found many designs but few published measurements.
 
@@ -3725,7 +3900,7 @@ python3 models/public_fab_budget.py --buy-5000   # the earlier plan
 
 ---
 
-<!-- Chapter 28. Who Could Fill the Fab — docs/maker-demand.md -->
+<!-- Chapter 30. Who Could Fill the Fab — docs/maker-demand.md -->
 
 # Who Could Fill the Fab
 
@@ -3832,7 +4007,7 @@ python3 models/maker_demand.py
 
 ---
 
-<!-- Chapter 29. Evidence of Public Value — docs/public-value-evidence.md -->
+<!-- Chapter 31. Evidence of Public Value — docs/public-value-evidence.md -->
 
 # Public Value: What the Evidence Shows So Far
 
@@ -3913,7 +4088,7 @@ We count each paid design at $9,762, its cost on bought wafers ([`demand-test.md
 
 ---
 
-<!-- Chapter 30. Which Process Node — docs/node-tradeoff.md -->
+<!-- Chapter 32. Which Process Node — docs/node-tradeoff.md -->
 
 # Money Against Ambition: Which Process Node
 
@@ -3999,7 +4174,7 @@ python3 models/node_tradeoff.py
 
 ---
 
-<!-- Chapter 31. Which Fab Could We Actually Get — docs/fab-shortlist.md -->
+<!-- Chapter 33. Which Fab Could We Actually Get — docs/fab-shortlist.md -->
 
 # Which Fab Could We Actually Get?
 
@@ -4080,7 +4255,7 @@ Korean press puts the Samsung sale at several tens of billions of won for about 
 
 ---
 
-<!-- Chapter 32. Questions for a Fab Engineer — docs/engineer-questions.md -->
+<!-- Chapter 34. Questions for a Fab Engineer — docs/engineer-questions.md -->
 
 # Questions for a Fab Engineer
 
@@ -4098,7 +4273,7 @@ Korean press puts the Samsung sale at several tens of billions of won for about 
 
 **Q3. Which used tools should we avoid,** because parts are gone, the software is locked, or only the maker can fix them? Which models would you buy?
 
-**Q4. How many maintenance people would 90 to 111 tools need?** Our assumptions imply 28 to 43 breakdowns a day.
+**Q4. How many hours of hands-on work does an old tool need each week, and how many maintenance people would 90 to 111 tools need?** Our assumptions imply 28 to 43 breakdowns a day.
 
 ## The tool list
 
@@ -4108,7 +4283,7 @@ Korean press puts the Samsung sale at several tens of billions of won for about 
 
 **Q7. How much time goes to things we left out?** We allow one hour each time an implanter changes element. We leave out scheduled maintenance, first-wafer checks, and time limits between cleaning and furnace steps.
 
-**Q8. Is 30 minutes a visit fair for moving and loading a lot** without automated handling? Each run makes 301 tool visits in our model.
+**Q8. Is 30 minutes a visit fair for moving and loading a lot** without automated handling? Could more operators halve it? Each run makes 301 tool visits in our model.
 
 ## The process
 
@@ -4129,7 +4304,7 @@ We will change the assumptions, rerun the [simulation](https://github.com/univer
 
 ---
 
-<!-- Chapter 33. What Public Sources Say About Those Questions — docs/engineer-question-research.md -->
+<!-- Chapter 35. What Public Sources Say About Those Questions — docs/engineer-question-research.md -->
 
 # What Public Sources Say About Our Engineer Questions
 
@@ -4223,7 +4398,7 @@ Patents may still be in force or may limit what we can use. We cite them as publ
 2. **The simulation now includes implanter changeovers.** It still leaves out the gate-oxide time limit.
 3. **The flow has one more mask plate,** for the PMOS extension.
 
-**Still to do:** recheck staffing by role, and do not promise 60 days yet. Few fabs in the survey were that quick per layer.
+**Since then** we have [counted staff by role](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-staffing.md). Do not promise 60 days yet. Few fabs in the survey were that quick per layer.
 
 ## What we could not find
 
@@ -4237,7 +4412,7 @@ Patents may still be in force or may limit what we can use. We cite them as publ
 
 ---
 
-<!-- Chapter 34. Reviewing This Whitepaper with an LLM — docs/review-guide.md -->
+<!-- Chapter 36. Reviewing This Whitepaper with an LLM — docs/review-guide.md -->
 
 # Reviewing the Whitepaper with an LLM
 

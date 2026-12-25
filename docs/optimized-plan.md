@@ -17,7 +17,7 @@
 | **Tools needed** | **90** | **111** |
 | Average turnaround | 55 days | 52 days |
 | Back within 60 days | 91% | 92% |
-| Extra staff over our 270 | about 13 | about 48 |
+| Extra staff over our 270, by this cost model | about 13 | about 48 |
 
 **The risk is slow repairs.** If the 90 tools perform only as well as the cautious case, runs average 90 days and none make 60. Even at 80% ready, 24-hour repairs leave only 12% on time.
 
@@ -100,7 +100,7 @@ We simulated every run through all 301 tool visits, with random breakdowns:
 
 **Real fabs were slower.** Our plan takes about 1.5 days a mask layer. Most fabs in a [Berkeley survey](https://people.eecs.berkeley.edu/~hodges/CSM_final_rept.pdf) took 2 to 2.5, which would put us at about 70–85 days. We should not promise 60 days until we have measured our own line.
 
-**Thirty days is out of reach by adding tools.** It would take faster handling, fewer holds, smaller runs or fewer steps. The [26-day figure](vision.md) in our older plan needs replacing.
+**Tools are not the biggest lever.** Express runs and wafers partly made in advance save more, for much less money. See [what would shorten turnaround most](turnaround-levers.md). Adding tools alone will not reach thirty days. The [26-day figure](vision.md) in our older plan needs replacing.
 
 ## Masks
 
@@ -164,7 +164,7 @@ These are mostly guesses:
 - Moving and loading a lot takes 30 minutes a visit.
 - Holds and staffing gaps add 25% to the time in the line.
 - Test wafers and rework add 25% to the load.
-- Half of the cleanroom, power, gas, spares and staff cost grows with the number of tools.
+- Half of the cleanroom, power, gas, spares and staff cost grows with the number of tools. A [count by role](fab-staffing.md) gives fewer staff, about 207 and 242, but with a wide range.
 
 **The simulation leaves out things that would slow us down:** scheduled maintenance, checking a tool after repair, first-wafer checks for each new mask set, and time limits between cleaning and furnace steps. It also treats some groups as more interchangeable than they are, especially wet benches, and lets tracks run separately from scanners. So both tool counts are more likely too low than too high.
 

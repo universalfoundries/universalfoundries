@@ -39,6 +39,8 @@
 | [`docs/pocatello-site.md`](docs/pocatello-site.md) | **An empty 180 nm fab in Idaho:** what is there, what we don't know, and what would worry us |
 | [`docs/used-tool-fab.md`](docs/used-tool-fab.md) | **Building from used tools:** what a 1,500 wafer-a-month fab needs and costs, and how it compares with real projects |
 | [`docs/optimized-plan.md`](docs/optimized-plan.md) | **The optimized fab plan:** the cheapest tool set that brings nine runs in ten back within 60 days, simulated run by run, and what might be donated |
+| [`docs/turnaround-levers.md`](docs/turnaround-levers.md) | **What would shorten turnaround most:** fifteen levers simulated one by one and together, from express runs to ready-made wafers |
+| [`docs/fab-staffing.md`](docs/fab-staffing.md) | **How many people the fab needs:** staff by role, checked against real fabs |
 | [`docs/process-flow.md`](docs/process-flow.md) | **Our process flow, first draft:** 146 steps and 27 mask plates for transistors from 1.8 to 10 V, checked against SKY130, GF180MCU and Berkeley, and the decisions still open |
 | [`docs/engineer-questions.md`](docs/engineer-questions.md) | **Questions for a fab engineer:** the twelve answers that would change our plan most, starting with uptime and repair times for used tools |
 | [`docs/engineer-question-research.md`](docs/engineer-question-research.md) | **What public sources say about those questions:** uptime, repairs, staffing and process choices, with links |

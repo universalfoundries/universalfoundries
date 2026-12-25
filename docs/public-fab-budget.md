@@ -87,7 +87,7 @@ We have no measured value for what open recipes and data save other people, how 
 ## What to find out next
 
 1. **A price for the test and packaging line,** and for qualifying an open process on used tools. These are among the largest guesses.
-2. **A staffing plan by role.** Every 50 people add $2M a year in Southeast Asia and $6M in Western Europe.
+2. **Real technician hours on old tools.** Our first [staffing plan by role](fab-staffing.md) supports 270 staff, but technicians could be half or twice our estimate. Every 50 people add $2M a year in Southeast Asia and $6M in Western Europe.
 3. **A location shortlist.** It changes the ask more than demand does.
 4. **A survey of open design kit users:** what they used, and what it saved them. The [first look](public-value-evidence.md) found many designs but few published measurements.
 

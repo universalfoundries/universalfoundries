@@ -14,7 +14,7 @@ class FabLineSimTests(unittest.TestCase):
         cls.start, cls.best = two_sets(opt, cfg, flow)
 
     def test_route_makes_every_visit(self) -> None:
-        self.assertEqual(Counter(p for p, _ in route(self.line)), Counter(self.line.visits))
+        self.assertEqual(Counter(p for p, *_ in route(self.line)), Counter(self.line.visits))
         self.assertEqual(len(route(self.line)), 301)
 
     def test_with_no_queues_or_breakdowns_only_the_work_is_left(self) -> None:

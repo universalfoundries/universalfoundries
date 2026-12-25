@@ -1,0 +1,26 @@
+{
+  "_meta": {"notes": "Staff by role, built from the work to be done. Each range is [lean, middle, heavy]. All are our guesses unless a source is named. See docs/fab-staffing.md. Excludes the open-data team, which has its own budget line."},
+  "people_per_post": {"value": [4.4, 4.8, 5.2], "note": "People needed to keep one post filled around the clock: four crews, plus leave, sickness and training"},
+  "minutes_per_lot_visit": {"value": [8, 12, 18], "note": "Hands-on time to fetch, load, start, unload and log one lot at one tool. Not the 30 minutes a lot spends between tools"},
+  "operator_workload": {"value": [0.85, 0.8, 0.7], "note": "Share of a shift spent on this work. Published range 70 to 90% (Raviv, Solid State Technology)"},
+  "hands_on_share_of_downtime": {"value": [0.2, 0.35, 0.5], "note": "The rest is waiting for parts, pumping down, heating and test wafers"},
+  "technicians_per_job": {"value": [1, 1.25, 1.5]},
+  "technician_workload": {"value": [0.7, 0.6, 0.55], "note": "Published range 40 to 70% (Raviv)"},
+  "technician_areas": {"value": 6, "note": "At least one technician on every shift for each of lithography; etch and strip; films; implant; furnaces and wet benches; polish and measurement"},
+  "emergency_team": {"value": 5, "note": "People on site who can answer a gas release: two to enter, two as back-up, one in charge. US rules need pairs plus back-up and recommend two for back-up (29 CFR 1910.120(q)). They can hold other jobs"},
+  "round_the_clock_posts": {
+    "Shift leaders": {"posts": [1, 1, 2]},
+    "Facilities: power, gas, water, air": {"posts": [2, 2, 3]},
+    "Mask shop": {"posts": [1, 1.5, 2], "note": "docs/mask-shop.md has 7 people around the clock"},
+    "Test and packaging": {"posts": [2, 3, 5]}
+  },
+  "day_jobs": {
+    "Process engineers": {"people": [14, 20, 28], "note": "Seven areas"},
+    "Integration, yield and device engineers": {"people": [6, 9, 14]},
+    "Equipment engineers and parts": {"people": [6, 10, 16]},
+    "Facilities and safety": {"people": [6, 9, 12]},
+    "Planning, software and tool control": {"people": [6, 9, 14]},
+    "Customers, quality, buying, finance, management": {"people": [12, 18, 26]}
+  },
+  "survey": {"best_layers_per_person_day": 45, "typical_low": 10, "best_layers_per_operator_day": 85, "low_layers_per_operator_day": 20, "source": "Berkeley survey of 200 mm fabs, 1996-2000, docs/engineer-question-research.md"}
+}
