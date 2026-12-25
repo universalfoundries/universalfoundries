@@ -147,7 +147,7 @@ These are all guesses, and none has a source:
 
 ## What we have not changed yet
 
-The [main budget](public-fab-budget.md) and the [fab tour](fab-walkthrough.md) still show 82 tools and one mask writer. We should switch them once a fab engineer has checked this list. Shuttle prices still assume 20 new plates a run; this flow needs 25.
+The [main budget](public-fab-budget.md) and the [fab tour](fab-walkthrough.md) still show 82 tools and one mask writer. We are keeping them as the lower-cost starting set until a fab engineer has checked this list. The budget, demand and price models now use 25 new plates a run, which stops one writer at 300 runs a year. Some older studies, marked in the text, still use 20.
 
 ## What to do next
 

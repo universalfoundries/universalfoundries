@@ -33,11 +33,15 @@ class Offer:
 
 
 def cost_config(o: dict[str, Any]) -> CostConfig:
-    return CostConfig(wafers_per_cassette=o["wafers_per_run"])
+    return CostConfig(
+        wafers_per_cassette=o["wafers_per_run"],
+        mask_cost_per_shuttle_usd=o["mask_usd_per_run"],
+        custom_plates_per_shuttle=o["new_plates_per_run"],
+    )
 
 
 def full(o: dict[str, Any], stage: str = "early") -> Offer:
-    b = all_good_chips(o["full_yield"][stage], o["wafers_per_run"])
+    b = all_good_chips(o["full_yield"][stage], o["wafers_per_run"], cfg=cost_config(o))
     return Offer("Full tile, all good chips, bare", o["price_usd"]["full"], b.order_qty_chips, b.slot_direct_total_usd)
 
 
@@ -68,10 +72,18 @@ def small(o: dict[str, Any], designs_per_chip: float, kit: bool = True) -> Offer
 
 
 def with_offer(mpw: dict[str, Any], o: dict[str, Any]) -> dict[str, Any]:
-    """Shuttle assumptions changed to 50 wafers and bare chips. Safe to apply twice."""
-    b = all_good_chips(o["full_yield"]["early"], o["wafers_per_run"])
+    """Shuttle assumptions changed to 50 wafers, bare chips and our flow's plates. Safe to apply twice."""
+    b = all_good_chips(o["full_yield"]["early"], o["wafers_per_run"], cfg=cost_config(o))
     return {
         **mpw,
+        "mask_strategies": {
+            **mpw["mask_strategies"],
+            "inhouse_mask_writer": {
+                **mpw["mask_strategies"]["inhouse_mask_writer"],
+                "custom_plates_per_shuttle": o["new_plates_per_run"],
+                "marginal_mask_cost_per_shuttle_usd": o["mask_usd_per_run"],
+            },
+        },
         "reticle_and_tile": {**mpw["reticle_and_tile"], "wafers_per_shuttle": o["wafers_per_run"]},
         "shuttle_economics": {
             **mpw["shuttle_economics"],

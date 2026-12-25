@@ -23,7 +23,7 @@ from chip_offers import quarter as quarter_offer
 from chip_offers import small as small_offer
 from chip_offers import with_offer
 from mpw_model import DEFAULT_MPW_ASSUMPTIONS_PATH, evaluate_shuttle
-from public_fab_budget import capacity_wafers, main_plan, running_cost, support
+from public_fab_budget import main_plan, run_limit, running_cost, support
 
 DEFAULT_PATH = Path(__file__).with_name("maker_demand_assumptions.json")
 MASKS = "inhouse_mask_writer"
@@ -70,14 +70,6 @@ def market(cfg: dict[str, Any], growth: float, year: int) -> float:
     return n
 
 
-def max_runs(cfg: dict[str, Any], mpw: dict[str, Any], budget: dict[str, Any]) -> int:
-    """The tighter of two limits: masks and wafers."""
-    s = mpw["mask_strategies"][MASKS]
-    wafers = capacity_wafers(budget) // budget["offers"]["wafers_per_run"]
-    masks = cfg["mask_writers"] * s["max_24x7_plate_capacity"] // s["custom_plates_per_shuttle"]
-    return min(masks, wafers)
-
-
 def simulate(cfg: dict[str, Any], mpw: dict[str, Any], budget: dict[str, Any], growth: float, end: str = "low") -> list[Year]:
     offers = budget["offers"]
     mpw = with_offer(mpw, offers)
@@ -88,7 +80,7 @@ def simulate(cfg: dict[str, Any], mpw: dict[str, Any], budget: dict[str, Any], g
     per_small = small_offer(offers, cfg["small_designs_per_tile"]).margin_usd
     empty_run = shuttle.mask_cost_usd + shuttle.wafer_cost_usd + econ["automated_tapeout_fixed_cost_per_shuttle_usd"]
     cost = running_cost(budget, cfg["location"], end)
-    most = max_runs(cfg, mpw, budget)
+    most = run_limit(budget, mpw)
     out = []
     for y in range(cfg["first_operating_year"], cfg["first_operating_year"] + cfg["operating_years"]):
         size = market(cfg, growth, y)
@@ -118,7 +110,7 @@ def tweak(cfg: dict[str, Any], path: tuple[str, ...], value: float) -> dict[str,
 
 
 def print_report(cfg: dict[str, Any], mpw: dict[str, Any], budget: dict[str, Any]) -> None:
-    p, limit = pool(cfg), max_runs(cfg, mpw, budget)
+    p, limit = pool(cfg), run_limit(budget, mpw)
     paid = evaluate_shuttle(mpw, MASKS).paid_tiles
     wants = p * (1 - cfg["off_the_shelf_share"]["value"])
     print("=== Who Could Fill the Open Fab ===")

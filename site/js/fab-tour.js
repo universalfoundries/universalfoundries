@@ -2435,10 +2435,10 @@ function initFabTour() {
       },
       {
         wing: "Bay 0 (In-House Mask Shop)",
-        scope: "1-Shift Mycronic SLX Laser Writer, Enclosed 6025 Develop/Etch/Clean MaskTrack & KLA D2DB + AI ADC",
+        scope: "Mycronic SLX Laser Writer, Enclosed 6025 Develop/Etch/Clean MaskTrack & KLA D2DB + AI ADC",
         stations: "3 stations",
         budget: "$12–25M dedicated Mask shop line",
-        why: "Writes ~20 custom 180/130 nm 6025 plates in ~2 days with 45-min auto-scrap-and-rewrite (vs. 3–5 wk external masks)",
+        why: "Writes ~25 custom 180/130 nm 6025 plates in ~2 days with 45-min auto-scrap-and-rewrite (vs. 3–5 wk external masks)",
         onClick: () => jumpToStation("bay-0", "mask-slx"),
       },
       {

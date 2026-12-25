@@ -24,7 +24,7 @@ export const FAB_TOUR_DATA = /* BEGIN_FAB_TOUR_DATA_JSON */ {
     "wafers_per_cassette": 25,
     "cassettes_per_shuttle": 2,
     "wafers_per_shuttle": 50,
-    "shuttles_per_year_capacity": 360,
+    "shuttles_per_year_capacity": 300,
     "mask_layers": 26,
     "useful_hours_share": 0.55,
     "total_process_tools": 82,
@@ -169,7 +169,7 @@ export const FAB_TOUR_DATA = /* BEGIN_FAB_TOUR_DATA_JSON */ {
         "standard": "Ceiling-hung multi-floor 300 mm overhead FOUP stockers ($15M+) + proprietary reticle SMIF towers locked to OEM MES.",
         "concept": "Modular N2 cabinets storing reusable frozen pad/passivation plates (-15–25% masks/run) and archived shuttle sets for $0-mask re-runs, plus RFID shelf-life tracking on cold resists and COB epoxies."
       },
-      "engineer_question": "How many 6025 reticle slots and 200 mm prime/monitor wafer boxes should our N2 vault hold to support 360 runs/yr plus 2–3 years of instant graduation re-runs?"
+      "engineer_question": "How many 6025 reticle slots and 200 mm prime/monitor wafer boxes should our N2 vault hold to support 300 runs/yr plus 2–3 years of instant graduation re-runs?"
     },
     {
       "id": "bay-0",
@@ -184,12 +184,12 @@ export const FAB_TOUR_DATA = /* BEGIN_FAB_TOUR_DATA_JSON */ {
       "lighting": "cool",
       "tool_count_in_82": 0,
       "budget_note": "$12–25M dedicated in-house mask-shop line in public_fab_budget.py",
-      "headline": "Budgeted in our main plan ($12–25M): 1-shift Mycronic SLX writes 20 custom 6025 plates in ~2 days with AI ADC and 45-min scrap-and-rewrite.",
+      "headline": "Budgeted in our main plan ($12–25M): Mycronic SLX writes 25 custom 6025 plates in ~2 days with AI ADC and 45-min scrap-and-rewrite.",
       "vs_standard": {
         "standard": "Orders masks from external merchant shops ($40k–$110k/set, 21–35 day wait); relies on $1M+ FIB repair tools.",
-        "concept": "Co-located 1-shift Mycronic SLX (sized for 360+ runs/yr; 4 FTEs) writes pre-coated 6025 blanks in ~35–45 min, skips FIB repair via auto-scrap-and-rewrite, and passes pelliclized plates straight into Bay 2 Litho."
+        "concept": "Co-located Mycronic SLX (up to 300 runs/yr around the clock) writes pre-coated 6025 blanks in ~35–45 min, skips FIB repair via auto-scrap-and-rewrite, and passes pelliclized plates straight into Bay 2 Litho."
       },
-      "engineer_question": "At ~1,300–7,200 plates/yr (52–360 runs/yr), does our co-located SLX + enclosed mask track + KLA D2DB cell fit cleanly inside ~2,000 sq ft with ISO 4 mini-environments and no FIB repair tool?"
+      "engineer_question": "At ~1,300–7,500 plates/yr (52–300 runs/yr), does our co-located SLX + enclosed mask track + KLA D2DB cell fit cleanly inside ~2,000 sq ft with ISO 4 mini-environments and no FIB repair tool?"
     },
     {
       "id": "bay-2",
@@ -1051,7 +1051,7 @@ export const FAB_TOUR_DATA = /* BEGIN_FAB_TOUR_DATA_JSON */ {
       "name": "Mycronic SLX Laser Mask Writer (or Open-Control ALTA)",
       "bay_id": "bay-0",
       "archetype": "mask_writer",
-      "role": "Core of our $12–25M in-house mask shop: raster SLM writes 6025 blanks in ~35–45 min regardless of OPC/ILT polygon complexity (1-shift covers ~1,850 plates/yr; 24/7 covers 7,500+ / 360+ runs).",
+      "role": "Core of our $12–25M in-house mask shop: raster SLM writes 6025 blanks in ~35–45 min regardless of OPC/ILT polygon complexity (1-shift covers ~1,850 plates/yr; 24/7 covers ~7,500 / 300 runs).",
       "agent_control": {
         "legacy_limit": "Commercial MDP/OPC uses static closed rules ($1M+ EDA licenses), merchant e-beam shops penalize complex OPC/ILT shot counts, and aged used scanners have lens/etch signatures generic OPC misses.",
         "open_stack": "Open KLayout/OASIS tartan tiler + closed-loop differentiable OPC/ILT mask optimizer (Hopkins aerial-image + neural resist/etch residual) trained on Bay 2 scanner CD-SEM & PCM gauges placed in excess ramp-up slots.",
@@ -1216,7 +1216,7 @@ export const FAB_TOUR_DATA = /* BEGIN_FAB_TOUR_DATA_JSON */ {
       "bay_id": "bay-0",
       "cam": { "pos": [-24.5, 7.2, 1.6], "target": [-26.2, 1.1, -9.5] },
       "mask_layer": "Plates 1–24 ready",
-      "summary": "Frozen pad/seal plates pull from Bay S N2 storage while our 1-shift Mycronic SLX raster-writes ~20 new 6025 plates (~40 min each — zero write-time penalty for dense serifs, SRAFs, or agent-tuned OPC/ILT!). AI ADC inspects KLA D2DB scans and auto-rewrites any defective plate in 45 min.",
+      "summary": "Frozen pad/seal plates pull from Bay S N2 storage while our Mycronic SLX raster-writes ~25 new 6025 plates (~40 min each — zero write-time penalty for dense serifs, SRAFs, or agent-tuned OPC/ILT!). AI ADC inspects KLA D2DB scans and auto-rewrites any defective plate in 45 min.",
       "agent_control": {
         "open_stack": "Differentiable open OPC/ILT (calibrated on Bay 2 scanner data) + ViT/CNN AI ADC + Hopkins printability gate",
         "performance_gain": "Writes stepper-matched OPC/ILT at $0 extra raster write time, slashes MPW nuisance defect review 80–95%, and replaces a $1M FIB repair bottleneck with 45-min plate rewrite (4 FTEs, 1 shift).",

@@ -89,8 +89,8 @@ def plan(cfg: dict[str, Any], budget: dict[str, Any], case: str = "new_site", sp
     b["running"].update(staff=run["staff"] / speedup, non_staff_fixed_usd=low)
     b["running"]["us_fixed_usd"] = run["us_fixed_usd"] - run["staff"] * cfg["ai"]["us_salary_usd"] * (1 - 1 / speedup)
     b["running"]["non_staff_extra_usd"] = {"low": 0, "high": high - low}
-    b["capacity_wspm"] = cfg["wspm"]
-    b["production_orders"] = False  # shared runs fill this fab, so production goes to a partner
+    b["capacity_wspm"], b["mask_writers"] = cfg["wspm"], cfg["mask_writers"]
+    b["production_orders"] = False  # shared runs use most of this fab, so production goes to a partner
     return b
 
 

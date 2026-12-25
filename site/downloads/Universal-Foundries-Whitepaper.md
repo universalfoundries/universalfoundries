@@ -1,6 +1,6 @@
 # Universal Foundries — Technical & Economic Whitepaper (Markdown edition)
 
-> Generated 2026-12-24 from https://github.com/universalfoundries/universalfoundries (rev `5284a98`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
+> Generated 2026-12-25 from https://github.com/universalfoundries/universalfoundries (rev `e64b63d`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
 
 > Reviewing this with an LLM? Start at the last chapter, "Reviewing This Whitepaper with an LLM".
 
@@ -422,14 +422,15 @@ $2,500 for 100 packaged chips is $25 each. That rules out most products, and it 
 
 | Wafers | Yield | Chips | Price each at $2,500 | Direct cost each |
 |---:|---:|---:|---:|---:|
-| 25 | 59% (early) | 377 | $6.63 | $2.68 |
-| 50 | 59% (early) | 757 | $3.30 | $1.83 |
-| **50** | **80%** | **1,027** | **$2.43** | **$1.36** |
+| 25 | 59% (early) | 377 | $6.63 | $2.83 |
+| 50 | 59% (early) | 757 | $3.30 | $1.90 |
+| **50** | **80%** | **1,027** | **$2.43** | **$1.41** |
 
 - **The second 25 wafers add about $370–380 per design** and double the chips.
-- **Packaging has to cost extra.** Packaging every chip costs us about $3.30 each at 80% yield.
-- **Wafers and masks run out together.** The 1,500 wafer-a-month fab we plan can make 360 runs of 50 wafers a year; one mask writer supports 375.
-- **It earns a little less.** If nobody buys packaging, each full-size design brings in about $200 less than under the earlier offer. Over the first five years at full demand, about 34,000 designs, that is roughly $7M.
+- **Packaging has to cost extra.** Packaging every chip costs us about $3.35 each at 80% yield.
+- **Masks run out before wafers.** The 1,500 wafer-a-month fab we plan has wafers for 360 runs of 50 a year. One mask writer supports 300, because [our flow](https://github.com/universalfoundries/universalfoundries/blob/main/docs/process-flow.md) needs 25 new plates a run.
+- **Masks cost about $11,500 a run,** at the same $460 a plate as the $9,200 below. The baseline below still uses 20 plates.
+- **It earns a little less.** If nobody buys packaging, each full-size design brings in about $250 less than under the earlier offer, partly because of the extra plates. Over the first five years at full demand, about 31,000 designs, that is roughly $8M.
 - **Not yet checked:** bare-chip handling costs are placeholders, and 50 wafers may add processing days.
 
 ### Smaller and cheaper options
@@ -438,14 +439,14 @@ From [`models/chip_offers.py`](https://github.com/universalfoundries/universalfo
 
 | Offer | Price | Chips | Direct cost | Left over |
 |---|---:|---:|---:|---:|
-| Quarter tile, bare | $500 | 100 | $489 | $11 |
-| Quarter tile, packaged | $500 | 100 | $719 | −$219 |
-| Quarter tile, every good chip, bare | $500 | about 1,100 | $645 | −$145 |
+| Quarter tile, bare | $500 | 100 | $502 | −$2 |
+| Quarter tile, packaged | $500 | 100 | $732 | −$232 |
+| Quarter tile, every good chip, bare | $500 | about 1,100 | $658 | −$158 |
 | Small design on a shared chip, with demo board | $100 | 1 | $91 | $9 |
 | Small design, small board only | $100 | 1 | $51 | $49 |
 
-- **$500 covers 100 bare chips and no more.** At about $650, a customer could have all 1,100 or so, under $0.60 each.
-- **$100 works if about 80 or more designs share the chip.** At 40 designs it costs us $116 with a demo board.
+- **$500 just about covers 100 bare chips, and nothing more.** At about $660, a customer could have all 1,100 or so, under $0.60 each.
+- **$100 works if about 80 or more designs share the chip.** At 40 designs it costs us $118 with a demo board.
 - **People coming back need no second demo board,** so a repeat design could cost them less.
 - **The $100 costs are mostly guesses:** $40 for a demo board, $25 for postage, $10 for a small board and $5 for checks. For comparison, [Tiny Tapeout's store](https://store.tinytapeout.com/) sells complete kits at €150–300 and an FPGA kit at €90.
 
@@ -2351,6 +2352,8 @@ Between buying everything and owning a fab there is a middle step: **make our ow
 
 A run needs about 20 new plates for 42 paid designs. Reused layers work with bought masks too, so both sides count 20.
 
+**Our newer [process flow](https://github.com/universalfoundries/universalfoundries/blob/main/docs/process-flow.md) needs 25.** The plates a year below do not change, but each run uses more, so the runs and designs a year to break even fall by a fifth. Mask costs a design rise by about a quarter. We have not redone the tables.
+
 | Price of a bought mask | Break-even, plates a year | Runs a year | Designs a year |
 |---|---:|---:|---:|
 | $1,600 (180 nm, standard service) | 2,500–3,100 | 126–155 | 5,300–6,500 |
@@ -2451,7 +2454,7 @@ They still suit a small pilot, because the bill for the run is much smaller: $16
 
 **A partner foundry:** Do you accept masks from outside suppliers today, and which ones? What would a new supplier have to show, how long does that take, and what does it cost? Would you give a mask supplier your alignment marks and pattern corrections? Would you try one coarse layer first? What does a priority slot cost, and how long is the queue?
 
-**A mask supplier:** What do 20 plates cost, on standard and rush service, if we order every week? **What is the fastest you could deliver, and at what price?** Which foundries have approved you?
+**A mask supplier:** What do 25 plates cost, on standard and rush service, if we order every week? **What is the fastest you could deliver, and at what price?** Which foundries have approved you?
 
 **Labs with an old writer:** Is it running? What fails most often? Would you share a machine, or your logs?
 
@@ -2631,7 +2634,7 @@ Taiwan's, Japan's, Korea's and Canada's public chip-access programs, imec, CEA-L
 
 We found [no suitable running fab for sale](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-shortlist.md) at our size. We first sized it to one mask writer, at 375 runs a year. Our current flow needs more plates, so one writer now supports [about 300](https://github.com/universalfoundries/universalfoundries/blob/main/docs/optimized-plan.md). A larger fab would sit mostly idle at first.
 
-360 runs carry about 15,000 full-size designs a year, more than twice our plan's five-year average of about 6,800. Shared runs would fill the fab, so **production orders go to a partner fab.** Our process should match theirs closely enough to transfer.
+300 runs carry about 12,600 full-size designs a year, twice our plan's five-year average of about 6,300. Shared runs would use most of the fab, so **production orders go to a partner fab.** Our process should match theirs closely enough to transfer.
 
 ## Our own open process
 
@@ -2730,7 +2733,7 @@ None is a close match. Conversions are approximate.
 
 - **Tools:** 58 became 82, mostly spares and tools kept apart to avoid contamination. We have since [split implanters and insulator tools by type](https://github.com/universalfoundries/universalfoundries/blob/main/docs/process-flow.md), which left the total at 82.
 - **90 nm:** we removed two scanners bought for later. That step also needs a separate copper line and finer masks. 130 nm is the realistic next step.
-- **Mask shop:** the low estimate used a writer that stops at about 145 runs a year. We need 360.
+- **Mask shop:** the low estimate used a writer that stops at about 145 runs a year, or 116 with our current flow. The budgeted one supports 300; the wafer line could make 360.
 - **Build time:** two to three years became four to six, because we are developing our own process.
 - **Turnaround:** one review expects about 33 days from run close, and 40–60 in the first two years. Our older model says 26–27; our [simulation](https://github.com/universalfoundries/universalfoundries/blob/main/docs/optimized-plan.md) gives about 118 for this tool list, and 51 for a larger one.
 
@@ -2907,7 +2910,7 @@ These are all guesses, and none has a source:
 
 ## What we have not changed yet
 
-The [main budget](https://github.com/universalfoundries/universalfoundries/blob/main/docs/public-fab-budget.md) and the [fab tour](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-walkthrough.md) still show 82 tools and one mask writer. We should switch them once a fab engineer has checked this list. Shuttle prices still assume 20 new plates a run; this flow needs 25.
+The [main budget](https://github.com/universalfoundries/universalfoundries/blob/main/docs/public-fab-budget.md) and the [fab tour](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-walkthrough.md) still show 82 tools and one mask writer. We are keeping them as the lower-cost starting set until a fab engineer has checked this list. The budget, demand and price models now use 25 new plates a run, which stops one writer at 300 runs a year. Some older studies, marked in the text, still use 20.
 
 ## What to do next
 
@@ -3370,7 +3373,7 @@ Our concept fab is built as a complete, self-contained **simulacrum of the found
 |---|---|---|
 | **Size & envelope** | 30,000–100,000+ wafers/month ballroom; $10B+ | **1,500 wafers/month** in **25,000–35,000 sq ft** of ISO 5/4 bay-and-chase cleanroom (~29,450 sq ft modeled core inside a ~37,200 sq ft / 96 × 36 m dock-to-dock plant holding **82 used 200 mm wafer tools** + 15 logistics, mask, tartan-saw, COB, and shipping stations) |
 | **Inbound & vaults** | Separate remote warehouses and multi-building material tunnels | **West logistics wing (Bay R & Bay S, $10–18M working capital + $5–15M first spares):** receiving dock, two-stage IPA wipe-down airlock, **N₂-purged 6025 reticle library** (storing reusable frozen masks and archived shuttle sets for $0-mask re-runs), 2–8 °C DUV resist/COB-epoxy cold vault, and prime 200 mm wafer + spare-chamber stock |
-| **Photomasks** | Bought from external merchant mask shops ($40k–$110k/set, 3–5 weeks) | **Budgeted in-house mask shop (Bay 0, $12–25M capital line):** automated tartan tiling, 1-shift Mycronic SLX sized for 360+ runs/yr (or revived open-control ALTA), enclosed 6025 MaskTrack, KLA D2DB with AI ADC, and **45-minute scrap-and-rewrite instead of a $1M FIB repair tool** (~2-day masks; [`mask-shop.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/mask-shop.md)) |
+| **Photomasks** | Bought from external merchant mask shops ($40k–$110k/set, 3–5 weeks) | **Budgeted in-house mask shop (Bay 0, $12–25M capital line):** automated tartan tiling, Mycronic SLX good for up to 300 runs/yr around the clock (or revived open-control ALTA), enclosed 6025 MaskTrack, KLA D2DB with AI ADC, and **45-minute scrap-and-rewrite instead of a $1M FIB repair tool** (~2-day masks; [`mask-shop.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/mask-shop.md)) |
 | **Moving wafers** | $20–50M+ ceiling OHT tracks and matched FOUP load ports | **No ceiling OHT.** A single 6.4 m central spine corridor where operators with **AI dispatch tablets** push two 25-wafer cassettes on smart carts (Years 1–3), keeping the aisle ready for **cleanroom-shrouded mobile manipulators / humanoids** on night shifts (Years 3–5; [`lean-fab-strategy.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/lean-fab-strategy.md)) |
 | **Tool fleet & queueing** | Uniform vendor-matched machines run at 95%+ utilization (3–4 month queues) | **82 heterogeneous used 200 mm tools run at ~55% useful-hours share:** segregated by contamination group with spares; vacuum tools keep real **dual cassette load locks and central vacuum robots**, while spare capacity ensures tools wait for shuttle cassettes rather than cassettes queueing at tools (~26–33 day target; [`vision.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/vision.md)) |
 | **Control & safety** | Closed OEM GUIs and monolithic legacy MES | **Open control plane + aftermarket telemetry ($10–15M line):** 20–50 Hz OES plasma fibers, post-matchbox RF V/I probes, foreline RGAs, pump MCSA clamps, and `secsgem` / KVM-OCR gateways feeding an on-prem Unified Namespace — **physically air-gapped from hardwired SEMI S2 PLC/EMO safety interlocks** ([`agent-architecture.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/agent-architecture.md)) |
@@ -3400,7 +3403,7 @@ Every single wing of the `96 × 36 m` plant maps directly to an explicit capital
 |---|---|---|---|
 | **Bay R** | **Inbound Receiving Dock & Airlock** *(Dock → ISO 7 → ISO 5 pass-through)* | • Roll-up receiving dock + optical COA/barcode intake gate<br>• Two-stage de-trash & HEPA/IPA wipe-down material airlock | Included in **$20–45M Building** + **$10–18M Working capital**. Strips cardboard outside clean envelope; sized to rig replacement 200 mm mainframes in/out |
 | **Bay S** | **Clean Vaults & N₂ Reticle Library** *(ISO 5/6 clean stocker)* | • **N₂-purged 6025 reticle library** *(frozen layers + archived shuttle sets)*<br>• **2–8 °C cold vault** *(DUV resists & COB glob-top epoxies + thaw staging)*<br>• **200 mm prime wafer & tested spare-chamber stocker** | Backed by **$10–18M Working capital** + **$5–15M First spare parts**. Stores reusable frozen pad/seal masks (-15–25% masks/run) and archived shuttle sets for $0-mask graduation re-runs |
-| **Bay 0** | **In-House Captive Mask Shop** *(ISO 4/5, dedicated **$12–25M** budget line)* | • **1 Mycronic SLX laser writer** *(sized for 360+ runs/yr; or open-control ALTA)*<br>• **1 enclosed 6025 MaskTrack** *(develop / chrome-etch / clean)*<br>• **1 KLA D2DB defect inspector + AI ADC & pellicle station** | **Explicit $12–25M `Mask shop` line in `public-fab-budget.md`.** Pre-coated 6025 blanks only; skips a $1M FIB repair tool via **45-min auto-scrap-and-rewrite**; SMIF pass-through windows connect `Bay S → Bay 0 → Bay 2` |
+| **Bay 0** | **In-House Captive Mask Shop** *(ISO 4/5, dedicated **$12–25M** budget line)* | • **1 Mycronic SLX laser writer** *(up to 300 runs/yr around the clock; or open-control ALTA)*<br>• **1 enclosed 6025 MaskTrack** *(develop / chrome-etch / clean)*<br>• **1 KLA D2DB defect inspector + AI ADC & pellicle station** | **Explicit $12–25M `Mask shop` line in `public-fab-budget.md`.** Pre-coated 6025 blanks only; skips a $1M FIB repair tool via **45-min auto-scrap-and-rewrite**; SMIF pass-through windows connect `Bay S → Bay 0 → Bay 2` |
 | **Bay 1** | **Thermal & Rapid Heating** *(14 of 82 wafer tools · ISO 5)* | • **11** vertical quartz furnace tubes *(12 steps, 17 WPH)*<br>• **3** rapid thermal processors / RTP *(5 steps, 20 WPH)* | 25–50 wafer vertical quartz boats match our 50-wafer shuttle with zero dummy-wafer waste. Segregated across **clean gate/well oxidation**, **LPCVD nitride/poly**, and **doped anneals** |
 | **Bay 2** | **Amber-Lit Photolithography** *(13 of 82 wafer tools · ISO 4/5, 580 nm light)* | • **3** KrF 248 nm DUV scanners *(11 critical steps, 50 WPH)*<br>• **2** full-field i-line 365 nm scanners *(19 coarse steps, 50 WPH)*<br>• **4** coat-and-develop tracks *(30 steps, 50 WPH)*<br>• **2** line-width CD-SEMs *(25 WPH)* + **2** optical overlay tools *(40 WPH)* | Yellow light blocks wavelengths <500 nm. Scanners sit **physically bridged inline** to coat/develop tracks, exposing mixed full (63), half (126), and quad (252) tartan reticles across a `25 × 33 mm` field |
 | **Bay 3** | **Plasma Etch & Resist Strip** *(10 of 82 wafer tools · ISO 5)* | • **7** dry etcher vacuum clusters *(16 steps, 15 WPH)*<br>• **3** downstream plasma resist strippers *(30 steps, 40 WPH)* | **Dual cassette load locks → central hexagonal vacuum transfer robot → bolt-on ICP/RIE chambers.** Segregated into FEOL Si/poly (2), dielectric/contact/via (3), and BEOL AlCu/TiN chlorine metal etch (2) |
@@ -3486,7 +3489,7 @@ Commercial foundries take 60–110 days in the wafer line alone — plus months 
 |---|---|---|
 | **1 · Day -1 (Inbound & Vaults)** | **Bay R → Bay S · Receiving, Airlock & N₂ Vaults** | Prime 200 mm wafers, pre-coated 6025 quartz blanks, and panelized `21×51 mm` 40-pin 0.1" castellated PCBs enter `Bay R`, pass through the two-stage IPA wipe-down airlock, and stage in `Bay S` alongside N₂-stored reusable frozen plates (-15–25% masks/run), archived reorder mask sets ($0 mask cost), and 2–8 °C DUV resists |
 | **2 · Day 0 (Tue 24:00)** | **Bay 0 · Clockwork Freeze & Tartan Tiler** | Shuttle closes on schedule regardless of paid fill: Full (`3.48×3.48 mm`), Half (`1.70×3.48 mm`), and Quad (`1.70×1.70 mm`) projects pack onto one tartan reticle with 100% straight saw streets, while unsold slots auto-fill with open SPICE sweeps and free open IP blocks |
-| **3 · Days 1–2** | **Bay 0 · In-House $12–25M Mask Shop** | Frozen pad/passivation plates pull from `Bay S` via the SMIF pass-through; ~20 new 6025 plates write on the 1-shift Mycronic SLX (~35–45 min/plate), develop/etch in the enclosed MaskTrack, pass KLA D2DB + AI ADC (45-min scrap-and-rewrite instead of $1M FIB repair), pelliclize, and pass straight into `Bay 2` |
+| **3 · Days 1–2** | **Bay 0 · In-House $12–25M Mask Shop** | Frozen pad/passivation plates pull from `Bay S` via the SMIF pass-through; ~25 new 6025 plates write on the Mycronic SLX (~35–45 min/plate), develop/etch in the enclosed MaskTrack, pass KLA D2DB + AI ADC (45-min scrap-and-rewrite instead of $1M FIB repair), pelliclize, and pass straight into `Bay 2` |
 | **4 · Day 3** | **Bay 5 & Spine · 50-Wafer Cassette Launch** | Two 25-wafer cassettes (**50 wafers = 1,300 raw shots/reticle**) receive SEMI T7 laser-scribed genealogy IDs in `Bay 5` and roll down the 6.4 m spine on an operator's AI-dispatched cart — skipping $20–50M of rigid ceiling OHT rails |
 | **5 · Days 4–6** | **Bays 1, 2, 5, 4 · FEOL Wells, STI & Gate Oxide** | Shallow trench isolation (oxide/nitride, KrF litho, trench etch, CVD fill, `Bay 5` STI CMP), twin/triple-well implants (`Bay 4` + `Bay 1` anneal), zero-metal RCA pre-gate clean, and clean vertical-boat thermal gate-oxide growth + LPCVD poly-Si |
 | **6 · Days 7–9** | **Bay 2 · Amber-Bay 180 nm KrF Gate Litho** | Inside the 580 nm yellow room, a 248 nm KrF scanner bridged inline to a coat/develop track prints 180 nm polysilicon gates across 26 shots/wafer with zero commercial queue wait and zero manual send-ahead pilot wafers |
@@ -3503,7 +3506,7 @@ Commercial foundries take 60–110 days in the wafer line alone — plus months 
 
 ## 7. How Agent-Native Control on Open Systems Improves Every Stage and Instrument
 
-A commercial 300 mm mega-fab already runs advanced process control (APC), fault detection (FDC), and automated dispatching — on matched brand-new tools behind closed vendor contracts. Our problem is different: **make a dock-to-dock plant of 82 used 200 mm wafer machines, a 1-shift mask shop, and an in-house tartan-saw + COB packaging line run like one fast, self-improving instrument without paying for uniform hardware, $50M ceiling OHT, external OSAT engineering, or 270 people on rigid vendor software silos.**
+A commercial 300 mm mega-fab already runs advanced process control (APC), fault detection (FDC), and automated dispatching — on matched brand-new tools behind closed vendor contracts. Our problem is different: **make a dock-to-dock plant of 82 used 200 mm wafer machines, a mask shop, and an in-house tartan-saw + COB packaging line run like one fast, self-improving instrument without paying for uniform hardware, $50M ceiling OHT, external OSAT engineering, or 270 people on rigid vendor software silos.**
 
 Doing that safely relies on the three-step progression in [`agent-architecture.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/agent-architecture.md) and [`ai-instrumentation.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/ai-instrumentation.md) — **1. Listen** (read-only `secsgem` / KVM-OCR / 20–50 Hz side-channel DAQ into an on-prem Unified Namespace), **2. Command** (bounded recipe offsets inside engineer-signed numeric envelopes), and **3. Replace** (swapping obsolete OS/2, DOS, and WinNT controllers for open software one tool family at a time, starting with zero-batch-risk metrology, probers, saws, sorters, and mask writers while leaving high-voltage implanters and toxic-gas hardware interlocks last).
 
@@ -3578,7 +3581,7 @@ No veteran 200 mm integration, equipment, mask, or packaging engineer has audite
 1. **Contamination segregation vs. spare count (82 tools):** Are 7 dry etchers, 8 wet benches, 11 furnace tubes, and 5 CMP polishers enough to maintain strict pre-metal (FEOL) vs. post-metal (Al/Cu/W/Co/Ti) separation *and* survive a single tool down without stalling a 30-day hot lot?
 2. **Track-to-scanner pairing (4 tracks, 5 scanners):** In `Bay 2` we budget 3 KrF scanners and 2 full-field i-line scanners against 4 coat/develop tracks. Should that be 5 inline tracks (1:1 bridged) plus a standalone rework/offline developer, or is 1 offline scanner workable at 1,500 WSPM?
 3. **Cluster mainframe vs. chamber counting:** Our model prices `Dry etcher` (7), `Metal deposition` (4), `General insulator deposition` (3), `Gap-fill oxide deposition` (3), and `Tungsten deposition` (2) as complete tool footprints ($90k–$500k used, plus $250k–$500k move/install each). Does each count match multi-chamber cluster mainframes (e.g., Centura / Endura / Novellus Concept) at our step count and WPH?
-4. **In-house $12–25M mask shop & N₂ reticle vault (`Bay 0` + `Bay S`):** At 1,300–7,200 plates/year (52–360 runs/year), does a 1-shift (expanding to multi-shift) Mycronic SLX + enclosed 6025 MaskTrack + KLA D2DB cell with 45-minute scrap-and-rewrite (no FIB repair) and an N₂ archive for $0-mask graduation re-runs hold up operationally inside ~2,000–3,000 sq ft?
+4. **In-house $12–25M mask shop & N₂ reticle vault (`Bay 0` + `Bay S`):** At 1,300–7,500 plates/year (52–300 runs/year), does a 1-shift (expanding to multi-shift) Mycronic SLX + enclosed 6025 MaskTrack + KLA D2DB cell with 45-minute scrap-and-rewrite (no FIB repair) and an N₂ archive for $0-mask graduation re-runs hold up operationally inside ~2,000–3,000 sq ft?
 5. **Tartan straight-scribe dicing & `21×51 mm` 0.1" COB glob-top line (`Bay 7` + `Bay 8`, $5–15M):** With `80 µm` straight saw streets across mixed `3.56 mm` and `1.78 mm` tartan pitches, followed by automated KGD wire-bonding (`140–318 µm` pad pitch) and dam-and-fill liquid glob-top encapsulation on `21 × 51 mm` castellated FR-4 panels, what equipment cell hits 3-day turnaround and clean MSL3/thermal-cycle reliability?
 6. **Sub-fab utilities & gas safety staffing floor (`B1`):** In our 10× AI scenario, total staff drops from 270 to **27 (~5–6 people on site per shift, 24/7)**. What is the true regulatory and EHS minimum shift headcount for emergency response on toxic/pyrophoric specialty gases (SiH₄, Cl₂, WF₆, dopants) and HF wet benches?
 7. **Humanoid / mobile-manipulator readiness & dock rigging (`Bay R` + Spine):** Before cleanroom-shrouded bimanual robots earn a night-shift role in Years 3–5, what physical aisle widths, dock/airlock rigging clearances, SMIF vs. open-cassette latch standards, and ISO Class 5 particle envelopes should be frozen on Day 1?
@@ -3591,7 +3594,7 @@ No veteran 200 mm integration, equipment, mask, or packaging engineer has audite
 
 # Open Fab Budget: What It Costs and What It Buys
 
-> **Status: Draft (updated 22 December 2026).** One budget for the open fab, from [`models/public_fab_budget.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/public_fab_budget.py). **The plan is now a 1,500 wafer-a-month fab built from used tools,** not a 5,000-wafer fab we buy ([why](https://github.com/universalfoundries/universalfoundries/blob/main/docs/used-tool-fab.md)). These are planning ranges, not quotes. Over 85% of the capital is our own estimate, with no quotes behind it. The figures were raised sharply after [two AI reviews](https://github.com/universalfoundries/universalfoundries/blob/main/docs/used-tool-fab.md). Runs are 50 wafers at 180 nm, and customers get every good chip ([`cost-per-die.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/cost-per-die.md)).
+> **Status: Draft (updated 25 December 2026).** One budget for the open fab, from [`models/public_fab_budget.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/public_fab_budget.py). **The plan is now a 1,500 wafer-a-month fab built from used tools,** not a 5,000-wafer fab we buy ([why](https://github.com/universalfoundries/universalfoundries/blob/main/docs/used-tool-fab.md)). These are planning ranges, not quotes. Over 85% of the capital is our own estimate, with no quotes behind it. The figures were raised sharply after [two AI reviews](https://github.com/universalfoundries/universalfoundries/blob/main/docs/used-tool-fab.md). Runs are 50 wafers at 180 nm, and customers get every good chip ([`cost-per-die.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/cost-per-die.md)).
 
 ## What we found
 
@@ -3617,6 +3620,8 @@ Universal Foundries is a nonprofit. We treat yearly support as funding for a pub
 | **Capital** | **234** | **690** | |
 | **With running costs before opening, Southeast Asia** | **294** | **884** | |
 
+**This is the lower-cost starting set: 82 tools and one mask writer.** Our [simulation](https://github.com/universalfoundries/universalfoundries/blob/main/docs/optimized-plan.md) puts it at about 118 days a run. Getting nine runs in ten back within 60 days takes 110 tools and a second writer, about $39–126M more to open.
+
 **An existing cleanroom would cut this to about $210–660M,** after paying to refit it.
 
 The earlier plan was to buy a running 5,000-wafer fab for $70–100M, which we put at $155–322M to open and $32–37M a year to run. That estimate has not had the same review and is probably too low as well. We found [no suitable running fab for sale](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-shortlist.md) at our size.
@@ -3635,14 +3640,14 @@ The base is the low end. It assumes 270 staff plus the open team, close to the m
 
 ## The whole ask
 
-Opening plus five operating years, $M, after income from chips. "Full demand" is the ramp in [`ownership-and-early-loading.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/ownership-and-early-loading.md). Shared runs stop at 360 a year, all the wafers this fab can make.
+Opening plus five operating years, $M, after income from chips. "Full demand" is the ramp in [`ownership-and-early-loading.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/ownership-and-early-loading.md). Shared runs stop at 300 a year, all that one mask writer can supply at 25 new plates a run.
 
 | Location | Full demand | Half | A quarter | A tenth |
 |---|---:|---:|---:|---:|
-| Southeast Asia | 421–1,112 | 436–1,126 | 446–1,137 | 452–1,142 |
-| Japan | 506–1,220 | 521–1,234 | 531–1,245 | 537–1,251 |
-| Western Europe | 572–1,304 | 587–1,319 | 597–1,329 | 603–1,335 |
-| United States | 660–1,416 | 675–1,431 | 685–1,441 | 691–1,447 |
+| Southeast Asia | 426–1,116 | 437–1,128 | 446–1,137 | 452–1,143 |
+| Japan | 511–1,224 | 522–1,236 | 531–1,245 | 537–1,251 |
+| Western Europe | 577–1,308 | 589–1,320 | 598–1,329 | 603–1,335 |
+| United States | 665–1,421 | 677–1,432 | 686–1,441 | 691–1,447 |
 
 **The total moves little with demand,** because most of the cost is having a fab at all. What changes is how many people it serves.
 
@@ -3652,10 +3657,10 @@ Southeast Asia, first five operating years:
 
 | Demand | Paid designs | Open tiles | Yearly support per design | With opening cost |
 |---|---:|---:|---:|---:|
-| Full | 33,924 | 15,516 | $3,800–6,700 | $12,400–32,800 |
-| Half | 19,902 | 9,018 | $7,100–12,200 | $21,900–56,600 |
-| A quarter | 9,951 | 4,509 | $15,300–25,300 | $44,800–114,200 |
-| A tenth | 3,969 | 1,791 | $39,800–65,000 | $113,800–287,800 |
+| Full | 31,404 | 14,436 | $4,200–7,400 | $13,600–35,500 |
+| Half | 19,902 | 9,018 | $7,200–12,200 | $22,000–56,700 |
+| A quarter | 9,951 | 4,509 | $15,400–25,400 | $44,900–114,300 |
+| A tenth | 3,969 | 1,791 | $39,900–65,100 | $113,900–287,900 |
 
 Open tiles are slots left for experiments and circuit blocks. They exclude the three process monitors on each run.
 
@@ -3663,9 +3668,9 @@ Open tiles are slots left for experiments and circuit blocks. They exclude the t
 - **For access alone, bought wafers are far cheaper.** The four-run test in [`demand-test.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/demand-test.md) costs about $9,800 a design at 42 designs a run, including set-up. Compare that with the lower rows here.
 - **So the public case rests on what only the fab can give:** open recipes and production data, a line to test ideas on, and speed.
 
-**No income from production orders is counted.** At full demand, shared runs use every wafer by year 5, so those orders go to a partner fab.
+**No income from production orders is counted.** At full demand, shared runs use five-sixths of the wafers by year 5. We plan for production orders to go to a partner fab.
 
-**Full demand is optimistic.** It averages about 6,800 full-size designs a year. Our fastest growth case in [`maker-demand.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/maker-demand.md) averages about 5,100.
+**Full demand is optimistic.** It averages about 6,300 full-size designs a year. Our fastest growth case in [`maker-demand.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/maker-demand.md) averages about 4,600.
 
 **Speed.** With 30 days to redesign, one team gets about one try a year today (0.8–1.4). At 60 days and weekly runs it gets 3.9, and at 30 days 5.7, if there is no queue.
 
@@ -3693,7 +3698,7 @@ python3 models/public_fab_budget.py --buy-5000   # the earlier plan
 
 # Who Could Fill the Fab
 
-> **Status: Draft (updated 22 December 2026 for the 1,500 wafer-a-month plan).** Demand for the open fab in the years it would operate, from [`models/maker_demand.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/maker_demand.py). This is a projection from a short record, not a forecast. Several inputs are guesses and are marked below.
+> **Status: Draft (updated 25 December 2026 for the 1,500 wafer-a-month plan).** Demand for the open fab in the years it would operate, from [`models/maker_demand.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/maker_demand.py). This is a projection from a short record, not a forecast. Several inputs are guesses and are marked below.
 
 ## Why we changed the question
 
@@ -3703,11 +3708,11 @@ AI is lowering the skill barrier. As design gets easier, making the chip becomes
 
 ## What we found
 
-1. **It takes very few people.** Our plan averages about 6,800 full-size designs a year over five years. One person in a million worldwide, making one design a year, would more than cover it. **The plan is above all four growth cases below,** whose averages run from about 400 to 5,100.
-2. **Growth matters more than anything else.** If small designs keep growing at their three-year average, we need about 355 runs in 2034. At the slowest rate seen, we need 29.
-3. **A busy fab still needs support.** Most new makers want small, cheap chips, which we would sell close to cost. Support falls from $31M to $22M a year on the three-year average, not to zero.
-4. **The value for money becomes very good.** On that path, support per design falls from about $900 in 2030 to about $80 in 2034.
-5. **The fab could fill by 2033.** It can make 360 runs a year, close to the 375 that one mask writer supports. If growth continues at the latest rate, we pass that in 2033.
+1. **It takes very few people.** Our plan averages about 6,300 full-size designs a year over five years. One person in a million worldwide, making one design a year, would more than cover it. **The plan is above all four growth cases below,** whose averages run from about 400 to 4,600.
+2. **Growth matters more than anything else.** If small designs keep growing at their three-year average, we need about 355 runs in 2034, more than the 300 we can make. At the slowest rate seen, we need 29.
+3. **A busy fab still needs support.** Most new makers want small, cheap chips, which we would sell close to cost. Support falls from $31M to $25M a year on the three-year average, not to zero.
+4. **The value for money becomes very good.** On that path, support per design falls from about $900 in 2030 to about $110 in 2034.
+5. **The fab could fill by 2033.** It can make 300 runs a year, which is all that one mask writer can supply. The wafer line could make 360. If growth continues at the latest rate, we pass that in 2033.
 
 ## How few people it takes
 
@@ -3720,7 +3725,7 @@ About 65 million people already build software or hardware, or study it, after w
 | Engineering students | 40M | Guess: 15% of [269M students](https://unesdoc.unesco.org/ark:/48223/pf0000394112) |
 | Researchers | 8.9M | [UNESCO](https://en.unesco.org/unesco_science_report/figures), 2018, full-time equivalent |
 
-If each makes two full-size designs a year, about 3,400 people cover the plan: **one in 19,000 of this group.** If nine in ten would be happy with a chip they can already buy, which is our guess, it is one in 1,900 of the rest.
+If each makes two full-size designs a year, about 3,100 people cover the plan: **one in 21,000 of this group.** If nine in ten would be happy with a chip they can already buy, which is our guess, it is one in 2,100 of the rest.
 
 This shows the plan is possible. It does not show that those people will come.
 
@@ -3741,10 +3746,10 @@ What that means for the fab:
 
 | Growth | Runs needed, 2030 | Runs needed, 2034 | Full-size designs, 2034 | Yearly support, 2034 |
 |---|---:|---:|---:|---:|
-| Slowest year seen | 11 | 29 | 600 | $32M |
-| Its own 2027 forecast | 20 | 88 | 1,800 | $30M |
-| Three-year average | 45 | 355 | 7,300 | $22M |
-| Latest year | 81 | 643, over the limit | 13,200 wanted, about 7,400 made | $22M |
+| Slowest year seen | 11 | 29 | 600 | $33M |
+| Its own 2027 forecast | 20 | 88 | 1,800 | $31M |
+| Three-year average | 45 | 355, over the limit | 7,300 wanted, about 6,100 made | $25M |
+| Latest year | 81 | 643, over the limit | 13,200 wanted, about 6,200 made | $25M |
 
 Support is the low end for Southeast Asia and leaves out income from production orders. We assume weekly runs even when they are not full, to protect turnaround.
 
@@ -3753,7 +3758,7 @@ Support is the low end for Southeast Asia and leaves out income from production 
 | Offer | Price | What they get | Our direct cost |
 |---|---:|---|---:|
 | Small design | $100 | One shared chip on a board, with a demo board | about $91 |
-| Quarter tile | $500 | 100 tested bare chips of their own | about $489 |
+| Quarter tile | $500 | 100 tested bare chips of their own | about $502 |
 | Full tile | $2,500 | About 760 tested bare chips early on, 1,000 at 80% yield | about $1,400 |
 
 Details are in [`cost-per-die.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/cost-per-die.md).
@@ -3775,7 +3780,7 @@ Only the last has evidence behind it: wafer.space's second run had 54 whole-die 
 ## What this changes
 
 - **Lead with small and quarter-size chips.** They bring in people. Full-size designs bring in most of the income.
-- **Leave room to grow.** Going past 360 runs a year needs more tools and a second mask writer, about $12M. The ramp in [`ownership-and-early-loading.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/ownership-and-early-loading.md) reaches 500 runs in year 5; the budget now stops it at 360.
+- **Leave room to grow.** Going past 300 runs a year needs a second mask writer, about $3–9M. Going past 360 also needs more tools. The ramp in [`ownership-and-early-loading.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/ownership-and-early-loading.md) reaches 500 runs in year 5; the budget now stops it at 300.
 - **Keep asking for lasting support.** AI-driven demand would make the fab more useful. It would not make it pay for itself at these prices.
 
 ## Limits
@@ -3846,10 +3851,10 @@ We count each paid design at $9,762, its cost on bought wafers ([`demand-test.md
 
 | Demand | Designs a year | Data users needed to cover yearly support | With opening cost spread over 20 years |
 |---|---:|---:|---:|
-| Full | 6,785 | 0 | 0–9,100 |
-| Half | 3,980 | 0–3,700 | 900–20,900 |
-| A quarter | 1,990 | 2,400–12,100 | 5,700–29,200 |
-| A tenth | 794 | 5,300–17,100 | 8,600–34,200 |
+| Full | 6,281 | 0 | 0–11,400 |
+| Half | 3,980 | 0–3,800 | 1,000–21,000 |
+| A quarter | 1,990 | 2,500–12,100 | 5,700–29,300 |
+| A tenth | 794 | 5,300–17,100 | 8,600–34,300 |
 
 **Read the zeros with care.** $9,762 is what the design would cost elsewhere, not what a designer would pay. Many designs would not happen at that price, so this probably overstates the value of access.
 
@@ -4331,14 +4336,14 @@ same 70% fill. The carrier price is reviewer-reported, not a quote.
 
 --- 7. Ship Every Good Chip for $2,500 (Full Tile, 180 nm) ---
 Wafers  Delivered as  Yield   Chips  Price each  Direct each  Direct/slot
-    25      bare_die    59%     377       $6.63        $2.68       $1,012
-    25      bare_die    80%     512       $4.88        $1.99       $1,020
-    25         qfn48    59%     362       $6.91        $4.76       $1,722
-    25         qfn48    80%     492       $5.08        $4.00       $1,967
-    50      bare_die    59%     757       $3.30        $1.83       $1,382
-    50      bare_die    80%   1,027       $2.43        $1.36       $1,398
-    50         qfn48    59%     726       $3.44        $3.80       $2,758
-    50         qfn48    80%     986       $2.54        $3.30       $3,249
+    25      bare_die    59%     377       $6.63        $2.83       $1,067
+    25      bare_die    80%     512       $4.88        $2.10       $1,075
+    25         qfn48    59%     362       $6.91        $4.91       $1,776
+    25         qfn48    80%     492       $5.08        $4.11       $2,021
+    50      bare_die    59%     757       $3.30        $1.90       $1,436
+    50      bare_die    80%   1,027       $2.43        $1.41       $1,453
+    50         qfn48    59%     726       $3.44        $3.87       $2,812
+    50         qfn48    80%     986       $2.54        $3.35       $3,304
 Bare-die handling costs are placeholders. Fab running costs are not included.
 ```
 
@@ -5032,25 +5037,25 @@ United States        362-1,018
 
 --- 4. Yearly Support, Southeast Asia, Operating Years 1-5 ---
 Demand vs plan         Y1       Y2       Y3       Y4       Y5   Five years
-100%                32-52    31-51    26-46    21-41    16-36      127-227
-50%                 32-52    32-52    29-49    27-47    21-41      142-242
-25%                 32-52    32-52    31-51    30-50    27-47      152-252
+100%                32-52    31-51    26-46    22-42    20-40      132-232
+50%                 32-52    32-52    30-50    28-48    22-42      144-244
+25%                 32-52    32-52    31-51    30-50    28-48      153-253
 10%                 32-52    32-52    32-52    31-51    30-50      158-258
 
 --- 5. Whole Ask: Opening Plus Five Operating Years ---
 Location              100% demand     50% demand     25% demand     10% demand
-Southeast Asia          421-1,112      436-1,126      446-1,137      452-1,142
-Taiwan                  474-1,179      488-1,194      499-1,204      505-1,210
-Japan                   506-1,220      521-1,234      531-1,245      537-1,251
-Western Europe          572-1,304      587-1,319      597-1,329      603-1,335
-United States           660-1,416      675-1,431      685-1,441      691-1,447
+Southeast Asia          426-1,116      437-1,128      446-1,137      452-1,143
+Taiwan                  478-1,184      490-1,195      499-1,204      505-1,210
+Japan                   511-1,224      522-1,236      531-1,245      537-1,251
+Western Europe          577-1,308      589-1,320      598-1,329      603-1,335
+United States           665-1,421      677-1,432      686-1,441      691-1,447
 
 --- 6. What It Buys in Five Operating Years, Southeast Asia ---
 Demand      Paid designs  Open tiles   Yearly support per design   With opening cost
-100%              33,924      15,516                $3,754-6,702      $12,409-32,769
-50%               19,902       9,018               $7,134-12,159      $21,886-56,591
-25%                9,951       4,509              $15,299-25,348     $44,804-114,213
-10%                3,969       1,791              $39,842-65,038    $113,816-287,838
+100%              31,404      14,436                $4,201-7,386      $13,551-35,544
+50%               19,902       9,018               $7,223-12,248      $21,976-56,680
+25%                9,951       4,509              $15,355-25,404     $44,859-114,269
+10%                3,969       1,791              $39,898-65,093    $113,871-287,893
 
 --- 7. Design Tries a Year for One Team ---
 Today, 6-13 months, quarterly runs: 0.8-1.4
@@ -5060,10 +5065,10 @@ Today, 6-13 months, quarterly runs: 0.8-1.4
 --- 8. Users of Open Data Needed Each Year to Justify the Support, Southeast Asia ---
 Counts each paid design at $9,762 and each data user at $2,573-4,500 a year.
 Demand       Yearly support only   With opening cost
-100%                         0-0             0-9,116
-50%                      0-3,707          938-20,892
-25%                 2,449-12,056        5,711-29,240
-10%                 5,306-17,053        8,568-34,237
+100%                         0-0            0-11,383
+50%                      0-3,846        1,017-21,030
+25%                 2,473-12,099        5,736-29,283
+10%                 5,316-17,070        8,578-34,254
 ```
 
 ## E11. Open Fab Budget with a Tenfold AI Gain
@@ -5101,25 +5106,25 @@ United States          240-709
 
 --- 4. Yearly Support, Southeast Asia, Operating Years 1-5 ---
 Demand vs plan         Y1       Y2       Y3       Y4       Y5   Five years
-100%                21-39    20-38    15-33    10-28     5-23       70-161
-50%                 21-39    20-38    17-36    16-34    10-28       84-175
+100%                21-39    20-38    15-33    10-29     8-26       74-165
+50%                 21-39    20-39    18-36    16-34    10-29       86-177
 25%                 21-39    21-39    19-37    18-36    16-34       95-186
-10%                 21-39    21-39    20-38    20-38    19-37      101-192
+10%                 21-39    21-39    20-39    20-38    19-37      101-192
 
 --- 5. Whole Ask: Opening Plus Five Operating Years ---
 Location              100% demand     50% demand     25% demand     10% demand
-Southeast Asia            307-865        322-880        332-890        338-896
-Taiwan                    311-869        326-884        336-894        342-900
-Japan                     314-872        328-886        339-896        345-902
-Western Europe            319-877        333-891        344-902        349-907
-United States             365-925        380-940        390-950        396-956
+Southeast Asia            312-870        324-881        333-890        338-896
+Taiwan                    316-874        328-886        337-895        342-900
+Japan                     318-876        330-888        339-897        345-903
+Western Europe            323-881        335-893        344-902        350-908
+United States             370-930        382-941        391-950        396-956
 
 --- 6. What It Buys in Five Operating Years, Southeast Asia ---
 Demand      Paid designs  Open tiles   Yearly support per design   With opening cost
-100%              33,924      15,516                $2,057-4,739       $9,062-25,500
-50%               19,902       9,018                $4,240-8,812      $16,181-44,201
-25%                9,951       4,509               $9,511-18,655      $33,393-89,432
-10%                3,969       1,791              $25,330-48,258     $85,208-225,708
+100%              31,404      14,436                $2,367-5,265       $9,935-27,692
+50%               19,902       9,018                $4,329-8,902      $16,270-44,290
+25%                9,951       4,509               $9,566-18,711      $33,449-89,488
+10%                3,969       1,791              $25,386-48,313     $85,264-225,764
 
 --- 7. Design Tries a Year for One Team ---
 Today, 6-13 months, quarterly runs: 0.8-1.4
@@ -5129,10 +5134,10 @@ Today, 6-13 months, quarterly runs: 0.8-1.4
 --- 8. Users of Open Data Needed Each Year to Justify the Support, Southeast Asia ---
 Counts each paid design at $9,762 and each data user at $2,573-4,500 a year.
 Demand       Yearly support only   With opening cost
-100%                         0-0               0-441
-50%                          0-0            0-12,217
-25%                      0-6,879        2,529-20,565
-10%                 2,746-11,876        5,387-25,563
+100%                         0-0             0-2,709
+50%                          0-0            0-12,355
+25%                      0-6,922        2,554-20,608
+10%                 2,756-11,893        5,397-25,580
 ```
 
 ## E12. Demand from the Top Down
@@ -5143,8 +5148,8 @@ People who already build software or hardware, or study it: about 65M after remo
 
 --- 1. How Few People It Takes (full-size $2,500 designs, two tries a year each) ---
 Designs a year                               People   Of that group  Of those needing a custom chip
-Plan, five-year average: 6,785                3,392     1 in 19,197                      1 in 1,920
-All the fab can make: 15,120                  7,560      1 in 8,615                        1 in 861
+Plan, five-year average: 6,281                3,140     1 in 20,738                      1 in 2,074
+All the fab can make: 12,600                  6,300     1 in 10,338                      1 in 1,034
 
 --- 2. Small Designs a Year, All Services ---
 Growth case                             2030      2031      2032      2033      2034
@@ -5160,26 +5165,26 @@ Its own 2027 forecast (1.49x a year)       391       577       847     1,237    
 Three-year average (1.86x a year)        922     1,649     2,859     4,724     7,275
 Latest year (2.18x a year)             1,661     3,287     5,973     9,562    13,207
 
---- 4. Runs a Year Needed (* = more than the fab can make, 360) ---
+--- 4. Runs a Year Needed (* = more than the fab can make, 300) ---
 Growth case                             2030      2031      2032      2033      2034
 Slowest year seen (1.29x a year)          11        14        18        23        29
 Its own 2027 forecast (1.49x a year)        20        29        42        61        88
-Three-year average (1.86x a year)         45        81       140       230       355
+Three-year average (1.86x a year)         45        81       140       230      355*
 Latest year (2.18x a year)                81       160       291      466*      643*
 
 --- 5. Yearly Support, Southeast Asia, Low End, $M ---
 Growth case                             2030      2031      2032      2033      2034
-Slowest year seen (1.29x a year)          34        33        33        33        32
-Its own 2027 forecast (1.49x a year)        33        32        32        31        30
-Three-year average (1.86x a year)         31        30        29        26        22
-Latest year (2.18x a year)                30        28        24        22        22
+Slowest year seen (1.29x a year)          34        33        33        33        33
+Its own 2027 forecast (1.49x a year)        33        33        32        31        31
+Three-year average (1.86x a year)         31        31        29        27        25
+Latest year (2.18x a year)                31        29        25        25        25
 
 --- 6. Support per Design of Any Size ---
 Growth case                             2030      2031      2032      2033      2034
-Slowest year seen (1.29x a year)      $4,042    $3,129    $2,421    $1,871    $1,445
-Its own 2027 forecast (1.49x a year)    $2,241    $1,492      $990      $659      $444
-Three-year average (1.86x a year)       $903      $484      $269      $147       $82
-Latest year (2.18x a year)              $480      $229      $108       $80       $80
+Slowest year seen (1.29x a year)      $4,056    $3,141    $2,429    $1,878    $1,450
+Its own 2027 forecast (1.49x a year)    $2,249    $1,497      $993      $662      $457
+Three-year average (1.86x a year)       $907      $498      $272      $150      $107
+Latest year (2.18x a year)              $494      $232      $111      $107      $107
 
 --- 7. What Moves the Answer (runs needed in the last year, three-year average growth) ---
 As modeled                                       355
@@ -5195,22 +5200,22 @@ Growth stops at 0.1% / 5% of the group      82 / 503
 ```text
 === Three Chip Offers, 50-Wafer Runs at 180 nm ===
 Offer                                          Price   Chips  Direct cost  Left over  Price a chip
-Full tile, all good chips, bare               $2,500     757       $1,382     $1,118         $3.30
-Full tile, all good chips, mature yield       $2,500   1,027       $1,398     $1,102         $2.43
-Quarter tile, bare                              $500     100         $489        $11         $5.00
-Quarter tile, packaged                          $500      10         $539       $-39        $50.00
-Quarter tile, packaged                          $500     100         $719      $-219         $5.00
-Quarter tile, all good chips, bare              $500   1,117         $645      $-145         $0.45
+Full tile, all good chips, bare               $2,500     757       $1,436     $1,064         $3.30
+Full tile, all good chips, mature yield       $2,500   1,027       $1,453     $1,047         $2.43
+Quarter tile, bare                              $500     100         $502        $-2         $5.00
+Quarter tile, packaged                          $500      10         $553       $-53        $50.00
+Quarter tile, packaged                          $500     100         $732      $-232         $5.00
+Quarter tile, all good chips, bare              $500   1,117         $658      $-158         $0.45
 Small design, with demo board                   $100       1          $91         $9       $100.00
 Small design, chip on small board               $100       1          $51        $49       $100.00
 
 Small design, direct cost by how many designs share the chip:
 Designs sharing     With demo board  Small board only
-20                             $151              $111
-40                             $116               $76
-80                              $99               $59
+20                             $154              $114
+40                             $118               $78
+80                             $100               $60
 158                             $91               $51
-300                             $86               $46
+300                             $87               $47
 ```
 
 ## E14. Money by Process Node

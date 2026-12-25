@@ -3,9 +3,9 @@ import json
 import unittest
 
 from chip_offers import full, quarter, small
-from maker_demand import DEFAULT_PATH, growth_cases, market, max_runs, pool, simulate, tweak
+from maker_demand import DEFAULT_PATH, growth_cases, market, pool, simulate, tweak
 from mpw_model import DEFAULT_MPW_ASSUMPTIONS_PATH
-from public_fab_budget import main_plan, running_cost
+from public_fab_budget import main_plan, run_limit, running_cost
 
 
 class MakerDemandTests(unittest.TestCase):
@@ -28,12 +28,11 @@ class MakerDemandTests(unittest.TestCase):
         self.assertGreater(market(self.cfg, 2.18, 2060), ceiling * 0.99)
 
     def test_fab_limit(self) -> None:
-        self.assertEqual(max_runs(self.cfg, self.mpw, self.budget), 360)
-        big = {**self.budget, "capacity_wspm": 5000}
-        self.assertEqual(max_runs(self.cfg, self.mpw, big), 375)
+        self.assertEqual(run_limit(self.budget, self.mpw), 300)  # masks: 7,500 plates at 25 a run
+        self.assertEqual(run_limit({**self.budget, "mask_writers": 2}, self.mpw), 360)  # wafers
         for y in self.sim(2.18):
-            self.assertLessEqual(y.runs_made, 360)
-            self.assertAlmostEqual(y.served, min(1.0, 360 / y.runs_needed))
+            self.assertLessEqual(y.runs_made, 300)
+            self.assertAlmostEqual(y.served, min(1.0, 300 / y.runs_needed))
 
     def test_no_growth_needs_more_than_the_running_cost(self) -> None:
         # Weekly runs go out nearly empty, so support exceeds the fixed cost.

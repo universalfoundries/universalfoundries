@@ -16,6 +16,14 @@ class ChipOffersTests(unittest.TestCase):
         self.assertEqual(s.wafer_cost_usd, 50 * 450)
         self.assertAlmostEqual(s.shuttle_contribution_usd / s.paid_tiles, full(self.o).margin_usd, places=6)
 
+    def test_plates_match_the_process_flow_and_plan(self) -> None:
+        import fab_optimizer
+        import process_flow
+
+        flow = json.loads(process_flow.DEFAULT_PATH.read_text(encoding="utf-8"))
+        opt = json.loads(fab_optimizer.DEFAULT_PATH.read_text(encoding="utf-8"))
+        self.assertEqual(self.o["new_plates_per_run"], process_flow.plates(flow["steps"]) - opt["goal"]["plates_kept_between_runs"])
+
     def test_applying_the_offer_twice_changes_nothing_and_leaves_the_original(self) -> None:
         once = with_offer(self.mpw, self.o)
         self.assertEqual(with_offer(once, self.o), once)

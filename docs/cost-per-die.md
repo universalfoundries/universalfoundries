@@ -10,14 +10,15 @@ $2,500 for 100 packaged chips is $25 each. That rules out most products, and it 
 
 | Wafers | Yield | Chips | Price each at $2,500 | Direct cost each |
 |---:|---:|---:|---:|---:|
-| 25 | 59% (early) | 377 | $6.63 | $2.68 |
-| 50 | 59% (early) | 757 | $3.30 | $1.83 |
-| **50** | **80%** | **1,027** | **$2.43** | **$1.36** |
+| 25 | 59% (early) | 377 | $6.63 | $2.83 |
+| 50 | 59% (early) | 757 | $3.30 | $1.90 |
+| **50** | **80%** | **1,027** | **$2.43** | **$1.41** |
 
 - **The second 25 wafers add about $370–380 per design** and double the chips.
-- **Packaging has to cost extra.** Packaging every chip costs us about $3.30 each at 80% yield.
-- **Wafers and masks run out together.** The 1,500 wafer-a-month fab we plan can make 360 runs of 50 wafers a year; one mask writer supports 375.
-- **It earns a little less.** If nobody buys packaging, each full-size design brings in about $200 less than under the earlier offer. Over the first five years at full demand, about 34,000 designs, that is roughly $7M.
+- **Packaging has to cost extra.** Packaging every chip costs us about $3.35 each at 80% yield.
+- **Masks run out before wafers.** The 1,500 wafer-a-month fab we plan has wafers for 360 runs of 50 a year. One mask writer supports 300, because [our flow](process-flow.md) needs 25 new plates a run.
+- **Masks cost about $11,500 a run,** at the same $460 a plate as the $9,200 below. The baseline below still uses 20 plates.
+- **It earns a little less.** If nobody buys packaging, each full-size design brings in about $250 less than under the earlier offer, partly because of the extra plates. Over the first five years at full demand, about 31,000 designs, that is roughly $8M.
 - **Not yet checked:** bare-chip handling costs are placeholders, and 50 wafers may add processing days.
 
 ### Smaller and cheaper options
@@ -26,14 +27,14 @@ From [`models/chip_offers.py`](../models/chip_offers.py), on the same 50-wafer r
 
 | Offer | Price | Chips | Direct cost | Left over |
 |---|---:|---:|---:|---:|
-| Quarter tile, bare | $500 | 100 | $489 | $11 |
-| Quarter tile, packaged | $500 | 100 | $719 | −$219 |
-| Quarter tile, every good chip, bare | $500 | about 1,100 | $645 | −$145 |
+| Quarter tile, bare | $500 | 100 | $502 | −$2 |
+| Quarter tile, packaged | $500 | 100 | $732 | −$232 |
+| Quarter tile, every good chip, bare | $500 | about 1,100 | $658 | −$158 |
 | Small design on a shared chip, with demo board | $100 | 1 | $91 | $9 |
 | Small design, small board only | $100 | 1 | $51 | $49 |
 
-- **$500 covers 100 bare chips and no more.** At about $650, a customer could have all 1,100 or so, under $0.60 each.
-- **$100 works if about 80 or more designs share the chip.** At 40 designs it costs us $116 with a demo board.
+- **$500 just about covers 100 bare chips, and nothing more.** At about $660, a customer could have all 1,100 or so, under $0.60 each.
+- **$100 works if about 80 or more designs share the chip.** At 40 designs it costs us $118 with a demo board.
 - **People coming back need no second demo board,** so a repeat design could cost them less.
 - **The $100 costs are mostly guesses:** $40 for a demo board, $25 for postage, $10 for a small board and $5 for checks. For comparison, [Tiny Tapeout's store](https://store.tinytapeout.com/) sells complete kits at €150–300 and an FPGA kit at €90.
 

@@ -27,6 +27,5 @@
   "small_designs_per_tile": 158,
   "small_designs_per_tile_note": "2,684 designs on 17 Tiny Tapeout chips in 2026; chip sizes differ from our tile",
   "minimum_runs_per_year": 52,
-  "mask_writers": 1,
   "location": "Southeast Asia"
 }

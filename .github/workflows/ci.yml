@@ -38,7 +38,6 @@ jobs:
           python3 models/used_tool_fab.py
           python3 models/process_flow.py
           python3 models/fab_optimizer.py
-          python3 models/fab_line_sim.py
       - name: Verify website & whitepaper artifacts
         run: |
           python3 -m py_compile whitepaper/build_pdf.py
@@ -52,3 +51,13 @@ jobs:
           for f in functions/_lib/review.js functions/api/review/chat.js functions/api/review/submit.js; do node --input-type=module --check < "$f"; done
           test -s site/downloads/Universal-Foundries-Whitepaper.pdf
           test -s site/downloads/Universal-Foundries-Whitepaper.md
+
+  # Slowest model, so it runs alongside the others.
+  line-simulation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python3 models/fab_line_sim.py

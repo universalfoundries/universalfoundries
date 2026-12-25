@@ -14,7 +14,7 @@
 
 We found [no suitable running fab for sale](fab-shortlist.md) at our size. We first sized it to one mask writer, at 375 runs a year. Our current flow needs more plates, so one writer now supports [about 300](optimized-plan.md). A larger fab would sit mostly idle at first.
 
-360 runs carry about 15,000 full-size designs a year, more than twice our plan's five-year average of about 6,800. Shared runs would fill the fab, so **production orders go to a partner fab.** Our process should match theirs closely enough to transfer.
+300 runs carry about 12,600 full-size designs a year, twice our plan's five-year average of about 6,300. Shared runs would use most of the fab, so **production orders go to a partner fab.** Our process should match theirs closely enough to transfer.
 
 ## Our own open process
 
@@ -113,7 +113,7 @@ None is a close match. Conversions are approximate.
 
 - **Tools:** 58 became 82, mostly spares and tools kept apart to avoid contamination. We have since [split implanters and insulator tools by type](process-flow.md), which left the total at 82.
 - **90 nm:** we removed two scanners bought for later. That step also needs a separate copper line and finer masks. 130 nm is the realistic next step.
-- **Mask shop:** the low estimate used a writer that stops at about 145 runs a year. We need 360.
+- **Mask shop:** the low estimate used a writer that stops at about 145 runs a year, or 116 with our current flow. The budgeted one supports 300; the wafer line could make 360.
 - **Build time:** two to three years became four to six, because we are developing our own process.
 - **Turnaround:** one review expects about 33 days from run close, and 40–60 in the first two years. Our older model says 26–27; our [simulation](optimized-plan.md) gives about 118 for this tool list, and 51 for a larger one.
 

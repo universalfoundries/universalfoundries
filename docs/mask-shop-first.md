@@ -16,6 +16,8 @@ Between buying everything and owning a fab there is a middle step: **make our ow
 
 A run needs about 20 new plates for 42 paid designs. Reused layers work with bought masks too, so both sides count 20.
 
+**Our newer [process flow](process-flow.md) needs 25.** The plates a year below do not change, but each run uses more, so the runs and designs a year to break even fall by a fifth. Mask costs a design rise by about a quarter. We have not redone the tables.
+
 | Price of a bought mask | Break-even, plates a year | Runs a year | Designs a year |
 |---|---:|---:|---:|
 | $1,600 (180 nm, standard service) | 2,500–3,100 | 126–155 | 5,300–6,500 |
@@ -116,7 +118,7 @@ They still suit a small pilot, because the bill for the run is much smaller: $16
 
 **A partner foundry:** Do you accept masks from outside suppliers today, and which ones? What would a new supplier have to show, how long does that take, and what does it cost? Would you give a mask supplier your alignment marks and pattern corrections? Would you try one coarse layer first? What does a priority slot cost, and how long is the queue?
 
-**A mask supplier:** What do 20 plates cost, on standard and rush service, if we order every week? **What is the fastest you could deliver, and at what price?** Which foundries have approved you?
+**A mask supplier:** What do 25 plates cost, on standard and rush service, if we order every week? **What is the fastest you could deliver, and at what price?** Which foundries have approved you?
 
 **Labs with an old writer:** Is it running? What fails most often? Would you share a machine, or your logs?
 

@@ -42,7 +42,8 @@
     "Mask shop": [12000000, 25000000],
     "Bring up and qualify the open process": [20000000, 50000000]
   },
-  "mask_note": "The $12M writer was sized for 360 runs a year at 20 new plates each. Our flow now needs 25, so it supports about 300; see docs/optimized-plan.md. The $4M one stops at about 145",
+  "mask_writers": 1,
+  "mask_note": "The $12M writer was sized for 360 runs a year at 20 new plates each. Our flow now needs 25, so it supports 300; see docs/optimized-plan.md. The $4M one stops at about 116",
   "contingency": [0.25, 0.40],
   "running": {
     "staff": 270,

@@ -67,6 +67,16 @@ def capacity_wafers(cfg: dict[str, Any]) -> int:
     return cfg.get("capacity_wspm", CAPACITY_WAFERS // 12) * 12
 
 
+def run_limit(cfg: dict[str, Any], mpw: dict[str, Any]) -> int:
+    """Runs a year the fab can make: the tighter of wafers and, if the plan sets mask writers, plates."""
+    wafers = capacity_wafers(cfg) // cfg["offers"]["wafers_per_run"]
+    if "mask_writers" not in cfg:
+        return wafers
+    s = with_offer(mpw, cfg["offers"])["mask_strategies"]["inhouse_mask_writer"]
+    masks = cfg["mask_writers"] * s["max_24x7_plate_capacity"] // s["custom_plates_per_shuttle"]
+    return min(masks, wafers)
+
+
 def capital(cfg: dict[str, Any], end: str) -> float:
     return sum(c[f"{end}_usd"] for c in cfg["capital"]) * (1 + cfg["contingency"][end])
 
@@ -105,7 +115,7 @@ def support(cfg: dict[str, Any], mpw: dict[str, Any], region: str, demand: float
     mpw = with_offer(mpw, cfg["offers"])
     cost = running_cost(cfg, region, end)
     ramp = mpw["early_loading"]
-    most = capacity_wafers(cfg) // mpw["reticle_and_tile"]["wafers_per_shuttle"]
+    most = run_limit(cfg, mpw)
     runs_by_year = [min(round(n * demand), most) for n in ramp["ramp_shuttles_per_year"]]
     mpw = {**mpw, "early_loading": {**ramp, "ramp_shuttles_per_year": runs_by_year}}
     # No wafers for production orders means none are made
