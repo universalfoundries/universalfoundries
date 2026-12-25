@@ -3,7 +3,7 @@ import json
 import unittest
 
 from public_fab_budget import US, base_plan, capital, main_plan, opening_cost, running_cost
-from used_tool_fab import DEFAULT_PATH, REGION, SITE, fab_parts, plan, tool_count, total_tools
+from used_tool_fab import DEFAULT_PATH, REGION, SITE, fab_parts, levers, plan, tool_count, tools_for_speed_alone, total_tools
 
 
 class UsedToolFabTests(unittest.TestCase):
@@ -44,6 +44,17 @@ class UsedToolFabTests(unittest.TestCase):
         self.assertAlmostEqual(running_cost(fast, US, "low"), 60e6 - 270 * 135e3 * 0.9 + 2e6 + 0.2e6)
         years, base = (b["build_phase"]["years"]["low"] for b in (fast, main_plan()))
         self.assertAlmostEqual(years * 10, base)
+
+    def test_levers_in_the_doc(self) -> None:
+        got = {name: tuple(round(x / 1e6) for x in change) for name, change in levers(self.cfg, base_plan())}
+        self.assertEqual(got, {
+            "Existing cleanroom": (-83, -221),
+            "A tenth of the staff and build time": (-56, -180),
+            "All tools donated, still refurbished": (-12, -44),
+            "A cleanroom one fifth smaller": (-6, -24),
+            "Ten fewer tools": (-5, -18),
+        })
+        self.assertEqual(tools_for_speed_alone(self.cfg), 38)
 
 
 if __name__ == "__main__":

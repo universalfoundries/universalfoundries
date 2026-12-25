@@ -31,6 +31,16 @@ def tool_count(cfg: dict[str, Any], t: dict[str, Any]) -> int:
     return max(t["min"], math.ceil(cfg["wspm"] * t["steps"] / per_tool))
 
 
+def capacity_wspm(cfg: dict[str, Any], t: dict[str, Any], steps: int | None = None) -> float:
+    """Wafers a month this group could run at the planned useful hours, by speed alone."""
+    per_tool = t["wafers_per_hour"] * HOURS_PER_MONTH * cfg["useful_hours_share"]["value"]
+    return tool_count(cfg, t) * per_tool / (t["steps"] if steps is None else steps)
+
+
+def tools_for_speed_alone(cfg: dict[str, Any]) -> int:
+    return sum(tool_count(cfg, {**t, "min": 0}) for t in cfg["tools"] if t["steps"])
+
+
 def total_tools(cfg: dict[str, Any]) -> int:
     return sum(tool_count(cfg, t) for t in cfg["tools"])
 
@@ -84,6 +94,34 @@ def plan(cfg: dict[str, Any], budget: dict[str, Any], case: str = "new_site", sp
     return b
 
 
+def levers(cfg: dict[str, Any], budget: dict[str, Any]) -> list[tuple[str, Range]]:
+    """Change in the money to open from one change at a time, new cleanroom, today's staffing."""
+    def cost(c: dict[str, Any], **kw: Any) -> Range:
+        b = plan(c, budget, **kw)
+        return opening_cost(b, REGION, "low"), opening_cost(b, REGION, "high")
+
+    def fewer_tools(n: int) -> dict[str, Any]:
+        c, share = copy.deepcopy(cfg), 1 - n / total_tools(cfg)
+        for t in c["tools"]:
+            t["price_usd"] = [p * share for p in t["price_usd"]]
+        c["move_and_install_per_tool_usd"] = [x * share for x in c["move_and_install_per_tool_usd"]]
+        return c
+
+    smaller = copy.deepcopy(cfg)
+    smaller["cleanroom"]["square_feet"] = [x * 0.8 for x in smaller["cleanroom"]["square_feet"]]
+    base = cost(cfg)
+    bought = fab_parts(cfg)["Used tools"]
+    donated = tuple(base[i] - bought[i] * (1 + cfg["contingency"][i]) for i in (0, 1))
+    options = [
+        ("Existing cleanroom", cost(cfg, case="existing_cleanroom")),
+        ("A tenth of the staff and build time", cost(cfg, speedup=cfg["ai"]["speedup"])),
+        ("All tools donated, still refurbished", donated),
+        ("A cleanroom one fifth smaller", cost(smaller)),
+        ("Ten fewer tools", cost(fewer_tools(10))),
+    ]
+    return [(name, (c[0] - base[0], c[1] - base[1])) for name, c in options]
+
+
 def r(lo: float, hi: float) -> str:
     return f"{lo / 1e6:,.0f}-{hi / 1e6:,.0f}"
 
@@ -91,12 +129,18 @@ def r(lo: float, hi: float) -> str:
 def main() -> int:
     cfg, budget = json.loads(DEFAULT_PATH.read_text(encoding="utf-8")), base_plan()
     print(f"=== Building from Used 200 mm Tools: {cfg['wspm']:,} Wafers a Month, 180 nm, {REGION} ===")
+    print(f"{'':<48}{'Tools':>5}{'Could run':>12}")
     for t in cfg["tools"]:
-        print(f"{t['tool']:<48}{tool_count(cfg, t):>5}")
+        run = f"{capacity_wspm(cfg, t):,.0f}" if t["steps"] else "-"
+        print(f"{t['tool']:<48}{tool_count(cfg, t):>5}{run:>12}")
     print(f"{'Total':<48}{total_tools(cfg):>5}")
+    print(f"\nCould run: wafers a month by speed alone. Speed alone needs {tools_for_speed_alone(cfg)} process and measurement tools; the rest are spares or kept apart")
     print("\n$M")
     for k, v in fab_parts(cfg).items():
         print(f"{k:<36}{r(*v):>12}")
+    print("\nChange in the money to open, $M, new cleanroom at today's staffing")
+    for name, (lo, hi) in levers(cfg, budget):
+        print(f"{name:<40}{lo / 1e6:>8,.0f}{hi / 1e6:>8,.0f}")
     ai = cfg["ai"]["speedup"]
     print(f"\n{'':<46}{'All capital':>12}{'To open':>12}{'Each year':>12}{'Staff':>7}")
     for region in (REGION, "Japan", US):

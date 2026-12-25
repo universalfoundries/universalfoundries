@@ -74,7 +74,7 @@ MODEL_RUNS: list[tuple[str, list[str]]] = [
     ("E7. Merchant-Foundry Demand Test & Fab Gate", ["models/demand_test.py"]),
     ("E8. Own the Mask Shop, Rent the Wafer Line", ["models/mask_shop_model.py"]),
     ("E9. The Plan: Small Fab from Used Tools", ["models/used_tool_fab.py"]),
-    ("E9b. Draft Process Flow Compared with SKY130", ["models/process_flow.py"]),
+    ("E9b. Draft Process Flow and Optional Modules", ["models/process_flow.py"]),
     ("E10. Open Fab Budget at Today's Pace", ["models/public_fab_budget.py"]),
     ("E11. Open Fab Budget with a Tenfold AI Gain", ["models/public_fab_budget.py", "--speedup", "10"]),
     ("E12. Demand from the Top Down", ["models/maker_demand.py"]),

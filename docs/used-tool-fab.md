@@ -22,7 +22,7 @@ We found [no suitable running fab for sale](fab-shortlist.md) at our size. One m
 
 It is also where AI could help most: planning experiments, reading measurements and tuning recipes. Publishing as we go lets others help too.
 
-The [first draft of the process flow](process-flow.md) lists 128 steps and 24 masks. Tool visits in the cost model now come from it.
+The [first draft of the process flow](process-flow.md) lists 129 steps and 24 masks, for 3.3, 5, 6 and 10 V transistors. Tool visits in the cost model now come from it.
 
 ## What a tenfold gain from AI would change
 
@@ -74,6 +74,27 @@ A slower build changes the cost little. With 27 staff, each extra year adds abou
 | **Fab** | **125–362** |
 
 The rest is the mask shop ($12–25M), proving the process, test and packaging, software, working capital, a reserve, and 25–40% contingency.
+
+## What would move the cost
+
+Change in the money to open, one change at a time, from a new cleanroom at today's staffing:
+
+| Change | Low, $M | High, $M |
+|---|---:|---:|
+| Use an existing cleanroom | −83 | −221 |
+| A tenth of the staff and build time | −56 | −180 |
+| All tools donated, but still refurbished | −12 | −44 |
+| A cleanroom one fifth smaller | −6 | −24 |
+| Ten fewer tools | −5 | −18 |
+
+**The building and the build time matter far more than the tools.** Finding a cleanroom is still the most useful thing we can do.
+
+**The tool set is uneven.** On speed alone we need 38 process and measurement tools. The rest of the 82 are spares, tools kept apart to avoid contamination, and support tools.
+
+- **Tightest:** general insulator deposition could run about 1,800 wafers a month and resist strip about 1,900, against our 1,500. Test wafers and rework will use up much of that margin.
+- **Loosest:** 11 furnace tubes and 8 wet benches could run more than four times what we need. Some must stay apart, but this is the first place to look for savings.
+
+Before we trade one for the other, a fab engineer should say which tools can safely share work.
 
 ## How it compares with real projects
 

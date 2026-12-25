@@ -3,9 +3,9 @@ import json
 import unittest
 from collections import Counter
 
-from process_flow import DOC_PATH, STATUSES, load, mask_count, tool_visits, with_tables
+from process_flow import DOC_PATH, STATUSES, exposures, load, plates, tool_visits, with_tables
 from test_fab_tour_sync import load_tour_json
-from used_tool_fab import DEFAULT_PATH
+from used_tool_fab import DEFAULT_PATH, tool_count
 
 SAMPLED = {"Line-width microscope", "Overlay metrology", "Film thickness metrology", "Defect inspection"}
 
@@ -14,27 +14,43 @@ class ProcessFlowTests(unittest.TestCase):
     def setUp(self) -> None:
         self.flow = load()
         self.tools = {t["tool"]: t for t in json.loads(DEFAULT_PATH.read_text(encoding="utf-8"))["tools"]}
+        self.options = [s for o in self.flow["optional"] for s in o["steps"]]
 
     def test_every_sky130_step_is_used_or_left_out_once(self) -> None:
-        used = [n for s in self.flow["steps"] for n in s["sky130"]]
+        used = [n for s in self.flow["steps"] + self.options for n in s["sky130"]]
         used += [n for x in self.flow["left_out"] for n in x["sky130"]]
         self.assertEqual(Counter(used), Counter(range(1, 172)))
 
     def test_steps_are_well_formed(self) -> None:
-        ids = [s["id"] for s in self.flow["steps"]]
+        ids = [s["id"] for s in self.flow["steps"] + self.options]
         self.assertEqual(len(ids), len(set(ids)))
-        for s in self.flow["steps"]:
+        for s in self.flow["steps"] + self.options:
             self.assertIn(s["status"], STATUSES)
             self.assertEqual(s["status"] == "new", not s["sky130"], msg=s["id"])
             if s["status"] == "changed":
                 self.assertTrue(s.get("note"), msg=f"{s['id']} changed without saying how")
 
-    def test_masks_match_scanner_visits_and_the_tour(self) -> None:
-        visits, masks = tool_visits(self.flow), mask_count(self.flow)
-        self.assertEqual(masks, visits["KrF scanner"] + visits["i-line scanner, full field"])
-        self.assertEqual(masks, visits["Coat and develop track"])
-        self.assertEqual(masks, visits["Resist strip"])
-        self.assertEqual(masks, load_tour_json()["summary"]["mask_layers"])
+    def test_every_gf180_mask_is_used_or_left_out_once(self) -> None:
+        used = [s["gf180"] for s in self.flow["steps"] + self.options if "gf180" in s]
+        self.assertEqual(Counter(used + list(self.flow["gf180_not_used"])), Counter(list(self.flow["gf180_masks"])))
+
+    def test_exposures_and_plates(self) -> None:
+        visits, steps = tool_visits(self.flow), self.flow["steps"]
+        for tools in (("KrF scanner", "i-line scanner, full field"), ("Coat and develop track",), ("Resist strip",)):
+            self.assertEqual(exposures(steps), sum(visits[t] for t in tools))
+        self.assertEqual((exposures(steps), plates(steps)), (25, 24))  # PMOS extension reuses the P+ plate
+        self.assertEqual(plates(steps), load_tour_json()["summary"]["mask_layers"])
+
+    def test_reference_implants_point_at_implant_steps(self) -> None:
+        steps = {s["id"]: s for s in self.flow["steps"]}
+        for i in self.flow["berkeley_implants"]:
+            self.assertTrue(any("implanter" in t for t in steps[i["step"]]["tools"]), msg=i["step"])
+
+    def test_all_options_need_one_more_stripper(self) -> None:
+        cfg = json.loads(DEFAULT_PATH.read_text(encoding="utf-8"))
+        full = tool_visits(self.flow, with_options=True)
+        extra = {n: tool_count(cfg, {**t, "steps": full[n]}) - tool_count(cfg, t) for n, t in self.tools.items() if n in full}
+        self.assertEqual({n: x for n, x in extra.items() if x}, {"Resist strip": 1})
 
     def test_cost_model_uses_the_same_visits(self) -> None:
         visits = tool_visits(self.flow)

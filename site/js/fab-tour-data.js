@@ -307,7 +307,7 @@ export const FAB_TOUR_DATA = /* BEGIN_FAB_TOUR_DATA_JSON */ {
       "headline": "25-wafer cassette RCA/solvent wet benches, isolated rotary CMP planarization, and wafer genealogy laser scribing.",
       "vs_standard": {
         "standard": "High-throughput 300 mm stacked single-wafer spin cleaners tied to ceiling OHT stockers.",
-        "concept": "8 exhausted polypropylene batch wet benches (40 steps, 100 WPH) built around 25-wafer cassettes, paired with 5 rotary CMP polishers and dedicated post-CMP brush scrubbers."
+        "concept": "8 exhausted polypropylene batch wet benches (41 steps, 100 WPH) built around 25-wafer cassettes, paired with 5 rotary CMP polishers and dedicated post-CMP brush scrubbers."
       },
       "engineer_question": "Does our split of 8 wet benches, 5 CMP polishers, and 5 sorters/markers/scrubbers adequately isolate pre-gate RCA cleans from post-CMP slurry and post-metal solvent steps?"
     },
@@ -498,7 +498,7 @@ export const FAB_TOUR_DATA = /* BEGIN_FAB_TOUR_DATA_JSON */ {
       "bay_id": "bay-2",
       "archetype": "scanner_track",
       "count": 2,
-      "steps": 13,
+      "steps": 14,
       "wafers_per_hour": 50,
       "min": 2,
       "price_usd": [200000, 500000],
@@ -509,7 +509,7 @@ export const FAB_TOUR_DATA = /* BEGIN_FAB_TOUR_DATA_JSON */ {
       "agent_control": {
         "legacy_limit": "Cross-generation mix-and-match overlay (365 nm i-line matching 248 nm KrF stage grids) suffers lens-distortion residuals, and static un-optimized masks force borderline metal/via layers onto scarce KrF scanners.",
         "open_stack": "Unified Namespace stage-grid distortion map + automated Hg-lamp aging dose compensator + Bay 0 agentic model-OPC / SRAF retargeting tuned on excess ramp-up test slots.",
-        "performance_gain": "Pre-compensates KrF-to-i-line field magnification across 13 layers and uses in-house OPC (validated in unsold test slots) to pull borderline layers off 248 nm KrF onto cheaper 365 nm i-line capacity.",
+        "performance_gain": "Pre-compensates KrF-to-i-line field magnification across 14 layers and uses in-house OPC (validated in unsold test slots) to pull borderline layers off 248 nm KrF onto cheaper 365 nm i-line capacity.",
         "safety_bound": "Bounded exposure-dose and alignment-offset envelope signed by litho integration engineer; UV lamp housing interlocks hardwired."
       }
     },
@@ -519,7 +519,7 @@ export const FAB_TOUR_DATA = /* BEGIN_FAB_TOUR_DATA_JSON */ {
       "bay_id": "bay-2",
       "archetype": "track",
       "count": 4,
-      "steps": 24,
+      "steps": 25,
       "wafers_per_hour": 50,
       "min": 4,
       "price_usd": [150000, 400000],
@@ -530,7 +530,7 @@ export const FAB_TOUR_DATA = /* BEGIN_FAB_TOUR_DATA_JSON */ {
       "agent_control": {
         "legacy_limit": "Chemically amplified DUV resist changes gate CD by several nm per °C of Post-Exposure Bake (PEB) plate drift or per minute of post-exposure queue delay (T-topping).",
         "open_stack": "Side-channel multi-zone RTD & spin-exhaust DAQ + event-driven RL track-to-scanner pacing agent tracking wafer-level coat-to-expose-to-PEB seconds.",
-        "performance_gain": "Enforces deterministic post-exposure delay (<90 s variance) and feeds per-hotplate thermal offsets into CD Virtual Metrology, cutting gate-CD 3σ spread across all 24 litho steps.",
+        "performance_gain": "Enforces deterministic post-exposure delay (<90 s variance) and feeds per-hotplate thermal offsets into CD Virtual Metrology, cutting gate-CD 3σ spread across all 25 litho steps.",
         "safety_bound": "Solvent/TMAH dispense valves, spin-cup exhaust interlocks, and hotplate thermal cutoffs remain hardwired to track safety PLCs."
       }
     },
@@ -547,7 +547,7 @@ export const FAB_TOUR_DATA = /* BEGIN_FAB_TOUR_DATA_JSON */ {
       "contamination_zone": "Photo inline metrology (vacuum load-lock CD-SEM)",
       "open_control_stage": "Stage 3 candidate · Open measurement & image pipeline",
       "sensors": ["Top-down SEM waveform CD", "Vacuum column pressure", "Automated recipe feedback"],
-      "notes": "Automated vacuum-load-lock CD-SEM measuring critical 180 nm gate poly and contact after-develop and after-etch line widths.",
+      "notes": "Automated vacuum-load-lock CD-SEM measuring critical gate poly (0.28 µm for 3.3 V) and contact after-develop and after-etch line widths.",
       "agent_control": {
         "legacy_limit": "Vintage CD-SEMs run brittle pattern-recognition templates that stall on MPW reticles, and summary-only CD averages throw away the 2D corner-rounding/line-end data needed to improve mask OPC.",
         "open_stack": "Open Python SEM contour/linescan extractor & ViT pattern-locator measuring thousands of excess-slot OPC/ILT test gauges per shuttle -> feeds Bay 3 etch trim & Bay 0 mask-optimization models.",
@@ -603,7 +603,7 @@ export const FAB_TOUR_DATA = /* BEGIN_FAB_TOUR_DATA_JSON */ {
       "bay_id": "bay-3",
       "archetype": "strip_cluster",
       "count": 3,
-      "steps": 24,
+      "steps": 25,
       "wafers_per_hour": 40,
       "min": 3,
       "price_usd": [50000, 120000],
@@ -612,9 +612,9 @@ export const FAB_TOUR_DATA = /* BEGIN_FAB_TOUR_DATA_JSON */ {
       "sensors": ["Optical OH/CO endpoint diode", "Chuck temperature", "Foreline pressure"],
       "notes": "Downstream plasma ashers with vacuum load locks stripping photoresist without direct ion bombardment damage after etch or high-dose implant.",
       "agent_control": {
-        "legacy_limit": "Fixed-time O2 plasma ashing either leaves crusted high-dose-implant resist residue or over-oxidizes exposed silicon/metal surfaces, adding unnecessary cycle minutes across 24 strip steps.",
+        "legacy_limit": "Fixed-time O2 plasma ashing either leaves crusted high-dose-implant resist residue or over-oxidizes exposed silicon/metal surfaces, adding unnecessary cycle minutes across 25 strip steps.",
         "open_stack": "Open optical CO/OH emission endpoint detector + chuck-temperature ramp guard replacing dead DOS/OS2 asher controllers.",
-        "performance_gain": "Terminates each of the 24 strip steps within seconds of true resist clear — cutting cumulative batch strip time ~20–30% and preventing crust-popping particle bursts after high-current S/D implants.",
+        "performance_gain": "Terminates each of the 25 strip steps within seconds of true resist clear — cutting cumulative batch strip time ~20–30% and preventing crust-popping particle bursts after high-current S/D implants.",
         "safety_bound": "Microwave/RF interlock, chamber over-temp cutout, and vacuum door switches stay hardwired."
       }
     },
@@ -624,7 +624,7 @@ export const FAB_TOUR_DATA = /* BEGIN_FAB_TOUR_DATA_JSON */ {
       "bay_id": "bay-5",
       "archetype": "wet_bench",
       "count": 8,
-      "steps": 40,
+      "steps": 41,
       "wafers_per_hour": 100,
       "min": 8,
       "price_usd": [150000, 400000],
@@ -633,7 +633,7 @@ export const FAB_TOUR_DATA = /* BEGIN_FAB_TOUR_DATA_JSON */ {
       "sensors": ["Bath resistivity & temp", "Megasonic power", "Exhaust differential pressure", "Hardwired HF/chemical interlocks"],
       "notes": "Exhausted polypropylene/PVDF wet hoods built natively around 25-wafer cassettes with automated transfer hoists and Marangoni/IPA dryers.",
       "agent_control": {
-        "legacy_limit": "Wet cleans are the single highest step-count operation in the fab (40 steps!). Legacy benches often lack SECS/GEM entirely ('blind tools'), runs expire if pre-gate -> furnace Q-time exceeds ~2–4 hours, and chemical baths get dumped on wasteful fixed timers.",
+        "legacy_limit": "Wet cleans are the single highest step-count operation in the fab (41 steps!). Legacy benches often lack SECS/GEM entirely ('blind tools'), runs expire if pre-gate -> furnace Q-time exceeds ~2–4 hours, and chemical baths get dumped on wasteful fixed timers.",
         "open_stack": "PLC/Modbus + KVM-OCR bridge (upgrading to open hoist/bath PLC logic) coupled to the RL Q-time scheduler and real-time H2O2/NH4OH/HF concentration & DI-resistivity models.",
         "performance_gain": "Zeroes out pre-gate native-oxide Q-time expirations (coordinating Bay 5 RCA finish with Bay 1 furnace boat availability to the minute), cuts DI rinse time via live 18.2 MΩ-cm endpoint, and stretches bath life safely.",
         "safety_bound": "Hardwired sash/exhaust flow, liquid-level/over-temp heaters, and HF leak/drain-divert safety PLCs cannot be overridden by software."
@@ -645,11 +645,11 @@ export const FAB_TOUR_DATA = /* BEGIN_FAB_TOUR_DATA_JSON */ {
       "bay_id": "bay-4",
       "archetype": "implanter",
       "count": 2,
-      "steps": 8,
+      "steps": 7,
       "wafers_per_hour": 40,
       "min": 2,
       "price_usd": [200000, 600000],
-      "contamination_zone": "Shallow well, threshold, halo and I/O extension implants",
+      "contamination_zone": "Shallow well, threshold and 5–6 V extension implants",
       "open_control_stage": "Stage 1–2 · SECS/GEM + Faraday dose & RGA telemetry (leave HV last)",
       "sensors": [
         "Faraday cup dose integrator",
@@ -657,7 +657,7 @@ export const FAB_TOUR_DATA = /* BEGIN_FAB_TOUR_DATA_JSON */ {
         "Endstation cryo/turbo RGA",
         "Hardwired X-ray/HV/arsine safety PLC"
       ],
-      "notes": "Single-wafer beamline tool with precise dose and tilt. Every threshold and halo implant runs here.",
+      "notes": "Single-wafer beamline tool with precise dose and tilt. Every threshold implant runs here.",
       "agent_control": {
         "legacy_limit": "Beam species switches (B / P / As) and ion-source filament aging cause 30–90 min tuning stalls, while resist outgassing in the endstation skews Faraday dose integration.",
         "open_stack": "Read/advisory SECS/GEM + high-rate beam-current/magnet-B-field/endstation-RGA logger + species-grouped shuttle batching & auto-tune copilot (explicitly kept wrapped, not rewritten early, due to HV/X-ray/arsine hazards).",
@@ -675,7 +675,7 @@ export const FAB_TOUR_DATA = /* BEGIN_FAB_TOUR_DATA_JSON */ {
       "wafers_per_hour": 40,
       "min": 1,
       "price_usd": [300000, 900000],
-      "contamination_zone": "Core extension and source/drain implants",
+      "contamination_zone": "3.3 V extension and source/drain implants",
       "open_control_stage": "Stage 1–2 · SECS/GEM + Faraday dose & RGA telemetry (leave HV last)",
       "sensors": [
         "Faraday cup dose integrator",

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Our draft 180 nm process flow, compared step by step with the public SKY130 reference.
+"""Our draft 180 nm-class process flow, compared with SKY130, GF180MCU and Berkeley's 0.35 um baseline.
 
-Counts masks and visits to each tool group. used_tool_fab_assumptions.json must use the same visit
-counts (test_process_flow.py checks). --write refreshes the tables in docs/process-flow.md.
+Counts exposures, mask plates and visits to each tool group, for the main flow and for optional modules.
+used_tool_fab_assumptions.json must use the same visit counts (test_process_flow.py checks).
+--write refreshes the tables in docs/process-flow.md.
 """
 
 from __future__ import annotations
@@ -24,12 +25,18 @@ def load() -> dict[str, Any]:
     return json.loads(DEFAULT_PATH.read_text(encoding="utf-8"))
 
 
-def tool_visits(flow: dict[str, Any]) -> Counter[str]:
-    return Counter(t for s in flow["steps"] for t in s["tools"])
+def tool_visits(flow: dict[str, Any], with_options: bool = False) -> Counter[str]:
+    steps = flow["steps"] + [s for o in flow["optional"] if with_options for s in o["steps"]]
+    return Counter(t for s in steps for t in s["tools"])
 
 
-def mask_count(flow: dict[str, Any]) -> int:
-    return sum(s.get("mask", False) for s in flow["steps"])
+def exposures(steps: list[dict[str, Any]]) -> int:
+    return sum(s.get("mask", False) for s in steps)
+
+
+def plates(steps: list[dict[str, Any]]) -> int:
+    """Mask plates to make. A plate used for two exposures counts once."""
+    return len({s.get("plate", s["id"]) for s in steps if s.get("mask")})
 
 
 def modules(flow: dict[str, Any]) -> list[str]:
@@ -37,22 +44,30 @@ def modules(flow: dict[str, Any]) -> list[str]:
 
 
 def links(flow: dict[str, Any], numbers: list[int]) -> str:
-    base = flow["_meta"]["reference"]["pages"]
+    base = flow["_meta"]["sources"]["sky130"]["pages"]
     ref = flow["sky130_steps"]
     return ", ".join(f"[{n} {ref[str(n)]['code']}]({base}{ref[str(n)]['page']}.html)" for n in numbers) or "–"
+
+
+def step_table(flow: dict[str, Any], steps: list[dict[str, Any]]) -> list[str]:
+    lines = ["| Step | What it does | Status | SKY130 step | GF mask | Berkeley step | Note |", "|---|---|---|---|---|---|---|"]
+    for s in steps:
+        name = f"**{s['name']}**" if s.get("mask") else s["name"]
+        berkeley = ", ".join(map(str, s.get("berkeley", []))) or "–"
+        lines.append(f"| `{s['id']}` | {name} | {s['status']} | {links(flow, s['sky130'])} | {s.get('gf180', '–')} | {berkeley} | {s.get('note', '')} |")
+    return [*lines, ""]
 
 
 def markdown(flow: dict[str, Any]) -> str:
     lines = []
     for module in modules(flow):
-        lines += [f"### {module}", "", "| Step | What it does | Status | SKY130 step | Tools | Note |", "|---|---|---|---|---|---|"]
-        for s in (s for s in flow["steps"] if s["module"] == module):
-            name = f"**{s['name']}**" if s.get("mask") else s["name"]
-            tools = ", ".join(s["tools"]) or "Electrical test"
-            lines.append(f"| `{s['id']}` | {name} | {s['status']} | {links(flow, s['sky130'])} | {tools} | {s.get('note', '')} |")
-        lines.append("")
+        lines += [f"### {module}", "", *step_table(flow, [s for s in flow["steps"] if s["module"] == module])]
+    for o in flow["optional"]:
+        lines += [f"### Optional: {o['name']}", "", f"{o['why']}.", "", *step_table(flow, o["steps"])]
     lines += ["### SKY130 steps we leave out", "", "| What | Steps | Why |", "|---|---|---|"]
     lines += [f"| {x['what']} | {links(flow, x['sky130'])} | {x['why']} |" for x in flow["left_out"]]
+    lines += ["", "### GF180MCU masks we leave out", "", "| Mask | Purpose | Why |", "|---|---|---|"]
+    lines += [f"| {k} | {flow['gf180_masks'][k]} | {why} |" for k, why in flow["gf180_not_used"].items()]
     return "\n".join(lines)
 
 
@@ -70,17 +85,19 @@ def main() -> int:
     steps = flow["steps"]
     left_out = sum(len(x["sky130"]) for x in flow["left_out"])
     status = Counter(s["status"] for s in steps)
-    print("=== Draft 180 nm Process Flow, Compared with SKY130 ===")
-    print(f"{len(steps)} steps, {mask_count(flow)} masks: " + ", ".join(f"{status[s]} {s}" for s in STATUSES))
-    print(f"SKY130 has {len(flow['sky130_steps'])} steps; we leave out {left_out}\n")
-    print(f"{'Module':<24}{'Steps':>6}{'Masks':>7}{'Kept':>6}{'Changed':>9}{'New':>5}")
-    for module in modules(flow):
-        mine = [s for s in steps if s["module"] == module]
-        st = Counter(s["status"] for s in mine)
-        print(f"{module:<24}{len(mine):>6}{sum(s.get('mask', False) for s in mine):>7}{st['kept']:>6}{st['changed']:>9}{st['new']:>5}")
-    print("\nVisits to each tool group, per wafer")
-    for tool, visits in tool_visits(flow).most_common():
-        print(f"{tool:<34}{visits:>4}")
+    volts = ", ".join(f"{v:g}" for v in flow["assumptions"]["volts"])
+    print(f"=== Draft 180 nm-Class Process Flow: {volts} V Transistors ===")
+    print(f"{len(steps)} steps, {exposures(steps)} exposures, {plates(steps)} mask plates")
+    print("Against SKY130: " + ", ".join(f"{status[s]} {s}" for s in STATUSES) + f"; {left_out} of its {len(flow['sky130_steps'])} steps left out\n")
+    print(f"{'Module':<32}{'Steps':>6}{'Exposures':>11}{'Tool visits':>13}")
+    groups = [(m, [s for s in steps if s["module"] == m]) for m in modules(flow)]
+    groups += [("Optional: " + o["name"], o["steps"]) for o in flow["optional"]]
+    for name, mine in groups:
+        print(f"{name:<32}{len(mine):>6}{exposures(mine):>11}{sum(len(s['tools']) for s in mine):>13}")
+    base, full = tool_visits(flow), tool_visits(flow, with_options=True)
+    print(f"\n{'Visits to each tool, per wafer':<34}{'Main':>6}{'All options':>13}")
+    for tool, visits in base.most_common():
+        print(f"{tool:<34}{visits:>6}{full[tool]:>13}")
     return 0
 
 
