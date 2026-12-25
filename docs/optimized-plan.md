@@ -6,7 +6,7 @@
 
 **The change in this version:** we now plan around two cases, because [public sources](engineer-question-research.md) suggest our repair guesses were cautious. We also gave the higher-voltage PMOS their own mask plate and count the time implanters take to change over.
 
-**A weakness we found later:** the days below leave out setup time for each lot at each tool. With 15 minutes of it, these 90 tools average 107 days on 50-wafer runs, but 37 days on [10-wafer runs](run-size.md). We now suggest 10 wafers as the normal run.
+**A weakness we found later:** the days below leave out setup time for each lot at each tool. With 15 minutes of it, these 90 tools average 107 days on 50-wafer runs, but 37 days on [10-wafer runs](run-size.md). We now suggest 5 wafers as the normal run. For that, [83 of these tools](fifty-chips-thirty-days.md) could be enough to bring 3.3 V chips back in 30 days.
 
 ## The plan
 
