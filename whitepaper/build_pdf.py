@@ -55,7 +55,8 @@ CHAPTERS: list[tuple[str, str]] = [
     ("29. Evidence of Public Value", "public-value-evidence.md"),
     ("30. Which Process Node", "node-tradeoff.md"),
     ("31. Which Fab Could We Actually Get", "fab-shortlist.md"),
-    ("32. Reviewing This Whitepaper with an LLM", "review-guide.md"),
+    ("32. Questions for a Fab Engineer", "engineer-questions.md"),
+    ("33. Reviewing This Whitepaper with an LLM", "review-guide.md"),
 ]
 
 OUT_MD = ROOT / "site" / "downloads" / "Universal-Foundries-Whitepaper.md"

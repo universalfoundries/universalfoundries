@@ -44,6 +44,8 @@ From [`models/chip_offers.py`](../models/chip_offers.py), on the same 50-wafer r
 
 ## Baseline Configuration
 
+**The 26-day turnaround here is a goal, not a forecast.** Our [simulation](optimized-plan.md) averages about 51 days with 110 tools, and 118 with our starting set of 82.
+
 - **Standardized Die & Package:** `3.48 × 3.48 mm` die (`3.56 mm` step pitch w/ 80 µm saw street) in JEDEC **QFN-48 (7×7 mm, 0.50 mm pitch)** with fixed 48-pad coordinates
 - **Lithography Fleet:** 25/26×33 mm KrF scanner (**63 tiles/reticle** = 60 customer slots + 3 PCM; **42 paid customer tiles** + **21 self-improvement experiment tiles** at 70% fill; 26 shots/wafer × 25 wafers = **650 raw dies/tile**) *(run `python3 models/cost_per_die.py --fleet stepper` for the 36-tile 22×22 mm stepper variant)*
 - **Turnaround Budget:** **~26 days (<1 month)** — 1d automated intake/MDP + 2d captive SLX masks + 18d hot-lot 25-wafer cassette + 5d universal KGD wafer probe, diamond saw, zero-NRE QFN-48 assembly/final test & express ship

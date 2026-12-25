@@ -167,7 +167,7 @@ export const FAB_TOUR_DATA = /* BEGIN_FAB_TOUR_DATA_JSON */ {
       "headline": "N2-purged 6025 reticle library (frozen layers + reorder masks), 2–8 °C DUV resist/COB epoxy cold vault, and prime 200 mm wafer stock.",
       "vs_standard": {
         "standard": "Ceiling-hung multi-floor 300 mm overhead FOUP stockers ($15M+) + proprietary reticle SMIF towers locked to OEM MES.",
-        "concept": "Modular N2 cabinets storing reusable frozen pad/passivation plates (-15–25% masks/run) and archived shuttle sets for $0-mask re-runs, plus RFID shelf-life tracking on cold resists and COB epoxies."
+        "concept": "Modular N2 cabinets storing the reusable pad plate (1 of 26 a run) and archived shuttle sets for $0-mask re-runs, plus RFID shelf-life tracking on cold resists and COB epoxies."
       },
       "engineer_question": "How many 6025 reticle slots and 200 mm prime/monitor wafer boxes should our N2 vault hold to support 300 runs/yr plus 2–3 years of instant graduation re-runs?"
     },
@@ -1012,7 +1012,7 @@ export const FAB_TOUR_DATA = /* BEGIN_FAB_TOUR_DATA_JSON */ {
       "name": "N2-Purged 6025 Reticle Stocker (Frozen & Reorder Library)",
       "bay_id": "bay-store",
       "archetype": "storage_vault",
-      "role": "Stores permanent frozen-layer masks (seal-ring/pad/passivation, saving 15–25% of plates every run) plus archived shuttle mask sets for $0-mask-cost graduation re-orders.",
+      "role": "Stores the permanent pad mask (1 of 26 plates a run) plus archived shuttle mask sets for $0-mask-cost graduation re-orders.",
       "agent_control": {
         "legacy_limit": "Manual reticle cabinets lose track of cumulative UV exposure dose, pellicle age, and haze growth — risking a repeating crystal defect across all 50 wafers of a re-run.",
         "open_stack": "RFID SMIF-pod N2 cabinet + open reticle lifecycle ledger tracking cumulative KrF/i-line joules, haze inspection intervals, and instant Bay 0 / Bay 2 pull orders.",
@@ -1189,7 +1189,7 @@ export const FAB_TOUR_DATA = /* BEGIN_FAB_TOUR_DATA_JSON */ {
       "summary": "Prime 200 mm wafers, pre-coated 6025 quartz blanks, and panelized 40-pin 0.1\" castellated carrier PCBs arrive at Bay R, pass through the two-stage IPA wipe-down airlock, and stage in Bay S alongside N2-stored frozen reusable masks and 2–8 °C cold-vault DUV resists.",
       "agent_control": {
         "open_stack": "OCR Certificate-of-Analysis parser + RFID 2–8 °C resist thaw-clock + N2 reticle-library lifecycle ledger",
-        "performance_gain": "Links raw wafer/blank/resist batch IDs to final yield, stages reusable frozen masks (-15–25% plates/run) and reorder reticles ($0 mask cost), and prevents expired consumables or predictive-spares stockouts.",
+        "performance_gain": "Links raw wafer/blank/resist batch IDs to final yield, stages the reusable pad mask (1 of 26 plates a run) and reorder reticles ($0 mask cost), and prevents expired consumables or predictive-spares stockouts.",
         "safety_bound": "Electromagnetic dual-door airlock interlocks, N2 O2-depletion monitors, and two-person EHS sign-off on hazardous chemicals."
       }
     },

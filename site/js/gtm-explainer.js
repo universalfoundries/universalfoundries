@@ -108,7 +108,7 @@ function evaluateGtm(targetChips, rawYield, bomUsd, trickleSlotsPerShuttle, shut
       tag: "15 COPIES EACH · 1/4 MASK COST",
       chips: targetChips,
       cassettes: cassT3,
-      turnaround: "~26 days (<1 mo)",
+      turnaround: "~26 days (goal)",
       weeks: 3.7,
       directPerChip: directT3 / targetChips,
       loadedPerChip: loadedT3 / targetChips,
@@ -122,7 +122,7 @@ function evaluateGtm(targetChips, rawYield, bomUsd, trickleSlotsPerShuttle, shut
       tag: "ALL 63 TILES = YOUR ASIC",
       chips: targetChips,
       cassettes: cassT4,
-      turnaround: "~26 days (<1 mo)",
+      turnaround: "~26 days (goal)",
       weeks: 3.7,
       directPerChip: directT4a / targetChips,
       loadedPerChip: loadedT4a / targetChips,
@@ -136,7 +136,7 @@ function evaluateGtm(targetChips, rawYield, bomUsd, trickleSlotsPerShuttle, shut
       tag: "$0 NEW MASKS · REPEAT VOLUME",
       chips: reorderChips,
       cassettes: cassRe,
-      turnaround: "~23 days (no mask)",
+      turnaround: "~23 days (goal, no mask)",
       weeks: 3.3,
       directPerChip: directT4b / reorderChips,
       loadedPerChip: loadedT4b / reorderChips,
@@ -284,7 +284,7 @@ function drawTimelineSVG(container, targetChips, trickleTier, burstTier) {
       <path d="${legacyD}" fill="none" stroke="var(--rose, #fb7185)" stroke-width="2" stroke-dasharray="5 4" opacity="0.85"/>
       <path d="${burstD}" fill="none" stroke="var(--emerald, #38bdf8)" stroke-width="2.4"/>
       <path d="${trickleD}" fill="none" stroke="var(--cyan, #fbbf24)" stroke-width="2.6"/>
-      <text x="${(xOf(3.7) + 10).toFixed(1)}" y="${(padT + 12).toFixed(1)}" fill="var(--emerald, #38bdf8)" font-size="10.5" font-family="ui-monospace,monospace">Tier 3/4 Burst (~26d)</text>
+      <text x="${(xOf(3.7) + 10).toFixed(1)}" y="${(padT + 12).toFixed(1)}" fill="var(--emerald, #38bdf8)" font-size="10.5" font-family="ui-monospace,monospace">Tier 3/4 Burst (~26d goal)</text>
       <text x="${(xOf(Math.min(trickleTier.weeks, maxWks - 5)) + 8).toFixed(1)}" y="${(padT + 30).toFixed(1)}" fill="var(--cyan, #fbbf24)" font-size="10.5" font-family="ui-monospace,monospace">Trickle-Fill (${Math.ceil(trickleTier.weeks)}w)</text>
       <text x="${(xOf(legacyWk) - 6).toFixed(1)}" y="${(H - padB - 8).toFixed(1)}" fill="var(--rose, #fb7185)" font-size="10.5" text-anchor="end" font-family="ui-monospace,monospace">Legacy MPW/ASIC (20+ wks)</text>
     </svg>

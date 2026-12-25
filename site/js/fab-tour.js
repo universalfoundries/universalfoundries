@@ -2430,7 +2430,7 @@ function initFabTour() {
         scope: "Inbound Receiving Dock, IPA Wipe-Down Airlock, N2 6025 Reticle Library, 2–8 °C Cold Vault & Wafer/Spares Stocker",
         stations: "5 stations",
         budget: "$10–18M working capital + $5–15M first spares (+ $20–45M building)",
-        why: "Stores reusable frozen plates (-15–25% masks/run), $0-mask graduation sets, cold CAR/epoxy & predictive tool spares",
+        why: "Stores the reusable pad plate (1 of 26 a run), $0-mask graduation sets, cold CAR/epoxy & predictive tool spares",
         onClick: () => jumpToStation("bay-store", "reticle-library"),
       },
       {

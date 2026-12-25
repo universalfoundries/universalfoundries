@@ -1,6 +1,6 @@
 # Universal Foundries — Technical & Economic Whitepaper (Markdown edition)
 
-> Generated 2026-12-25 from https://github.com/universalfoundries/universalfoundries (rev `b4c308e`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
+> Generated 2026-12-25 from https://github.com/universalfoundries/universalfoundries (rev `df8888b`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
 
 > Reviewing this with an LLM? Start at the last chapter, "Reviewing This Whitepaper with an LLM".
 
@@ -37,7 +37,8 @@
 - 29. Evidence of Public Value
 - 30. Which Process Node
 - 31. Which Fab Could We Actually Get
-- 32. Reviewing This Whitepaper with an LLM
+- 32. Questions for a Fab Engineer
+- 33. Reviewing This Whitepaper with an LLM
 - Appendix: Live Python Model Outputs
 
 
@@ -138,6 +139,8 @@ See [`models/README.md`](https://github.com/universalfoundries/universalfoundrie
 
 > **Status: Draft / Core Business Model Hypothesis**
 
+**The 26-day turnaround here is a goal, not a forecast.** Our [simulation](https://github.com/universalfoundries/universalfoundries/blob/main/docs/optimized-plan.md) averages about 51 days with 110 tools, and 118 with our starting set of 82.
+
 ## The Core Thesis
 
 Most independent 200 mm fab acquisitions fail because they try to sell **commodity wafers** ($600–$1,200/wafer) into a market dominated by scaled Asian foundries and suffer catastrophic losses if utilization dips below ~65% (see [`docs/fab-deals-and-targets.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-deals-and-targets.md)).
@@ -197,7 +200,7 @@ Running the actual physics and accounting (see [`models/mpw_model.py`](https://g
 ### Bottleneck 1: Photomask Cost & Lead Time (The #1 Unit-Economics Lever)
 - An external commercial 180 nm / 130 nm 25-layer mask set costs **$40k–$110k+** and takes **1–5 weeks**. Paying full external rush prices on every shuttle breaks low-cost weekly MPW economics.
 - **Engineering solution (phased — full technical & TCO analysis in [`docs/mask-shop.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/mask-shop.md)):**
-  1. **Phase 1 — Merchant Full Mask Sets + Frozen Layers:** Buy full sets ($40k at standard 180 nm prices, $75k at rush or 130 nm prices) and reuse permanent frozen-layer masks for standardized passivation/pad/seal-ring layers (saving 15–25% of plates; up to 50–70% on an optional structured-ASIC frozen-FEOL tier). *Corrected:* 4-in-1 masks (~$16.8k) fit only about 14 tiles, not 63, so they cost no less per design and suit small pilots only ([`mask-shop-first.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/mask-shop-first.md)). *Note:* physical two-pass "template" masks fail on raster laser writers (0% write-time savings + resist/overlay penalties); use **software pre-fractured templates + frozen reusable layers + quartz blank reclamation** instead.
+  1. **Phase 1 — Merchant Full Mask Sets + Frozen Layers:** Buy full sets ($40k at standard 180 nm prices, $75k at rush or 130 nm prices) and reuse permanent frozen-layer masks for standardized passivation/pad/seal-ring layers (15–25% of plates in our early estimate, but only 1 of 26 in our [current flow](https://github.com/universalfoundries/universalfoundries/blob/main/docs/process-flow.md); up to 50–70% on an optional structured-ASIC frozen-FEOL tier). *Corrected:* 4-in-1 masks (~$16.8k) fit only about 14 tiles, not 63, so they cost no less per design and suit small pilots only ([`mask-shop-first.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/mask-shop-first.md)). *Note:* physical two-pass "template" masks fail on raster laser writers (0% write-time savings + resist/overlay penalties); use **software pre-fractured templates + frozen reusable layers + quartz blank reclamation** instead.
   2. **Phase 2 (>1,200–1,750 plates/yr) — Captive Automated Mycronic SLX Mask Cell:** At ~1,300–1,750 plates/yr, a **single new Mycronic SLX running 1 shift (4 FTEs)** ties a **24/7 used ALTA (7 FTEs)** on full TCO (~$2,055/plate) without Ar-ion gas-laser obsolescence, and scales to 7,500+ plates/yr at **~$1,050/plate** (marginal ~$385–$535/plate with quartz blank reclamation, AI Automatic Defect Classification, and scrap-and-rewrite instead of FIB repair).
 
 ### Bottleneck 2: Back-End Singulation, Test, KGD Selection & Packaging per Customer
@@ -456,6 +459,8 @@ From [`models/chip_offers.py`](https://github.com/universalfoundries/universalfo
 
 ## Baseline Configuration
 
+**The 26-day turnaround here is a goal, not a forecast.** Our [simulation](https://github.com/universalfoundries/universalfoundries/blob/main/docs/optimized-plan.md) averages about 51 days with 110 tools, and 118 with our starting set of 82.
+
 - **Standardized Die & Package:** `3.48 × 3.48 mm` die (`3.56 mm` step pitch w/ 80 µm saw street) in JEDEC **QFN-48 (7×7 mm, 0.50 mm pitch)** with fixed 48-pad coordinates
 - **Lithography Fleet:** 25/26×33 mm KrF scanner (**63 tiles/reticle** = 60 customer slots + 3 PCM; **42 paid customer tiles** + **21 self-improvement experiment tiles** at 70% fill; 26 shots/wafer × 25 wafers = **650 raw dies/tile**) *(run `python3 models/cost_per_die.py --fleet stepper` for the 36-tile 22×22 mm stepper variant)*
 - **Turnaround Budget:** **~26 days (<1 month)** — 1d automated intake/MDP + 2d captive SLX masks + 18d hot-lot 25-wafer cassette + 5d universal KGD wafer probe, diamond saw, zero-NRE QFN-48 assembly/final test & express ship
@@ -567,6 +572,8 @@ python3 models/cost_per_die.py    # section 5 of the report
 # Go-To-Market Production Ladder: From $25 Prototype to $3–$4 Small-Volume Silicon
 
 > **Status: Business Model & Customer GTM Analysis (December 2026).** Grounded in [`models/gtm_ladder.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/gtm_ladder.py), [`docs/cost-per-die.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/cost-per-die.md), and the standardized `3.48 × 3.48 mm` QFN-48 tile ([`docs/die-size-trade-study.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/die-size-trade-study.md)).
+
+**The 26-day turnaround here is a goal, not a forecast.** Our [simulation](https://github.com/universalfoundries/universalfoundries/blob/main/docs/optimized-plan.md) averages about 51 days with 110 tools, and 118 with our starting set of 82.
 
 ## The Problem: Prototyping Alone Is Not a Go-To-Market Story
 
@@ -740,7 +747,7 @@ For a standardized-tile MPW foundry ("the JLCPCB of semiconductors"), photomask 
 |---|---|
 | **Can cheap/older laser writers (Heidelberg DWL 4000 / VPG+) handle 180/130 nm CMOS?** | **No for critical layers.** Their registration/overlay (160–220 nm 3σ = 40–55 nm wafer error from the mask alone) and CDU (55–180 nm 3σ) blow the 180/130 nm CMOS budget (which requires ≤25–50 nm 3σ registration and ≤10–20 nm CDU). Usable only for coarse implant, well, pad, or passivation layers. |
 | **Do two-pass physical "template" masks (pre-writing rings in downtime) save time/cost?** | **No — they fail both physics and economics.** Raster/SLM laser writers scan the entire active field regardless of pattern area (**0% write-time savings**). Latent-image storage fails on DUV CAR (post-exposure delay T-topping) and lacks chrome alignment marks on i-line DNQ. Pre-etching chrome + re-coating doubles process steps, adds a $250k–$600k spin-coater, hurts yield, and creates 30–60 nm stitch errors. |
-| **What actually delivers the "template" win?** | **(1) Software pre-fractured templates** (cached static frame/scribe/ring/PCM MEBES/MIC jobdecks), **(2) Reusable frozen-layer masks** (permanent passivation/pad/seal-ring masks cut plates 15–25%; optional structured-ASIC frozen-FEOL tier cuts plates 50–70%), **(3) 4-in-1 Multi-Layer Masks (MLM)** (cuts plates ~70%, but fits only ~14 tiles instead of 63, so no saving per design), and **(4) Quartz blank reclamation** (cuts blank cost 30–60%). |
+| **What actually delivers the "template" win?** | **(1) Software pre-fractured templates** (cached static frame/scribe/ring/PCM MEBES/MIC jobdecks), **(2) Reusable frozen-layer masks** (permanent passivation/pad/seal-ring masks cut plates 15–25% in our early estimate, but only the pad plate, 1 of 26, carries over in our [current flow](https://github.com/universalfoundries/universalfoundries/blob/main/docs/process-flow.md); optional structured-ASIC frozen-FEOL tier cuts plates 50–70%), **(3) 4-in-1 Multi-Layer Masks (MLM)** (cuts plates ~70%, but fits only ~14 tiles instead of 63, so no saving per design), and **(4) Quartz blank reclamation** (cuts blank cost 30–60%). |
 | **Older used writer (ALTA) vs. new solid-state (Mycronic SLX) on TCO?** | **Merchant wins below ~1,000 plates/yr** (unless used equipment is donated to the nonprofit + shared with fab litho). At **~1,300–1,750 plates/yr**, a **1-shift Mycronic SLX (4 FTEs) ties a 24/7 used ALTA (7 FTEs)** on full TCO (~$2,055/plate) while eliminating Ar-ion gas-laser obsolescence! Above **3,000 plates/yr**, a single SLX crushes multi-ALTA shops at **~$1,050/plate**. |
 | **How does automation cut mask-shop cost?** | **Automated CI/CD MDP/fracturing** (-90% CAD labor), **AI Automatic Defect Classification (AI ADC)** on KLA/Lasertec D2DB scans (-80–95% manual defect review), and **algorithmic scrap-and-rewrite** (skip the $500k–$1.5M FIB/RAVE repair tool — rewriting a ~$385–$535 binary plate in 45 min is cheaper!). Total automated cell: **4 FTEs (1-shift)** or **7–8 FTEs (24/7)**. |
 
@@ -2915,7 +2922,7 @@ The [main budget](https://github.com/universalfoundries/universalfoundries/blob/
 ## What to do next
 
 1. **Pursue an existing cleanroom.**
-2. **Ask a fab engineer** to check the tool groups, the repair guesses and the plate reuse.
+2. **Ask a fab engineer** to check the tool groups, the repair guesses and the plate reuse. We have a [question list](https://github.com/universalfoundries/universalfoundries/blob/main/docs/engineer-questions.md).
 3. **Collect real uptime and repair figures** for used 200 mm tools. Nothing else would improve this plan as much.
 4. **Send a donation request** with the list above to companies closing 200 mm lines.
 
@@ -3402,7 +3409,7 @@ Every single wing of the `96 × 36 m` plant maps directly to an explicit capital
 | Bay | Wing & Cleanliness | Installed Equipment & Stations | Budget Line & Physical Topology |
 |---|---|---|---|
 | **Bay R** | **Inbound Receiving Dock & Airlock** *(Dock → ISO 7 → ISO 5 pass-through)* | • Roll-up receiving dock + optical COA/barcode intake gate<br>• Two-stage de-trash & HEPA/IPA wipe-down material airlock | Included in **$20–45M Building** + **$10–18M Working capital**. Strips cardboard outside clean envelope; sized to rig replacement 200 mm mainframes in/out |
-| **Bay S** | **Clean Vaults & N₂ Reticle Library** *(ISO 5/6 clean stocker)* | • **N₂-purged 6025 reticle library** *(frozen layers + archived shuttle sets)*<br>• **2–8 °C cold vault** *(DUV resists & COB glob-top epoxies + thaw staging)*<br>• **200 mm prime wafer & tested spare-chamber stocker** | Backed by **$10–18M Working capital** + **$5–15M First spare parts**. Stores reusable frozen pad/seal masks (-15–25% masks/run) and archived shuttle sets for $0-mask graduation re-runs |
+| **Bay S** | **Clean Vaults & N₂ Reticle Library** *(ISO 5/6 clean stocker)* | • **N₂-purged 6025 reticle library** *(frozen layers + archived shuttle sets)*<br>• **2–8 °C cold vault** *(DUV resists & COB glob-top epoxies + thaw staging)*<br>• **200 mm prime wafer & tested spare-chamber stocker** | Backed by **$10–18M Working capital** + **$5–15M First spare parts**. Stores the reusable pad mask (1 of 26 plates a run) and archived shuttle sets for $0-mask graduation re-runs |
 | **Bay 0** | **In-House Captive Mask Shop** *(ISO 4/5, dedicated **$12–25M** budget line)* | • **1 Mycronic SLX laser writer** *(up to 300 runs/yr around the clock; or open-control ALTA)*<br>• **1 enclosed 6025 MaskTrack** *(develop / chrome-etch / clean)*<br>• **1 KLA D2DB defect inspector + AI ADC & pellicle station** | **Explicit $12–25M `Mask shop` line in `public-fab-budget.md`.** Pre-coated 6025 blanks only; skips a $1M FIB repair tool via **45-min auto-scrap-and-rewrite**; SMIF pass-through windows connect `Bay S → Bay 0 → Bay 2` |
 | **Bay 1** | **Thermal & Rapid Heating** *(14 of 82 wafer tools · ISO 5)* | • **11** vertical quartz furnace tubes *(12 steps, 17 WPH)*<br>• **3** rapid thermal processors / RTP *(5 steps, 20 WPH)* | 25–50 wafer vertical quartz boats match our 50-wafer shuttle with zero dummy-wafer waste. Segregated across **clean gate/well oxidation**, **LPCVD nitride/poly**, and **doped anneals** |
 | **Bay 2** | **Amber-Lit Photolithography** *(13 of 82 wafer tools · ISO 4/5, 580 nm light)* | • **3** KrF 248 nm DUV scanners *(11 critical steps, 50 WPH)*<br>• **2** full-field i-line 365 nm scanners *(19 coarse steps, 50 WPH)*<br>• **4** coat-and-develop tracks *(30 steps, 50 WPH)*<br>• **2** line-width CD-SEMs *(25 WPH)* + **2** optical overlay tools *(40 WPH)* | Yellow light blocks wavelengths <500 nm. Scanners sit **physically bridged inline** to coat/develop tracks, exposing mixed full (63), half (126), and quad (252) tartan reticles across a `25 × 33 mm` field |
@@ -3487,7 +3494,7 @@ Commercial foundries take 60–110 days in the wafer line alone — plus months 
 
 | Stop & Timeline | Where the Lot Is | What Happens — and Why It Moves Faster |
 |---|---|---|
-| **1 · Day -1 (Inbound & Vaults)** | **Bay R → Bay S · Receiving, Airlock & N₂ Vaults** | Prime 200 mm wafers, pre-coated 6025 quartz blanks, and panelized `21×51 mm` 40-pin 0.1" castellated PCBs enter `Bay R`, pass through the two-stage IPA wipe-down airlock, and stage in `Bay S` alongside N₂-stored reusable frozen plates (-15–25% masks/run), archived reorder mask sets ($0 mask cost), and 2–8 °C DUV resists |
+| **1 · Day -1 (Inbound & Vaults)** | **Bay R → Bay S · Receiving, Airlock & N₂ Vaults** | Prime 200 mm wafers, pre-coated 6025 quartz blanks, and panelized `21×51 mm` 40-pin 0.1" castellated PCBs enter `Bay R`, pass through the two-stage IPA wipe-down airlock, and stage in `Bay S` alongside the N₂-stored reusable pad plate (1 of 26 a run), archived reorder mask sets ($0 mask cost), and 2–8 °C DUV resists |
 | **2 · Day 0 (Tue 24:00)** | **Bay 0 · Clockwork Freeze & Tartan Tiler** | Shuttle closes on schedule regardless of paid fill: Full (`3.48×3.48 mm`), Half (`1.70×3.48 mm`), and Quad (`1.70×1.70 mm`) projects pack onto one tartan reticle with 100% straight saw streets, while unsold slots auto-fill with open SPICE sweeps and free open IP blocks |
 | **3 · Days 1–2** | **Bay 0 · In-House $12–25M Mask Shop** | Frozen pad/passivation plates pull from `Bay S` via the SMIF pass-through; ~25 new 6025 plates write on the Mycronic SLX (~35–45 min/plate), develop/etch in the enclosed MaskTrack, pass KLA D2DB + AI ADC (45-min scrap-and-rewrite instead of $1M FIB repair), pelliclize, and pass straight into `Bay 2` |
 | **4 · Day 3** | **Bay 5 & Spine · 50-Wafer Cassette Launch** | Two 25-wafer cassettes (**50 wafers = 1,300 raw shots/reticle**) receive SEMI T7 laser-scribed genealogy IDs in `Bay 5` and roll down the 6.4 m spine on an operator's AI-dispatched cart — skipping $20–50M of rigid ceiling OHT rails |
@@ -3514,7 +3521,7 @@ Doing that safely relies on the three-step progression in [`agent-architecture.m
 
 | Shuttle Stage | Open Stack & Agent Role | How Performance Improves vs. Legacy Closed Workflow | Hard Safety / Approval Bound |
 |---|---|---|---|
-| **1. Day -1 · Receiving & N₂ Vaults** | OCR Certificate-of-Analysis parser + RFID 2–8 °C thaw-clock + N₂ reticle-library lifecycle ledger | Links wafer/blank/resist batch IDs to final yield, stages reusable frozen masks (-15–25% plates/run) and $0-mask reorder sets, and blocks un-thawed or expired CAR/COB epoxy | Electromagnetic dual-door airlock interlocks, N₂ O₂-depletion alarms, and two-person EHS chemical sign-off |
+| **1. Day -1 · Receiving & N₂ Vaults** | OCR Certificate-of-Analysis parser + RFID 2–8 °C thaw-clock + N₂ reticle-library lifecycle ledger | Links wafer/blank/resist batch IDs to final yield, stages the reusable pad mask (1 of 26 plates a run) and $0-mask reorder sets, and blocks un-thawed or expired CAR/COB epoxy | Electromagnetic dual-door airlock interlocks, N₂ O₂-depletion alarms, and two-person EHS chemical sign-off |
 | **2. Day 0 · Freeze & Tartan Tiling** | Open-PDK CI/CD (`KLayout`/`Magic`/`Netgen`) + tartan straight-street packer + `BoTorch` OPC/SPICE Experiment Planner | Collapses 2–6 weeks of manual CAD review into <12 hrs overnight, mixing 63–252 full/half/quad tiles/reticle and filling excess ramp-up slots with closed-loop OPC/ILT litho gauges, SPICE arrays & free IP | Customer tiles run frozen validated OPC & deterministic DRC/MRC gates; experimental agent OPC/ILT stays sandboxed in unsold slots |
 | **3. Days 1–2 · In-House Mask Shop** | Differentiable open OPC/ILT (calibrated on `Bay 2` scanner data) + ViT/CNN AI ADC + Hopkins printability gate | Writes stepper-matched serifs/SRAFs/ILT at $0 extra SLX raster write time, cuts MPW nuisance defect review 80–95%, and replaces a $1M FIB repair bottleneck with 45-min plate rewrite | Deterministic MRC, CD, registration, and aerial-image bridging gates before any reticle crosses `Bay 0 → Bay 2` |
 | **4. Day 3 · Cassette Launch & Dispatch** | Open SEMI T7 OCR genealogy + Event-Driven RL Q-time dispatcher → operator tablets & Year 4 humanoid gRPC API | Replaces $20–50M of rigid ceiling OHT with dynamic software routing across mismatched bays, enforcing strict clean-to-furnace Q-times and capturing task traces for night-shift robots | Barcode/RFID cassette-to-tool handshake blocks loading a metal-contaminated cassette into an FEOL tool |
@@ -3535,7 +3542,7 @@ Every one of the **20 wafer-line tool groups** (82 tools in [`models/used_tool_f
 |---|---|---|---|---|
 | **Bay R** | **Inbound dock & COA gate** (1) | Paper Certificates of Analysis never link raw wafer Ω-cm, 6025 blank resist lot, or PCB batch to yield drift | Barcode/QR + OCR COA parser writing vendor lot specs directly into the Unified Namespace inventory graph | Auto-quarantines out-of-spec or near-expiry lots at the dock and enables instant upstream ingot/blank root-cause correlation |
 | **Bay R** | **De-trash & IPA airlock** (1) | Cardboard and unlogged hand-carries through pass-throughs trigger ISO 5 particle spikes | Interlocked magnetic door controller + continuous airborne particle counter + RFID asset gate into `Bay S` | Holds clean-spine particle counts flat during daily restocking without costly automated warehouse tunnels |
-| **Bay S** | **N₂ 6025 reticle library** (1) | Manual reticle cabinets lose track of cumulative UV joules, pellicle age, and crystal haze before re-runs | RFID SMIF-pod N₂ cabinet + open reticle lifecycle ledger enforcing KLA pellicle re-check intervals | Enables frictionless $0-mask graduation re-orders (1k–10k chips) and 15–25% frozen-mask reuse without repeating haze defects |
+| **Bay S** | **N₂ 6025 reticle library** (1) | Manual reticle cabinets lose track of cumulative UV joules, pellicle age, and crystal haze before re-runs | RFID SMIF-pod N₂ cabinet + open reticle lifecycle ledger enforcing KLA pellicle re-check intervals | Enables frictionless $0-mask graduation re-orders (1k–10k chips) and reuse of the pad mask without repeating haze defects |
 | **Bay S** | **2–8 °C CAR & epoxy vault** (1) | Under-thawed DUV resist (micro-bubbles) or expired COB glob-top syringes scrap whole lots | Continuous RTD cold-chain logger + RFID 12-hr thaw-clock tied to `Bay 2` track and `Bay 8` dispenser locks | Schedules bottle pull-and-thaw ahead of shuttle demand and blocks un-thawed or expired syringes from running |
 | **Bay S** | **Wafer & spare-chamber bay** (1) | Vintage 200 mm tools stall for weeks when a scarce RF matchbox, Ar-ion tube, or dry pump fails unspared | Predictive spares reorder engine coupling `B1` MCSA / chamber RF-drift trends to lead-time buffer thresholds | Stages pre-tested drop-in pump/matchbox spares ahead of wear-out so 30-day shuttles never wait on broker freight |
 | **Bay 0** | **Mycronic SLX / Open ALTA** (1) | Static closed commercial OPC ($1M+ EDA licenses); merchant e-beam shot-count penalties on complex OPC/ILT; EOL ALTA VME/lasers | Open `KLayout`/OASIS tartan tiler + closed-loop differentiable OPC/ILT trained on `Bay 2` scanner gauges in excess ramp-up slots | Cuts CAD-to-writer launch to <30 min and writes stepper-matched serifs/SRAFs/ILT at $0 extra SLX raster write time (widening 180 nm DOF & unlocking 130 nm) |
@@ -4049,7 +4056,56 @@ Korean press puts the Samsung sale at several tens of billions of won for about 
 
 ---
 
-<!-- Chapter 32. Reviewing This Whitepaper with an LLM — docs/review-guide.md -->
+<!-- Chapter 32. Questions for a Fab Engineer — docs/engineer-questions.md -->
+
+# Questions for a Fab Engineer
+
+> **Status: Draft (25 December 2026).** The answers that would change [our plan](https://github.com/universalfoundries/universalfoundries/blob/main/docs/optimized-plan.md) most, for anyone who has run or maintained a 200 mm line. Rough numbers from memory are welcome. Please share only public or general experience: nothing confidential, under NDA or export-controlled ([`SCOPE.md`](https://github.com/universalfoundries/universalfoundries/blob/main/SCOPE.md)).
+
+**The plan in brief:** a nonprofit, open 180 nm fab built from used 200 mm tools. It would make 1,500 wafers a month in shared runs of 50 wafers. The [draft flow](https://github.com/universalfoundries/universalfoundries/blob/main/docs/process-flow.md) has 146 steps, 30 exposures and five aluminum metal layers. Our goal is nine runs in ten back within 60 days.
+
+**If you have ten minutes, answer Q1 to Q3.**
+
+## Keeping used tools running
+
+**Q1. How much of the time is a well-kept used tool ready to run?** We assume 75% for every type. At 65%, our average run slips from 51 days to 71. Which types are much better or worse?
+
+**Q2. How long does a typical repair take, including getting parts and requalifying the tool?** We assume 24 hours. At 72 hours, fewer than half our runs make 60 days.
+
+**Q3. Which used tools should we avoid,** because parts are gone, the software is locked, or only the maker can fix them? Which models would you buy?
+
+**Q4. How many maintenance people would 110 tools need?** Our assumptions imply about 28 breakdowns a day.
+
+## The tool list
+
+**Q5. Which tools can safely share work, and which must stay apart?** We have 8 wet benches, split only into before metal and after metal. We suspect that is too simple.
+
+**Q6. Is anything missing, or badly short?** The full list of 110 is in [the plan](https://github.com/universalfoundries/universalfoundries/blob/main/docs/optimized-plan.md). For example, do we need a tool to clean the back of the wafer?
+
+**Q7. How much time goes to things we left out?** These are changing implant species, scheduled maintenance, first-wafer checks, and time limits between cleaning and furnace steps.
+
+**Q8. Is 30 minutes a visit fair for moving and loading a lot** without automated handling? Each run makes 301 tool visits in our model.
+
+## The process
+
+**Q9. Can the 1.8 V PMOS share its extension implant with the other PMOS transistors?** We assume the P+ plate can serve them all. If it is too deep for a 0.18 µm gate, we need another plate.
+
+**Q10. Can we use the three threshold plates twice,** for the threshold and extension implants? If not, we need three more plates a run.
+
+**Q11. How would you protect a 4 nm gate oxide** from boron, and from the oxide etches before it is grown?
+
+**Q12. How would you build the 10 V transistors** without adding masks?
+
+## What we will do with the answers
+
+We will change the assumptions, rerun the [simulation](https://github.com/universalfoundries/universalfoundries/blob/main/models/fab_line_sim.py), and publish what moved. We will credit you or leave you out, as you prefer.
+
+**To reply:** open a [GitHub issue](https://github.com/universalfoundries/universalfoundries/issues), which is public, or use the form on [universalfoundries.org](https://universalfoundries.org).
+
+
+---
+
+<!-- Chapter 33. Reviewing This Whitepaper with an LLM — docs/review-guide.md -->
 
 # Reviewing the Whitepaper with an LLM
 

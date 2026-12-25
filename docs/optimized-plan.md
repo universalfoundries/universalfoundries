@@ -152,7 +152,7 @@ The [main budget](public-fab-budget.md) and the [fab tour](fab-walkthrough.md) s
 ## What to do next
 
 1. **Pursue an existing cleanroom.**
-2. **Ask a fab engineer** to check the tool groups, the repair guesses and the plate reuse.
+2. **Ask a fab engineer** to check the tool groups, the repair guesses and the plate reuse. We have a [question list](engineer-questions.md).
 3. **Collect real uptime and repair figures** for used 200 mm tools. Nothing else would improve this plan as much.
 4. **Send a donation request** with the list above to companies closing 200 mm lines.
 

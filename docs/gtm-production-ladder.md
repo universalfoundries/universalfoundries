@@ -2,6 +2,8 @@
 
 > **Status: Business Model & Customer GTM Analysis (December 2026).** Grounded in [`models/gtm_ladder.py`](../models/gtm_ladder.py), [`docs/cost-per-die.md`](cost-per-die.md), and the standardized `3.48 × 3.48 mm` QFN-48 tile ([`docs/die-size-trade-study.md`](die-size-trade-study.md)).
 
+**The 26-day turnaround here is a goal, not a forecast.** Our [simulation](optimized-plan.md) averages about 51 days with 110 tools, and 118 with our starting set of 82.
+
 ## The Problem: Prototyping Alone Is Not a Go-To-Market Story
 
 At **$12–$35 per packaged QFN-48 chip** (50–100 units in <30 days), Universal Foundries is dramatically faster and cheaper than traditional MPW shuttles for **design iteration and prototyping**.
