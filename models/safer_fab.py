@@ -13,6 +13,7 @@ from typing import Any
 from fab_line_sim import results
 from fab_optimizer import Counts, by_tool, load, opening
 from fast_fab import GOAL_DAYS, QUICK, SPARE, change, cheapest, line_for, r, tools_in
+from process_flow import load as load_flow
 from voltage_menu import options
 
 SETUP_HOURS, HOLDS, EXTRA = 0.5, 1.25, 1.5  # a lot at a tool, time on hold, and all wafers for each customer wafer
@@ -22,8 +23,6 @@ SPARES = (0.5, 7)  # the same outages, if we hold parts or a donor machine
 READY = {"implanter": 0.725, "Etch": 0.775, "insulator": 0.775, "Gap-fill": 0.775, "Tungsten dep": 0.775}  # with scheduled service
 READY_OTHERS = 0.85
 SIM = {"reps": 6, "years": 1.5}
-# Steps a published 0.18 um process does without: threshold masks of their own, and separate 1.8 V PMOS implants
-SHARED = ("TN", "TNS", "TP", "TPS", "LVNT", "LVNTS", "LVPT", "LVPTS", "LVPX", "LVPXI", "LVPXH", "LVPXS")
 
 
 def ready(groups: Any) -> dict[str, float]:
@@ -84,7 +83,7 @@ def main() -> int:
         print("Added:", ", ".join(f"{p} +{n}" for p, n in more.items()))
         print("To open, $M:", r(opening(cfg, by_tool(line, final), line.grows, case="existing_cleanroom")))
         again = results({"goal": (final, c), "52 runs": (final, safer(52, start, outages, skip, 3.0)), "every voltage": (final, {**c, "menu": [(1, ())]}),
-                         "every voltage, shared masks": (final, {**c, "menu": [(1, SHARED)]})}, reps=16, years=1.5)
+                         **{f"redraft, {n}": (final, {**c, "redraft": True, "menu": [(1, tuple(o))]}) for n, o in options(load_flow()).items()}}, reps=16, years=1.5)
         print("; ".join(f"{k} {x['mean']:.1f}/{x['p90']:.1f}" for k, x in again.items()), flush=True)
     return 0
 

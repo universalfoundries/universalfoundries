@@ -4,7 +4,7 @@ import sys
 import unittest
 
 from chip_offers import DEFAULT_PATH, full
-from process_flow import load, plates
+from process_flow import FIRST_PATH, load, plates
 from wiring_tile import MEASURED_PATH, ROOT, SRAM_BLOCK_MM2, TILES, split, usable_columns, wiring_offer
 
 sys.path.insert(0, str(ROOT / "tile"))
@@ -32,7 +32,7 @@ class WiringTileTests(unittest.TestCase):
         self.assertEqual(chains([("a", "b"), ("c", "d")]), 2)
 
     def test_only_wiring_plates_are_new(self) -> None:
-        before, after = split(load())
+        before, after = split(load(FIRST_PATH))
         self.assertEqual((plates(after), plates(before)), (11, 16))
         o = json.loads(DEFAULT_PATH.read_text(encoding="utf-8"))["offers"]
         self.assertEqual([round(full(x).direct_cost_usd) for x in (o, wiring_offer(o, 10))], [1447, 1272])

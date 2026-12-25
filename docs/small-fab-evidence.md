@@ -10,7 +10,7 @@
 2. **About 85 tools and a good stock of spare parts meet it, with a day to spare.** Without the spares, it takes about 91 tools and leaves no slack.
 3. **No fab like ours has shown it.** We found no 200 mm, 130–180 nm fab that moves every lot in under a day per mask exposure. Our closest match quotes two or three days.
 4. **Rare, long outages matter more than ordinary repairs.** Our old simulation left them out.
-5. **Every voltage in 30 days now looks out of reach.** With the same 85 tools, nine in ten take about 47 days. Sharing more masks could cut that to about 39.
+5. **Every voltage in 30 days now looks out of reach.** With the same 85 tools, nine in ten take about 47 days. [Sharing more masks](process-flow.md) could cut that to about 38.
 
 **So 30 days is a goal to work toward, and 60 is still what we should promise first.**
 
@@ -95,14 +95,16 @@ A [2005 thesis](https://repository.rit.edu/theses/7154/) describes a working 0.1
 - **It has no separate threshold masks.** Implants through the well masks set the turn-on voltages.
 - **The catch:** the two PMOS types cannot be adjusted separately. The thesis says so.
 
-If we did the same, runs with every voltage would need less work:
+We have [redrafted our process flow](process-flow.md) around this. On the same 85 tools with spare parts:
 
-| Every voltage, 85 tools with spare parts | Steps | Exposures | Plates | Average days | Nine in ten back by |
+| Voltages | Steps | Exposures | Plates | Average days | Nine in ten back by |
 |---|---:|---:|---:|---:|---:|
-| Our draft | 146 | 30 | 27 | 40 | 47 |
-| **Sharing like the thesis** | **134** | **25** | **24** | **34** | **39** |
+| Everything, first draft | 146 | 30 | 27 | 40 | 47 |
+| **Everything, new draft** | **130** | **25** | **24** | **33** | **38** |
+| 1.8 and 3.3 V, first draft | 131 | 25 | 23 | 32 | 35 |
+| **1.8 and 3.3 V, new draft** | **121** | **22** | **21** | **29** | **32** |
 
-This needs the spare parts. With 91 tools and no spares, sharing saves almost nothing. Runs that use only 3.3 V would not change, because they already share masks. Whether our 5, 6 and 10 V transistors still work with this sharing is not tested.
+This needs the spare parts. Runs that use only 3.3 V do not change, because they already share masks. Whether our 5, 6 and 10 V transistors still work with this sharing is not tested.
 
 ### Our transistor simulator is not good enough yet
 

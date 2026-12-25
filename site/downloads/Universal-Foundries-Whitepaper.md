@@ -1,6 +1,6 @@
 # Universal Foundries — Technical & Economic Whitepaper (Markdown edition)
 
-> Generated 2026-12-25 from https://github.com/universalfoundries/universalfoundries (rev `6a0bf13`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
+> Generated 2026-12-25 from https://github.com/universalfoundries/universalfoundries (rev `8c5b439`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
 
 > Reviewing this with an LLM? Start at the last chapter, "Reviewing This Whitepaper with an LLM".
 
@@ -36,7 +36,7 @@
 - 28. Fifty Chips in Thirty Days
 - 29. Does the 30-Day Plan Survive the Evidence?
 - 30. How Many People the Fab Needs
-- 31. Our Process Flow: A First Draft
+- 31. Our Process Flow: Second Draft
 - 32. Walking Through the Concept Fab
 - 33. Open Fab Budget: What It Costs & What It Buys
 - 34. Who Could Fill the Fab
@@ -2680,7 +2680,7 @@ We found [no suitable running fab for sale](https://github.com/universalfoundrie
 
 It is also where AI could help most: planning experiments, reading measurements and tuning recipes. Publishing as we go lets others help too.
 
-The [first draft of the process flow](https://github.com/universalfoundries/universalfoundries/blob/main/docs/process-flow.md) lists 146 steps and 27 mask plates, for transistors from 1.8 to 10 V. Tool visits in the cost model now come from it. This tool list was sized for cost, not speed: **our [optimized plan](https://github.com/universalfoundries/universalfoundries/blob/main/docs/optimized-plan.md) recommends opening with 90 tools** to bring nine runs in ten back within 60 days, and growing to 111 if they prove less reliable than we hope.
+The first draft of the process flow lists 146 steps and 27 mask plates, for transistors from 1.8 to 10 V. Tool visits in the cost model come from it. A [second draft](https://github.com/universalfoundries/universalfoundries/blob/main/docs/process-flow.md) needs only 130 steps and 24 plates, but we keep the larger counts until it is proven. This tool list was sized for cost, not speed: **our [optimized plan](https://github.com/universalfoundries/universalfoundries/blob/main/docs/optimized-plan.md) recommends opening with 90 tools** to bring nine runs in ten back within 60 days, and growing to 111 if they prove less reliable than we hope.
 
 ## What a tenfold gain from AI would change
 
@@ -3109,7 +3109,7 @@ python3 models/turnaround_outlook.py   # can we beat 60 days?
 
 > **Status: Draft for critique (25 December 2026).** Simulated with [`models/voltage_menu.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/voltage_menu.py) on the 90-tool plan with good upkeep. It was written by AI. Which steps each option can drop is our judgment, and no process engineer has checked it.
 
-**Newer:** these figures leave out setup time for each lot. With setup included, [runs of 10 wafers](https://github.com/universalfoundries/universalfoundries/blob/main/docs/run-size.md) average 31 days for 3.3 V only and 37 for everything. We now suggest [runs of 5, starting with 3.3 V](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fifty-chips-thirty-days.md).
+**Newer:** these figures leave out setup time for each lot. With setup included, [runs of 10 wafers](https://github.com/universalfoundries/universalfoundries/blob/main/docs/run-size.md) average 31 days for 3.3 V only and 37 for everything. We now suggest [runs of 5, starting with 3.3 V](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fifty-chips-thirty-days.md). They also use the first draft of our process. The [second draft](https://github.com/universalfoundries/universalfoundries/blob/main/docs/process-flow.md) needs 22 exposures for 1.8 and 3.3 V, 23 for 3.3 to 10 V and 25 for everything.
 
 **The idea:** a chip that needs only one voltage should not wait for steps that make the others.
 
@@ -3277,7 +3277,7 @@ This is the smallest set we found for 3.3 V chips, with at least two tools in ev
 
 **We suggest 83, not 82.** The 83rd is a third furnace tube for general oxides. Without it, 60% more wafers in the line, such as extra test wafers, push nine in ten from 24 days to 240. With it, they take 28.
 
-**Every group of tools is still needed.** Chips that use only 3.3 V skip 32 of the 146 steps, but no whole group.
+**Every group of tools is still needed.** Chips that use only 3.3 V skip 32 of the 146 steps in the first draft of our process, but no whole group.
 
 ### Could we open with single tools?
 
@@ -3434,7 +3434,7 @@ python3 models/fast_fab.py   # about a minute on a fast desktop
 2. **About 85 tools and a good stock of spare parts meet it, with a day to spare.** Without the spares, it takes about 91 tools and leaves no slack.
 3. **No fab like ours has shown it.** We found no 200 mm, 130–180 nm fab that moves every lot in under a day per mask exposure. Our closest match quotes two or three days.
 4. **Rare, long outages matter more than ordinary repairs.** Our old simulation left them out.
-5. **Every voltage in 30 days now looks out of reach.** With the same 85 tools, nine in ten take about 47 days. Sharing more masks could cut that to about 39.
+5. **Every voltage in 30 days now looks out of reach.** With the same 85 tools, nine in ten take about 47 days. [Sharing more masks](https://github.com/universalfoundries/universalfoundries/blob/main/docs/process-flow.md) could cut that to about 38.
 
 **So 30 days is a goal to work toward, and 60 is still what we should promise first.**
 
@@ -3519,14 +3519,16 @@ A [2005 thesis](https://repository.rit.edu/theses/7154/) describes a working 0.1
 - **It has no separate threshold masks.** Implants through the well masks set the turn-on voltages.
 - **The catch:** the two PMOS types cannot be adjusted separately. The thesis says so.
 
-If we did the same, runs with every voltage would need less work:
+We have [redrafted our process flow](https://github.com/universalfoundries/universalfoundries/blob/main/docs/process-flow.md) around this. On the same 85 tools with spare parts:
 
-| Every voltage, 85 tools with spare parts | Steps | Exposures | Plates | Average days | Nine in ten back by |
+| Voltages | Steps | Exposures | Plates | Average days | Nine in ten back by |
 |---|---:|---:|---:|---:|---:|
-| Our draft | 146 | 30 | 27 | 40 | 47 |
-| **Sharing like the thesis** | **134** | **25** | **24** | **34** | **39** |
+| Everything, first draft | 146 | 30 | 27 | 40 | 47 |
+| **Everything, new draft** | **130** | **25** | **24** | **33** | **38** |
+| 1.8 and 3.3 V, first draft | 131 | 25 | 23 | 32 | 35 |
+| **1.8 and 3.3 V, new draft** | **121** | **22** | **21** | **29** | **32** |
 
-This needs the spare parts. With 91 tools and no spares, sharing saves almost nothing. Runs that use only 3.3 V would not change, because they already share masks. Whether our 5, 6 and 10 V transistors still work with this sharing is not tested.
+This needs the spare parts. Runs that use only 3.3 V do not change, because they already share masks. Whether our 5, 6 and 10 V transistors still work with this sharing is not tested.
 
 ### Our transistor simulator is not good enough yet
 
@@ -3636,21 +3638,52 @@ python3 models/fab_staffing.py
 
 ---
 
-<!-- Chapter 31. Our Process Flow: A First Draft — docs/process-flow.md -->
+<!-- Chapter 31. Our Process Flow: Second Draft — docs/process-flow.md -->
 
-# Our Process Flow: A First Draft
+# Our Process Flow: Second Draft
 
-> **Status: Draft for critique (24 December 2026).** A step list for our own open process, from [`models/process_flow.json`](https://github.com/universalfoundries/universalfoundries/blob/main/models/process_flow.json). It was drafted by AI from public sources, and nobody with fab experience has checked it. It is a list of steps and targets, not a recipe.
+> **Status: Draft for critique (25 December 2026).** A step list for our own open process, from [`models/process_flow.json`](https://github.com/universalfoundries/universalfoundries/blob/main/models/process_flow.json). It was drafted by AI from public sources, and nobody with fab experience has checked it. It is a list of steps and targets, not a recipe.
 
 We plan to develop our own process in the 130–180 nm class and publish all of it: steps, recipes, measurements and failures. This draft gives us something to simulate, cost and argue about.
 
 ## What we found
 
 1. **One process for 1.8, 3.3, 5, 6 and 10 V.** It serves dense logic, sensors, power and analog on the same wafer.
-2. **The draft has 146 steps, 30 exposures and 27 mask plates,** with five layers of aluminum wiring.
-3. **Reusing plates keeps 1.8 V affordable.** Drawn simply, it adds six plates. Using two threshold plates twice cuts that to four.
-4. **10 V may cost no extra mask.** GlobalFoundries offers 10 V transistors, and its published mask list has no mask just for them.
-5. **1.8 V costs time as well.** It takes about ten more tools to keep the same speed ([`optimized-plan.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/optimized-plan.md)).
+2. **The new draft has 130 steps, 25 exposures and 24 mask plates,** with five layers of aluminum wiring. The first draft had 146, 30 and 27.
+3. **The savings come from a process that worked.** A [2005 thesis](https://repository.rit.edu/theses/7154/) describes 1.8 V and 3.3 V transistors that share more masks than we had planned.
+4. **Runs with every voltage would be about a week faster:** nine in ten back by day 38, not day 47.
+5. **Our 5, 6 and 10 V transistors are the open question.** The thesis has none, so nobody has shown that they can share these masks.
+
+**Tool plans and budgets still use the [first draft](https://github.com/universalfoundries/universalfoundries/blob/main/models/process_flow_first_draft.json).** It needs more of every busy tool, so they stay on the safe side until the sharing is proven.
+
+## What changed from the first draft
+
+| | First draft | This draft |
+|---|---|---|
+| Turn-on voltages | Four threshold masks, plus an implant in each well | Set by two implants in each well, through the well masks |
+| PMOS extensions | One mask for 1.8 V, another for 3.3 to 10 V | One for every voltage, using the P+ plate |
+| Pocket implants, which control short gates | 1.8 V only | Every PMOS, and the 1.8 V and 3.3 V NMOS |
+| NMOS extensions | Three masks | The same three masks |
+
+Here is what it does to turnaround, on the [85 tools with spare parts](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md) and runs of 5 wafers:
+
+| Voltages | Exposures, first draft | Now | Nine in ten back by, first draft | Now |
+|---|---:|---:|---:|---:|
+| 1.8 V only | 20 | 20 | Day 30 | Day 29 |
+| 3.3 V only | 20 | 20 | Day 29 | Day 29 |
+| 1.8 and 3.3 V | 25 | 22 | Day 35 | **Day 32** |
+| 3.3 to 10 V | 25 | 23 | Day 34 | **Day 33** |
+| Everything | 30 | 25 | Day 47 | **Day 38** |
+
+**What we give up:**
+
+- **Separate control.** Changing a shared implant moves the 1.8 V and 3.3 V PMOS together. The thesis says a threshold mask for each transistor would give better control, at the cost of more masks.
+- **Perhaps the 5 V PMOS target.** A rough hand estimate from the thesis's long transistors puts 5 to 10 V PMOS near −1.1 V. That suits our 10 V target of −1.02 V, but not −0.83 V for 5 V. NMOS comes out near 0.6 V, against 0.70 to 0.84 V. The same estimate misses the thesis's own 1.8 V transistors by 0.1 to 0.2 V.
+- **Perhaps breakdown voltage.** Pocket implants strengthen the field at the drain, which could hurt 5 to 10 V PMOS.
+
+**If the higher voltages need their own mask, each one adds a plate and about a day and a half.**
+
+**Why we do not copy the thesis's doses here:** it allows copying only for non-commercial use, and it seems to describe a company's real process. We take the general idea of which implants are shared, and link to the rest. We need legal advice before using more of it.
 
 ## Why all five voltages
 
@@ -3694,7 +3727,7 @@ Each adds steps to the same flow. We can prove the main flow first, then add the
 | Precision capacitors | 1 | 7 | Analog; probably the first to add |
 | High-value resistors | 1 | 5 | Analog, in less area |
 
-If every run used every module, we would need one more resist stripper.
+With the first draft, running every module on every run would need one more resist stripper. The new draft frees enough time to avoid that.
 
 ## What we are learning from
 
@@ -3703,15 +3736,17 @@ If every run used every module, we would need one more resist stripper.
 | [SKY130 Process Technology](https://sky130-process-tech.readthedocs.io/), by Tim 'mithro' Ansell (Apache 2.0) | The order of steps, tool types, and the 20 V module | Recipes, which are not public. The site warns that AI was used |
 | [GF180MCU](https://github.com/google/gf180mcu-pdk), GlobalFoundries (Apache 2.0) | The [mask list](https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_04_3.html), voltages and electrical targets | The order of steps, or recipes |
 | [Berkeley baseline reports](https://nanolab.berkeley.edu/public/process/baseline/baseline.shtml), 2005–2012 | Implant doses and energies, and a full step list for a working 0.35 µm process | Voltages above 3.3 V, or 180 nm wiring |
+| [A 0.18 µm process](https://repository.rit.edu/theses/7154/), Zeki Gurcan, Rochester Institute of Technology, 2005 | Which masks and implants 1.8 V and 3.3 V transistors can share | Voltages above 3.3 V, 3.3 V gates shorter than 0.40 µm, and some of the anneals |
 | [SKY130 measured data](https://github.com/google/skywater-pdk-sky130-raw-data) | Not used yet. Real 5, 16 and 20 V transistors to check simulations against | How the wafers were made |
 | [IHP's open design kit](https://github.com/IHP-GmbH/IHP-Open-PDK) | Not studied yet | |
 
-**Two ideas we borrowed:**
+**Three ideas we borrowed:**
 
-- **Use one plate twice.** Berkeley uses its P+ plate for both the extension and the source and drain. We extend the idea to the threshold plates for 1.8 V NMOS, 1.8 V PMOS and 3.3 V NMOS, which open the same areas again for the extension implants. So 30 exposures need 27 plates. We no longer share the P+ plate as Berkeley does, because it would give the 1.8 V PMOS an extension meant for higher voltages.
-- **Give 3.3 V transistors their own threshold implants.** GlobalFoundries has a mask for each type.
+- **Let the well masks set the turn-on voltages,** from the thesis. This removes four threshold masks.
+- **Share the PMOS extension and pocket between voltages,** also from the thesis.
+- **Use one plate twice.** Berkeley uses its P+ plate for both the extension and the source and drain. We can do that again now that every PMOS shares one extension, so 25 exposures need 24 plates.
 
-With five metals, and without the optional and memory-only masks, GlobalFoundries' list has 24. We have four more for 1.8 V, and lack its mask to help polish the trench fill.
+With five metals, and without the optional and memory-only masks, GlobalFoundries' list has 24. Ours has 24 too, but not the same ones. We add three, for the 1.8 V oxide and the 1.8 V and 3.3 V NMOS extensions. We leave out its two 3.3 V threshold masks and its mask to help polish the trench fill.
 
 **Rules for what we borrow:** use only sources that were published on purpose, never leaked foundry documents ([`SCOPE.md`](https://github.com/universalfoundries/universalfoundries/blob/main/SCOPE.md)). Credit and link instead of copying. Berkeley's reports are copyrighted, so we cite their facts and do not republish them. Being public does not make a method free to use, so patents need a proper check before we settle a step.
 
@@ -3724,14 +3759,12 @@ From Berkeley's [2012 run](https://www2.eecs.berkeley.edu/Pubs/TechRpts/2012/EEC
 | `NWI1` N-well implant, deep | Phosphorus | 1×10¹³ | 150 |
 | `PWI1` P-well implant, deep | Boron | 5×10¹² | 60 |
 | `PWI2` P-well implant, shallow (Berkeley's is a field implant with its own mask, so only a rough guide) | Boron | 2×10¹³ | 80 |
-| `TNI` 3.3 V NMOS threshold implant | BF₂ | 3×10¹² | 50 |
-| `TPI` 3.3 V PMOS threshold implant | Phosphorus | 2×10¹² | 30 |
 | `PLDDI` PMOS extension implant | BF₂ | 1×10¹⁴ | 10 |
 | `NLDDI` 3.3 V NMOS extension implant | Arsenic | 1×10¹⁴ | 30 |
 | `PSDI` P+ implant | Boron | 3×10¹⁵ | 20 |
 | `NSDI` N+ implant | Phosphorus | 3×10¹⁵ | 40 |
 
-**Use these to test a simulator, not our wafers.** Berkeley spreads its wells with a long furnace step, while we plan deep implants that need much higher energy. The extension doses add up two tilted passes. We found no public settings for our 5, 6 and 10 V transistors.
+**Use these to test a simulator, not our wafers.** They come from an older process with separate threshold implants, so our wells will need different doses. Berkeley spreads its wells with a long furnace step, while we plan deep implants that need much higher energy. The extension doses add up two tilted passes. We found no public settings for our 5, 6 and 10 V transistors.
 
 ## How our flow differs from SKY130
 
@@ -3742,11 +3775,13 @@ From Berkeley's [2012 run](https://www2.eecs.berkeley.edu/Pubs/TechRpts/2012/EEC
 | PMOS gate | Probably n+ (inferred) | p+ |
 | Lowest wiring layer | An extra titanium nitride layer | None; contacts go straight to metal 1 |
 
-Of our 146 steps, 88 match its kind of step, 26 change it and 32 are new.
+Of our 130 steps, 86 match its kind of step, 21 change it and 23 are new.
 
 ## What it means for the tools
 
-| Tool | Before | Now | Visits per wafer |
+This table is for the first draft, which our tool plans still use. The new draft needs 5 fewer visits each to the i-line scanners, tracks, strippers, wet benches and medium-current implanters, and one fewer to the high-current implanter.
+
+| Tool | Before | Planned | Visits per wafer |
 |---|---:|---:|---:|
 | Medium-current implanter | | 2 | 11 |
 | High-current implanter | 5, not split by type | 1 | 6 |
@@ -3756,7 +3791,7 @@ Of our 146 steps, 88 match its kind of step, 26 change it and 32 are new.
 
 - **One high-current implanter has no twin.** We rely on buying high-energy implanters that also reach high doses. That is unproven: [Tim's site](https://sky130-process-tech.readthedocs.io/en/latest/machines/high-energy-implanter.html) quotes a SkyWater entry covering both ranges, but it may describe more than one machine. The [optimized plan](https://github.com/universalfoundries/universalfoundries/blob/main/docs/optimized-plan.md) adds a second high-current implanter.
 - **Prices are the old allowance, divided up.** We need broker quotes for each type.
-- **Coarser scanners now do more.** The draft puts 19 exposures on i-line scanners and 11 on KrF. That makes the i-line field-size risk in [`used-tool-fab.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/used-tool-fab.md) more important.
+- **Coarser scanners now do more.** The new draft puts 14 exposures on i-line scanners and 11 on KrF. That makes the i-line field-size risk in [`used-tool-fab.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/used-tool-fab.md) more important.
 - **One tool may be missing.** Tim's site expects a single-wafer spin tool to clean the back of the wafer. We assume a wet bench for now.
 
 The counts leave out monitor wafers and rework. For what matters most to the budget, see [what would move the cost](https://github.com/universalfoundries/universalfoundries/blob/main/docs/used-tool-fab.md).
@@ -3767,8 +3802,8 @@ SKY130 shows that a 130 nm-class process can use aluminum wiring, KrF scanners a
 
 ## Decisions to make
 
-1. **Can the threshold plates be used twice?** If not, 1.8 V costs three more plates, and one mask writer supports fewer runs.
-2. **Can we save the PMOS extension plate?** We now give the higher-voltage PMOS their own plate, so the 1.8 V PMOS gets only its own extension. [Published processes](https://github.com/universalfoundries/universalfoundries/blob/main/docs/engineer-question-research.md) suggest it is needed. But a [2005 thesis](https://repository.rit.edu/theses/7154/) describes a working process where 1.8 V and 3.3 V PMOS share every implant, with no separate threshold masks. That could save [three plates and five exposures](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md#a-real-process-that-shares-more-masks-than-ours).
+1. **Can 5, 6 and 10 V transistors share the wells and the PMOS extension?** This is the biggest question in the new draft. If not, which mask do we add back first?
+2. **How short can the 3.3 V gate be?** The thesis uses 0.40 µm. We aim for 0.28 µm to match GF180MCU, and [our simulator](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md#our-transistor-simulator-is-not-good-enough-yet) is not good enough to settle it.
 3. **How do we keep the 4 nm oxide sound?** Boron from the p+ gates can pass through it, so it probably needs added nitrogen. The oxide etches before it also need care.
 4. **How are the 10 V transistors built?** We found no public description. We need to find a drain design that uses only the masks we have.
 5. **Cobalt or titanium silicide?** Cobalt now looks better, because 1.8 V gates are narrow. Titanium is the fallback.
@@ -3779,8 +3814,9 @@ SKY130 shows that a 130 nm-class process can use aluminum wiring, KrF scanners a
 
 1. **Ask Tim and the wafer.space team** which voltages their customers need most, and which parts of the SKY130 site to trust least.
 2. **Have a process engineer** mark what is missing or out of order.
-3. **Simulate the transistors.** Reproduce Berkeley's 0.35 µm results first, then aim for the targets above.
-4. **Turn unknown steps into experiments.** The 6 and 10 V drains, silicide and thick gate oxide come first, then the third gate oxide for 1.8 V. See [`experiments.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/experiments.md).
+3. **Fix the simulator.** It came close on Berkeley's 0.35 µm process and failed on the thesis's 0.18 µm one. Until it passes both, use it only to compare small changes.
+4. **Get legal advice** on building from the thesis.
+5. **Turn unknown steps into experiments.** The 5 to 10 V transistors in shared wells, silicide and thick gate oxide come first, then the third gate oxide for 1.8 V. See [`experiments.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/experiments.md).
 
 ## The full flow
 
@@ -3813,26 +3849,12 @@ SKY130 shows that a 130 nm-class process can use aluminum wiring, KrF scanners a
 | `DNWS` | Resist strip | changed | [9 DNIS](https://sky130-process-tech.readthedocs.io/en/latest/steps/009-dnis.html) | – | – | Moved with its mask |
 | `NW` | **N-well mask** | kept | [17 NWM](https://sky130-process-tech.readthedocs.io/en/latest/steps/017-nwm.html) | 5 | 6 |  |
 | `NWI1` | N-well implant, deep | kept | [18 NWI](https://sky130-process-tech.readthedocs.io/en/latest/steps/018-nwi.html) | – | 8 |  |
-| `NWI2` | N-well implant, shallow | changed | [19 NWI2](https://sky130-process-tech.readthedocs.io/en/latest/steps/019-nwi2.html) | – | – | We assume a medium-current tool; the site lists either type |
-| `PVT` | PMOS threshold implant, 5 and 6 V | changed | [20 LVTPI](https://sky130-process-tech.readthedocs.io/en/latest/steps/020-lvtpi.html) | – | – | Through the N-well mask, so all PMOS get it |
+| `NWI2` | N-well implant, shallow; sets PMOS thresholds | changed | [19 NWI2](https://sky130-process-tech.readthedocs.io/en/latest/steps/019-nwi2.html) | – | – | Sets the threshold of every transistor in this well. The 2005 thesis does it this way. We assume a medium-current tool |
 | `NWS` | Resist strip | kept | [21 LVTPIS](https://sky130-process-tech.readthedocs.io/en/latest/steps/021-lvtpis.html) | – | – |  |
 | `PW` | **P-well mask** | kept | [26 PWBM](https://sky130-process-tech.readthedocs.io/en/latest/steps/026-pwbm.html) | 18 | 11 |  |
 | `PWI1` | P-well implant, deep | kept | [27 PWI](https://sky130-process-tech.readthedocs.io/en/latest/steps/027-pwi.html) | – | 13 |  |
-| `PWI2` | P-well implant, shallow | changed | [28 PWI2](https://sky130-process-tech.readthedocs.io/en/latest/steps/028-pwi2.html) | – | 19, 20 | We assume a medium-current tool; the site lists either type |
-| `NVT` | NMOS threshold implant, 5 and 6 V | new | – | – | – | Through the P-well mask, so all NMOS get it |
+| `PWI2` | P-well implant, shallow; sets NMOS thresholds | changed | [28 PWI2](https://sky130-process-tech.readthedocs.io/en/latest/steps/028-pwi2.html) | – | 19, 20 | Sets the threshold of every transistor in this well. The 2005 thesis does it this way. We assume a medium-current tool |
 | `PWS` | Resist strip | kept | [29 PWIS](https://sky130-process-tech.readthedocs.io/en/latest/steps/029-pwis.html) | – | – |  |
-| `TN` | **3.3 V NMOS threshold mask** | changed | [14 LVTNM](https://sky130-process-tech.readthedocs.io/en/latest/steps/014-lvtnm.html) | 61 | 25 | GF180MCU has this mask; the thinner oxide needs its own dose |
-| `TNI` | 3.3 V NMOS threshold implant | changed | [15 LVTNI](https://sky130-process-tech.readthedocs.io/en/latest/steps/015-lvtni.html) | – | 26 | For 3.3 V transistors, not a low-threshold option |
-| `TNS` | Resist strip | kept | [16 LVTNIS](https://sky130-process-tech.readthedocs.io/en/latest/steps/016-lvtnis.html) | – | – |  |
-| `TP` | **3.3 V PMOS threshold mask** | changed | [22 HVTPM](https://sky130-process-tech.readthedocs.io/en/latest/steps/022-hvtpm.html) | 64 | 27 | GF180MCU has this mask; the thinner oxide needs its own dose |
-| `TPI` | 3.3 V PMOS threshold implant | changed | [23 PCHI](https://sky130-process-tech.readthedocs.io/en/latest/steps/023-pchi.html) | – | 28 | For 3.3 V transistors, not a high-threshold option |
-| `TPS` | Resist strip | kept | [25 PCHIS](https://sky130-process-tech.readthedocs.io/en/latest/steps/025-pchis.html) | – | – |  |
-| `LVNT` | **1.8 V NMOS threshold mask** | new | – | – | – |  |
-| `LVNTI` | 1.8 V NMOS threshold implant | new | – | – | – |  |
-| `LVNTS` | Resist strip | new | – | – | – |  |
-| `LVPT` | **1.8 V PMOS threshold mask** | new | – | – | – |  |
-| `LVPTI` | 1.8 V PMOS threshold implant | new | – | – | – |  |
-| `LVPTS` | Resist strip | new | – | – | – |  |
 | `WELLRTA` | Well anneal | kept | [34 RTAI](https://sky130-process-tech.readthedocs.io/en/latest/steps/034-rtai.html) | – | – |  |
 
 ### Gate
@@ -3856,23 +3878,21 @@ SKY130 shows that a 130 nm-class process can use aluminum wiring, KrF scanners a
 
 | Step | What it does | Status | SKY130 step | GF mask | Berkeley step | Note |
 |---|---|---|---|---|---|---|
-| `NLDD` | **3.3 V NMOS extension mask** | new | – | – | 34 | Reuses the 3.3 V NMOS threshold plate, so it costs no new plate |
+| `NLDD` | **3.3 V NMOS extension mask** | new | – | – | 34 | Has its own plate now that the threshold plate is gone |
 | `NLDDI` | 3.3 V NMOS extension implant | new | – | – | 35 |  |
+| `NLDDH` | 3.3 V NMOS pocket implant | new | – | – | – | From the thesis. Raises the threshold of short gates, so no threshold mask is needed |
 | `NLDDS` | Resist strip | new | – | – | – |  |
 | `HNLDD` | **5 and 6 V NMOS extension mask** | changed | [68 HVNTM](https://sky130-process-tech.readthedocs.io/en/latest/steps/068-hvntm.html) | 1L | – | Aimed at 6 V, not 5 V |
 | `HNLDDI` | 5 and 6 V NMOS extension implant | changed | [69 HVASTI](https://sky130-process-tech.readthedocs.io/en/latest/steps/069-hvasti.html) | – | – | Aimed at 6 V, not 5 V |
 | `HNLDDS` | Resist strip | kept | [70 HVASTIS](https://sky130-process-tech.readthedocs.io/en/latest/steps/070-hvastis.html) | – | – |  |
-| `PLDD` | **PMOS extension mask** | new | – | – | 32 | For 3.3 to 10 V. Has its own plate, which keeps this implant out of the 1.8 V PMOS |
+| `PLDD` | **PMOS extension mask, every voltage** | new | – | – | 32 | Reuses the P+ plate. The thesis shares these implants between 1.8 V and 3.3 V; 5 to 10 V is our guess |
 | `PLDDI` | PMOS extension implant | new | – | – | 33 |  |
+| `PLDDH` | PMOS pocket implant, every voltage | new | – | – | – | From the thesis, for 1.8 V and 3.3 V. It may lower the breakdown of 5 to 10 V PMOS |
 | `PLDDS` | Resist strip | new | – | – | – |  |
-| `LVNX` | **1.8 V NMOS extension mask** | kept | [64 NTM](https://sky130-process-tech.readthedocs.io/en/latest/steps/064-ntm.html) | – | – | Reuses the 1.8 V NMOS threshold plate |
+| `LVNX` | **1.8 V NMOS extension mask** | kept | [64 NTM](https://sky130-process-tech.readthedocs.io/en/latest/steps/064-ntm.html) | – | – | Has its own plate now that the threshold plate is gone |
 | `LVNXI` | 1.8 V NMOS extension implant | kept | [65 ASTI](https://sky130-process-tech.readthedocs.io/en/latest/steps/065-asti.html) | – | – |  |
-| `LVNXH` | 1.8 V NMOS halo implant | kept | [66 BHI](https://sky130-process-tech.readthedocs.io/en/latest/steps/066-bhi.html) | – | – |  |
+| `LVNXH` | 1.8 V NMOS pocket implant | kept | [66 BHI](https://sky130-process-tech.readthedocs.io/en/latest/steps/066-bhi.html) | – | – |  |
 | `LVNXS` | Resist strip | kept | [67 ASTIS](https://sky130-process-tech.readthedocs.io/en/latest/steps/067-astis.html) | – | – |  |
-| `LVPX` | **1.8 V PMOS extension mask** | new | – | – | – | Reuses the 1.8 V PMOS threshold plate. The only extension these transistors get |
-| `LVPXI` | 1.8 V PMOS extension implant | new | – | – | – |  |
-| `LVPXH` | 1.8 V PMOS halo implant | new | – | – | – |  |
-| `LVPXS` | Resist strip | new | – | – | – |  |
 | `TIPRTA` | Extension anneal | kept | [75 TIPRTAD](https://sky130-process-tech.readthedocs.io/en/latest/steps/075-tiprtad.html) | – | – |  |
 | `SPOX` | Spacer liner oxide | changed | [80 SPOX](https://sky130-process-tech.readthedocs.io/en/latest/steps/080-spox.html) | – | – | Moved before the nitride, as a liner |
 | `SPNIT` | Spacer nitride | kept | [76 SPNIT](https://sky130-process-tech.readthedocs.io/en/latest/steps/076-spnit.html) | – | 36 |  |
@@ -4030,9 +4050,10 @@ Analog designs, in less area.
 
 | What | Steps | Why |
 |---|---|---|
-| Second high-threshold implant | [24 PNCHI](https://sky130-process-tech.readthedocs.io/en/latest/steps/024-pnchi.html) | One implant per 3.3 V threshold assumed |
+| Threshold masks and implants | [14 LVTNM](https://sky130-process-tech.readthedocs.io/en/latest/steps/014-lvtnm.html), [15 LVTNI](https://sky130-process-tech.readthedocs.io/en/latest/steps/015-lvtni.html), [16 LVTNIS](https://sky130-process-tech.readthedocs.io/en/latest/steps/016-lvtnis.html), [20 LVTPI](https://sky130-process-tech.readthedocs.io/en/latest/steps/020-lvtpi.html), [22 HVTPM](https://sky130-process-tech.readthedocs.io/en/latest/steps/022-hvtpm.html), [23 PCHI](https://sky130-process-tech.readthedocs.io/en/latest/steps/023-pchi.html), [25 PCHIS](https://sky130-process-tech.readthedocs.io/en/latest/steps/025-pchis.html) | The well and pocket implants set thresholds, as in the 2005 thesis |
+| Second high-threshold implant | [24 PNCHI](https://sky130-process-tech.readthedocs.io/en/latest/steps/024-pnchi.html) | The well implants set thresholds |
 | SONOS flash memory | [35 TUNM](https://sky130-process-tech.readthedocs.io/en/latest/steps/035-tunm.html), [36 TUNARCE](https://sky130-process-tech.readthedocs.io/en/latest/steps/036-tunarce.html), [37 PTSI](https://sky130-process-tech.readthedocs.io/en/latest/steps/037-ptsi.html), [38 DEPI](https://sky130-process-tech.readthedocs.io/en/latest/steps/038-depi.html), [39 TUNME](https://sky130-process-tech.readthedocs.io/en/latest/steps/039-tunme.html), [40 ONO](https://sky130-process-tech.readthedocs.io/en/latest/steps/040-ono.html), [41 ONOM](https://sky130-process-tech.readthedocs.io/en/latest/steps/041-onom.html), [42 ONOME](https://sky130-process-tech.readthedocs.io/en/latest/steps/042-onome.html), [71 LDNTM](https://sky130-process-tech.readthedocs.io/en/latest/steps/071-ldntm.html), [72 LDASTI](https://sky130-process-tech.readthedocs.io/en/latest/steps/072-ldasti.html), [73 LDBHI](https://sky130-process-tech.readthedocs.io/en/latest/steps/073-ldbhi.html), [74 LDASTIS](https://sky130-process-tech.readthedocs.io/en/latest/steps/074-ldastis.html) | Possible later; patents need checking first |
-| Extra channel implant in the thin-oxide window | [45 NCHI](https://sky130-process-tech.readthedocs.io/en/latest/steps/045-nchi.html) | The two 3.3 V threshold masks do this job |
+| Extra channel implant in the thin-oxide window | [45 NCHI](https://sky130-process-tech.readthedocs.io/en/latest/steps/045-nchi.html) | The well and pocket implants do this job |
 | Gate pre-doping and other precision resistors | [49 RPM](https://sky130-process-tech.readthedocs.io/en/latest/steps/049-rpm.html), [50 P1I](https://sky130-process-tech.readthedocs.io/en/latest/steps/050-p1i.html), [51 P1IS](https://sky130-process-tech.readthedocs.io/en/latest/steps/051-p1is.html), [52 RRPM](https://sky130-process-tech.readthedocs.io/en/latest/steps/052-rrpm.html), [53 PRI](https://sky130-process-tech.readthedocs.io/en/latest/steps/053-pri.html), [54 PRIS](https://sky130-process-tech.readthedocs.io/en/latest/steps/054-pris.html) | Source and drain implants dope the gates |
 | Gate cap and nitride cut | [58 GATENIT](https://sky130-process-tech.readthedocs.io/en/latest/steps/058-gatenit.html), [59 POC](https://sky130-process-tech.readthedocs.io/en/latest/steps/059-poc.html), [78 NPCM](https://sky130-process-tech.readthedocs.io/en/latest/steps/078-npcm.html), [79 NPCME](https://sky130-process-tech.readthedocs.io/en/latest/steps/079-npcme.html) | A capped gate cannot be silicided |
 | Second P+ implant | [83 2PSDI](https://sky130-process-tech.readthedocs.io/en/latest/steps/083-2psdi.html) | One implant assumed |
@@ -4045,6 +4066,8 @@ Analog designs, in less area.
 
 | Mask | Purpose | Why |
 |---|---|---|
+| 61 | 3.3V NMOS Vt Implant | The well and pocket implants set thresholds |
+| 64 | 3.3V PMOS Vt Implant | The well and pocket implants set thresholds |
 | 11 | Planarization Aid | Planarization aid. We hope to polish without it |
 | 2E | MTP Cell Implant | For a type of memory we do not plan |
 | 67 | ESD implant | Optional protection implant |
@@ -4770,7 +4793,7 @@ Korean press puts the Samsung sale at several tens of billions of won for about 
 
 > **Status: Draft (25 December 2026).** The answers that would change [our plan](https://github.com/universalfoundries/universalfoundries/blob/main/docs/optimized-plan.md) most, for anyone who has run or maintained a 200 mm line. Rough numbers from memory are welcome. Please share only public or general experience: nothing confidential, under NDA or export-controlled ([`SCOPE.md`](https://github.com/universalfoundries/universalfoundries/blob/main/SCOPE.md)).
 
-**The plan in brief:** a nonprofit, open 180 nm fab built from used 200 mm tools. It would make 1,500 wafers a month in shared runs of 50 wafers. The [draft flow](https://github.com/universalfoundries/universalfoundries/blob/main/docs/process-flow.md) has 146 steps, 30 exposures and five aluminum metal layers. Our goal is nine runs in ten back within 60 days.
+**The plan in brief:** a nonprofit, open 180 nm fab built from used 200 mm tools. It would make 1,500 wafers a month in shared runs of 50 wafers. The [draft flow](https://github.com/universalfoundries/universalfoundries/blob/main/docs/process-flow.md) has 130 steps, 25 exposures and five aluminum metal layers. Our tool counts still assume the first draft, with 146 and 30. Our goal is nine runs in ten back within 60 days.
 
 **The question we most want answered:** how often is an old tool down for more than a week, and which part usually causes it? Our [latest evidence](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md) says this could decide the plan.
 
@@ -4798,9 +4821,9 @@ Korean press puts the Samsung sale at several tens of billions of won for about 
 
 ## The process
 
-**Q9. Does the 1.8 V PMOS need its own extension implant, apart from the other PMOS transistors?** We now assume it does, which costs one more plate a run. One [published process](https://repository.rit.edu/theses/7154/) shares every PMOS implant. What would we give up?
+**Q9. Can 5, 6 and 10 V PMOS share one extension and pocket implant with 1.8 V and 3.3 V?** One [published process](https://repository.rit.edu/theses/7154/) shares them between 1.8 V and 3.3 V. What would we give up?
 
-**Q10. Can we use the three threshold plates twice,** for the threshold and extension implants? If not, we need three more plates a run.
+**Q10. Can the well implants set every turn-on voltage,** with no threshold masks, across three gate oxides? If not, which transistor most needs its own mask?
 
 **Q11. How would you protect a 4 nm gate oxide** from boron, and from the oxide etches before it is grown?
 
@@ -4912,7 +4935,7 @@ Both fabs run simpler processes than ours, and the figures come from a sales age
 
 ## The process (Q9–Q12)
 
-- **Newer, on Q9 and Q10:** a [2005 thesis](https://repository.rit.edu/theses/7154/) shows a working process that shares all PMOS implants between 1.8 V and 3.3 V, with no threshold masks. See [what it would save](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md#a-real-process-that-shares-more-masks-than-ours).
+- **Newer, on Q9 and Q10:** a [2005 thesis](https://repository.rit.edu/theses/7154/) shows a working process that shares all PMOS implants between 1.8 V and 3.3 V, with no threshold masks. Our [second draft](https://github.com/universalfoundries/universalfoundries/blob/main/docs/process-flow.md) now does the same, and Q9 and Q10 have changed to match. The notes below answer the older questions.
 - **Sharing the PMOS extension (Q9): doubtful.** A [patent](https://patents.google.com/patent/US6217357B1/en) for 1.8 V and 3.3 V transistors uses a separate mask for each PMOS. The 1.8 V one also gets an extra "pocket" implant, to control its short gate. A [Motorola 180 nm process](https://lage.physics.ucdavis.edu/support_files/electronics_papers/Yeap_2000_00852805.pdf) says it saves one PMOS extension mask by setting the core transistors with angled implants after the gate. **So we now plan for one more plate,** which means 26 new plates a run and about 288 runs a year from one writer. Simulation may show we can save it.
 - **Using threshold plates twice (Q10): plausible, and there may be a better way.** A [patent application](https://patents.google.com/patent/US20020052083A1/en) does the extension and threshold implants through the same mask pattern, after the gate is formed. That could remove up to three exposures, not just plates. It is worth simulating.
 - **Protecting the 4 nm oxide (Q11): add nitrogen.** [One patent](https://patents.google.com/patent/US5880040A/en) says growing the oxide in N₂O and then annealing it in NO strongly slows boron. It says N₂O alone may not be enough. This needs an NO gas supply, which we have not costed.
@@ -5749,14 +5772,15 @@ United States
 
 ```text
 === Draft 180 nm-Class Process Flow: 1.8, 3.3, 5, 6, 10 V Transistors ===
-146 steps, 30 exposures, 27 mask plates
-Against SKY130: 88 kept, 26 changed, 32 new; 46 of its 171 steps left out
+130 steps, 25 exposures, 24 mask plates
+First draft, still used for tools and budgets: 146 steps, 30 exposures, 27 mask plates
+Against SKY130: 86 kept, 21 changed, 23 new; 53 of its 171 steps left out
 
 Module                           Steps  Exposures  Tool visits
 Isolation                           11          1           18
-Wells                               26          7           41
+Wells                               12          3           19
 Gate                                12          3           23
-Source and drain                    28          7           45
+Source and drain                    26          6           41
 Silicide                             7          1           11
 Contact                              9          1           13
 Metal 1                             11          2           17
@@ -5770,20 +5794,20 @@ Optional: Precision capacitors       4          1            7
 Optional: High-value resistors       3          1            5
 
 Visits to each tool, per wafer      Main  All options
-Wet bench                             47           50
-Coat and develop track                30           33
-Resist strip                          30           33
-i-line scanner, full field            19           22
+Wet bench                             42           45
+Coat and develop track                25           28
+Resist strip                          25           28
 Dry etcher                            16           17
+i-line scanner, full field            14           17
 Furnace tube                          12           12
 KrF scanner                           11           11
 Polisher                              11           11
-Medium-current implanter              11           14
 Metal deposition                      11           12
 General insulator deposition          10           11
 Gap-fill oxide deposition              6            6
-High-current implanter                 6            6
+Medium-current implanter               6            9
 Rapid heating                          5            5
+High-current implanter                 5            5
 Tungsten deposition                    5            5
 High-energy implanter                  3            3
 ```
@@ -6087,7 +6111,7 @@ All of them, 52 runs, with spares               23.7     26.1
 85 tools: 26.3, 29.2
 Added: Tungsten deposition +1, Overlay metrology +1
 To open, $M: 213-671
-goal 26.2/29.0; 52 runs 23.5/26.0; every voltage 39.9/46.5; every voltage, shared masks 34.3/39.0
+goal 26.2/29.0; 52 runs 23.5/26.0; every voltage 39.9/46.5; redraft, 1.8 V only 26.2/29.0; redraft, 3.3 V only 26.4/29.3; redraft, 1.8 and 3.3 V 28.6/32.0; redraft, 3.3 to 10 V 29.2/32.7; redraft, Everything 33.4/38.4
 
 === Buying Tools, All Changes, 360 Runs, without spares ===
 83 tools: 31.2, 38.2
@@ -6097,7 +6121,7 @@ goal 26.2/29.0; 52 runs 23.5/26.0; every voltage 39.9/46.5; every voltage, share
 91 tools: 26.1, 29.3
 Added: Coat and develop track +1, Etch: silicon +1, Resist strip, after metal +1, Wet bench, before metal +1, Rapid heating, silicide +1, Line-width microscope +1, Overlay metrology +2
 To open, $M: 218-690
-goal 26.5/30.0; 52 runs 23.9/26.4; every voltage 43.5/69.6; every voltage, shared masks 42.9/74.4
+goal 26.5/30.0; 52 runs 23.9/26.4; every voltage 43.5/69.6; redraft, 1.8 V only 28.5/33.5; redraft, 3.3 V only 27.0/30.7; redraft, 1.8 and 3.3 V 30.7/37.1; redraft, 3.3 to 10 V 29.7/34.7; redraft, Everything 36.5/52.2
 ```
 
 ## E9e. Staff by Role

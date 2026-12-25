@@ -17,7 +17,7 @@ from chip_offers import full, quarter
 from fab_optimizer import runs_a_year, without_low_voltage
 from fab_optimizer import load as load_fab
 from process_flow import load as load_flow
-from process_flow import plates
+from process_flow import FIRST_PATH, plates
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tile"))
@@ -60,7 +60,7 @@ def main() -> int:
         print(f"\n{name}: {cols / NAND2_COLUMNS:,.0f} NAND2 gates, {t['sram_blocks'] * 512:,} bytes of memory, {t['analog']} mm2 analog, {rest:.2f} mm2 power and spare")
         for d, x in measured["designs"].items():
             print(f"  {d:<38}{x['array_columns']:>9,} columns{x['array_columns'] / cols:>8.0%}")
-    flow = load_flow()
+    flow = load_flow(FIRST_PATH)
     before, after = split(flow)
     kept = load_fab()[0]["goal"]["plates_kept_between_runs"]
     new = plates(after) - kept

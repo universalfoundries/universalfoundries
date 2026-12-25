@@ -68,7 +68,7 @@ Compares opening cost, yearly cost, mask cost and turnaround from 180 to 28 nm. 
 Counts and prices the used 200 mm tools for 1,500 wafers a month, adds the cleanroom and installation, and swaps the result into the budget. Compares a new and an existing cleanroom, and shows what a tenfold cut in staff and build time from AI would change. See [`docs/used-tool-fab.md`](../docs/used-tool-fab.md).
 
 ### 19. Draft Process Flow (`process_flow.py` + `process_flow.json`)
-Lists our draft steps and optional modules, maps them to public sources (SKY130, GF180MCU and Berkeley), and counts masks and tool visits for the used-tool model. See [`docs/process-flow.md`](../docs/process-flow.md).
+Lists our draft steps and optional modules, maps them to public sources (SKY130, GF180MCU and Berkeley), and counts masks and tool visits. The tool plans and budgets still use `process_flow_first_draft.json`. See [`docs/process-flow.md`](../docs/process-flow.md).
 
 ### 20. Optimized Tool Set (`fab_optimizer.py` + `fab_optimizer_assumptions.json`)
 Finds the cheapest set of used tools that meets a turnaround goal, and estimates likely donations. `fab_line_sim.py` then follows every run through the line, with random breakdowns, to show the turnaround to expect. See [`docs/optimized-plan.md`](../docs/optimized-plan.md).

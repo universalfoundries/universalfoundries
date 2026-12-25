@@ -24,7 +24,7 @@ We found [no suitable running fab for sale](fab-shortlist.md) at our size. We fi
 
 It is also where AI could help most: planning experiments, reading measurements and tuning recipes. Publishing as we go lets others help too.
 
-The [first draft of the process flow](process-flow.md) lists 146 steps and 27 mask plates, for transistors from 1.8 to 10 V. Tool visits in the cost model now come from it. This tool list was sized for cost, not speed: **our [optimized plan](optimized-plan.md) recommends opening with 90 tools** to bring nine runs in ten back within 60 days, and growing to 111 if they prove less reliable than we hope.
+The first draft of the process flow lists 146 steps and 27 mask plates, for transistors from 1.8 to 10 V. Tool visits in the cost model come from it. A [second draft](process-flow.md) needs only 130 steps and 24 plates, but we keep the larger counts until it is proven. This tool list was sized for cost, not speed: **our [optimized plan](optimized-plan.md) recommends opening with 90 tools** to bring nine runs in ten back within 60 days, and growing to 111 if they prove less reliable than we hope.
 
 ## What a tenfold gain from AI would change
 

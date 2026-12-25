@@ -3,7 +3,7 @@ import json
 import unittest
 from collections import Counter
 
-from process_flow import DOC_PATH, STATUSES, exposures, load, plates, tool_visits, with_tables
+from process_flow import DOC_PATH, FIRST_PATH, STATUSES, exposures, load, plates, tool_visits, with_tables
 from test_fab_tour_sync import load_tour_json
 from used_tool_fab import DEFAULT_PATH, tool_count
 
@@ -12,7 +12,7 @@ SAMPLED = {"Line-width microscope", "Overlay metrology", "Film thickness metrolo
 
 class ProcessFlowTests(unittest.TestCase):
     def setUp(self) -> None:
-        self.flow = load()
+        self.flow, self.first = load(), load(FIRST_PATH)
         self.tools = {t["tool"]: t for t in json.loads(DEFAULT_PATH.read_text(encoding="utf-8"))["tools"]}
         self.options = [s for o in self.flow["optional"] for s in o["steps"]]
 
@@ -38,8 +38,10 @@ class ProcessFlowTests(unittest.TestCase):
         visits, steps = tool_visits(self.flow), self.flow["steps"]
         for tools in (("KrF scanner", "i-line scanner, full field"), ("Coat and develop track",), ("Resist strip",)):
             self.assertEqual(exposures(steps), sum(visits[t] for t in tools))
-        self.assertEqual((exposures(steps), plates(steps)), (30, 27))  # three plates are used twice
-        self.assertEqual(plates(steps), load_tour_json()["summary"]["mask_layers"])
+        self.assertEqual((len(steps), exposures(steps), plates(steps)), (130, 25, 24))  # the P+ plate is used twice
+        first = self.first["steps"]
+        self.assertEqual((len(first), exposures(first), plates(first)), (146, 30, 27))
+        self.assertEqual(plates(first), load_tour_json()["summary"]["mask_layers"])
 
     def test_reference_implants_point_at_implant_steps(self) -> None:
         steps = {s["id"]: s for s in self.flow["steps"]}
@@ -48,16 +50,22 @@ class ProcessFlowTests(unittest.TestCase):
 
     def test_all_options_need_one_more_stripper(self) -> None:
         cfg = json.loads(DEFAULT_PATH.read_text(encoding="utf-8"))
-        full = tool_visits(self.flow, with_options=True)
+        full = tool_visits(self.first, with_options=True)
         extra = {n: tool_count(cfg, {**t, "steps": full[n]}) - tool_count(cfg, t) for n, t in self.tools.items() if n in full}
         self.assertEqual({n: x for n, x in extra.items() if x}, {"Resist strip": 1})
 
     def test_cost_model_uses_the_same_visits(self) -> None:
-        visits = tool_visits(self.flow)
+        visits = tool_visits(self.first)
+        new = tool_visits(self.flow)
+        self.assertTrue(all(new[t] <= visits[t] for t in visits) and set(new) == set(visits))  # so the budgets stay cautious
         self.assertLessEqual(set(visits), set(self.tools))
         for name, t in self.tools.items():
             if name not in SAMPLED:
                 self.assertEqual(t["steps"], visits[name], msg=name)
+
+    def test_every_kind_of_transistor_gets_its_implants(self) -> None:
+        ids = {s["id"] for s in self.flow["steps"]}
+        self.assertLessEqual({"NLDDI", "NLDDH", "HNLDDI", "LVNXI", "LVNXH", "PLDDI", "PLDDH"}, ids)
 
     def test_doc_tables_are_current(self) -> None:
         doc = DOC_PATH.read_text(encoding="utf-8")

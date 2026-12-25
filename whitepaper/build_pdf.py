@@ -54,7 +54,7 @@ CHAPTERS: list[tuple[str, str]] = [
     ("28. Fifty Chips in Thirty Days", "fifty-chips-thirty-days.md"),
     ("29. Does the 30-Day Plan Survive the Evidence?", "small-fab-evidence.md"),
     ("30. How Many People the Fab Needs", "fab-staffing.md"),
-    ("31. Our Process Flow: A First Draft", "process-flow.md"),
+    ("31. Our Process Flow: Second Draft", "process-flow.md"),
     ("32. Walking Through the Concept Fab", "fab-walkthrough.md"),
     ("33. Open Fab Budget: What It Costs & What It Buys", "public-fab-budget.md"),
     ("34. Who Could Fill the Fab", "maker-demand.md"),

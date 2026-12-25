@@ -3,7 +3,8 @@
 """Our draft 180 nm-class process flow, compared with SKY130, GF180MCU and Berkeley's 0.35 um baseline.
 
 Counts exposures, mask plates and visits to each tool group, for the main flow and for optional modules.
-used_tool_fab_assumptions.json must use the same visit counts (test_process_flow.py checks).
+The tool plans and budgets still use process_flow_first_draft.json, which has more steps, until the sharing in
+the new draft is proven. used_tool_fab_assumptions.json must match its visit counts (test_process_flow.py checks).
 --write refreshes the tables in docs/process-flow.md.
 """
 
@@ -16,13 +17,14 @@ from pathlib import Path
 from typing import Any
 
 DEFAULT_PATH = Path(__file__).with_name("process_flow.json")
+FIRST_PATH = Path(__file__).with_name("process_flow_first_draft.json")
 DOC_PATH = Path(__file__).resolve().parent.parent / "docs" / "process-flow.md"
 BEGIN, END = "<!-- BEGIN GENERATED FLOW -->", "<!-- END GENERATED FLOW -->"
 STATUSES = ("kept", "changed", "new")
 
 
-def load() -> dict[str, Any]:
-    return json.loads(DEFAULT_PATH.read_text(encoding="utf-8"))
+def load(path: Path = DEFAULT_PATH) -> dict[str, Any]:
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def tool_visits(flow: dict[str, Any], with_options: bool = False) -> Counter[str]:
@@ -88,6 +90,8 @@ def main() -> int:
     volts = ", ".join(f"{v:g}" for v in flow["assumptions"]["volts"])
     print(f"=== Draft 180 nm-Class Process Flow: {volts} V Transistors ===")
     print(f"{len(steps)} steps, {exposures(steps)} exposures, {plates(steps)} mask plates")
+    old = load(FIRST_PATH)["steps"]
+    print(f"First draft, still used for tools and budgets: {len(old)} steps, {exposures(old)} exposures, {plates(old)} mask plates")
     print("Against SKY130: " + ", ".join(f"{status[s]} {s}" for s in STATUSES) + f"; {left_out} of its {len(flow['sky130_steps'])} steps left out\n")
     print(f"{'Module':<32}{'Steps':>6}{'Exposures':>11}{'Tool visits':>13}")
     groups = [(m, [s for s in steps if s["module"] == m]) for m in modules(flow)]

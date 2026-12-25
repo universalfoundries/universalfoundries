@@ -40,7 +40,7 @@
     "wafers_per_run": 50,
     "new_plates_per_run": 26,
     "mask_usd_per_run": 11960,
-    "mask_note": "26 new plates from models/process_flow.json, at the $460 a plate behind the earlier $9,200 for 20 plates (docs/mask-shop.md)",
+    "mask_note": "26 new plates from models/process_flow_first_draft.json, at the $460 a plate behind the earlier $9,200 for 20 plates (docs/mask-shop.md)",
     "price_usd": {"full": 2500, "quarter": 500, "small": 100},
     "full_yield": {"early": 0.59, "mature": 0.80},
     "quarter_yield": {"early": 0.87, "mature": 0.94},

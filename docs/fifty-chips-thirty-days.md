@@ -33,7 +33,7 @@ This is the smallest set we found for 3.3 V chips, with at least two tools in ev
 
 **We suggest 83, not 82.** The 83rd is a third furnace tube for general oxides. Without it, 60% more wafers in the line, such as extra test wafers, push nine in ten from 24 days to 240. With it, they take 28.
 
-**Every group of tools is still needed.** Chips that use only 3.3 V skip 32 of the 146 steps, but no whole group.
+**Every group of tools is still needed.** Chips that use only 3.3 V skip 32 of the 146 steps in the first draft of our process, but no whole group.
 
 ### Could we open with single tools?
 

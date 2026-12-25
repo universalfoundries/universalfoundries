@@ -2,7 +2,7 @@
 
 > **Status: Draft (25 December 2026).** The answers that would change [our plan](optimized-plan.md) most, for anyone who has run or maintained a 200 mm line. Rough numbers from memory are welcome. Please share only public or general experience: nothing confidential, under NDA or export-controlled ([`SCOPE.md`](../SCOPE.md)).
 
-**The plan in brief:** a nonprofit, open 180 nm fab built from used 200 mm tools. It would make 1,500 wafers a month in shared runs of 50 wafers. The [draft flow](process-flow.md) has 146 steps, 30 exposures and five aluminum metal layers. Our goal is nine runs in ten back within 60 days.
+**The plan in brief:** a nonprofit, open 180 nm fab built from used 200 mm tools. It would make 1,500 wafers a month in shared runs of 50 wafers. The [draft flow](process-flow.md) has 130 steps, 25 exposures and five aluminum metal layers. Our tool counts still assume the first draft, with 146 and 30. Our goal is nine runs in ten back within 60 days.
 
 **The question we most want answered:** how often is an old tool down for more than a week, and which part usually causes it? Our [latest evidence](small-fab-evidence.md) says this could decide the plan.
 
@@ -30,9 +30,9 @@
 
 ## The process
 
-**Q9. Does the 1.8 V PMOS need its own extension implant, apart from the other PMOS transistors?** We now assume it does, which costs one more plate a run. One [published process](https://repository.rit.edu/theses/7154/) shares every PMOS implant. What would we give up?
+**Q9. Can 5, 6 and 10 V PMOS share one extension and pocket implant with 1.8 V and 3.3 V?** One [published process](https://repository.rit.edu/theses/7154/) shares them between 1.8 V and 3.3 V. What would we give up?
 
-**Q10. Can we use the three threshold plates twice,** for the threshold and extension implants? If not, we need three more plates a run.
+**Q10. Can the well implants set every turn-on voltage,** with no threshold masks, across three gate oxides? If not, which transistor most needs its own mask?
 
 **Q11. How would you protect a 4 nm gate oxide** from boron, and from the oxide etches before it is grown?
 

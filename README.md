@@ -50,7 +50,7 @@
 | [`docs/small-fab-evidence.md`](docs/small-fab-evidence.md) | **Does the 30-day plan survive the evidence?** What public sources say about small fast lots and old tools, and the 85 tools and spares it now needs |
 | [`docs/fab-staffing.md`](docs/fab-staffing.md) | **How many people the fab needs:** staff by role, checked against real fabs |
 | [`docs/wiring-only-tile.md`](docs/wiring-only-tile.md) | **Postponed study: the wiring-only tile.** Ready-made transistors with custom wiring. Buildable on paper, but not in our plan |
-| [`docs/process-flow.md`](docs/process-flow.md) | **Our process flow, first draft:** 146 steps and 27 mask plates for transistors from 1.8 to 10 V, checked against SKY130, GF180MCU and Berkeley, and the decisions still open |
+| [`docs/process-flow.md`](docs/process-flow.md) | **Our process flow, second draft:** 130 steps and 24 mask plates for transistors from 1.8 to 10 V, sharing masks the way a published 0.18 µm process does, and the decisions still open |
 | [`docs/engineer-questions.md`](docs/engineer-questions.md) | **Questions for a fab engineer:** the answers that would change our plan most, starting with uptime and repair times for used tools |
 | [`docs/engineer-question-research.md`](docs/engineer-question-research.md) | **What public sources say about those questions:** uptime, repairs, staffing and process choices, with links |
 | [`docs/fab-walkthrough.md`](docs/fab-walkthrough.md) | **Walking through the concept fab:** dock-to-dock 12-bay `L1` plant and `B1` sub-fab walkthrough covering receiving, N₂ reticle vaults, the $12–25M in-house mask shop, all 82 used 200 mm tools, tartan full/half/quad straight-scribe dicing, 0.1" COB castellated packaging, and outbound shipping |

@@ -4,6 +4,7 @@
 
 Each option leaves out the steps its voltages do not need. With fewer kinds of transistor, some threshold
 implants can go through the well masks instead of masks of their own. Which steps can go is our judgment.
+Works on both drafts of the flow. In the newer one, all PMOS share one extension, so it always stays.
 """
 
 from __future__ import annotations
@@ -22,7 +23,7 @@ from turnaround_outlook import at_pace
 DEEP_WELL = {"DNW", "DNWI", "DNWS"}
 THICK = {"PVT", "NVT", "TKOX", "TGO", "TGOE", "HNLDD", "HNLDDI", "HNLDDS"}  # 5 to 10 V only
 MIDDLE_MASKS = {"TN", "TNS", "TP", "TPS"}  # 3.3 V threshold masks; the implants can share the well masks
-MIDDLE = MIDDLE_MASKS | {"TNI", "TPI", "TNOX", "NLDD", "NLDDI", "NLDDS"}
+MIDDLE = MIDDLE_MASKS | {"TNI", "TPI", "TNOX", "NLDD", "NLDDI", "NLDDH", "NLDDS"}
 PMOS_EXTENSION = {"PLDD", "PLDDI", "PLDDS"}  # 3.3 to 10 V
 LOW_MASKS = {"LVNT", "LVNTS", "LVPT", "LVPTS", "LVG", "LVGE"}
 PACE = 2.0  # days a mask layer, the quicker of the surveyed fabs
@@ -31,14 +32,17 @@ MIX = {"1.8 V only": 0.1, "3.3 V only": 0.3, "1.8 and 3.3 V": 0.3, "3.3 to 10 V"
 
 def options(flow: dict[str, Any]) -> dict[str, set[str]]:
     """Steps each option leaves out."""
-    low = {s["id"] for s in flow["steps"] if s["id"].startswith("LV")}
-    return {
-        "1.8 V only": DEEP_WELL | THICK | MIDDLE | PMOS_EXTENSION | LOW_MASKS,
+    ids = {s["id"] for s in flow["steps"]}
+    low = {i for i in ids if i.startswith("LV")}
+    own = PMOS_EXTENSION if "LVPX" in ids else set()  # the first draft gives 1.8 V PMOS its own extension
+    menu = {
+        "1.8 V only": DEEP_WELL | THICK | MIDDLE | own | LOW_MASKS,
         "3.3 V only": DEEP_WELL | THICK | MIDDLE_MASKS | low,
         "1.8 and 3.3 V": DEEP_WELL | THICK | MIDDLE_MASKS,
         "3.3 to 10 V": low,
         "Everything": set(),
     }
+    return {name: skip & ids for name, skip in menu.items()}
 
 
 def three_metals(flow: dict[str, Any]) -> set[str]:

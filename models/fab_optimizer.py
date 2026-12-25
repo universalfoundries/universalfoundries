@@ -19,7 +19,8 @@ from pathlib import Path
 from typing import Any
 
 from mpw_model import DEFAULT_MPW_ASSUMPTIONS_PATH
-from process_flow import exposures, plates
+from process_flow import DEFAULT_PATH as REDRAFT_PATH
+from process_flow import FIRST_PATH, exposures, plates
 from process_flow import load as load_flow
 from public_fab_budget import base_plan, opening_cost
 from used_tool_fab import DEFAULT_PATH as TOOL_PATH
@@ -31,13 +32,14 @@ GROWING = ("first_spares_usd", "gas_and_chemical_systems_usd", "utilities_usd")
 
 
 def load() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
-    return tuple(json.loads(p.read_text(encoding="utf-8")) for p in (DEFAULT_PATH, TOOL_PATH)) + (load_flow(),)
+    return tuple(json.loads(p.read_text(encoding="utf-8")) for p in (DEFAULT_PATH, TOOL_PATH)) + (load_flow(FIRST_PATH),)
 
 
 def load_case(change: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any], dict[str, float]]:
     """The settings with some of them changed, plus the changes that Line handles itself.
 
     set: new values for entries in fab_optimizer_assumptions.json. skip: steps to leave out.
+    redraft: use the newer flow, which shares more masks, on tools chosen for the first draft.
     """
     opt, tools, flow = load()
     change = dict(change)
@@ -50,9 +52,11 @@ def load_case(change: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any], d
             opt[key].update(value)
         else:
             opt[key] = value
+    before = exposures(flow["steps"])
+    if change.pop("redraft", False):
+        flow = load_flow(REDRAFT_PATH)
     skip = set(change.pop("skip", ()))
-    if skip:
-        before = exposures(flow["steps"])
+    if skip or before != exposures(flow["steps"]):
         flow["steps"] = [s for s in flow["steps"] if s["id"] not in skip]
         for p in opt["pools"]:
             if p.get("visits") == before:  # measured once after each exposure

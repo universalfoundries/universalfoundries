@@ -20,7 +20,7 @@ class ChipOffersTests(unittest.TestCase):
         import fab_optimizer
         import process_flow
 
-        flow = json.loads(process_flow.DEFAULT_PATH.read_text(encoding="utf-8"))
+        flow = json.loads(process_flow.FIRST_PATH.read_text(encoding="utf-8"))
         opt = json.loads(fab_optimizer.DEFAULT_PATH.read_text(encoding="utf-8"))
         self.assertEqual(self.o["new_plates_per_run"], process_flow.plates(flow["steps"]) - opt["goal"]["plates_kept_between_runs"])
 

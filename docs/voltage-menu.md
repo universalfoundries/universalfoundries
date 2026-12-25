@@ -2,7 +2,7 @@
 
 > **Status: Draft for critique (25 December 2026).** Simulated with [`models/voltage_menu.py`](../models/voltage_menu.py) on the 90-tool plan with good upkeep. It was written by AI. Which steps each option can drop is our judgment, and no process engineer has checked it.
 
-**Newer:** these figures leave out setup time for each lot. With setup included, [runs of 10 wafers](run-size.md) average 31 days for 3.3 V only and 37 for everything. We now suggest [runs of 5, starting with 3.3 V](fifty-chips-thirty-days.md).
+**Newer:** these figures leave out setup time for each lot. With setup included, [runs of 10 wafers](run-size.md) average 31 days for 3.3 V only and 37 for everything. We now suggest [runs of 5, starting with 3.3 V](fifty-chips-thirty-days.md). They also use the first draft of our process. The [second draft](process-flow.md) needs 22 exposures for 1.8 and 3.3 V, 23 for 3.3 to 10 V and 25 for everything.
 
 **The idea:** a chip that needs only one voltage should not wait for steps that make the others.
 
