@@ -39,6 +39,14 @@ class ChipOffersTests(unittest.TestCase):
         self.assertEqual(costs, sorted(costs, reverse=True))
         self.assertAlmostEqual(small(self.o, 158).direct_cost_usd - small(self.o, 158, False).direct_cost_usd, 40)
 
+    def test_current_5_wafer_offer_matches_small_fab_evidence(self) -> None:
+        from public_fab_budget import main_plan
+
+        o5 = main_plan()["offers"]
+        self.assertEqual((o5["wafers_per_run"], o5["new_plates_per_run"]), (5, 18))
+        self.assertEqual((full(o5).chips, round(full(o5).direct_cost_usd)), (73, 694))
+        self.assertEqual((quarter_all(o5).chips, round(quarter_all(o5).direct_cost_usd)), (109, 352))
+
 
 if __name__ == "__main__":
     unittest.main()

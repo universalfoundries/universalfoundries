@@ -53,19 +53,19 @@ Costs a two-year test of four bought shuttles, then finds the design volume or c
 Compares buying masks and wafers, owning a mask shop but buying wafers, and owning both. Reports break-even volumes, cost per design and days saved, using the mask-shop figures in [`mpw_assumptions.json`](mpw_assumptions.json). See [`docs/mask-shop-first.md`](../docs/mask-shop-first.md).
 
 ### 14. Open Fab Budget and What It Buys (`public_fab_budget.py` + `public_fab_assumptions.json`)
-Adds up the capital, build-phase and running costs of the open fab in five locations, for 1,500 wafers a month built from used tools (or `--buy-5000` for the earlier plan), then reports the support needed and the support per design at four demand levels. Guesses are marked. See [`docs/public-fab-budget.md`](../docs/public-fab-budget.md).
+Adds up the capital, build-phase and running costs of the open fab in five locations, for our 85-tool plan in an existing cleanroom running up to 360 five-wafer runs a year (or `--buy-5000` for the earlier 5,000-wafer bought-fab plan), then reports the support needed and the support per design at four demand levels. Guesses are marked. See [`docs/public-fab-budget.md`](../docs/public-fab-budget.md).
 
 ### 15. Demand from the Top Down (`maker_demand.py` + `maker_demand_assumptions.json`)
 Estimates demand in the years the fab would operate, by projecting Tiny Tapeout's recorded growth rates and asking how few people would fill the fab. Reports runs needed, the most the fab can make, and support. Guesses are marked. See [`docs/maker-demand.md`](../docs/maker-demand.md).
 
 ### 16. Three Chip Offers (`chip_offers.py`)
-Prices the $100, $500 and $2,500 offers on 50-wafer runs at 180 nm, and supplies them to the budget and demand models. See [`docs/cost-per-die.md`](../docs/cost-per-die.md).
+Prices the $100, $500 and $2,500 offers on 5-wafer runs of 3.3 V chips at 180 nm (`--50-wafer` for the earlier 50-wafer offer), and supplies them to the budget and demand models. See [`docs/maker-demand.md`](../docs/maker-demand.md) and [`docs/cost-per-die.md`](../docs/cost-per-die.md).
 
 ### 17. Money by Process Node (`node_tradeoff.py` + `node_tradeoff_assumptions.json`)
 Compares opening cost, yearly cost, mask cost and turnaround from 180 to 28 nm. See [`docs/node-tradeoff.md`](../docs/node-tradeoff.md).
 
 ### 18. Building from Used Tools (`used_tool_fab.py` + `used_tool_fab_assumptions.json`)
-Counts and prices the used 200 mm tools for 1,500 wafers a month, adds the cleanroom and installation, and swaps the result into the budget. Compares a new and an existing cleanroom, and shows what a tenfold cut in staff and build time from AI would change. See [`docs/used-tool-fab.md`](../docs/used-tool-fab.md).
+Prices the 85 used 200 mm tools of our current plan (or `--82-tool` for the earlier 1,500 wafer-a-month reference list that `fab_optimizer.py` scales from), adds the cleanroom and installation, and swaps the result into the budget. Compares an existing and a new cleanroom, and shows what a tenfold cut in staff and build time from AI would change. See [`docs/used-tool-fab.md`](../docs/used-tool-fab.md).
 
 ### 19. Draft Process Flow (`process_flow.py` + `process_flow.json`)
 Lists our draft steps and optional modules, maps them to public sources (SKY130, GF180MCU and Berkeley), and counts masks and tool visits. The tool plans and budgets still use `process_flow_first_draft.json`. See [`docs/process-flow.md`](../docs/process-flow.md).

@@ -52,7 +52,7 @@ It [expects about 4,000 next year](https://tinytapeout.com/news/orconf-2026/). T
 |---|---:|---|
 | Tiny Tapeout | [€70 a tile](https://tinytapeout.com/specs/analog/) | A small digital design; board extra |
 | wafer.space | [$3,000](https://wafer.space/) | 4.9 mm², 1,000 bare dies |
-| **Our plan** | **$2,500** | **12.1 mm², 100 tested, packaged chips** |
+| **Our plan** | **$2,500** | **12.1 mm², about 73 tested bare chips (5-wafer run; 100 at mature yield)** |
 | IHP open runs | [€1,000–1,500 per mm²](https://wiki.f-si.org/images/archive/a/a7/20260705212128!IHP_openPDK_and_open-silicon_MPW-_Pushing_Open-Source_EDA_tools_to_productive_chip_design.pdf) at the low end | Typically 40 bare dies |
 
 At €1,000 per mm², a die our size would cost about €12,000 at IHP. Our price would be far lower, but **ours is a model and theirs is a price list.** The gap is a reason to check our costs, not a proven advantage.
@@ -89,7 +89,7 @@ For someone iterating with AI, this matters more than the price. A design that t
 | Shared runs | 10 |
 | Outside partners using its services | about 50 |
 
-- **Our cost of openness is realistic.** [`public-fab-budget.md`](public-fab-budget.md) estimates about $30–50M a year at first for a 1,500 wafer-a-month fab in Southeast Asia. IHP's core funding, about $40M, is in the same range, and IHP says it does not cover the full running of the facility. IHP also pays for research departments we may not need, so its total is not a like-for-like cost.
+- **Our cost of openness is realistic.** [`public-fab-budget.md`](public-fab-budget.md) estimates about $27–47M a year to run our 85-tool fab in Southeast Asia ($29–49M net support in year 1). IHP's core funding, about $40M, is in the same range, and IHP says it does not cover the full running of the facility. IHP also pays for research departments we may not need, so its total is not a like-for-like cost.
 - **Free runs drew modest numbers.** Six free open-source runs from May 2024 to September 2025 took 95 submissions. Three were Tiny Tapeout chips, which carried 723 designs between them.
 - **It is already very open.** Designs on its open runs must be published, along with measurements, though we [found no clear chip measurements](public-value-evidence.md) in the run repositories. Its [process specification](https://github.com/IHP-GmbH/IHP-Open-PDK) gives the order of the main steps, layer thicknesses and pass limits. It does not give the recipe settings needed to run those steps.
 

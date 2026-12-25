@@ -55,12 +55,12 @@ def base_plan(path: Path = DEFAULT_PATH) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def main_plan(path: Path = DEFAULT_PATH, speedup: float = 1) -> dict[str, Any]:
-    """The current plan: a 1,500 wafer-a-month fab built from used tools."""
+def main_plan(path: Path = DEFAULT_PATH, speedup: float = 1, case: str | None = None) -> dict[str, Any]:
+    """The current plan: 85 used tools in an existing cleanroom, running up to 360 five-wafer runs a year."""
     import used_tool_fab  # imported here because it builds on this module
 
     tools = json.loads(used_tool_fab.DEFAULT_PATH.read_text(encoding="utf-8"))
-    return used_tool_fab.plan(tools, base_plan(path), speedup=speedup)
+    return used_tool_fab.plan_85(tools, base_plan(path), case=case, speedup=speedup)
 
 
 def capacity_wafers(cfg: dict[str, Any]) -> int:
@@ -104,7 +104,8 @@ def running_cost(cfg: dict[str, Any], region: str, end: str) -> float:
 def opening_cost(cfg: dict[str, Any], region: str, end: str) -> float:
     """Capital plus running costs before the first customer run."""
     b = cfg["build_phase"]
-    return capital(cfg, end) + running_cost(cfg, region, end) * b["years"][end] * b["share_of_running_cost"][end]
+    build_cfg = {**cfg, "running": b["running"]} if "running" in b else cfg
+    return capital(cfg, end) + running_cost(build_cfg, region, end) * b["years"][end] * b["share_of_running_cost"][end]
 
 
 def regions(cfg: dict[str, Any]) -> list[str]:
@@ -161,7 +162,11 @@ def rng(cfg: dict[str, Any], mpw: dict[str, Any], region: str, demand: float, ge
 
 def print_report(cfg: dict[str, Any], mpw: dict[str, Any]) -> None:
     print("=== Open Fab as a Public Good: Budget and What It Buys ($M) ===")
-    print(f"{capacity_wafers(cfg) // 12:,} wafers a month")
+    wafers = cfg["offers"]["wafers_per_run"]
+    if wafers < 50:
+        print(f"Up to {run_limit(cfg, mpw)} runs of {wafers} wafers a year ({capacity_wafers(cfg) // 12:,} customer wafers a month)")
+    else:
+        print(f"{capacity_wafers(cfg) // 12:,} wafers a month")
     print("\n--- 1. Capital to Open (* = our guess, no source yet) ---")
     for c in cfg["capital"]:
         mark = "*" if c["basis"] == "placeholder" else " "

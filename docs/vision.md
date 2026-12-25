@@ -2,7 +2,7 @@
 
 > **Status: Draft / Exploratory (rewritten 22 December 2026).** The thesis below is a belief to test, not a result.
 
-> **Current plan:** a nonprofit, 1,500 wafer-a-month, 180 nm fab [built from used tools](used-tool-fab.md), with an open process we develop ourselves.
+> **Current plan:** a nonprofit, 200 mm, 180 nm fab [built from about 85 used tools in an existing cleanroom](small-fab-evidence.md), running 5-wafer shared runs with an open process we develop ourselves.
 
 ## The thesis
 
@@ -28,7 +28,7 @@ Tiny Tapeout users wait roughly 6 to 13 months. At that pace a designer gets one
 | Test, dicing, packaging, shipping | 5 days | 5 days |
 | **Total after a run closes** | **26 days** | **56 days** |
 
-The v1 plan assumes 0.75 days a mask layer and gives no source for it. IHP's fact sheet gives about two. **We should aim for 60 days first and treat 30 as the ambition.** The [biggest levers](turnaround-levers.md) are express runs, wafers partly made in advance, and less waiting. These figures count 24 layers. The [first draft of our process](process-flow.md) needs 30 exposures, and our [simulation](optimized-plan.md) of it averages about 55 days in our own fab with 90 reliable tools, or 52 with 111 less reliable ones. Those averages leave out setup time, which makes 50-wafer runs much slower. [Runs of 5 wafers](fifty-chips-thirty-days.md) could reach 30 days on paper for 3.3 V chips, if we also cut handling and holds. All of this needs runs to close often, or people wait for the next one to start. One route to 60 days without owning a fab is our own mask shop feeding a rented line ([`mask-shop-first.md`](mask-shop-first.md)).
+The v1 plan assumes 0.75 days a mask layer and gives no source for it. IHP's fact sheet gives about two. **We should aim for 60 days first and treat 30 as the ambition.** The [biggest levers](turnaround-levers.md) are express runs, wafers partly made in advance, and less waiting. These figures count 24 layers. The [first draft of our process](process-flow.md) needs 30 exposures, and our [simulation](optimized-plan.md) of it averages about 55 days in our own fab with 90 reliable tools, or 52 with 111 less reliable ones. Those averages leave out setup time, which makes 50-wafer runs much slower. [Runs of 5 wafers](fifty-chips-thirty-days.md) could reach 30 days on paper for 3.3 V chips, if we also cut handling and holds; with [safer inputs and spare parts](small-fab-evidence.md), about 85 tools bring nine 3.3 V runs in ten back in 29 days, and all-voltage runs in 38 to 44. All of this needs runs to close often, or people wait for the next one to start. One route to 60 days without owning a fab is our own mask shop feeding a rented line ([`mask-shop-first.md`](mask-shop-first.md)).
 
 ### 2. Open process data and free IP are scarce
 

@@ -1,13 +1,13 @@
 # Public Value: What the Evidence Shows So Far
 
-> **Status: Draft (December 2026).** What open chip design kits have produced, how other fields value open data, and how many people would need to use ours. The calculation is in [`models/public_fab_budget.py`](../models/public_fab_budget.py), section 8. Counts were taken on 22 December 2026.
+> **Status: Draft (updated 25 December 2026).** What open chip design kits have produced, how other fields value open data, and how many people would need to use ours. The calculation is in [`models/public_fab_budget.py`](../models/public_fab_budget.py), section 8, for the 85-tool, 5-wafer plan. Literature counts were taken on 22 December 2026.
 
 ## What we found
 
 1. **Open design kits clearly bring in designs.** We found hundreds of projects that exist because the kits are open.
 2. **Published measurements of working chips are rare.** Most of the output we found is designs and simulations.
 3. **Other fields put a high value on open data,** but those studies cover hundreds of thousands of users and rely on what users say.
-4. **At full planned demand, chip access alone can cover yearly support,** if each design is worth what it would cost on bought wafers. At a tenth of it, we would also need roughly 5,000–17,000 regular users of our data.
+4. **At full planned demand, chip access alone can cover yearly support,** if each design is worth what it would cost on bought wafers. At a tenth of it, we would also need roughly 4,500–15,800 regular users of our data.
 
 ## What open design kits have produced
 
@@ -42,14 +42,14 @@ These are the studies' lower measures. Both also publish far larger figures base
 
 ## How many users we would need
 
-We count each paid design at $9,762, its cost on bought wafers ([`demand-test.md`](demand-test.md)), and each data user at $2,573–4,500 a year. Southeast Asia, average of the first five operating years:
+We count each paid design at $9,762, its cost on bought wafers ([`demand-test.md`](demand-test.md)), and each data user at $2,573–4,500 a year. Southeast Asia, existing cleanroom, average of the first five operating years:
 
 | Demand | Designs a year | Data users needed to cover yearly support | With opening cost spread over 20 years |
 |---|---:|---:|---:|
-| Full | 6,180 | 0 | 0–11,800 |
-| Half | 3,980 | 0–3,800 | 1,000–21,000 |
-| A quarter | 1,990 | 2,500–12,100 | 5,700–29,300 |
-| A tenth | 794 | 5,300–17,100 | 8,600–34,300 |
+| Full | 6,785 | 0 | 0–2,100 |
+| Half | 3,980 | 0–1,600 | 0–14,600 |
+| A quarter | 1,990 | 1,500–10,500 | 3,800–23,500 |
+| A tenth | 794 | 4,500–15,800 | 6,900–28,800 |
 
 **Read the zeros with care.** $9,762 is what the design would cost elsewhere, not what a designer would pay. Many designs would not happen at that price, so this probably overstates the value of access.
 

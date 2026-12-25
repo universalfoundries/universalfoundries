@@ -94,9 +94,15 @@ def with_offer(mpw: dict[str, Any], o: dict[str, Any]) -> dict[str, Any]:
 
 
 def main() -> int:
-    o = json.loads(DEFAULT_PATH.read_text(encoding="utf-8"))["offers"]
+    import argparse
+    from public_fab_budget import main_plan
+
+    parser = argparse.ArgumentParser(description="Price and direct cost of the three chip offers at 180 nm.")
+    parser.add_argument("--50-wafer", action="store_true", dest="legacy_50", help="use the earlier 50-wafer, 26-plate offer")
+    args = parser.parse_args()
+    o = json.loads(DEFAULT_PATH.read_text(encoding="utf-8"))["offers"] if args.legacy_50 else main_plan()["offers"]
     n = o["small"]["designs_per_chip"]
-    print(f"=== Three Chip Offers, {o['wafers_per_run']}-Wafer Runs at 180 nm ===")
+    print(f"=== Three Chip Offers, {o['wafers_per_run']}-Wafer Runs at 180 nm ({o['new_plates_per_run']} new plates) ===")
     print(f"{'Offer':<44}{'Price':>8}{'Chips':>8}{'Direct cost':>13}{'Left over':>11}{'Price a chip':>14}")
     rows = [full(o), full(o, "mature"), quarter(o), quarter(o, chips=10, fulfillment="qfn48"),
             quarter(o, chips=100, fulfillment="qfn48"), quarter_all(o), small(o, n), small(o, n, kit=False)]

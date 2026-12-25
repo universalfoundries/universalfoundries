@@ -1,8 +1,8 @@
 # Questions for a Fab Engineer
 
-> **Status: Draft (25 December 2026).** The answers that would change [our plan](optimized-plan.md) most, for anyone who has run or maintained a 200 mm line. Rough numbers from memory are welcome. Please share only public or general experience: nothing confidential, under NDA or export-controlled ([`SCOPE.md`](../SCOPE.md)).
+> **Status: Draft (25 December 2026).** The answers that would change [our plan](small-fab-evidence.md) most, for anyone who has run or maintained a 200 mm line. Rough numbers from memory are welcome. Please share only public or general experience: nothing confidential, under NDA or export-controlled ([`SCOPE.md`](../SCOPE.md)).
 
-**The plan in brief:** a nonprofit, open 180 nm fab built from used 200 mm tools. It would make 1,500 wafers a month in shared runs of 50 wafers. The [draft flow](process-flow.md) has 130 steps, 25 exposures and five aluminum metal layers. Our tool counts still assume the first draft, with 146 and 30. Our goal is nine runs in ten back within 60 days.
+**The plan in brief:** a nonprofit, open 180 nm fab built from about 85 used 200 mm tools in an existing cleanroom ([`small-fab-evidence.md`](small-fab-evidence.md), [`used-tool-fab.md`](used-tool-fab.md)). It would run up to 360 shared runs of 5 wafers a year — starting with 3.3 V chips, promising 60 days first and aiming for 30. The [second-draft flow](process-flow.md) has 130 steps, 25 exposures and five aluminum metal layers (114 steps and 20 exposures for 3.3 V only). Questions Q1 to Q8 also cite our earlier [90- to 111-tool, 50-wafer study](optimized-plan.md), which tests the same tool groups under heavier load.
 
 **The question we most want answered:** how often is an old tool down for more than a week, and which part usually causes it? Our [latest evidence](small-fab-evidence.md) says this could decide the plan.
 
@@ -20,9 +20,9 @@
 
 ## The tool list
 
-**Q5. Which tools can safely share work, and which must stay apart?** We have 8 wet benches, split only into before metal and after metal. We suspect that is too simple.
+**Q5. Which tools can safely share work, and which must stay apart?** Our 85-tool plan has 5 wet benches (8 in the 50-wafer study), split only into before metal and after metal. We suspect that is too simple.
 
-**Q6. Is anything missing, or badly short?** The full list is in [the plan](optimized-plan.md). For example, do we need a tool to clean the back of the wafer?
+**Q6. Is anything missing, or badly short?** The 85-tool bay list is in [`fab-walkthrough.md`](fab-walkthrough.md) (and the 50-wafer list in [`optimized-plan.md`](optimized-plan.md)). For example, do we need a tool to clean the back of the wafer?
 
 **Q7. How much time goes to things we left out?** We allow one hour each time an implanter changes element. We leave out scheduled maintenance, first-wafer checks, and time limits between cleaning and furnace steps.
 

@@ -1,22 +1,22 @@
 # Building the Fab from Used Tools
 
-> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [5-wafer runs on about 85 tools](small-fab-evidence.md).
-
-> **Status: Draft (revised 22 December 2026).** The cost of a 1,500 wafer-a-month, 180 nm fab built from used 200 mm tools, from [`models/used_tool_fab.py`](../models/used_tool_fab.py). This is our main plan, used in [`public-fab-budget.md`](public-fab-budget.md) and walked bay by bay in [`fab-walkthrough.md`](fab-walkthrough.md). Two AI reviews found our first estimate, $139–393M, much too low. No fab engineer has checked it, and we have no quotes.
+> **Status: Draft (updated 25 December 2026).** The cost of our 85-tool, 180 nm fab built from used 200 mm tools in an existing cleanroom, from [`models/used_tool_fab.py`](../models/used_tool_fab.py), with a new cleanroom compared alongside. Runs are 5 wafers, up to 360 a year ([`small-fab-evidence.md`](small-fab-evidence.md)). This is our main plan, used in [`public-fab-budget.md`](public-fab-budget.md) and walked bay by bay in [`fab-walkthrough.md`](fab-walkthrough.md). Two AI reviews found our first estimate, $139–393M for a new building, much too low. No fab engineer has checked it, and we have no quotes.
 
 ## What we found
 
-1. **At today's staffing and speed, opening would cost about $290–880M** in Southeast Asia, including running costs during a four- to six-year build.
-2. **If AI cuts staff and build time tenfold, that falls to about $240–700M,** and the yearly cost from $30–50M to $18–36M.
-3. **AI would also free us to choose the location.** With 27 staff, the US costs nearly the same to open as Southeast Asia.
+1. **In an existing cleanroom, opening would cost about $213–671M** in Southeast Asia at today's staffing and speed, including running costs during a three- to five-year refit. Building a new cleanroom adds $84–224M, to **$297–895M** over four to six years.
+2. **If AI cuts staff and build time tenfold, opening falls to about $170–519M** in an existing cleanroom ($240–713M in a new one), and the yearly running cost from **$27–47M** to **$20–40M**.
+3. **AI would also free us to choose the location.** With 19 operating staff, an existing cleanroom in the US costs **$172–523M** to open — nearly the same as Southeast Asia.
 4. **What AI does not cut is things:** tools, buildings, power and gases. These become almost the whole budget.
-5. **An existing cleanroom is the other big saving:** about $210–660M today, or $170–510M with AI.
+5. **The extra spare parts that protect 30-day runs are not priced yet.** Our 85-tool simulation assumes shelf spares or donor machines so rare, multi-week outages last one week instead of three ([`small-fab-evidence.md`](small-fab-evidence.md)). Without them, meeting the same turnaround takes 91 tools ($218–690M to open).
 
 ## Why this size
 
-We found [no suitable running fab for sale](fab-shortlist.md) at our size. We first sized it to one mask writer, at 375 runs a year. The first draft of our flow needs more plates, so one writer now supports [about 288](optimized-plan.md). A larger fab would sit mostly idle at first.
+We found [no suitable running fab for sale](fab-shortlist.md) at our size. Small 5-wafer runs use only 150 customer wafers a month at 360 runs a year — a tenth of the 1,500 wafers a month our earlier 50-wafer plan needed — **but we still buy 85 tools** because keeping at least two tools in every separated group, plus a third in the tightest queues, is what prevents breakdowns from stalling a 30-day run ([`fifty-chips-thirty-days.md`](fifty-chips-thirty-days.md), [`small-fab-evidence.md`](small-fab-evidence.md)).
 
-288 runs carry about 12,100 full-size designs a year, twice our plan's five-year average of about 6,200. Shared runs would use most of the fab, so **production orders go to a partner fab.** Our process should match theirs closely enough to transfer.
+At 18 new plates a run for 3.3 V chips, **one mask writer can supply up to 416 runs a year** (or 326 runs if every run uses all 23 new plates of our [all-voltage flow](process-flow.md)), so the 85-tool wafer line sets the 360-run limit.
+
+360 runs carry about **15,100 full-size designs a year** at 70% fill, more than twice our plan's five-year average of about 6,800. Shared runs keep the line busy enough that **large production orders still go to a partner fab.** Our process should match theirs closely enough to transfer.
 
 ## Our own open process
 
@@ -26,7 +26,7 @@ It is also where AI could help most: planning experiments, reading measurements 
 
 **We learn from many sources and follow no single one.** Public design kits, papers, patents and theses tell us what has worked elsewhere. Where they disagree, we test. [How this becomes our own process](process-flow.md#how-this-becomes-our-own-process) sets out the steps, and the [first experiment](experiments.md#first-step-toward-our-own-process-which-masks-can-transistors-share) could run at a university lab before we own a fab.
 
-The first draft of the process flow lists 146 steps and 27 mask plates, for transistors from 1.8 to 10 V. Tool visits in the cost model come from it. A [second draft](process-flow.md) needs only 130 steps and 24 plates, but we keep the larger counts until it is proven. This tool list was sized for cost, not speed: **our [optimized plan](optimized-plan.md) recommends opening with 90 tools** to bring nine runs in ten back within 60 days, and growing to 111 if they prove less reliable than we hope.
+The first draft of the process flow lists 146 steps and 27 mask plates, for transistors from 1.8 to 10 V. A [second draft](process-flow.md) needs 130 steps and 24 plates, and 3.3 V-only runs need 114 steps and 19 plates (18 new). Our earlier 82-tool reference list was sized for 50-wafer runs by cost alone, taking [90 to 111 tools](optimized-plan.md) to bring nine runs in ten back within 60 days. Moving to **5-wafer runs on [85 tools with spare parts](small-fab-evidence.md)** brings nine 3.3 V runs in ten back in 29 days in our simulation, and runs with every voltage in 38 to 44.
 
 ## What a tenfold gain from AI would change
 
@@ -41,64 +41,64 @@ We plan around a tenfold gain in headcount and build time. No fab has shown that
 
 **Expect funders to raise the last one.** It is the most careful comparison with human engineers, and it found a twofold gain, with people starting the work and algorithms finishing it. It predates today's AI agents. We found no fab that has cut staff tenfold.
 
-| $M | Staff | To open | Each year after |
+| $M | Operating staff | To open | Each year after |
 |---|---:|---:|---:|
-| **Southeast Asia, new cleanroom, today** | 270 | **294–884** | 30–50 |
-| With 10× | 27 | **238–704** | 18–36 |
-| With 10×, and labor-heavy capital also 10× cheaper | 27 | 178–518 | 18–36 |
-| **Existing cleanroom, today** | 270 | 210–663 | 30–50 |
-| With 10× | 27 | 168–513 | 18–36 |
-| **United States, new cleanroom, today** | 270 | 362–1,018 | 64–84 |
-| With 10× | 27 | **240–709** | 29–48 |
+| **Southeast Asia, existing cleanroom, today** | 189 | **213–671** | **27–47** |
+| **With 10×** | 19 | **170–519** | **20–40** |
+| With 10×, and labor-heavy capital also 10× cheaper | 19 | 116–351 | 20–40 |
+| **Southeast Asia, new cleanroom, today** | 189 | 297–895 | 27–47 |
+| With 10× | 19 | 240–713 | 20–40 |
+| **United States, existing cleanroom, today** | 189 | 265–785 | 54–74 |
+| **With 10×** | 19 | **172–523** | 31–51 |
 
-"Labor-heavy" means refurbishing and installing tools, design and permits, and proving the process. It is an upper bound, because those lines include parts, freight, fees and test wafers.
+Operating staff are the middle estimate from our [staffing model](fab-staffing.md) for 85 tools running 360 five-wafer runs a year; the build-phase running allowance in "To open" keeps our larger 270-staff budget scaled by tools, and the open-data team ($2–4M a year) stays funded in every row. "Labor-heavy" means refurbishing and installing tools, design and permits, and proving the process. It is an upper bound, because those lines include parts, freight, fees and test wafers.
 
 **Some limits are physical, not human:**
 
-- A 50-wafer lot still spends hours in each furnace. Turnaround improves by removing waiting, not by shortening every step.
+- Even a 5-wafer lot spends hours heating and cooling in each furnace. Turnaround improves by removing queues and setup delays, not by shortening every step.
 - Standard lifetime tests run about 1,000 hours, or six weeks, and a failed test starts again.
-- Used tools have to be found, shipped and installed, and a new building takes time to build. A tenfold cut to four to six years would mean about five to seven months. We do not expect that with a new building.
-- 27 people is about five or six a shift around the clock. Handling toxic gases safely may need more.
+- Used tools have to be found, shipped and installed, and even an existing cleanroom takes time to refit. A tenfold cut to three to five years would mean about four to six months, which is tight for shipping and qualifying 85 tools.
+- 19 people is about four on site at a time around the clock. Answering a toxic-gas release safely takes five ([`fab-staffing.md`](fab-staffing.md)), so the tenfold case needs robots for routine work and shared site emergency cover.
 
-A slower build changes the cost little. With 27 staff, each extra year adds about $9–24M in Southeast Asia.
+A slower build changes the cost little. With 19 staff, each extra year of build-phase running costs adds only about $10–26M in Southeast Asia.
 
 ## Where the money goes
 
-| Item | $M |
-|---|---:|
-| Used tools | 10–32 |
-| Refurbishing them | 5–32 |
-| Moving and installing | 20–41 |
-| First spare parts | 5–15 |
-| Gas and chemical systems | 12–35 |
-| Cleanroom | 25–88 |
-| Water, power and waste treatment | 20–50 |
-| Building | 20–45 |
-| Site, design and permits | 8–25 |
-| **Fab** | **125–362** |
+| Item | Existing cleanroom, $M | New cleanroom, $M |
+|---|---:|---:|
+| Used tools (85) | 10–32 | 10–32 |
+| Refurbishing them | 5–32 | 5–32 |
+| Moving and installing | 21–42 | 21–42 |
+| First spare parts | 5–15 | 5–15 |
+| Gas and chemical systems | 12–36 | 12–36 |
+| Cleanroom (25,500–35,600 sq ft) | 6–31 | 25–89 |
+| Water, power and waste treatment | 5–18 | 20–51 |
+| Building | 5–16 | 20–45 |
+| Site, design and permits | 2–9 | 8–25 |
+| **Fab** | **72–231** | **127–368** |
 
-The rest is the mask shop ($12–25M), proving the process, test and packaging, software, working capital, a reserve, and 25–40% contingency.
+The rest of the $167–507M capital budget ($237–698M for a new cleanroom) is the mask shop ($12–25M), proving the process ($20–50M), test and packaging ($5–15M), sensors and open control software ($10–15M), working capital ($10–18M), an environmental reserve ($5–8M), and 25–40% contingency.
 
 ## What would move the cost
 
-Change in the money to open, one change at a time, from a new cleanroom at today's staffing:
+Change in the money to open, one change at a time, starting from an existing cleanroom in Southeast Asia at today's staffing ($213–671M):
 
 | Change | Low, $M | High, $M |
 |---|---:|---:|
-| Use an existing cleanroom | −83 | −221 |
-| A tenth of the staff and build time | −56 | −180 |
-| All tools donated, but still refurbished | −12 | −44 |
-| A cleanroom one fifth smaller | −6 | −24 |
+| Build a new cleanroom instead | +84 | +224 |
+| A tenth of the staff and build time | −43 | −152 |
+| All tools donated, but still refurbished | −12 | −45 |
 | Ten fewer tools | −5 | −18 |
+| A cleanroom one fifth smaller | −2 | −9 |
 
-**The building and the build time matter far more than the tools.** Finding a cleanroom is still the most useful thing we can do.
+**The building and the build time matter far more than the tools.** Finding a suitable existing cleanroom remains the single biggest cost lever we have.
 
-**The tool set is uneven.** On speed alone we need 40 process and measurement tools. The rest of the 82 are spares, tools kept apart to avoid contamination, and support tools.
+**Spares and contamination rules set the 85-tool list, not wafer volume.** Five-wafer runs need far less raw machine capacity than our earlier 82-tool, 50-wafer list, which lets us drop one KrF scanner (2 instead of 3), two coat-and-develop tracks (2 instead of 4) and three wet benches (5 instead of 8). In exchange, every separated process and measurement pool gets at least two tools — including a second high-current implanter — and the queues that hold up 30-day lots get a third:
 
-- **Tightest:** general insulator deposition could run about 1,800 wafers a month and resist strip only about 1,600, against our 1,500. Test wafers and rework would use up that margin.
-- **Loosest:** 11 furnace tubes and 8 wet benches could run more than four times what we need. Some must stay apart, but this is the first place to look for savings.
+- **Added for 30-day reliability:** an eighth dry etcher, fourth resist stripper, fourth rapid heater, fourth general-insulator and fourth gap-fill oxide tool, third tungsten tool, sixth polisher and third overlay microscope ([`small-fab-evidence.md`](small-fab-evidence.md)).
+- **Still separated for cleanliness:** 11 vertical furnace tubes (gate oxide kept strictly apart from other oxides, nitride, polysilicon and final anneal) and 5 wet benches (3 before metal, 2 after; [public lab practice](small-fab-evidence.md#what-it-means-for-the-process) may justify splitting wet cleans four ways).
 
-The [optimized plan](optimized-plan.md) keeps most of these apart and adds tools where wafers wait longest. A fab engineer should say which can safely share work.
+The bay-by-bay placement of all 85 tools is in [`fab-walkthrough.md`](fab-walkthrough.md). A fab engineer should check which chambers can safely share work.
 
 ## How it compares with real projects
 
@@ -113,29 +113,27 @@ None is a close match. Conversions are approximate.
 
 **The Florida fab is a warning for us.** It was publicly built, expected contracts to cover its costs, and lost its university operator when they did not. Yearly support has to be secured before we build.
 
-## What the reviews changed
+## How this budget evolved
 
-- **Tools:** 58 became 82, mostly spares and tools kept apart to avoid contamination. We have since [split implanters and insulator tools by type](process-flow.md), which left the total at 82.
+- **Tools:** two AI reviews raised our first 58-tool list to 82 for 50-wafer runs. Simulating 5-wafer runs against [public uptime, setup and outage evidence](small-fab-evidence.md) moved the plan to **85 tools plus shelf spares** in an existing cleanroom (we keep the 82-tool table under `--82-tool` because [`fab_optimizer.py`](../models/fab_optimizer.py) scales facility services from it).
 - **90 nm:** we removed two scanners bought for later. That step also needs a separate copper line and finer masks. 130 nm is the realistic next step.
-- **Mask shop:** the low estimate used a writer that stops at about 145 runs a year, or 116 with the first draft of our flow. The budgeted one supports 300; the wafer line could make 360.
-- **Build time:** two to three years became four to six, because we are developing our own process.
-- **Turnaround:** one review expects about 33 days from run close, and 40–60 in the first two years. Our older model says 26–27; our [simulation](optimized-plan.md) gives about 114 for this tool list on cautious assumptions, and 55 for a set of 90 that proves reliable.
-
-We used lower figures than the cost review in places. Its own range was $305–958M to open, and $30–55M a year.
+- **Mask shop:** the budgeted $12–25M shop uses one writer capable of about 7,500 plates a year around the clock — enough for 416 runs of 3.3 V chips (18 new plates) or 326 runs with every voltage (23 new plates).
+- **Build time:** three to five years in an existing cleanroom (four to six for a new building), because we are developing our own process.
+- **Turnaround:** on 5-wafer runs of 3.3 V chips, our [evidence-checked simulation](small-fab-evidence.md) averages 26 days from run close, with nine runs in ten back by day 29 (and 38 to 44 days with every voltage). Because no 200 mm fab like ours has published sub-day-per-layer averages for every lot, we promise 60 days first and work toward 30.
 
 ## What we are least sure of
 
-- **Installed cost of each tool.** We assume about $0.4–1.3M; one review suggests $0.6–1.5M.
-- **Staffing.** We assume about 270, plus the open-data team. That is close to the minimum crew for any 200 mm fab ([`economics-benchmarks.md`](economics-benchmarks.md)).
-- **Implanters.** Five are enough only if the high-energy ones can also do high-current work ([why](process-flow.md)).
-- **Lithography field size.** Many used i-line machines cannot cover the full area our shared runs assume. We need specific models, or more of the finer KrF scanners.
+- **Installed cost of each tool, and extra spares.** We assume about $0.4–1.3M installed per tool (one review suggests $0.6–1.5M), and we have not yet priced the donor tools or extra spare parts that cap long outages at one week.
+- **Staffing.** Operating years use 189 staff from [`fab-staffing.md`](fab-staffing.md) (against 270 in the older 50-wafer budget), plus the open-data team. Technician hours on 25-year-old tools could still be half or twice our middle estimate.
+- **Lithography field size.** Many used i-line machines cannot cover the full 26 × 33 mm field our shared runs assume. We need full-field scanners (such as ASML PAS 5500 step-and-scan models) or a smaller reticle grid.
 - **Costs not counted:** import duty, construction insurance, export licenses, and interest.
 
 ## What to do next
 
 1. **Look for an existing cleanroom,** now including the US, Europe and Japan.
-2. **Have a fab engineer check the tool list,** and get a broker's view on prices. If AI cuts labor, tools and buildings are what matter.
+2. **Have a fab engineer check the 85-tool list and spare-parts plan,** and get a broker's view on prices. If AI cuts labor, tools and buildings are what matter.
 
 ```bash
-python3 models/used_tool_fab.py
+python3 models/used_tool_fab.py             # current 85-tool plan
+python3 models/used_tool_fab.py --82-tool   # earlier 82-tool, 1,500 wafer-a-month reference
 ```

@@ -41,7 +41,7 @@
 | [`docs/node-tradeoff.md`](docs/node-tradeoff.md) | **Money against ambition:** what each process node from 180 to 28 nm costs to open and run, and what it buys |
 | [`docs/fab-shortlist.md`](docs/fab-shortlist.md) | **Which fab could we get:** what each candidate can make, whether it is available, and three ways forward |
 | [`docs/pocatello-site.md`](docs/pocatello-site.md) | **An empty 180 nm fab in Idaho:** what is there, what we don't know, and what would worry us |
-| [`docs/used-tool-fab.md`](docs/used-tool-fab.md) | **Building from used tools:** what a 1,500 wafer-a-month fab needs and costs, and how it compares with real projects |
+| [`docs/used-tool-fab.md`](docs/used-tool-fab.md) | **Building from used tools:** what our 85-tool, 5-wafer fab needs and costs in an existing or new cleanroom, and how it compares with real projects |
 | [`docs/optimized-plan.md`](docs/optimized-plan.md) | **The optimized fab plan:** the cheapest tool set that brings nine runs in ten back within 60 days, simulated run by run, and what might be donated |
 | [`docs/turnaround-levers.md`](docs/turnaround-levers.md) | **What would shorten turnaround most:** levers simulated one by one and together, and whether we can beat 60 days at real fabs' pace |
 | [`docs/voltage-menu.md`](docs/voltage-menu.md) | **A menu by voltage:** which steps 1.8 V-only, 3.3 V-only and mixed chips can skip, and how many days that saves |

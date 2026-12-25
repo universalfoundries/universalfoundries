@@ -21,7 +21,7 @@
 | **LA Semiconductor**, Pocatello, US | 180 nm; [sellers say](https://www.semiconductor-digest.com/la-semiconductor-launches-sale-process-for-domestic-wafer-fabrication-facility/) its lithography can reach 130 nm | Not found | In receivership; closed in 2026 | Right process, but idle; tools and ownership unclear ([more](pocatello-site.md)) |
 | **Former SK hynix**, Eugene, US | None; no process tools confirmed | – | [Yes](https://evertiq.com/design/2026-10-14-former-sk-hynix-200mm-fab-in-oregon-up-for-sale) | A shell, for used tools |
 
-**Size is the real problem.** LFoundry has about 1,300 employees. Our budget assumes about 270, plus an open-data team. We could not afford to run a fab like that, even if someone gave it to us.
+**Size is the real problem.** LFoundry has about 1,300 employees. Our budget assumes about 189 operating staff (up to 275 during build-up), plus an open-data team. We could not afford to run a fab like that, even if someone gave it to us.
 
 ## The market has moved
 
@@ -36,7 +36,7 @@ Closures free up tools, but strong demand means others want them too.
 | | How it works | For | Against |
 |---|---|---|---|
 | **A. A line inside a large fab** | Partner with LFoundry, SilTerra or Magnachip, and run our service on their tools | Uses trained staff and working tools; fastest start | We do not control the queue. Publishing recipes needs their consent |
-| **B. Used tools in a smaller cleanroom** | Fit out a building with 200 mm tools from closing lines | Right size; 130 nm possible later; full control | About $290–880M and four to six years, less if AI delivers ([estimate](used-tool-fab.md)); we must prove our own process |
+| **B. Used tools in a smaller cleanroom** | Fit out a building with 85 used 200 mm tools from closing lines | Right size; 130 nm possible later; full control | About $213–671M in an existing cleanroom ($297–895M in a new building) and three to five years, less if AI delivers ([estimate](used-tool-fab.md)); we must prove our own process |
 | **C. Buy a small, coarse fab** | A site like the ones onsemi sold | A working team from day one | Little chance of going finer. Several such buyers went bankrupt |
 
 **B looks like the best match for the fab we describe.** It is the only one that gives us control and the right size. It also lets us develop our own open process. A could start sooner and avoid most of the opening cost, but we would depend on the partner to publish.
@@ -45,8 +45,8 @@ Closures free up tools, but strong demand means others want them too.
 
 TSMC's exit from 150 mm (6-inch) wafers, and slack demand elsewhere — X-FAB ran its 150 mm lines about half full in 2025 while its 200 mm lines were nearly full ([`economics-benchmarks.md`](economics-benchmarks.md)) — raise the question of going smaller.
 
-- **For:** an intact 150 mm line or cleanroom may be easier to get than a 200 mm one. At roughly half the area (about 13–14 full scanner fields per wafer instead of 26), a 50-wafer shared run still prints 650–700 raw full-size dies per slot, enough for prototypes.
-- **Against:** used 200 mm tools are only $10–32M of a $240–880M budget ([`used-tool-fab.md`](used-tool-fab.md)); buildings, gases, water, the 6025 mask shop and round-the-clock staff shrink little with wafer size. Most KrF scanners and polishers for 180 and 130 nm were built for 200 mm, as were the open design kits and the partner foundries that would take production orders. Two 150 mm fabs sold by onsemi (Oudenaarde and Niigata) also went bankrupt ([`fab-deals-and-targets.md`](fab-deals-and-targets.md)).
+- **For:** an intact 150 mm line or cleanroom may be easier to get than a 200 mm one. At roughly half the area (about 13–14 full scanner fields per wafer instead of 26), a 5-wafer shared run still prints 65–70 raw full-size dies per slot (or 650–700 on a 50-wafer run), enough for prototypes.
+- **Against:** used 200 mm tools are only $10–32M of a $170–671M existing-cleanroom budget ($240–895M with a new building, [`used-tool-fab.md`](used-tool-fab.md)); buildings, gases, water, the 6025 mask shop and round-the-clock staff shrink little with wafer size. Most KrF scanners and polishers for 180 and 130 nm were built for 200 mm, as were the open design kits and the partner foundries that would take production orders. Two 150 mm fabs sold by onsemi (Oudenaarde and Niigata) also went bankrupt ([`fab-deals-and-targets.md`](fab-deals-and-targets.md)).
 - **When to reconsider:** if an equipped, working 150 mm line is offered cheaply or donated intact, or if a coarser 250–350 nm i-line process turns out to serve our customers well enough.
 
 ## Why South Korea stands out
