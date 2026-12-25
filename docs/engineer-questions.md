@@ -4,6 +4,8 @@
 
 **The plan in brief:** a nonprofit, open 180 nm fab built from used 200 mm tools. It would make 1,500 wafers a month in shared runs of 50 wafers. The [draft flow](process-flow.md) has 146 steps, 30 exposures and five aluminum metal layers. Our goal is nine runs in ten back within 60 days.
 
+**The question we most want answered:** how often is an old tool down for more than a week, and which part usually causes it? Our [latest evidence](small-fab-evidence.md) says this could decide the plan.
+
 **If you have ten minutes, answer Q1 to Q3.** We have also collected [what public sources say](engineer-question-research.md).
 
 ## Keeping used tools running

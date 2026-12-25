@@ -47,6 +47,7 @@
 | [`docs/voltage-menu.md`](docs/voltage-menu.md) | **A menu by voltage:** which steps 1.8 V-only, 3.3 V-only and mixed chips can skip, and how many days that saves |
 | [`docs/run-size.md`](docs/run-size.md) | **How small should a run be?** Turnaround, chips and cost for runs of 5 to 50 wafers |
 | [`docs/fifty-chips-thirty-days.md`](docs/fifty-chips-thirty-days.md) | **Fifty chips in thirty days:** the tools, staff and money for 5-wafer runs of 3.3 V chips, and a plan for the days outside the line |
+| [`docs/small-fab-evidence.md`](docs/small-fab-evidence.md) | **Does the 30-day plan survive the evidence?** What public sources say about small fast lots and old tools, and the 85 tools and spares it now needs |
 | [`docs/fab-staffing.md`](docs/fab-staffing.md) | **How many people the fab needs:** staff by role, checked against real fabs |
 | [`docs/wiring-only-tile.md`](docs/wiring-only-tile.md) | **Postponed study: the wiring-only tile.** Ready-made transistors with custom wiring. Buildable on paper, but not in our plan |
 | [`docs/process-flow.md`](docs/process-flow.md) | **Our process flow, first draft:** 146 steps and 27 mask plates for transistors from 1.8 to 10 V, checked against SKY130, GF180MCU and Berkeley, and the decisions still open |

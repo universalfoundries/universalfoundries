@@ -95,7 +95,7 @@
             <div class="roadmap-amount">60, then 30 days</div>
             <h3>From a run closing to chips in your hand</h3>
             <p>
-              On paper, nine runs in ten could be back in 24 days, for chips that use only 3.3 V. Real fabs have been slower, so we would promise 60 days at first. This leaves out the wait for a run to close.
+              On paper, nine runs in ten could be back in 29 days, for chips that use only 3.3 V. That takes about 85 tools and a good stock of spare parts. No fab like ours has shown it, so we would promise 60 days at first. This leaves out the wait for a run to close.
             </p>
           </div>
 
@@ -162,11 +162,11 @@
               <div class="pillar-num">02 · Spare Tools, Small Runs</div>
               <h3>Spend on spare tools, not size</h3>
               <p>
-                About 83 used tools, with at least two in every group. That way one broken tool does not stop the line, and wafers rarely wait in a queue.
+                About 85 used tools, with at least two in every group, and spare parts on the shelf. That way one broken tool does not stop the line, and wafers rarely wait in a queue.
               </p>
             </div>
             <div style="display:flex; gap:14px; flex-wrap:wrap;">
-              <a class="pillar-link" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/fifty-chips-thirty-days.md" target="_blank" rel="noopener">The 83 tools →</a>
+              <a class="pillar-link" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md" target="_blank" rel="noopener">The evidence →</a>
               <a class="pillar-link" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/optimized-plan.md" target="_blank" rel="noopener">The 90-tool plan →</a>
             </div>
           </article>
@@ -260,7 +260,7 @@
             </tbody>
           </table>
           </div>
-          <p class="table-note">Average days, then the day by which nine runs in ten are back. This table uses our 90-tool plan and ordinary habits. With 83 tools and better habits, 5-wafer runs of 3.3 V chips take 21 days on average, and nine in ten are back by day 24. Chips and costs are for every voltage, and leave out running the fab. Source: <code>python3 models/run_size.py</code>.</p>
+          <p class="table-note">Average days, then the day by which nine runs in ten are back. This table uses our 90-tool plan and ordinary habits. Our newer and more cautious estimate is under “What Could Go Wrong”. Chips and costs are for every voltage, and leave out running the fab. Source: <code>python3 models/run_size.py</code>.</p>
         </div>
 
         <div class="tab-panel" id="tab-design">
@@ -276,7 +276,7 @@
             </tbody>
           </table>
           </div>
-          <p class="table-note">With 70% of slots sold, in Southeast Asia at today's staffing. Opening the fab is not included: over ten years it would add $1,400–4,400 to a design at 360 runs a year. Source: <code>python3 models/fast_fab.py</code>.</p>
+          <p class="table-note">With 70% of slots sold, in Southeast Asia at today's staffing. These figures use 83 tools, and 85 would cost about 1% more to open. Opening the fab is not included: over ten years it would add $1,400–4,400 to a design at 360 runs a year. Source: <code>python3 models/fast_fab.py</code>.</p>
         </div>
 
         <div class="tab-panel" id="tab-fab">
@@ -299,19 +299,19 @@
           <div class="table-scroll">
           <table class="data-table">
             <thead>
-              <tr><th>83 tools, 5-wafer runs, 360 runs a year</th><th class="num">Average days</th><th class="num">Nine in ten back by</th></tr>
+              <tr><th>5-wafer runs of 3.3 V chips, 360 runs a year</th><th class="num">Average days</th><th class="num">Nine in ten back by</th></tr>
             </thead>
             <tbody>
-              <tr class="highlight"><td><strong>As planned</strong></td><td class="num"><strong>21</strong></td><td class="num"><strong>24</strong></td></tr>
-              <tr><td>60% more wafers in the line</td><td class="num">25</td><td class="num">28</td></tr>
+              <tr><td>Our first plan</td><td class="num">21</td><td class="num">24</td></tr>
               <tr><td>Setup takes 30 minutes for each lot, not 15</td><td class="num">25</td><td class="num">28</td></tr>
-              <tr><td>Every run uses every voltage</td><td class="num">28</td><td class="num">31</td></tr>
-              <tr><td>Usual habits: more holds and slower moves</td><td class="num">29</td><td class="num">32</td></tr>
-              <tr><td>Repairs take 24 hours, not 10</td><td class="num">28</td><td class="num">34</td></tr>
+              <tr><td>Holds add 25% to the time, not 10%</td><td class="num">23</td><td class="num">26</td></tr>
+              <tr><td>Tools sometimes break for about three weeks</td><td class="num">24</td><td class="num">28</td></tr>
+              <tr><td>All of these and more, with 83 tools</td><td class="num">30</td><td class="num">35</td></tr>
+              <tr class="highlight"><td><strong>The same, with 85 tools and spare parts</strong></td><td class="num"><strong>26</strong></td><td class="num"><strong>29</strong></td></tr>
             </tbody>
           </table>
           </div>
-          <p class="table-note">We need about 0.8 days for each mask exposure. In a <a href="https://people.eecs.berkeley.edu/~hodges/CSM_final_rept.pdf" target="_blank" rel="noopener">1990s survey</a>, the best fabs took just under 1.5 and most took 2 to 2.5. At those speeds our chips would take 35 days, or 45 to 55. Source: <code>python3 models/fast_fab.py</code>.</p>
+          <p class="table-note">The goal allows about 1.25 days for each mask exposure. The fab most like ours, <a href="https://www.ihp-microelectronics.com/research/technologies-for-smart-systems/clean-room" target="_blank" rel="noopener">IHP in Germany</a>, says it takes two or three. Read <a href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md" target="_blank" rel="noopener">the evidence</a>. Source: <code>python3 models/safer_fab.py</code>.</p>
         </div>
 
       </div>
@@ -339,7 +339,7 @@
             </div>
             <div>
               <div class="resource-meta" style="margin-bottom:14px;">
-                <span>224 pages · Letter PDF</span>
+                <span>229 pages · Letter PDF</span>
                 <span>·</span>
                 <span>CC-BY-4.0 / Apache-2.0</span>
                 <span>·</span>

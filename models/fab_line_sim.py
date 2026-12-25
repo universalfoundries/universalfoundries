@@ -5,7 +5,8 @@
 Checks the quick formula in fab_optimizer.py, which cannot see one half of a run waiting for the other,
 and shows how much turnaround varies from run to run. Runs start at even intervals, because we choose
 when they close. Lots queue first come, first served, except that implanters take lots needing the element
-they are already set up for first. A lot on a broken tool waits for the repair.
+they are already set up for first. A lot on a broken tool waits for a routine repair. In a long outage,
+it goes back to the front of the queue for another tool.
 """
 
 from __future__ import annotations
@@ -59,11 +60,14 @@ def simulate(counts: Counts, change: dict[str, Any], seed: int, years: float, ra
     express: share of runs that go to the front of every queue. Only their days are returned,
     or only the other runs' days if show_rest is set.
     menu: (share of runs, steps they leave out) for each option offered. show picks the option whose days are returned.
+    ready: share of time ready for each pool, where it differs from the line's.
+    outages: (how many a year for each tool, average days), for rare long ones on top of routine repairs.
     from_step: start the clock when a run reaches this step, for wafers made ahead of time.
     """
     change = dict(change)
     express, from_step = change.pop("express", 0), change.pop("from_step", None)
     show_rest = change.pop("show_rest", False)
+    ready_share, (outages, outage_days) = change.pop("ready", {}), change.pop("outages", (0, 0))
     menu, show = change.pop("menu", [(1, ())]), change.pop("show", 0)
     opt, cfg, flow, rest = load_case(change)
     line, rng = Line(opt, cfg, flow, **rest), random.Random(seed)
@@ -72,7 +76,8 @@ def simulate(counts: Counts, change: dict[str, Any], seed: int, years: float, ra
     option: dict[int, int] = {}  # run -> menu option
     clock = next(k for k, v in enumerate(seq) if from_step in (None, v[2]))
     fast: set[int] = set()
-    up = line.repair * line.availability / (1 - line.availability)
+    share = {p: ready_share.get(p, line.availability) for p in counts}
+    up = {p: line.repair * a / (1 - a) for p, a in share.items()}  # hours between routine repairs
     cv2, handling = opt["run_variability"], opt["handling_hours"]["value"]
     whole = {p: line.tool_of[p] in opt["whole_run_hours"] for p in counts}
     hours = {p: line.lot_hours(p) for p in counts}
@@ -80,7 +85,7 @@ def simulate(counts: Counts, change: dict[str, Any], seed: int, years: float, ra
     queue: dict[str, deque] = {p: deque() for p in counts}
     work: dict[tuple[str, int], list] = {}  # tool -> [lots, finish time or hours left, ticket]
     setup: dict[tuple[str, int], str] = {}  # implanter -> element it is set up for
-    broken: set[tuple[str, int]] = set()
+    broken: dict[tuple[str, int], int] = {}  # tool -> what is wrong with it: 1 for a routine repair, 2 for both at once
     joining: dict[tuple[int, int], int] = {}
     left: dict[int, list] = {}  # run -> [start, lots still in the line]
     out: list[float] = []
@@ -109,7 +114,9 @@ def simulate(counts: Counts, change: dict[str, Any], seed: int, years: float, ra
 
     for p, n in counts.items():
         for i in range(n):
-            at(rng.expovariate(1 / up), "fail", (p, i))
+            at(rng.expovariate(1 / up[p]), "fail", (p, i), False)
+            if outages:
+                at(rng.expovariate(outages / YEAR), "fail", (p, i), True)
     at(0, "start", 0)
     end = WARM_UP + years * YEAR
     while events:
@@ -160,15 +167,22 @@ def simulate(counts: Counts, change: dict[str, Any], seed: int, years: float, ra
             idle[tool[0]].add(tool[1])
             feed(now, tool[0])
         elif kind == "fail":
-            tool = data[0]
-            broken.add(tool)
+            tool, long = data
             idle[tool[0]].discard(tool[1])
-            if tool in work:
+            if tool in work and tool not in broken:
                 work[tool][1] -= now
-            at(now + rng.expovariate(1 / line.repair), "fixed", tool)
+            broken[tool] = broken.get(tool, 0) + 1
+            at(now + rng.expovariate(1 / (outage_days * 24 if long else line.repair)), "fixed", tool, long)
+            if long and tool in work:
+                queue[tool[0]].appendleft(work.pop(tool)[0])
+                feed(now, tool[0])
         else:
-            tool = data[0]
-            broken.discard(tool)
+            tool, long = data
+            at(now + rng.expovariate(outages / YEAR if long else 1 / up[tool[0]]), "fail", tool, long)
+            broken[tool] -= 1
+            if broken[tool]:
+                continue
+            del broken[tool]
             if tool in work:
                 tag = next(ticket)
                 work[tool][1:] = [now + work[tool][1], tag]
@@ -176,7 +190,6 @@ def simulate(counts: Counts, change: dict[str, Any], seed: int, years: float, ra
             else:
                 idle[tool[0]].add(tool[1])
                 feed(now, tool[0])
-            at(now + rng.expovariate(1 / up), "fail", tool)
     return out
 
 

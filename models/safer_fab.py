@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Does the 30-day plan survive what public sources say about small lots and old tools?
+
+Starts from the 83 tools in fast_fab.py, changes one guess at a time, then all together, and buys tools until
+nine runs in ten are back in 30 days again. Sources: docs/small-fab-evidence.md.
+"""
+
+from __future__ import annotations
+
+from typing import Any
+
+from fab_line_sim import results
+from fab_optimizer import Counts, by_tool, load, opening
+from fast_fab import GOAL_DAYS, QUICK, SPARE, change, cheapest, line_for, r, tools_in
+from voltage_menu import options
+
+SETUP_HOURS, HOLDS, EXTRA = 0.5, 1.25, 1.5  # a lot at a tool, time on hold, and all wafers for each customer wafer
+REPAIR_HOURS = 8  # routine: averages were 3 to 7 hours in 1990s fabs, and our tools are older
+OUTAGES = (0.5, 21)  # a year for each tool, and days: a guess, because no source counts them
+SPARES = (0.5, 7)  # the same outages, if we hold parts or a donor machine
+READY = {"implanter": 0.725, "Etch": 0.775, "insulator": 0.775, "Gap-fill": 0.775, "Tungsten dep": 0.775}  # with scheduled service
+READY_OTHERS = 0.85
+SIM = {"reps": 6, "years": 1.5}
+
+
+def ready(groups: Any) -> dict[str, float]:
+    return {p: next((a for word, a in READY.items() if word in p), READY_OTHERS) for p in groups}
+
+
+def safer(runs: int, groups: Any, outages: tuple[float, float] = OUTAGES, skip: tuple[str, ...] = (), extra: float = EXTRA) -> dict[str, Any]:
+    c = change(5, runs, True, True, extra_load=extra, hold_factor=HOLDS)
+    return {**c, "setup_hours": SETUP_HOURS, "repair_hours": REPAIR_HOURS, "ready": ready(groups), "outages": outages, "menu": [(1, skip)]}
+
+
+def buy(counts: Counts, c: dict[str, Any], line: Any, most: int = 40) -> list[tuple[Counts, dict[str, float]]]:
+    """Add the two tools that save most time per dollar, again and again, until the goal is met with half a day to spare."""
+    path = [(counts, results({0: (counts, c)}, **SIM)[0])]
+    while path[-1][1]["p90"] > GOAL_DAYS - 0.5 and len(path) <= most // 2:
+        now, was = path[-1]
+        got = results({p: ({**now, p: now[p] + 1}, c) for p in now}, reps=4, years=1)
+        base = results({0: (now, c)}, reps=4, years=1)[0]
+        gain = {p: (base["mean"] - x["mean"] + base["p90"] - x["p90"]) / line.mid_usd({p: 1}) for p, x in got.items()}
+        best = sorted(gain, key=gain.get, reverse=True)[:2]
+        then = {p: n + (p in best) for p, n in now.items()}
+        path.append((then, results({0: (then, c)}, **SIM)[0]))
+    return path
+
+
+def main() -> int:
+    opt, cfg, flow = load()
+    skip = tuple(options(flow)[QUICK])
+    plan = change(5, 360, True, True)
+    small = cheapest({"plan": (plan, QUICK)})["plan"][0]
+    start = {**small, SPARE: small[SPARE] + 1}
+    base, line = {**plan, "menu": [(1, skip)]}, line_for(plan)
+    tests = {
+        "As planned": base,
+        "Setup 30 minutes, not 15": {**base, "setup_hours": SETUP_HOURS},
+        "Holds add 25%, not 10%": {**safer(360, start, (0, 0), skip, 1.25), "setup_hours": 0.25, "repair_hours": 10, "ready": {}},
+        "50% extra wafers, not 25%": {**change(5, 360, True, True, extra_load=EXTRA), "menu": [(1, skip)]},
+        "Ready time by type, 8-hour repairs": {**base, "repair_hours": REPAIR_HOURS, "ready": ready(start)},
+        "Long outages": {**base, "outages": OUTAGES},
+        "Long outages, with spares on the shelf": {**base, "outages": SPARES},
+        "All of them": safer(360, start, skip=skip),
+        "All of them, with spares on the shelf": safer(360, start, SPARES, skip),
+        "All of them, 180 runs a year": safer(180, start, skip=skip, extra=2.0),
+        "All of them, 52 runs a year": safer(52, start, skip=skip, extra=3.0),
+        "All of them, 52 runs, with spares": safer(52, start, SPARES, skip, 3.0),
+    }
+    print(f"=== {tools_in(line, start)} Tools, 5 Wafers, 3.3 V ===\n{'':<44}{'Average':>8}{'9 in 10':>9}")
+    for name, x in results({k: (start, c) for k, c in tests.items()}, reps=10, years=1.5).items():
+        print(f"{name:<44}{x['mean']:>8.1f}{x['p90']:>9.1f}", flush=True)
+    for name, outages in (("with spares", SPARES), ("without spares", OUTAGES)):
+        c = safer(360, start, outages, skip)
+        path = buy(start, c, line)
+        print(f"\n=== Buying Tools, All Changes, 360 Runs, {name} ===")
+        for counts, x in path:
+            print(f"{tools_in(line, counts)} tools: {x['mean']:.1f}, {x['p90']:.1f}")
+        final = path[-1][0]
+        more = {p: n - start[p] for p, n in final.items() if n > start[p]}
+        print("Added:", ", ".join(f"{p} +{n}" for p, n in more.items()))
+        print("To open, $M:", r(opening(cfg, by_tool(line, final), line.grows, case="existing_cleanroom")))
+        again = results({"goal": (final, c), "52 runs": (final, safer(52, start, outages, skip, 3.0)), "every voltage": (final, {**c, "menu": [(1, ())]})}, reps=16, years=1.5)
+        print("; ".join(f"{k} {x['mean']:.1f}/{x['p90']:.1f}" for k, x in again.items()), flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

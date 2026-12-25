@@ -47,10 +47,11 @@ class SiteTests(unittest.TestCase):
             self.in_doc(row[1:], doc)
 
     def test_risks(self) -> None:
-        doc = doc_rows("fifty-chips-thirty-days.md")
+        doc = doc_rows("small-fab-evidence.md")
         self.assertEqual(len(site_table("risk")), 6)
         for _, average, late in site_table("risk"):
             self.in_doc([average, late], doc)
+        self.assertIn("back in 29 days", HOME)
 
     def test_headline_costs(self) -> None:
         text = re.sub(r"\s", "", HOME)
