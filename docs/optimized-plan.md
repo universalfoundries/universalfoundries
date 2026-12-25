@@ -172,7 +172,7 @@ These are mostly guesses:
 
 ## What we have not changed yet
 
-The [main budget](public-fab-budget.md) and the [fab tour](fab-walkthrough.md) still show 82 tools and one mask writer. We are keeping them until a fab engineer has checked this list. The budget, demand and price models now use 26 new plates a run, which stops one writer at 288 runs a year. Some older studies, marked in the text, still use 20.
+The [main budget](public-fab-budget.md) still shows 82 tools and one mask writer. We are keeping it until a fab engineer has checked this list. The [fab tour](fab-walkthrough.md) shows our newer plan of 85 tools and 5-wafer runs. The budget, demand and price models now use 26 new plates a run, which stops one writer at 288 runs a year. Some older studies, marked in the text, still use 20.
 
 ## What to do next
 

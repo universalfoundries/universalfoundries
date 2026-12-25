@@ -19,6 +19,27 @@ python3 -m http.server 8000 -d site
 # Open http://localhost:8000
 ```
 
+## Redraw the Fab Tour for a New Plan
+
+```bash
+# 1. Change PLAN in models/fab_tour_plan.py: wafers, runs a year, voltages, extra tools
+# 2. Rewrite the numbers on the page, in the tour and in docs/fab-walkthrough.md
+python3 models/fab_tour_plan.py --write
+# 3. Check that every tool fits, clean and metal tools stay apart, and the cleanroom fits the budget
+cd models && python3 -m unittest test_fab_tour_sync
+```
+
+Rooms, building size, cameras, basement and map follow from the tool counts.
+
+| File in `js/` | What to edit it for |
+|---|---|
+| `fab-plan.js` | Nothing: `fab_tour_plan.py` writes it |
+| `fab-tour-data.js` | Words, and which bay holds each tool. `{tools}` and similar placeholders stand for numbers |
+| `fab-layout.js` | Order of the bays, aisle width, spacing between tools |
+| `fab-equipment.js` | The shape of a tool |
+| `fab-tartan.js` | The die-size and carrier drawings |
+| `fab-tour.js` | Scene, controls and side panel |
+
 ## Rebuild the Whitepaper PDF
 
 `site/downloads/Universal-Foundries-Whitepaper.pdf` and the single-file `Universal-Foundries-Whitepaper.md` edition (for LLM-assisted review) are generated directly from `docs/*.md` and live outputs of the models in `models/`:

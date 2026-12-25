@@ -1,152 +1,168 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Verify 1-to-1 parity between site/js/fab-tour-data.js, models/used_tool_fab.py,
-models/public_fab_assumptions.json, and docs/subtile-carrier-plan.md — plus full-plant
-agent-native open-control coverage across every stage and station."""
+"""Check that the 3D fab tour, its page and its chapter all show the current plan, and that its floor plan works."""
 
 from __future__ import annotations
 
 import json
 import re
+import shutil
+import subprocess
 import unittest
-from pathlib import Path
+from typing import Any
 
+from fab_tour_plan import DATA_PATH, PAGE_PATH, PLAN_PATH, SITE, build, files, tour_words, words
 from public_fab_budget import base_plan
-from used_tool_fab import DEFAULT_PATH, fab_parts, tool_count, total_tools
+from safer_fab import load
+from used_tool_fab import total_tools
 
-ROOT = Path(__file__).resolve().parent.parent
-TOUR_DATA_JS = ROOT / "site" / "js" / "fab-tour-data.js"
-
-
-def load_tour_json() -> dict:
-    raw = TOUR_DATA_JS.read_text(encoding="utf-8")
-    match = re.search(
-        r"/\*\s*BEGIN_FAB_TOUR_DATA_JSON\s*\*/\s*(\{.*?\})\s*/\*\s*END_FAB_TOUR_DATA_JSON\s*\*/",
-        raw,
-        flags=re.S,
-    )
-    if not match:
-        raise AssertionError("Missing BEGIN_FAB_TOUR_DATA_JSON / END_FAB_TOUR_DATA_JSON markers in fab-tour-data.js")
-    return json.loads(match.group(1))
+STOPS = 12
+LAYOUT_JS = """
+const { LAYOUT, FAB_TOUR_DATA } = await import(process.argv[1]);
+const { FLOORPLAN, fitView, layoutFab, stopView } = await import(process.argv[2]);
+const resized = (k) => layoutFab({ ...FAB_TOUR_DATA, tool_groups: FAB_TOUR_DATA.tool_groups.map((t) => (
+  { ...t, parts: t.parts.map((p) => ({ ...p, count: Math.max(1, Math.round(p.count * k)) })) })) });
+console.log(JSON.stringify({
+  other: [0.5, 2].map(resized).map((l) => ({ ...l, tools: l.tools.map((t) => [t.bayId, t.position[0], t.width]) })), ...LAYOUT, floorplan: FLOORPLAN, tools: LAYOUT.tools.map((t) => ({ ...t, item: t.item.id, group: t.item.tool })),
+  stops: FAB_TOUR_DATA.shuttle_stops.map((s) => [0.8, 1.3, 2].map((shape) => fitView(stopView(s, LAYOUT), 44, shape))),
+}));
+"""
 
 
-class FabTourSyncTests(unittest.TestCase):
-    def setUp(self) -> None:
-        self.cfg = json.loads(DEFAULT_PATH.read_text(encoding="utf-8"))
-        self.budget = base_plan()
-        self.tour = load_tour_json()
+def layout() -> dict[str, Any]:
+    urls = [(SITE / "js" / name).as_uri() for name in ("fab-tour-data.js", "fab-layout.js")]
+    out = subprocess.run(["node", "--input-type=module", "-e", LAYOUT_JS, *urls], capture_output=True, text=True, check=True)
+    return json.loads(out.stdout)
 
-    def test_summary_matches_assumptions(self) -> None:
-        s = self.tour["summary"]
-        self.assertEqual(s["wspm"], self.cfg["wspm"])
-        self.assertAlmostEqual(s["useful_hours_share"], self.cfg["useful_hours_share"]["value"])
-        self.assertEqual(s["total_process_tools"], total_tools(self.cfg))
-        self.assertEqual(s["total_process_tools"], 82)
-        self.assertEqual(s["cleanroom_sqft"], self.cfg["cleanroom"]["square_feet"])
-        self.assertEqual(s["cleanroom_usd_per_sqft"], self.cfg["cleanroom"]["usd_per_square_foot"])
-        self.assertGreaterEqual(s["modeled_cleanroom_sqft"], self.cfg["cleanroom"]["square_feet"][0])
-        self.assertLessEqual(s["modeled_cleanroom_sqft"], self.cfg["cleanroom"]["square_feet"][1])
-        self.assertEqual(s["staff_baseline"], self.cfg["running"]["staff"])
-        self.assertEqual(s["ai_speedup"], self.cfg["ai"]["speedup"])
-        self.assertEqual(s["staff_ai"], self.cfg["running"]["staff"] // self.cfg["ai"]["speedup"])
 
-    def test_all_tool_groups_match_one_to_one(self) -> None:
-        expected = {t["tool"]: t for t in self.cfg["tools"]}
-        actual_list = self.tour["tool_groups"]
-        self.assertEqual(len(actual_list), len(expected))
+class PlanTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.plan = build()
+        cls.tour = tour_words(words(cls.plan))
 
-        actual = {t["tool"]: t for t in actual_list}
-        self.assertEqual(set(actual.keys()), set(expected.keys()))
+    def test_generated_files_are_current(self) -> None:
+        for path, text in files(self.plan).items():
+            self.assertTrue(path.read_text(encoding="utf-8") == text, f"{path.name} is out of date. Run: python3 models/fab_tour_plan.py --write")
 
-        bay_ids = {b["id"] for b in self.tour["bays"] if b["floor"] == "L1"}
-        per_bay_counts: dict[str, int] = {b_id: 0 for b_id in bay_ids}
+    def test_plan_matches_the_homepage(self) -> None:
+        home = (SITE / "index.html").read_text(encoding="utf-8")
+        self.assertIn(f"{self.plan['tools']} used", home)
+        self.assertEqual(sum(g["count"] for g in self.plan["groups"]), self.plan["tools"])
+        for g in self.plan["groups"]:
+            self.assertEqual(sum(x["count"] for x in g["parts"]), g["count"], g["tool"])
 
-        for name, exp in expected.items():
-            got = actual[name]
-            exp_count = tool_count(self.cfg, exp)
-            self.assertEqual(got["count"], exp_count, msg=f"Count mismatch for {name}")
-            self.assertEqual(got["steps"], exp["steps"], msg=f"Steps mismatch for {name}")
-            self.assertEqual(got["wafers_per_hour"], exp["wafers_per_hour"], msg=f"WPH mismatch for {name}")
-            self.assertEqual(got["min"], exp["min"], msg=f"Min mismatch for {name}")
-            self.assertEqual(got["price_usd"], exp["price_usd"], msg=f"Price mismatch for {name}")
-            self.assertIn(got["bay_id"], bay_ids, msg=f"Invalid bay_id for {name}")
-            self.assertTrue(got["archetype"], msg=f"Missing archetype for {name}")
-            self.assertTrue(got["sensors"], msg=f"Missing sensors for {name}")
-            per_bay_counts[got["bay_id"]] += got["count"]
+    def test_every_tool_has_words_and_a_room(self) -> None:
+        self.assertEqual({t["tool"] for t in self.tour["tool_groups"]}, {g["tool"] for g in self.plan["groups"]})
+        bays = {b["id"] for b in self.tour["bays"]}
+        for x in self.tour["tool_groups"] + self.tour["special_cells"]:
+            self.assertIn(x["bay_id"], bays)
 
-        self.assertEqual(sum(t["count"] for t in actual_list), 82)
-        for bay in self.tour["bays"]:
-            self.assertEqual(
-                bay["tool_count_in_82"],
-                per_bay_counts[bay["id"]],
-                msg=f"Bay {bay['id']} tool_count_in_82 does not match sum of assigned tools",
-            )
+    def test_old_plans_do_not_come_back(self) -> None:
+        old = total_tools(load()[1])
+        text = DATA_PATH.read_text(encoding="utf-8") + PAGE_PATH.read_text(encoding="utf-8") + (SITE / "js" / "fab-tour.js").read_text(encoding="utf-8")
+        for pattern in (rf"\b{old} (used|tools|wafer)", r"of 82\b", r"\b50[- ][Ww]afer", r"\b27[- ]mask", r"\b1,500 (WSPM|wafer)"):
+            self.assertIsNone(re.search(pattern, text), pattern)
+        self.assertNotRegex(DATA_PATH.read_text(encoding="utf-8"), r'"(count|bounds|cam|price_usd|tool_count\w*)":')
 
-    def test_capex_and_plant_budget_lines_match_models(self) -> None:
-        parts = fab_parts(self.cfg)
-        self.assertEqual(set(self.tour["capex_parts_usd"].keys()), set(parts.keys()))
-        for key, (lo, hi) in parts.items():
-            got_lo, got_hi = self.tour["capex_parts_usd"][key]
-            self.assertAlmostEqual(got_lo, lo, places=2, msg=f"Low CapEx mismatch for {key}")
-            self.assertAlmostEqual(got_hi, hi, places=2, msg=f"High CapEx mismatch for {key}")
-        self.assertEqual(self.tour["other_capital_usd"], self.cfg["other_capital_usd"])
+    def test_budget_lines_match(self) -> None:
+        lines = {x["item"]: [float(x["low_usd"]), float(x["high_usd"])] for x in base_plan()["capital"]}
+        for name, pair in self.tour["plant_capital_lines_usd"].items():
+            self.assertEqual(pair, lines[name], name)
 
-        cap_by_name = {item["item"]: [float(item["low_usd"]), float(item["high_usd"])] for item in self.budget["capital"]}
-        for item_name, pair in self.tour["plant_capital_lines_usd"].items():
-            self.assertEqual(pair, cap_by_name[item_name], msg=f"Budget mismatch for {item_name}")
+    def test_stops_run_forward(self) -> None:
+        self.assertEqual([s["step"] for s in self.tour["shuttle_stops"]], list(range(1, STOPS + 1)))
+        d = self.plan["days"]
+        days = [d["wafers_start"], *(x["day"] for x in d["stops"].values()), d["tested"], d["average"], d["nine_in_ten"]]
+        self.assertEqual(days, sorted(days))
+        self.assertEqual(d["stops"]["wiring"]["exposures"], self.plan["flow"]["exposures"])
 
-    def test_full_plant_bays_and_tartan_cob_geometry(self) -> None:
-        bay_ids = {b["id"] for b in self.tour["bays"]}
-        for required in ("bay-recv", "bay-store", "bay-0", "bay-7", "bay-8", "bay-ship"):
-            self.assertIn(required, bay_ids)
-        self.assertEqual(len(self.tour["bays"]), 12)
-        self.assertEqual(len(self.tour["special_cells"]), 15)
+    def test_open_control_text_is_complete(self) -> None:
+        need = {"shuttle_stops": 3, "tool_groups": 4, "special_cells": 4, "subfab_zones": 4}
+        for kind, fields in need.items():
+            for x in self.tour[kind]:
+                filled = [v for v in x["agent_control"].values() if v.strip()]
+                self.assertEqual(len(filled), fields, x.get("tool") or x.get("name") or x.get("title"))
 
+    def test_die_size_presets(self) -> None:
         tc = self.tour["tartan_and_cob"]
-        self.assertEqual(tc["reticle_grid"], [7, 9])
         self.assertAlmostEqual(tc["full_pitch_mm"], 2 * tc["half_pitch_mm"])
-        tiers = {t["id"]: t for t in tc["cell_tiers"]}
-        self.assertEqual(set(tiers.keys()), {"full", "half", "quad"})
-        self.assertEqual(tiers["full"]["projects_per_reticle"], 63)
-        self.assertEqual(tiers["half"]["projects_per_reticle"], 126)
-        self.assertEqual(tiers["quad"]["projects_per_reticle"], 252)
-
-        # Mixed tartan preset: 2 split cols + 3 split rows on 7x9 -> (7-2)*(9-3)=30 full,
-        # 2*2*(9-3) + 2*3*(7-2) = 24+30=54 half, 4*2*3 = 24 quad
+        self.assertEqual({t["id"]: t["projects_per_reticle"] for t in tc["cell_tiers"]}, {"full": 63, "half": 126, "quad": 252})
         mixed = next(p for p in tc["presets"] if p["id"] == "tartan-mixed")
-        sc, sr = len(mixed["split_cols"]), len(mixed["split_rows"])
-        c, r = tc["reticle_grid"]
-        full_n = (c - sc) * (r - sr)
-        half_n = 2 * sc * (r - sr) + 2 * sr * (c - sc)
-        quad_n = 4 * sc * sr
-        self.assertEqual((full_n, half_n, quad_n), (30, 54, 24))
+        (c, r), sc, sr = tc["reticle_grid"], len(mixed["split_cols"]), len(mixed["split_rows"])
+        self.assertEqual(((c - sc) * (r - sr), 2 * sc * (r - sr) + 2 * sr * (c - sc), 4 * sc * sr), (30, 54, 24))
 
-    def test_shuttle_storyboard_and_subfab_integrity(self) -> None:
-        stops = self.tour["shuttle_stops"]
-        self.assertEqual(len(stops), 12)
-        self.assertEqual([s["step"] for s in stops], list(range(1, 13)))
-        valid_zones = {b["id"] for b in self.tour["bays"]} | {z["id"] for z in self.tour["subfab_zones"]}
-        for stop in stops:
-            self.assertIn(stop["floor"], ("L1", "B1"))
-            self.assertIn(stop["bay_id"], valid_zones)
-            self.assertEqual(len(stop["cam"]["pos"]), 3)
-            self.assertEqual(len(stop["cam"]["target"]), 3)
 
-    def test_every_stage_and_instrument_has_agent_open_control_section(self) -> None:
-        for stop in self.tour["shuttle_stops"]:
-            ac = stop.get("agent_control")
-            self.assertIsInstance(ac, dict, msg=f"Missing agent_control on shuttle stop {stop['step']}")
-            for field in ("open_stack", "performance_gain", "safety_bound"):
-                self.assertTrue(ac.get(field, "").strip(), msg=f"Empty {field} on shuttle stop {stop['step']}")
+@unittest.skipUnless(shutil.which("node"), "needs Node.js")
+class LayoutTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.plan = json.loads(PLAN_PATH.read_text(encoding="utf-8").split("FAB_PLAN = ")[1].rstrip().rstrip(";"))
+        cls.out = layout()
 
-        for collection_name in ("tool_groups", "special_cells", "subfab_zones"):
-            items = self.tour[collection_name]
-            self.assertGreater(len(items), 0)
-            for item in items:
-                label = item.get("tool") or item.get("name")
-                ac = item.get("agent_control")
-                self.assertIsInstance(ac, dict, msg=f"Missing agent_control on {label}")
-                for field in ("legacy_limit", "open_stack", "performance_gain", "safety_bound"):
-                    self.assertTrue(ac.get(field, "").strip(), msg=f"Empty {field} on {label}")
+    def test_every_tool_is_placed_once(self) -> None:
+        placed = [t for t in self.out["tools"] if t.get("group")]
+        self.assertEqual(len(placed), self.plan["tools"])
+        for g in self.plan["groups"]:
+            self.assertEqual(sum(t["group"] == g["tool"] for t in placed), g["count"], g["tool"])
+
+    def test_tools_fit_in_their_bays_without_touching(self) -> None:
+        gap = self.out["floorplan"]["toolGap"]
+        for bay_id, bay in self.out["bays"].items():
+            mine = [t for t in self.out["tools"] if t["bayId"] == bay_id]
+            for t in mine:
+                self.assertGreaterEqual(t["position"][0] - t["width"] / 2, bay["x"][0], t["item"])
+                self.assertLessEqual(t["position"][0] + t["width"] / 2, bay["x"][1], t["item"])
+                self.assertTrue(bay["z"][0] < t["position"][2] < bay["z"][1], t["item"])
+            for z in {t["position"][2] for t in mine}:
+                row = sorted((t for t in mine if t["position"][2] == z), key=lambda t: t["position"][0])
+                for a, b in zip(row, row[1:]):
+                    space = b["position"][0] - b["width"] / 2 - a["position"][0] - a["width"] / 2
+                    self.assertGreaterEqual(space, gap - 1e-6, f"{a['item']} and {b['item']}")
+
+    def test_bays_do_not_overlap_and_fill_both_rows(self) -> None:
+        for row in ("north", "south"):
+            bays = sorted((b for b in self.out["bays"].values() if b["row"] == row), key=lambda b: b["x"][0])
+            self.assertAlmostEqual(bays[0]["x"][0], self.out["inner"]["west"])
+            self.assertAlmostEqual(bays[-1]["x"][1], self.out["inner"]["east"])
+            for a, b in zip(bays, bays[1:]):
+                self.assertGreater(b["x"][0], a["x"][1])
+
+    def test_clean_tools_stay_apart_from_metal_tools(self) -> None:
+        """Along each bay, no tool for wafers that have met metal comes before one for clean wafers."""
+        for bay_id in self.out["bays"]:
+            at = {s: [t["position"][0] for t in self.out["tools"] if t["bayId"] == bay_id and t.get("side") == s] for s in ("clean", "metal")}
+            if at["clean"] and at["metal"]:
+                self.assertLessEqual(max(at["clean"]), min(at["metal"]) + 1e-6, bay_id)
+
+    def test_cleanroom_fits_the_budget(self) -> None:
+        low, high = self.plan["clean_sqft"]
+        self.assertTrue(low <= self.out["cleanSqft"] <= high, f"{self.out['cleanSqft']:,.0f} sq ft is outside {low:,.0f} to {high:,.0f}")
+
+    def test_other_plans_also_lay_out(self) -> None:
+        """Half and twice the tools, so the next plan should need no edits here."""
+        small, large = self.out["other"]
+        self.assertLess(small["plant"]["width"], self.out["plant"]["width"])
+        self.assertGreater(large["plant"]["width"], self.out["plant"]["width"])
+        for x in (small, large):
+            for bay_id, at, width in x["tools"]:
+                west, east = x["bays"][bay_id]["x"]
+                self.assertTrue(west <= at - width / 2 and at + width / 2 <= east, bay_id)
+
+    def test_basement_zones_do_not_overlap(self) -> None:
+        zones = list(self.out["zones"].items())
+        for i, (a, p) in enumerate(zones):
+            self.assertLess(p["x"][0], p["x"][1], a)
+            for b, q in zones[i + 1:]:
+                apart = any(p[k][1] <= q[k][0] or q[k][1] <= p[k][0] for k in ("x", "z"))
+                self.assertTrue(apart, f"{a} and {b}")
+        x = self.out["zones"]["sub-vacuum"]["x"]
+        self.assertTrue(all(x[0] <= p[0] <= x[1] for p in self.out["pumps"]))
+
+    def test_every_stop_has_a_view(self) -> None:
+        self.assertEqual(len(self.out["stops"]), STOPS)
+        for views in self.out["stops"]:
+            for v in views:
+                self.assertTrue(all(isinstance(x, (int, float)) for x in v["pos"] + v["target"]))
 
 
 if __name__ == "__main__":

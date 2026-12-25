@@ -4,7 +4,6 @@ import unittest
 from collections import Counter
 
 from process_flow import DOC_PATH, FIRST_PATH, STATUSES, exposures, load, plates, tool_visits, with_fallbacks, with_tables
-from test_fab_tour_sync import load_tour_json
 from used_tool_fab import DEFAULT_PATH, tool_count
 
 SAMPLED = {"Line-width microscope", "Overlay metrology", "Film thickness metrology", "Defect inspection"}
@@ -41,7 +40,6 @@ class ProcessFlowTests(unittest.TestCase):
         self.assertEqual((len(steps), exposures(steps), plates(steps)), (130, 25, 24))  # the P+ plate is used twice
         first = self.first["steps"]
         self.assertEqual((len(first), exposures(first), plates(first)), (146, 30, 27))
-        self.assertEqual(plates(first), load_tour_json()["summary"]["mask_layers"])
 
     def test_reference_implants_point_at_implant_steps(self) -> None:
         steps = {s["id"]: s for s in self.flow["steps"]}

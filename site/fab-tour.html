@@ -5,7 +5,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>3D Concept-Fab Walkthrough — Universal Foundries</title>
-  <meta name="description" content="Walk through Universal Foundries' end-to-end 1,500 WSPM, 200 mm, 180 nm open concept fab simulacrum: inbound receiving, N2 reticle library, $12–25M in-house mask shop, 82 used tools, tartan full/half/quad straight-scribe dicing, 0.1-inch COB castellated carrier assembly, and outbound shipping." />
+  <meta name="description" content="Walk through the 200 mm, 180 nm open chip fab we want to build: receiving, an in-house mask shop, every wafer tool, the basement utilities, dicing, packaging and shipping." />
   <link rel="stylesheet" href="./css/styles.css?v=20261218b" />
   <link rel="stylesheet" href="./css/themes.css?v=20261218b" />
   <script type="module" src="./js/themes.js?v=20261218b"></script>
@@ -221,10 +221,13 @@
       font-size: 10.5px;
       color: var(--muted);
     }
+    .vp-legend.off {
+      visibility: hidden;
+    }
     #minimap-svg {
       width: 100%;
       height: auto;
-      max-height: 175px;
+      max-height: 240px;
       display: block;
       background: var(--bg-elev);
       border: 1px solid var(--border);
@@ -767,17 +770,12 @@
   </header>
 
   <main>
-    <div class="container" style="padding-top:22px;">
-      <p style="margin:0; padding:11px 14px; border:1px solid var(--border); border-left:3px solid var(--gold, #fbbf24); background:var(--bg-elev); font-size:14px; line-height:1.5;">
-        <strong>This tour shows our 82-tool budget fab.</strong> We now suggest 85 tools and 5-wafer runs. The layout is much the same, but the days, lot sizes and mask counts shown here are from the earlier plan. See <a href="./#plan">the current plan</a>.
-      </p>
-    </div>
     <section class="tour-hero" id="top">
       <div class="container">
-        <div class="eyebrow">End-to-End Foundry Simulacrum · 1,500 WSPM · 200 mm · 180 nm · 12 Plant Bays</div>
+        <div class="eyebrow"><span>Concept Fab · <span data-plan="runs">360</span> Runs a Year of <span data-plan="wafers">5</span> Wafers · 200 mm · 180 nm · 12 Plant Bays</span></div>
         <h1>Walk the <span class="gradient-text">Open Concept Fab</span></h1>
         <p class="hero-lead" style="max-width: 920px;">
-          Walk every wing of the foundry we want to build — from <strong>West-wing receiving, N<sub>2</sub> reticle vaults, and our budgeted $12–25M in-house mask shop</strong> across <strong>all 82 used 200 mm wafer tools (<code>L1</code>) and sub-fab utilities (<code>B1</code>)</strong> to <strong>tartan straight-scribe full/half/quad dicing, 0.1-inch Chip-on-Board (COB) castellated packaging ($5–15M), and ESD outbound courier shipping</strong>. Every tool count and capital line is live-synced to <a href="https://github.com/universalfoundries/universalfoundries/blob/main/models/used_tool_fab_assumptions.json" target="_blank" rel="noopener"><code>used_tool_fab_assumptions.json</code></a> and <a href="https://github.com/universalfoundries/universalfoundries/blob/main/models/public_fab_budget.py" target="_blank" rel="noopener"><code>public_fab_budget.py</code></a>.
+          Walk every wing of the foundry we want to build — from <strong>West-wing receiving, N<sub>2</sub> reticle vaults, and our <span data-plan="usd:Mask shop">$12–25M</span> in-house mask shop</strong> across <strong>all <span data-plan="tools">85</span> used 200 mm wafer tools (<code>L1</code>) and sub-fab utilities (<code>B1</code>)</strong> to <strong>tartan straight-scribe full/half/quad dicing, 0.1-inch Chip-on-Board (COB) castellated packaging ($5–15M), and ESD outbound courier shipping</strong>. This is our main plan: runs of <span data-plan="wafers">5</span> wafers that deliver working <span data-plan="volts">3.3 V</span> chips in about <span data-plan="avg_days">26</span> days on average, and nine runs in ten within <span data-plan="p90_days">29</span>. The room sizes follow from the tool counts. They are a planning sketch that no fab engineer has checked. <a href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md" target="_blank" rel="noopener">Where the numbers come from</a>.
         </p>
       </div>
     </section>
@@ -824,10 +822,9 @@
               </div>
               <div class="vp-bottom-bar">
                 <div class="vp-legend">
-                  <span class="legend-item"><span class="swatch" style="background:#38bdf8"></span>Mask / UNS Telemetry</span>
-                  <span class="legend-item"><span class="swatch" style="background:#fbbf24"></span>580 nm Litho / SEMI S2 Safety</span>
-                  <span class="legend-item"><span class="swatch" style="background:#34d399"></span>Vacuum Etch / KGD / Open IP</span>
-                  <span class="legend-item"><span class="swatch" style="background:#a78bfa"></span>Films &amp; Ion Implant</span>
+                  <span class="legend-item"><span class="swatch" style="background:#38bdf8"></span>Floor: before metal</span>
+                  <span class="legend-item"><span class="swatch" style="background:#fb923c"></span>Floor: after metal</span>
+                  <span class="legend-item"><span class="swatch" style="background:#94a3b8"></span>Floor: shared</span>
                 </div>
                 <div class="vp-cam-btns">
                   <button type="button" class="vp-mini-btn" id="btn-cam-overview" title="Bird's-eye floor overview">Overview</button>
@@ -838,8 +835,8 @@
 
             <div class="minimap-card">
               <div class="minimap-head">
-                <span class="minimap-title" id="minimap-title">L1 Full-Plant Map · 96 × 36 m (~37,200 sq ft Plant · ~29,450 sq ft Cleanroom) · Tap Any Bay</span>
-                <span class="minimap-note">West Receiving &amp; Mask Shop → Re-entrant 27-mask wafer core → East Tartan Saw, COB &amp; Shipping</span>
+                <span class="minimap-title" id="minimap-title">L1 Full-Plant Map · Tap Any Bay</span>
+                <span class="minimap-note">West Receiving &amp; Mask Shop → Wafer core (<span data-plan="exposures">20</span> exposures) → East Tartan Saw, COB &amp; Shipping</span>
               </div>
               <svg id="minimap-svg" viewBox="0 0 960 360" role="img" aria-label="Clickable 12-bay floorplan map of the concept fab"></svg>
               <div class="mobile-bay-grid" id="mobile-bay-grid" aria-label="Quick bay selector"></div>
@@ -851,11 +848,11 @@
             <!-- 30-Day Guided Storyboard Box -->
             <div class="panel-card shuttle-box" id="shuttle-panel">
               <div class="shuttle-meta">
-                <span id="shuttle-day">Stop 1 / 10 · Day 0 · Tue 24:00</span>
-                <span id="shuttle-layer">Mask 0 / 24</span>
+                <span id="shuttle-day">Stop 1</span>
+                <span id="shuttle-layer"></span>
               </div>
               <div class="step-strip" id="shuttle-step-strip" role="tablist" aria-label="30-day goal shuttle stops"></div>
-              <p style="font-size: 0.8rem; margin: 8px 0 12px;">The days shown are our goal, not a forecast. Our <a href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/optimized-plan.md" target="_blank" rel="noopener">simulation</a> averages about 114 days with these 82 tools on cautious assumptions, and 55 with 90 tools that prove reliable.</p>
+              <p style="font-size: 0.8rem; margin: 8px 0 12px;">The days are averages from our <a href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md" target="_blank" rel="noopener">simulation</a> of a <span data-plan="volts">3.3 V</span> run with spare parts on hand. Real tools have not proved them yet.</p>
               <h2 id="shuttle-title">Clockwork Shuttle Freeze &amp; Zero-Idle-Silicon Tiling</h2>
               <p id="shuttle-summary"></p>
               <div class="agent-box" id="shuttle-agent-box">
@@ -884,7 +881,7 @@
             <div class="panel-card" id="inspector-panel">
               <div class="insp-eyebrow">
                 <span id="insp-zone-tag">L1 · Bay 0 · ISO Class 4 / 5</span>
-                <span id="insp-count-badge">$12–25M Mask Line</span>
+                <span id="insp-count-badge"></span>
               </div>
               <h3 class="insp-title" id="insp-title">Captive 180/130 nm Photomask Cell</h3>
               <p class="insp-headline" id="insp-headline"></p>
@@ -1044,8 +1041,8 @@
         </div>
 
         <div class="tabs" role="tablist" aria-label="Agent-native open control directory">
-          <button type="button" class="tab-btn active" data-ac-tab="stages">12 Shuttle Stages (Goal: Day -1 → Day 29)</button>
-          <button type="button" class="tab-btn" data-ac-tab="tools">20 Wafer-Line Instruments (82 Tools)</button>
+          <button type="button" class="tab-btn active" data-ac-tab="stages">12 Stops of One Run</button>
+          <button type="button" class="tab-btn" data-ac-tab="tools"><span data-plan="tool_groups">23</span> Kinds of Wafer Tool (<span data-plan="tools">85</span> Tools)</button>
           <button type="button" class="tab-btn" data-ac-tab="cells">19 Mask, Tartan/COB, Logistics &amp; B1 Systems</button>
         </div>
 
@@ -1053,14 +1050,14 @@
       </div>
     </section>
 
-    <!-- Full-Plant Wings + Complete 82-Tool Inventory Table -->
+    <!-- Full-Plant Wings + Complete Tool Table -->
     <section class="band" id="inventory">
       <div class="container">
         <div class="section-head">
           <div class="eyebrow">Model-Synced Plant &amp; Equipment Roster</div>
-          <h2>Every wing of the 12-bay plant &amp; all 82 used 200 mm wafer tools (click any row to inspect in 3D)</h2>
+          <h2>Every wing of the 12-bay plant &amp; all <span data-plan="tools">85</span> used 200 mm wafer tools (click any row to inspect in 3D)</h2>
           <p>
-            Our main capital budget (<a href="https://github.com/universalfoundries/universalfoundries/blob/main/models/public_fab_budget.py" target="_blank" rel="noopener"><code>models/public_fab_budget.py</code></a>, $240–700M to open) explicitly funds the <strong>$12–25M in-house photomask shop</strong>, <strong>$5–15M in-house test &amp; COB packaging line</strong>, <strong>$10–18M working capital</strong> (wafer/blank/carrier vaults), and <strong>82 used 200 mm wafer-line tools</strong> (<a href="https://github.com/universalfoundries/universalfoundries/blob/main/models/used_tool_fab.py" target="_blank" rel="noopener"><code>models/used_tool_fab.py</code></a>). This is our lower-cost starting set. Our simulation says a 60-day turnaround needs <a href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/optimized-plan.md" target="_blank" rel="noopener">90 to 111 tools, depending on how reliable they are, and a second mask writer when the fab is full</a>. Click any wing or tool row below to fly the 3D camera straight to it.
+            Opening this fab in an existing cleanroom would cost about <span data-plan="usd:To open">$213–671M</span>, or <span data-plan="usd:To open, with AI">$170–519M</span> if AI does as much of the work as we hope. That includes the <strong><span data-plan="usd:Mask shop">$12–25M</span> mask shop</strong>, a <strong>$5–15M test and packaging line</strong>, <strong>$10–18M of working capital</strong> and all <strong><span data-plan="tools">85</span> wafer tools</strong>, but not the spare parts that keep the days short. Refitting an existing cleanroom saves about <span data-plan="usd:Existing cleanroom saves">$84–224M</span> compared with a new building.
           </p>
         </div>
 
@@ -1090,7 +1087,7 @@
                   <th>Bay</th>
                   <th>Tool Group</th>
                   <th class="num">Count</th>
-                  <th class="num">Steps</th>
+                  <th class="num">Visits a Run</th>
                   <th class="num">WPH</th>
                   <th class="num">Used Unit Price</th>
                   <th>Contamination Split &amp; Open-Control Stage</th>
@@ -1100,7 +1097,7 @@
             </table>
           </div>
           <p class="table-note">
-            Planning estimates (not vendor quotes): $10–32M used tools + $5–32M refurbishment + $20–41M move &amp; install + $5–15M first spares. Parity enforced by <code>models/test_fab_tour_sync.py</code>.
+            Planning estimates, not vendor quotes: <span data-plan="usd:Used tools">$10–32M</span> for used tools, <span data-plan="usd:Refurbish">$5–32M</span> to refurbish them, <span data-plan="usd:Move and install">$21–42M</span> to move and install them, and <span data-plan="usd:First spare parts">$5–15M</span> for first spare parts.
           </p>
         </div>
       </div>
@@ -1111,9 +1108,9 @@
       <div class="container">
         <div class="section-head">
           <div class="eyebrow">Why This Building Looks Different</div>
-          <h2>What AI changes on the floor — and the $125–362M of physical plant it does not</h2>
+          <h2>What AI changes on the floor — and the <span data-plan="usd:plant">$72–231M</span> of physical plant it does not</h2>
           <p>
-            Even if AI and open control software cut headcount and build time tenfold (from 270 to 27 staff, ~5–6 per shift), tools, cleanroom air, ultra-pure water, toxic gas safety, and buildings remain almost the entire capital budget.
+            Even if AI and open control software cut headcount and build time tenfold (from <span data-plan="staff">189</span> to <span data-plan="staff_ai">19</span> staff, about <span data-plan="staff_on_site">4</span> on site at a time), tools, cleanroom air, ultra-pure water, toxic gas safety, and buildings still have to be bought.
           </p>
         </div>
 
@@ -1134,7 +1131,7 @@
               <div class="pillar-num">02 · Zero Ceiling OHT</div>
               <h3>Human-Ergonomic Cassettes → Night-Shift Humanoids</h3>
               <p>
-                At 1,500 WSPM (about one 50-wafer shuttle start a day), $20–50M of 300 mm ceiling tracks is upside down. Wide aisles let operators with AI dispatch tablets roll mismatched tools in weeks and test cleanroom-shrouded mobile manipulators on night shifts in Years 3–5.
+                At about one <span data-plan="wafers">5</span>-wafer run a day, $20–50M of 300 mm ceiling tracks is upside down. Wide aisles let operators with AI dispatch tablets roll mismatched tools in weeks and test cleanroom-shrouded mobile manipulators on night shifts in Years 3–5.
               </p>
             </div>
             <a class="pillar-link" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/lean-fab-strategy.md" target="_blank" rel="noopener">docs/lean-fab-strategy.md →</a>
@@ -1143,9 +1140,9 @@
           <article class="pillar-card">
             <div>
               <div class="pillar-num">03 · Dock-to-Dock Simulacrum</div>
-              <h3>Vaults + $12–25M Mask Shop + Tartan COB</h3>
+              <h3>Vaults + <span data-plan="usd:Mask shop">$12–25M</span> Mask Shop + Tartan COB</h3>
               <p>
-                From West-wing receiving and N<sub>2</sub> frozen/reorder reticle vaults through our 2-day Mycronic SLX mask shop, straight-scribe full/half/quad tartan dicing, 40-pin 0.1&quot; COB castellated carrier assembly, and QR-provenance dry-pack shipping — every external queue that makes custom silicon slow is brought under one open roof.
+                From West-wing receiving and N<sub>2</sub> frozen/reorder reticle vaults through our Mycronic SLX mask shop, straight-scribe full/half/quad tartan dicing, 40-pin 0.1&quot; COB castellated carrier assembly, and QR-provenance dry-pack shipping — every external queue that makes custom silicon slow is brought under one open roof.
               </p>
             </div>
             <div style="display:flex; gap:12px; flex-wrap:wrap;">
@@ -1171,6 +1168,6 @@
   </footer>
 
   <script type="module" src="./js/nav.js?v=20261218b"></script>
-  <script type="module" src="./js/fab-tour.js?v=20261224e"></script>
+  <script type="module" src="./js/fab-tour.js?v=20261225a"></script>
 </body>
 </html>

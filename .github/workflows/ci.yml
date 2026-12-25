@@ -44,8 +44,8 @@ jobs:
           test -s site/index.html
           test -s site/fab-tour.html
           node --check site/js/main.js
-          node --check site/js/fab-tour-data.js
-          node --check site/js/fab-tour.js
+          for f in site/js/fab-*.js; do node --check "$f"; done
+          python3 models/fab_tour_plan.py
           test -s site/review.html
           node --check site/js/review.js
           for f in functions/_lib/review.js functions/api/review/chat.js functions/api/review/submit.js; do node --input-type=module --check < "$f"; done
