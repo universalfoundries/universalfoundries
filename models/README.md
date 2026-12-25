@@ -67,6 +67,9 @@ Compares opening cost, yearly cost, mask cost and turnaround from 180 to 28 nm. 
 ### 18. Building from Used Tools (`used_tool_fab.py` + `used_tool_fab_assumptions.json`)
 Counts and prices the used 200 mm tools for 1,500 wafers a month, adds the cleanroom and installation, and swaps the result into the budget. Compares a new and an existing cleanroom, and shows what a tenfold cut in staff and build time from AI would change. See [`docs/used-tool-fab.md`](../docs/used-tool-fab.md).
 
+### 19. Draft Process Flow (`process_flow.py` + `process_flow.json`)
+Lists our draft 180 nm steps, maps each to the public [SKY130 reference](https://sky130-process-tech.readthedocs.io/), and counts masks and tool visits for the used-tool model. See [`docs/process-flow.md`](../docs/process-flow.md).
+
 ## Running the Models
 
 ```bash

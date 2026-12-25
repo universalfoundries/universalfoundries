@@ -36,6 +36,7 @@ jobs:
           python3 models/chip_offers.py
           python3 models/node_tradeoff.py
           python3 models/used_tool_fab.py
+          python3 models/process_flow.py
       - name: Verify website & whitepaper artifacts
         run: |
           python3 -m py_compile whitepaper/build_pdf.py

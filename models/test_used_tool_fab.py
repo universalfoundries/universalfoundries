@@ -12,9 +12,9 @@ class UsedToolFabTests(unittest.TestCase):
 
     def test_tool_count_by_hand(self) -> None:
         etch = next(t for t in self.cfg["tools"] if t["tool"] == "Dry etcher")
-        self.assertEqual(tool_count(self.cfg, etch), 7)  # capacity needs 4.7; separation needs 7
-        # 5,000 x 19 steps / (15 an hour x 730 x 0.55) = 15.8
-        self.assertEqual(tool_count({**self.cfg, "wspm": 5000}, etch), 16)
+        self.assertEqual(tool_count(self.cfg, etch), 7)  # capacity needs 4.0; separation needs 7
+        # 5,000 x 16 steps / (15 an hour x 730 x 0.55) = 13.3
+        self.assertEqual(tool_count({**self.cfg, "wspm": 5000}, etch), 14)
         self.assertEqual(total_tools(self.cfg), 82)
 
     def test_capital_by_hand(self) -> None:

@@ -22,6 +22,8 @@ We found [no suitable running fab for sale](fab-shortlist.md) at our size. One m
 
 It is also where AI could help most: planning experiments, reading measurements and tuning recipes. Publishing as we go lets others help too.
 
+The [first draft of the process flow](process-flow.md) lists 128 steps and 24 masks. Tool visits in the cost model now come from it.
+
 ## What a tenfold gain from AI would change
 
 We plan around a tenfold gain in headcount and build time. No fab has shown that yet, but related work points the same way:
@@ -88,7 +90,7 @@ None is a close match. Conversions are approximate.
 
 ## What the reviews changed
 
-- **Tools:** 58 became 82, mostly spares and tools kept apart to avoid contamination.
+- **Tools:** 58 became 82, mostly spares and tools kept apart to avoid contamination. We have since [split implanters and insulator tools by type](process-flow.md), which left the total at 82.
 - **90 nm:** we removed two scanners bought for later. That step also needs a separate copper line and finer masks. 130 nm is the realistic next step.
 - **Mask shop:** the low estimate used a writer that stops at about 145 runs a year. We need 360.
 - **Build time:** two to three years became four to six, because we are developing our own process.
@@ -100,6 +102,7 @@ We used lower figures than the cost review in places. Its own range was $305–9
 
 - **Installed cost of each tool.** We assume about $0.4–1.3M; one review suggests $0.6–1.5M.
 - **Staffing.** We assume about 270, plus the open-data team. That is close to the minimum crew for any 200 mm fab ([`economics-benchmarks.md`](economics-benchmarks.md)).
+- **Implanters.** Five are enough only if the high-energy ones can also do high-current work ([why](process-flow.md)).
 - **Lithography field size.** Many used i-line machines cannot cover the full area our shared runs assume. We need specific models, or more of the finer KrF scanners.
 - **Costs not counted:** import duty, construction insurance, export licenses, and interest.
 

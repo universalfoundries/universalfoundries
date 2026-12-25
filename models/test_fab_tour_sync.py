@@ -49,7 +49,7 @@ class FabTourSyncTests(unittest.TestCase):
         self.assertEqual(s["ai_speedup"], self.cfg["ai"]["speedup"])
         self.assertEqual(s["staff_ai"], self.cfg["running"]["staff"] // self.cfg["ai"]["speedup"])
 
-    def test_all_twenty_tool_groups_match_one_to_one(self) -> None:
+    def test_all_tool_groups_match_one_to_one(self) -> None:
         expected = {t["tool"]: t for t in self.cfg["tools"]}
         actual_list = self.tour["tool_groups"]
         self.assertEqual(len(actual_list), len(expected))
