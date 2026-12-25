@@ -1,6 +1,6 @@
 # What Public Sources Say About Our Engineer Questions
 
-> **Status: Draft (25 December 2026).** A web search on the twelve [questions for a fab engineer](engineer-questions.md), done by AI. It narrows some guesses and does not replace an engineer. The [main plan](optimized-plan.md) now uses these results.
+> **Status: Draft (25 December 2026).** A web search on the first twelve [questions for a fab engineer](engineer-questions.md), done by AI. It narrows some guesses and does not replace an engineer. The [main plan](optimized-plan.md) now uses these results.
 
 ## What we found
 

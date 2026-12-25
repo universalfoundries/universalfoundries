@@ -1,5 +1,7 @@
 # Walking Through the Concept Fab
 
+> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [5-wafer runs on about 83 tools](fifty-chips-thirty-days.md).
+
 > **Status: Draft (24 December 2026).** A dock-to-dock walkthrough of our planned 1,500 wafer-a-month, 200 mm, 180 nm open foundry simulacrum — from inbound receiving, N₂ reticle vaults, and our budgeted $12–25M in-house mask shop across all 82 used 200 mm wafer tools to tartan straight-scribe full/half/quad dicing, 0.1-inch Chip-on-Board (COB) castellated packaging ($5–15M), and outbound courier shipping. Tied directly to [`public-fab-budget.md`](public-fab-budget.md), [`used-tool-fab.md`](used-tool-fab.md), [`subtile-carrier-plan.md`](subtile-carrier-plan.md), and the interactive 3D tour at [universalfoundries.org/fab-tour.html](https://universalfoundries.org/fab-tour.html). Room sizes and bay positions are illustrative planning layouts, not architectural drawings, and no fab engineer has checked them yet.
 
 Most people who design chips never walk onto a fab floor. When fabs do appear in public videos or virtual tours, they are almost always $10–20B, 300 mm leading-edge plants: vast ballrooms with miles of ceiling-mounted overhead hoist tracks (OHT), sealed FOUP pods queueing at 95%-loaded tools, closed vendor control software, and external merchant mask shops, wafer-probe houses, and OSAT packaging plants weeks away.

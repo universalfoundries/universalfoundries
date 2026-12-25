@@ -20,11 +20,21 @@ from fab_optimizer import Counts, Line, by_tool, load, load_case, opening, runs_
 from fab_staffing import load_staffing, staff
 from process_flow import plates
 from public_fab_budget import base_plan, running_cost
-from run_size import HABITS, SETUP_HOURS
+from run_size import HABITS as LINE_HABITS
+from run_size import SETUP_HOURS
 from used_tool_fab import REGION, plan
 from voltage_menu import kept, options
 
+# Days outside the line, sourced or guessed in docs/fifty-chips-thirty-days.md: check designs, wait for the first plate,
+# test, dice, and courier (one or two business days, so 1.5)
+OUTSIDE = {"checks": 1.0, "first_plate": 0.5, "test": 1.5, "dice": 0.5, "courier": 1.5}
+HABITS = {**LINE_HABITS, "days_outside_line": sum(OUTSIDE.values())}
+SURVEY = {"best fabs in a 1990s survey": 1.5, "most fabs in it, low": 2.0, "most fabs in it, high": 2.5}  # days per exposure, Berkeley
+# Test wafers bought for each customer wafer: average, and the most, in US patent 6,901,342. Or one a day for every tool: our guess.
+TEST_WAFERS_EACH = (0.8, 3.0)
+TEST_WAFER_USD = (40, 100)  # reclaimed (a 1990s article), and new (the same patent: "some cost more than $100")
 GOAL_DAYS, GOAL_SHARE, CHIPS = 30, 0.9, 50
+QUICK_EXPOSURES = 20  # docs/voltage-menu.md
 QUICK, ALL = "3.3 V only", "Everything"
 LONG_OUTAGE = {"chance_a_year": 0.02, "days": 30}  # our guess: a part for an old tool cannot be found quickly
 WRITE_MINUTES = (45, 85)  # one plate on a new laser writer, one pass or two, docs/mask-shop.md
@@ -123,6 +133,17 @@ def days_to_first_mask(c: dict[str, Any]) -> float:
     return sum(line.lot_hours(p) + handling for p, _, _ in seq[:k]) / 24
 
 
+def test_wafer_usd(runs: int, size: int, tools: int) -> tuple[float, float, float]:
+    """A year of test wafers: from the usual ratios to customer wafers, and from one reclaimed wafer a day for every tool."""
+    wafers = runs * size
+    return wafers * TEST_WAFERS_EACH[0] * TEST_WAFER_USD[0], wafers * TEST_WAFERS_EACH[1] * TEST_WAFER_USD[1], tools * 365 * TEST_WAFER_USD[0]
+
+
+def tester_hours(chips: int, seconds: float, move: float = 1.0) -> float:
+    """One tester, one chip at a time, with a second to move between chips."""
+    return chips * (seconds + move) / 3600
+
+
 def r(pair: tuple[float, float], unit: float = 1e6) -> str:
     return f"{pair[0] / unit:,.0f}-{pair[1] / unit:,.0f}"
 
@@ -166,7 +187,8 @@ def main() -> int:
         "Single tools, 52 runs of 5": (lean_line, lean, 52, 5, QUICK),
     }
     print("\n=== Money, $M, Existing Cleanroom, Southeast Asia, Today's Staffing ===")
-    print(f"{'':<32}{'Tools':>6}{'Staff':>7}{'To open':>12}{'A year':>9}")
+    ai = cfg["ai"]["speedup"]
+    print(f"{'':<32}{'Tools':>6}{'Staff':>7}{'To open':>12}{'A year':>9}{f'Opening, {ai}x AI':>18}{f'A year, {ai}x AI':>16}")
     rows = {}
     for name, (line, counts, runs, size, option) in fabs.items():
         tools = by_tool(line, counts)
@@ -174,7 +196,8 @@ def main() -> int:
         opened, year = opening(cfg, tools, line.grows, case="existing_cleanroom"), yearly(cfg, tools, line.grows, people)
         new = plates(kept(flow, menu[option])) - opt["goal"]["plates_kept_between_runs"]
         rows[name] = (runs, size, new, opened, year)
-        print(f"{name:<32}{sum(tools.values()):>6}{people:>7.0f}{r(opened):>12}{r(year):>9}")
+        with_ai = opening(cfg, tools, line.grows, case="existing_cleanroom", speedup=ai), yearly(cfg, tools, line.grows, people / ai)
+        print(f"{name:<32}{sum(tools.values()):>6}{people:>7.0f}{r(opened):>12}{r(year):>9}{r(with_ai[0]):>18}{r(with_ai[1]):>16}")
 
     print("\n=== Cost of One Full-Tile Design ===")
     print(f"{'':<32}{'Slots sold':>11}{'Chips':>7}{'Direct':>8}{'Running the fab':>17}{'Total':>15}{'With opening':>16}{'A chip':>9}")
@@ -193,6 +216,17 @@ def main() -> int:
     lo, hi = (new * m / 60 for m in WRITE_MINUTES)
     print(f"\n=== Masks ===\n{new} plates take {lo:.0f} to {hi:.0f} hours to write. First plate needed {days_to_first_mask(c):.1f} days after wafers start, even with no waiting.")
     print(f"One writer supplies {runs_a_year(opt, new):.0f} quick runs a year, or {runs_a_year(opt, plates(flow['steps']) - 1):.0f} with every voltage")
+
+    print("\n=== Test Wafers and Testing ===")
+    for runs in (360, 52):
+        slots = slot_cost(5, new, FILLS[0])[0]
+        usd = test_wafer_usd(runs, 5, tools_in(line_for(c), chosen))
+        print(f"{runs} runs: ${usd[0]:,.0f} to ${usd[1]:,.0f} a year at the usual ratios, ${usd[0] / runs / slots:,.0f} to ${usd[1] / runs / slots:,.0f} a design. "
+              f"One a day for every tool: ${usd[2]:,.0f}, ${usd[2] / runs / slots:,.0f} a design")
+    print("Hours for one tester to test 7,800 chips:", ", ".join(f"{x} s each {tester_hours(7800, x):.0f}" for x in (3, 5, 10)))
+    print(f"\n=== Days Per Exposure, With {QUICK_EXPOSURES} Exposures ===")
+    for name, d in SURVEY.items():
+        print(f"At the pace of {name}, {d}: {QUICK_EXPOSURES * d + HABITS['days_outside_line']:.0f} days in all")
 
     print("\n=== What If (360 runs of 5 with good upkeep and better habits, unless it says otherwise) ===")
     skip = [(1, tuple(menu[QUICK]))]

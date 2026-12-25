@@ -1,5 +1,7 @@
 # Ownership Structure & Early Loading: Two Open Decisions for v2
 
+> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [5-wafer runs on about 83 tools](fifty-chips-thirty-days.md).
+
 > **Status: Draft for discussion (December 2026).** Written in response to the first round of reviewer feedback on the v1 whitepaper. Entity and tax notes are working hypotheses, not legal or tax advice. Commitment figures come from [`models/loading_model.py`](../models/loading_model.py) and are illustrative assumptions, not offers.
 
 Early reviewers agreed on the goal — an open-access 200 mm fab — and raised two questions the v1 draft answered too briefly:

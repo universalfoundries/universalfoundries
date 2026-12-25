@@ -1,5 +1,7 @@
 # The "JLCPCB of Semiconductors": Standardized-Tile MPW & Self-Improving Foundry Model
 
+> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [5-wafer runs on about 83 tools](fifty-chips-thirty-days.md).
+
 > **Status: Draft / Core Business Model Hypothesis**
 
 **The 26-day turnaround here is a goal, not a forecast.** Our [simulation](optimized-plan.md) averages about 55 days with 90 tools, if they prove reliable. On cautious assumptions it takes 111 tools to average 52, and the 82 in our budget average about 114.

@@ -4,7 +4,11 @@
 
 **Universal Foundries** is an open exploration of what an **agent-native, open-access semiconductor foundry** could look like — technically, operationally, economically, and legally.
 
-**Why now:** AI is democratizing silicon engineering. As AI tools collapse the cost and team size required to design real chips, a massive **long tail of hardware creativity** is emerging — from indie builders and domain scientists to specialized startups. To potentiate that creativity, physical fabrication has to evolve from slow, high-volume commercial queues into fast (<30-day), affordable, 25-wafer standardized-tile MPW runs — built on an open PDK, forkable process recipes, and a self-improving AI-instrumented fab.
+**Why now:** AI is democratizing silicon engineering. As AI tools collapse the cost and team size required to design real chips, a massive **long tail of hardware creativity** is emerging — from indie builders and domain scientists to specialized startups. To potentiate that creativity, physical fabrication has to evolve from slow, high-volume commercial queues into fast, affordable runs of about five wafers, shared by many customers — built on an open PDK, forkable process recipes, and a self-improving AI-instrumented fab.
+
+**The current goal:** [50 working chips, 30 days after a run closes](docs/fifty-chips-thirty-days.md), starting with 3.3 V chips.
+
+**Our design kit** is in its own repository: [UF180](https://github.com/universalfoundries/uf180), an early preview.
 
 ## Repository Map
 
@@ -46,7 +50,7 @@
 | [`docs/fab-staffing.md`](docs/fab-staffing.md) | **How many people the fab needs:** staff by role, checked against real fabs |
 | [`docs/wiring-only-tile.md`](docs/wiring-only-tile.md) | **Postponed study: the wiring-only tile.** Ready-made transistors with custom wiring. Buildable on paper, but not in our plan |
 | [`docs/process-flow.md`](docs/process-flow.md) | **Our process flow, first draft:** 146 steps and 27 mask plates for transistors from 1.8 to 10 V, checked against SKY130, GF180MCU and Berkeley, and the decisions still open |
-| [`docs/engineer-questions.md`](docs/engineer-questions.md) | **Questions for a fab engineer:** the twelve answers that would change our plan most, starting with uptime and repair times for used tools |
+| [`docs/engineer-questions.md`](docs/engineer-questions.md) | **Questions for a fab engineer:** the answers that would change our plan most, starting with uptime and repair times for used tools |
 | [`docs/engineer-question-research.md`](docs/engineer-question-research.md) | **What public sources say about those questions:** uptime, repairs, staffing and process choices, with links |
 | [`docs/fab-walkthrough.md`](docs/fab-walkthrough.md) | **Walking through the concept fab:** dock-to-dock 12-bay `L1` plant and `B1` sub-fab walkthrough covering receiving, N₂ reticle vaults, the $12–25M in-house mask shop, all 82 used 200 mm tools, tartan full/half/quad straight-scribe dicing, 0.1" COB castellated packaging, and outbound shipping |
 | [`docs/ecosystem.md`](docs/ecosystem.md) | **Who already does this:** university labs, public institutes and shared shuttles compared on price, speed, demand and funding, and which gaps need a new fab |

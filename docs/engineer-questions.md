@@ -36,6 +36,22 @@
 
 **Q12. How would you build the 10 V transistors** without adding masks?
 
+## Small, fast runs
+
+These are for our newer goal: [50 chips in 30 days](fifty-chips-thirty-days.md), in runs of 5 wafers.
+
+**Q13. How long does a 5-wafer lot tie up each kind of tool before and after its wafers run?** Count loading, pumping down, recipe changes and first-wafer checks. We assume 15 minutes everywhere. At 30, our nine-in-ten time grows from 24 days to 28.
+
+**Q14. How many test wafers does each kind of tool need a day when it runs few customer wafers?** How many times can each be used?
+
+**Q15. In a calm, uncrowded fab, how much time do lots spend on hold?** We hope for 10% on top. We found no published figure.
+
+**Q16. Has anyone run every lot at about 0.8 days a mask layer,** not just rushed ones? What broke first?
+
+**Q17. From the end of writing, how many hours until a 180 nm mask plate is ready to use?** Count developing, etching, measuring, inspecting and cleaning.
+
+**Q18. How many seconds does a basic test of a small mixed-signal chip take,** and how long does it take to set up a new design on the tester?
+
 ## What we will do with the answers
 
 We will change the assumptions, rerun the [simulation](../models/fab_line_sim.py), and publish what moved. We will credit you or leave you out, as you prefer.

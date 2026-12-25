@@ -1,5 +1,7 @@
 # Complete End-to-End Cost per Delivered QFN-48 Die (<30-Day Turn)
 
+> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [5-wafer runs on about 83 tools](fifty-chips-thirty-days.md).
+
 > **Status: Quantitative Unit-Economics Analysis (December 2026).** Computed from [`models/cost_per_die.py`](../models/cost_per_die.py), grounded in our standardized `3.48 × 3.48 mm` QFN-48 trade study ([`docs/die-size-trade-study.md`](die-size-trade-study.md)), captive Mycronic SLX mask-shop model ([`docs/mask-shop.md`](mask-shop.md)), and SEC-benchmarked 200 mm fab opex ([`docs/economics-benchmarks.md`](economics-benchmarks.md)).
 
 ## Proposed Standard Offer: 180 nm, 50 Wafers, Every Good Chip

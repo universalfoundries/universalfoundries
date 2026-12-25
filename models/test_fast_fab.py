@@ -1,9 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0
 import unittest
 
-from fab_line_sim import simulate
+from fab_line_sim import route, simulate
 from fab_optimizer import load
-from fast_fab import CHIPS, FILLS, GOAL_DAYS, QUICK, SPARE, candidates, change, days_to_first_mask, line_for, slot_cost, tools_in
+from fast_fab import (CHIPS, FILLS, GOAL_DAYS, HABITS, QUICK, QUICK_EXPOSURES, SPARE, candidates, change, days_to_first_mask, line_for, slot_cost,
+                      test_wafer_usd, tester_hours, tools_in)
 from process_flow import plates
 from voltage_menu import kept, options
 
@@ -50,6 +51,23 @@ class FastFabTests(unittest.TestCase):
 
     def test_first_plate_is_needed_within_a_day(self) -> None:
         self.assertTrue(0 < days_to_first_mask(self.change) < 1)
+
+    def test_five_days_outside_the_line_reach_the_simulation(self) -> None:
+        self.assertEqual(HABITS["days_outside_line"], 5)
+        self.assertEqual(self.line.opt["goal"]["days_outside_line"], 5)
+
+    def test_quick_chips_need_twenty_exposures(self) -> None:
+        quick = line_for({**self.change, "skip": set(self.menu[QUICK])})
+        self.assertEqual(sum(v[0] == "Coat and develop track" for v in route(quick)), QUICK_EXPOSURES)
+
+    def test_test_wafers(self) -> None:
+        low, high, daily = test_wafer_usd(360, 5, 83)
+        self.assertEqual((round(low), round(high), round(daily)), (57_600, 540_000, 1_211_800))
+        self.assertEqual(daily, test_wafer_usd(52, 5, 83)[2])  # tools need checking however few customers there are
+
+    def test_one_tester_cannot_keep_up_at_ten_seconds(self) -> None:
+        self.assertLess(tester_hours(7800, 5), 24 * 0.8)
+        self.assertGreater(tester_hours(7800, 10), 24 * 0.95)
 
 
 if __name__ == "__main__":

@@ -262,6 +262,17 @@ def build_html(model_outputs: list[tuple[str, str]]) -> str:
 """
 
 
+def update_homepage_page_count() -> None:
+    info = subprocess.run(["pdfinfo", str(OUT_PDF)], check=True, capture_output=True, text=True).stdout
+    pages = re.search(r"Pages:\s+(\d+)", info).group(1)
+    home = ROOT / "site" / "index.html"
+    text, changed = re.subn(r"\d+ pages · Letter PDF", f"{pages} pages · Letter PDF", home.read_text(encoding="utf-8"))
+    if changed != 1:
+        raise SystemExit("site/index.html should show the page count exactly once")
+    home.write_text(text, encoding="utf-8")
+    print(f"Homepage page count: {pages}")
+
+
 def main() -> int:
     OUT_PDF.parent.mkdir(parents=True, exist_ok=True)
     model_outputs = run_models()
@@ -279,6 +290,7 @@ def main() -> int:
         tmp_html.unlink(missing_ok=True)
     size_kb = OUT_PDF.stat().st_size / 1024
     print(f"Built {OUT_PDF.relative_to(ROOT)} ({size_kb:.1f} KiB)")
+    update_homepage_page_count()
     return 0
 
 

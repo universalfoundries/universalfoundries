@@ -9,14 +9,6 @@
   <link rel="stylesheet" href="./css/styles.css?v=20261218b" />
   <link rel="stylesheet" href="./css/themes.css?v=20261218b" />
   <script type="module" src="./js/themes.js?v=20261218b"></script>
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-      }
-    }
-  </script>
 </head>
 <body>
   <header class="topbar">
@@ -33,11 +25,9 @@
       </a>
       <nav class="nav" id="primary-nav" aria-label="Primary">
         <a href="./fab-tour.html">Fab Tour</a>
-        <a href="./#explainer">Shuttle Sim</a>
-        <a href="./die-size.html">Die Trade Study</a>
-        <a href="./die-size.html#cost-per-die">Cost / Die</a>
-        <a href="./gtm.html">Go-To-Market</a>
-        <a href="./#economics">Economics</a>
+        <a href="./#plan">The Plan</a>
+        <a href="./die-size.html">Die Size</a>
+        <a href="./#economics">Numbers</a>
         <a href="./#resources">Whitepaper &amp; GitHub</a>
         <a href="./#collaborate" class="btn btn-primary btn-sm">Get Involved</a>
       </nav>
@@ -93,9 +83,9 @@
       <div class="container">
         <div class="section-head">
           <div class="eyebrow">The Plan</div>
-          <h2>The fab we want to build</h2>
+          <h2>50 working chips in 30 days</h2>
           <p>
-            A nonprofit 200 mm fab built from used tools, making 180 nm chips, about 1,500 wafers a month to start. We develop our own process and publish it: recipes, yield data, failures, software, the design kit and tested circuit blocks. Customers' designs stay private.
+            A nonprofit 200 mm fab built from used tools, making 180 nm chips. We develop our own process and publish it: recipes, yield data, failures, software, the design kit and tested circuit blocks. Customers' designs stay private.
           </p>
         </div>
 
@@ -103,340 +93,227 @@
           <div class="roadmap-card featured">
             <div class="pillar-num">Turnaround goal</div>
             <div class="roadmap-amount">60, then 30 days</div>
-            <h3>From a run closing to finished chips</h3>
+            <h3>From a run closing to chips in your hand</h3>
             <p>
-              Not counting any queue. Tiny Tapeout users now wait roughly 6 to 13 months, including queues. Masks, wafers, testing and packaging sit under one roof.
+              On paper, nine runs in ten could be back in 24 days, for chips that use only 3.3 V. Real fabs have been slower, so we would promise 60 days at first. This leaves out the wait for a run to close.
             </p>
           </div>
 
           <div class="roadmap-card">
-            <div class="pillar-num">Price target</div>
-            <div class="roadmap-amount">About $2.50 a chip</div>
-            <h3>$2,500 for about 1,000 bare chips</h3>
+            <div class="pillar-num">Small runs</div>
+            <div class="roadmap-amount">5 wafers</div>
+            <h3>About 73 good chips for each design</h3>
             <p>
-              That is at 80% yield on 50-wafer runs, and about $3.30 a chip early on. We also plan $100 for a spot on a shared chip, and $500 for 100 small chips.
+              Small runs move through a fab much faster than big ones. If a chip works, you can order more wafers from the same masks. We would also offer 10-wafer runs, for about 150 chips.
             </p>
           </div>
 
           <div class="roadmap-card">
-            <div class="pillar-num">Demand</div>
-            <div class="roadmap-amount">1 in a million</div>
-            <h3>People making one design a year</h3>
+            <div class="pillar-num">What a design costs us</div>
+            <div class="roadmap-amount">$2,500 – $3,800</div>
+            <h3>For about 73 full-size chips</h3>
             <p>
-              That would fill our plan of about 6,200 full-size designs a year. The plan is optimistic, but AI is making chips easier to design: Tiny Tapeout took 2,684 small designs in 2026, up from 1,233.
+              That is with 360 runs a year and 70% of slots sold, and it leaves out the money to open the fab. With only one run a week it is $12,600 to $21,800, so filling runs matters most.
             </p>
           </div>
         </div>
 
         <div class="hero-actions" style="margin-top:22px;">
-          <a class="btn btn-primary" href="./fab-tour.html">Walk the 3D Concept Fab →</a>
+          <a class="btn btn-primary" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/fifty-chips-thirty-days.md" target="_blank" rel="noopener">How 30 days could work</a>
           <a class="btn btn-outline" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/maker-demand.md" target="_blank" rel="noopener">Who could fill the fab</a>
-          <a class="btn btn-outline" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/cost-per-die.md" target="_blank" rel="noopener">How chips are priced</a>
           <a class="btn btn-outline" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/node-tradeoff.md" target="_blank" rel="noopener">Why 180 nm</a>
+          <a class="btn btn-outline" href="./fab-tour.html">Walk the 3D concept fab</a>
         </div>
+        <p class="table-note" style="margin-top:16px;">
+          <em>These are simulations and planning estimates. AI wrote most of them, and no fab engineer has checked them yet. Source: <code>python3 models/fast_fab.py</code>.</em>
+        </p>
       </div>
     </section>
 
-    <!-- Six Core Pillars (Architecture & Strategy) -->
+    <!-- Six Core Pillars -->
     <section class="band" id="pillars">
       <div class="container">
         <div class="section-head">
-          <div class="eyebrow">Architecture &amp; Strategy</div>
-          <h2>Six ideas that make an open 200 mm foundry viable</h2>
+          <div class="eyebrow">How It Would Work</div>
+          <h2>Six ideas behind the plan</h2>
           <p>
-            These ideas are documented in the open GitHub repository, with sources and Python models. Some figures below come from our earlier 25-wafer plan.
+            Each one links to the full write-up, with sources, models and what could prove it wrong.
           </p>
         </div>
 
         <div class="pillars-grid">
           <article class="pillar-card">
             <div>
-              <div class="pillar-num">01 · &lt;30-Day Silicon &amp; $4/Chip GTM</div>
-              <h3>Sub-Month MPW to Small-Volume Production</h3>
+              <div class="pillar-num">01 · Our Own Open Process</div>
+              <h3>Publish how the chips are made</h3>
               <p>
-                Standardize on one <code>3.48×3.48 mm</code> QFN-48 tile with a <strong>~26-day prototyping goal</strong>, then let customers scale to <strong>10,000+ units at $3–$4/chip</strong> via Trickle-Fill in unsold shuttle slots ($0 extra masks/wafers) or full-cassette re-orders — fitting custom ASICs inside a $100 hardware BOM.
+                A 180 nm class process of our own, learned from public sources. The draft has 146 steps and covers 1.8 to 10 V. People could study it, improve it and build on it.
               </p>
             </div>
             <div style="display:flex; gap:14px; flex-wrap:wrap;">
-              <a class="pillar-link" href="./die-size.html">Die Trade Study →</a>
-              <a class="pillar-link" href="./gtm.html">$4/Chip Go-To-Market →</a>
+              <a class="pillar-link" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/process-flow.md" target="_blank" rel="noopener">The draft process →</a>
+              <a class="pillar-link" href="https://github.com/universalfoundries/uf180" target="_blank" rel="noopener">UF180 design kit →</a>
+              <a class="pillar-link" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/vision.md" target="_blank" rel="noopener">Why open →</a>
             </div>
           </article>
 
           <article class="pillar-card">
             <div>
-              <div class="pillar-num">02 · Zero-Idle-Silicon Flywheel</div>
-              <h3>Unsold Slots Improve the Fab &amp; Build Free Open IP</h3>
+              <div class="pillar-num">02 · Spare Tools, Small Runs</div>
+              <h3>Spend on spare tools, not size</h3>
               <p>
-                Never delay a shuttle waiting for 100% paid fill. Every unsold tile automatically runs AI-selected PDK model extraction, process-window sweeps, open process forks, and <strong>free, silicon-proven open IP blocks</strong> (PLLs, ADCs, LDOs, SRAMs, I/O PHYs) at near-zero marginal silicon cost — giving customers and AI design agents drop-in, royalty-free building blocks verified on our exact wafers.
+                About 83 used tools, with at least two in every group. That way one broken tool does not stop the line, and wafers rarely wait in a queue.
               </p>
             </div>
-            <a class="pillar-link" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/experiments.md" target="_blank" rel="noopener">docs/experiments.md →</a>
+            <div style="display:flex; gap:14px; flex-wrap:wrap;">
+              <a class="pillar-link" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/fifty-chips-thirty-days.md" target="_blank" rel="noopener">The 83 tools →</a>
+              <a class="pillar-link" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/optimized-plan.md" target="_blank" rel="noopener">The 90-tool plan →</a>
+            </div>
           </article>
 
           <article class="pillar-card">
             <div>
-              <div class="pillar-num">03 · Lean Heterogeneous Fab</div>
-              <h3>Donated Tools, Full Cassettes &amp; KGD</h3>
+              <div class="pillar-num">03 · A Menu by Voltage</div>
+              <h3>Skip the steps you do not need</h3>
               <p>
-                Accept 501(c)(3)-donated odd-lot 200 mm tools without $20M–$50M of rigid OHT cassette rails. Standardize on 1 full 25-wafer cassette (650 raw dies/tile) and automated KGD sorting — workable down to 10%–35% raw yield, with cleanroom humanoids as a Year 3–5 tending path.
+                A chip that needs only 3.3 V skips 32 of the 146 steps. We would start with two choices: 3.3 V only, or everything from 1.8 to 10 V.
               </p>
             </div>
-            <a class="pillar-link" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/lean-fab-strategy.md" target="_blank" rel="noopener">docs/lean-fab-strategy.md →</a>
+            <div style="display:flex; gap:14px; flex-wrap:wrap;">
+              <a class="pillar-link" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/voltage-menu.md" target="_blank" rel="noopener">The menu →</a>
+            </div>
           </article>
 
           <article class="pillar-card">
             <div>
-              <div class="pillar-num">04 · Photomask TCO</div>
-              <h3>Automated Captive 180/130 nm Mask Shop</h3>
+              <div class="pillar-num">04 · Masks In House</div>
+              <h3>Make the masks next door</h3>
               <p>
-                Masks drive shuttle cost. Start with bought mask sets ($40k–$75k/shuttle), then cross over at ~1,300–1,750 plates/yr to a 1-shift Mycronic SLX + AI Automatic Defect Classification + scrap-and-rewrite + frozen layers + quartz blank reclamation.
+                One mask writer can make the 18 new plates each 3.3 V run needs, at about $460 a plate. The wafers start before the last plate is written.
               </p>
             </div>
-            <a class="pillar-link" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/mask-shop.md" target="_blank" rel="noopener">docs/mask-shop.md →</a>
+            <div style="display:flex; gap:14px; flex-wrap:wrap;">
+              <a class="pillar-link" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/mask-shop.md" target="_blank" rel="noopener">The mask shop →</a>
+            </div>
           </article>
 
           <article class="pillar-card">
             <div>
-              <div class="pillar-num">05 · AI Control Plane</div>
-              <h3>Strangler-Fig Instrumentation &amp; Safety</h3>
+              <div class="pillar-num">05 · AI Runs the Experiments</div>
+              <h3>Learn faster than other fabs</h3>
               <p>
-                Keep legacy MES intact on Day 1 while streaming OES, RF V/I, RGA, and pump-vibration data via SEMI E187 edge gateways into an on-prem Unified Namespace (+10–15% utility savings, Bayesian open-track recipe tuning, hardwired SEMI S2 safety interlocks).
+                AI plans experiments, watches the tools and tunes recipes, inside limits it cannot override. Unsold space on each run goes to experiments and free circuit blocks, and the results are published.
               </p>
             </div>
-            <a class="pillar-link" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/ai-instrumentation.md" target="_blank" rel="noopener">docs/ai-instrumentation.md →</a>
+            <div style="display:flex; gap:14px; flex-wrap:wrap;">
+              <a class="pillar-link" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/agent-architecture.md" target="_blank" rel="noopener">How AI would run it →</a>
+              <a class="pillar-link" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/experiments.md" target="_blank" rel="noopener">First experiments →</a>
+            </div>
           </article>
 
           <article class="pillar-card">
             <div>
-              <div class="pillar-num">06 · Governance &amp; Capital Stack</div>
-              <h3>Nonprofit Parent + Taxable Subsidiary</h3>
+              <div class="pillar-num">06 · Nonprofit</div>
+              <h3>Owned for the public</h3>
               <p>
-                Serve for-profit MPW and graduation customers cleanly through a wholly owned taxable operating subsidiary while the nonprofit parent stewards open PDKs, equipment donations, community board seats, and overseas/sovereign R&amp;D partnerships.
+                We plan to start our own nonprofit, with subsidiaries to run the fab. Money from chips goes back into the fab. We judge success by what people learn and build, not by profit.
               </p>
             </div>
-            <a class="pillar-link" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/governance.md" target="_blank" rel="noopener">docs/governance.md →</a>
-            <a class="pillar-link" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/ownership-and-early-loading.md" target="_blank" rel="noopener">Four ownership structures compared →</a>
+            <div style="display:flex; gap:14px; flex-wrap:wrap;">
+              <a class="pillar-link" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/governance.md" target="_blank" rel="noopener">Governance →</a>
+              <a class="pillar-link" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/public-value-evidence.md" target="_blank" rel="noopener">Evidence of public value →</a>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
     <!-- Interactive 3D Explainer -->
-    <section class="band" id="explainer">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow">Interactive 3D Fab &amp; Shuttle Explainer</div>
-          <h2>Walk the 5-stage Reticle-to-KGD pipeline</h2>
-          <p>
-            Step through standardized reticle tiling, full 25-wafer cassettes, donated-tool AI instrumentation, and automated KGD sorting — and drag the fill and yield sliders to stress-test shuttle unit economics live. Want to explore the full 82-tool cleanroom floor and B1 sub-fab? <a href="./fab-tour.html"><strong>Open the 3D Concept-Fab Walkthrough →</strong></a>
-          </p>
-        </div>
-
-        <div class="explainer-shell">
-          <div class="viewport-wrap">
-            <canvas id="scene-canvas" aria-label="Interactive 3D explainer of Universal Foundries reticle, 25-wafer cassette, AI instrumentation, and KGD sorting"></canvas>
-            <div class="viewport-badge"><span id="viewport-badge-text">Stage 01 · Standardized-Tile Reticle</span></div>
-            <div class="viewport-hint">Drag to orbit · Scroll to zoom · ← / → keys switch stages</div>
-            <div class="viewport-legend">
-              <span class="legend-item"><span class="swatch" style="background:#38bdf8"></span>Paid Customer Tile</span>
-              <span class="legend-item"><span class="swatch" style="background:#34d399"></span>Self-Improvement Exp / KGD</span>
-              <span class="legend-item"><span class="swatch" style="background:#fbbf24"></span>PCM / Hardwired Safety</span>
-            </div>
-          </div>
-
-          <div class="hud-panel">
-            <div>
-              <div class="stage-pills" role="tablist" aria-label="Explainer stages">
-                <button type="button" class="stage-pill active" data-stage="0">01 Reticle</button>
-                <button type="button" class="stage-pill" data-stage="1">02 Cassette</button>
-                <button type="button" class="stage-pill" data-stage="2">03 AI Fab</button>
-                <button type="button" class="stage-pill" data-stage="3">04 KGD</button>
-                <button type="button" class="stage-pill" data-stage="4">05 Loop</button>
-              </div>
-            </div>
-
-            <div class="stage-card">
-              <div class="stage-tag" id="stage-tag">Stage 01 · Standardized-Tile Reticle</div>
-              <h2 id="stage-title">Standardized Tiles — Unsold Slots Improve the Fab &amp; Build Free IP</h2>
-              <p id="stage-body">
-                A single 6025 photomask packs standardized tiles on a clockwork cadence. Paid customer tiles glow cyan; every unsold slot automatically fills in emerald with AI-scheduled PDK sweeps, process experiments, and free silicon-proven open IP test chips (PLLs, ADCs, LDOs, SRAMs, PHYs).
-              </p>
-              <div style="background:var(--bg-elev); border:1px solid var(--border); border-left:3px solid var(--cyan); padding:9px 11px; margin:0 0 12px; font-size:12.3px; line-height:1.45;">
-                <div style="font-family:var(--mono); font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--cyan); margin-bottom:3px;">Agent-Native Open Control</div>
-                <div id="stage-agent" style="color:var(--ink);">Open-PDK CI/CD (KLayout/OASIS) + Bayesian slot allocator cuts weeks of CAD/mask prep to &lt;12 hrs while maximizing SPICE &amp; free-IP information gain per run.</div>
-              </div>
-              <div class="stage-nav">
-                <button type="button" class="btn btn-outline btn-sm" id="btn-prev-stage">← Previous</button>
-                <button type="button" class="btn btn-primary btn-sm" id="btn-next-stage">Next Stage →</button>
-              </div>
-            </div>
-
-            <div class="sliders-card">
-              <div class="sliders-head">
-                <span>Live Shuttle Simulator</span>
-                <div class="mode-toggle" role="group" aria-label="Photomask strategy">
-                  <button type="button" class="mode-btn active" data-mode="slx">In-House SLX</button>
-                  <button type="button" class="mode-btn" data-mode="merchant">Bought Masks (Rush)</button>
-                </div>
-              </div>
-
-              <div class="slider-row">
-                <div class="slider-label">
-                  <span>Paid Shuttle Fill</span>
-                  <strong id="fill-readout">70% (42 paid · 21 exp)</strong>
-                </div>
-                <input id="slider-fill" type="range" min="25" max="95" step="5" value="70" />
-              </div>
-
-              <div class="slider-row">
-                <div class="slider-label">
-                  <span>Raw Fab Electrical Yield</span>
-                  <strong id="yield-readout">35% raw yield</strong>
-                </div>
-                <input id="slider-yield" type="range" min="5" max="85" step="5" value="35" />
-              </div>
-
-              <div class="telemetry-grid">
-                <div class="kpi">
-                  <div class="kpi-lbl">Target Turnaround</div>
-                  <div class="kpi-val accent" id="kpi-tat">~26 days (&lt;1 mo)</div>
-                </div>
-                <div class="kpi">
-                  <div class="kpi-lbl">Direct Shuttle Margin</div>
-                  <div class="kpi-val accent" id="kpi-margin">52.5% ($55,120)</div>
-                </div>
-                <div class="kpi">
-                  <div class="kpi-lbl">Good Dies / Tile (25w)</div>
-                  <div class="kpi-val good" id="kpi-kgd">227 dies (4.5×)</div>
-                </div>
-                <div class="kpi">
-                  <div class="kpi-lbl">Free R&amp;D Slot Value</div>
-                  <div class="kpi-val warn" id="kpi-rd">$42,000 / shuttle</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Quantitative Economics Snapshot -->
     <section class="band" id="economics">
       <div class="container">
         <div class="section-head">
-          <div class="eyebrow">Open, Auditable Numbers</div>
-          <h2>Grounded in SEC filings — fork the models and poke holes</h2>
+          <div class="eyebrow">The Numbers</div>
+          <h2>Check our numbers and tell us where we are wrong</h2>
           <p>
-            These tables show our earlier 25-wafer plan and larger fabs; the <a href="#plan">current plan</a> uses 50-wafer runs in a smaller fab. All figures below come straight from our zero-dependency Python models (<code>models/mpw_model.py</code> and <code>models/foundry_model.py</code>), calibrated against FY24–FY25 filings from SkyWater, X-FAB, Tower, VIS, Hua Hong, and Polar Semiconductor.
+            Every table comes from a Python model in the repository that anyone can run and change.
           </p>
         </div>
 
         <div class="tabs" role="tablist">
-          <button type="button" class="tab-btn active" data-tab="mpw">Shuttle Unit Economics</button>
-          <button type="button" class="tab-btn" data-tab="masks">Mask-Shop TCO Crossover</button>
-          <button type="button" class="tab-btn" data-tab="kgd">KGD Yield Tolerance</button>
-          <button type="button" class="tab-btn" data-tab="fabs">200 mm Fab Archetypes</button>
+          <button type="button" class="tab-btn active" data-tab="size">Run Size</button>
+          <button type="button" class="tab-btn" data-tab="design">Cost of a Design</button>
+          <button type="button" class="tab-btn" data-tab="fab">Cost of the Fab</button>
+          <button type="button" class="tab-btn" data-tab="risk">What Could Go Wrong</button>
         </div>
 
-        <div class="tab-panel active" id="tab-mpw">
+        <div class="tab-panel active" id="tab-size">
           <div class="table-scroll">
           <table class="data-table">
             <thead>
-              <tr>
-                <th>Per-Shuttle Metric (25w Cassette, $2,500 a Tile, 70% Paid Fill)</th>
-                <th class="num">Merchant Full Set</th>
-                <th class="num">Merchant 4× MLM (14 tiles)</th>
-                <th class="num">In-House SLX (Full)</th>
-              </tr>
+              <tr><th>Wafers in a run</th><th class="num">Days, 3.3 V only</th><th class="num">Days, every voltage</th><th class="num">Good full-size chips</th><th class="num">Our direct cost</th></tr>
             </thead>
             <tbody>
-              <tr><td>Mask turnaround time</td><td class="num">21 days</td><td class="num">10 days</td><td class="num">2 days</td></tr>
-              <tr><td>Paid customer tiles</td><td class="num">42</td><td class="num">9</td><td class="num">42</td></tr>
-              <tr><td>Shuttle gross revenue</td><td class="num">$105,000</td><td class="num">$22,500</td><td class="num">$105,000</td></tr>
-              <tr><td>Photomask cost / shuttle</td><td class="num">$75,000</td><td class="num">$16,800</td><td class="num">$9,200</td></tr>
-              <tr><td>Internal wafer cost (25w) + tape-out/probe/metrology</td><td class="num">$40,680</td><td class="num">$18,860</td><td class="num">$40,680</td></tr>
-              <tr class="highlight"><td><strong>Direct shuttle contribution (margin)</strong></td><td class="num">-$10,680 (-10.2%)</td><td class="num">-$13,160 (-58.5%)</td><td class="num"><strong>$55,120 (52.5%)</strong></td></tr>
-              <tr><td>Breakeven paid tiles (60 slots; 13 with MLM)</td><td class="num">47</td><td class="num">15 (only 13 slots)</td><td class="num">18</td></tr>
-              <tr><td>Free self-improvement R&amp;D shadow value</td><td class="num">$42,000</td><td class="num">$10,000</td><td class="num">$42,000</td></tr>
+              <tr><td>50</td><td class="num">57 / 63</td><td class="num">107 / 119</td><td class="num">757</td><td class="num">$1,447</td></tr>
+              <tr><td>25</td><td class="num">38 / 42</td><td class="num">52 / 56</td><td class="num">377</td><td class="num">$1,078</td></tr>
+              <tr><td>10</td><td class="num">31 / 33</td><td class="num">37 / 41</td><td class="num">149</td><td class="num">$856</td></tr>
+              <tr class="highlight"><td><strong>5</strong></td><td class="num"><strong>28 / 31</strong></td><td class="num"><strong>34 / 38</strong></td><td class="num"><strong>73</strong></td><td class="num"><strong>$782</strong></td></tr>
             </tbody>
           </table>
           </div>
-          <p class="table-note">Source: <code>python3 models/mpw_model.py --scale</code>. Illustrative baseline assumptions; open a PR against <code>models/mpw_assumptions.json</code> to challenge any input. This is our earlier 25-wafer offer, with 20 new plates a run made in-house. Our current process needs 26 new plates, or about $12,000 a run.</p>
+          <p class="table-note">Average days, then the day by which nine runs in ten are back. This table uses our 90-tool plan and ordinary habits. With 83 tools and better habits, 5-wafer runs of 3.3 V chips take 21 days on average, and nine in ten are back by day 24. Chips and costs are for every voltage, and leave out running the fab. Source: <code>python3 models/run_size.py</code>.</p>
         </div>
 
-        <div class="tab-panel" id="tab-masks">
+        <div class="tab-panel" id="tab-design">
           <div class="table-scroll">
           <table class="data-table">
             <thead>
-              <tr>
-                <th>Demand Tier (180 nm Binary 6025 Plates)</th>
-                <th class="num">Plates / yr</th>
-                <th class="num">Merchant Std</th>
-                <th class="num">Merchant Rush</th>
-                <th class="num">Used ALTA Cell</th>
-                <th class="num">Hybrid New SLX</th>
-              </tr>
+              <tr><th>One full-size design</th><th class="num">Good chips</th><th class="num">Direct cost</th><th class="num">Share of running the fab</th><th class="num">Total</th><th class="num">Each chip</th></tr>
             </thead>
             <tbody>
-              <tr><td>12 shuttles/yr (4× MLM, 14 tiles)</td><td class="num">84</td><td class="num">$1,600</td><td class="num">$2,400</td><td class="num">$23,407</td><td class="num">$32,653</td></tr>
-              <tr><td>52 shuttles/yr (4× MLM, 14 tiles)</td><td class="num">364</td><td class="num">$1,600</td><td class="num">$2,400</td><td class="num">$5,825</td><td class="num">$7,928</td></tr>
-              <tr class="highlight"><td><strong>52 shuttles/yr (Full set) — Crossover</strong></td><td class="num">1,300</td><td class="num">$1,600</td><td class="num">$2,400</td><td class="num">$2,581 (24/7)</td><td class="num"><strong>$2,587 (1-shift)</strong></td></tr>
-              <tr class="highlight"><td><strong>250 shuttles/yr (4× MLM, 14 tiles)</strong></td><td class="num">1,750</td><td class="num">$1,600</td><td class="num">$2,400</td><td class="num">$2,059 (24/7)</td><td class="num"><strong>$2,053 (1-shift)</strong></td></tr>
-              <tr><td>250 shuttles/yr (Full set)</td><td class="num">6,250</td><td class="num">$1,600</td><td class="num">$2,400</td><td class="num">$1,166 (2–3 ALTAs)</td><td class="num"><strong>$1,049 (1 SLX)</strong></td></tr>
+              <tr class="highlight"><td><strong>5 wafers, 360 runs a year</strong></td><td class="num"><strong>73</strong></td><td class="num"><strong>$694</strong></td><td class="num"><strong>$1,800–3,100</strong></td><td class="num"><strong>$2,500–3,800</strong></td><td class="num"><strong>$34–52</strong></td></tr>
+              <tr><td>5 wafers, 52 runs a year</td><td class="num">73</td><td class="num">$694</td><td class="num">$11,900–21,100</td><td class="num">$12,600–21,800</td><td class="num">$172–298</td></tr>
+              <tr><td>50 wafers, 360 runs a year, every voltage</td><td class="num">757</td><td class="num">$1,447</td><td class="num">$1,900–3,200</td><td class="num">$3,300–4,700</td><td class="num">$4–6</td></tr>
             </tbody>
           </table>
           </div>
-          <p class="table-note">Because one Mycronic SLX is ~2.2× faster than a legacy ALTA, it handles up to 1,850 plates/yr on 1 shift (4 FTEs) where ALTA needs 24/7 staffing (7 FTEs) + scarce Ar-ion tube rebuilds.</p>
+          <p class="table-note">With 70% of slots sold, in Southeast Asia at today's staffing. Opening the fab is not included: over ten years it would add $1,400–4,400 to a design at 360 runs a year. Source: <code>python3 models/fast_fab.py</code>.</p>
         </div>
 
-        <div class="tab-panel" id="tab-kgd">
+        <div class="tab-panel" id="tab-fab">
           <div class="table-scroll">
           <table class="data-table">
             <thead>
-              <tr>
-                <th>Raw Electrical Yield</th>
-                <th class="num">1 Cassette (25w, 650 raw)</th>
-                <th class="num">2 Cassettes (50w, 1,300 raw)</th>
-                <th class="num">Min Wafers (50-die order)</th>
-                <th class="num">Surplus (25w)</th>
-              </tr>
+              <tr><th>Existing cleanroom, Southeast Asia</th><th class="num">Tools</th><th class="num">Staff</th><th class="num">To open</th><th class="num">To open, 10× AI</th><th class="num">Each year</th><th class="num">Each year, 10× AI</th></tr>
             </thead>
             <tbody>
-              <tr><td>5% (needs 2 cassettes)</td><td class="num">32 good dies</td><td class="num">65 good dies</td><td class="num">39</td><td class="num">0.6×</td></tr>
-              <tr class="highlight"><td><strong>10% (early bring-up floor)</strong></td><td class="num"><strong>65 good dies</strong></td><td class="num"><strong>130 good dies</strong></td><td class="num">20</td><td class="num"><strong>1.3×</strong></td></tr>
-              <tr><td>20% (aggressive R&amp;D ramp)</td><td class="num">130 good dies</td><td class="num">260 good dies</td><td class="num">10</td><td class="num">2.6×</td></tr>
-              <tr><td>35% (donated heterogeneous tools)</td><td class="num">227 good dies</td><td class="num">455 good dies</td><td class="num">6</td><td class="num">4.5×</td></tr>
-              <tr><td>50% (mature lean bay)</td><td class="num">325 good dies</td><td class="num">650 good dies</td><td class="num">4</td><td class="num">6.5×</td></tr>
-              <tr><td>80% (volume foundry target)</td><td class="num">520 good dies</td><td class="num">1,040 good dies</td><td class="num">3</td><td class="num">10.4×</td></tr>
+              <tr class="highlight"><td><strong>83 tools, 360 runs of 5 wafers</strong></td><td class="num"><strong>83</strong></td><td class="num"><strong>188</strong></td><td class="num"><strong>$211–666M</strong></td><td class="num"><strong>$169–515M</strong></td><td class="num"><strong>$27–47M</strong></td><td class="num"><strong>$20–40M</strong></td></tr>
+              <tr><td>90 tools, 360 runs of 50 wafers</td><td class="num">90</td><td class="num">207</td><td class="num">$218–689M</td><td class="num">$174–533M</td><td class="num">$28–49M</td><td class="num">$21–41M</td></tr>
+              <tr><td>56 tools, 52 runs of 5 wafers</td><td class="num">56</td><td class="num">153</td><td class="num">$184–572M</td><td class="num">$147–442M</td><td class="num">$23–40M</td><td class="num">$17–35M</td></tr>
             </tbody>
           </table>
           </div>
-          <p class="table-note">Assumes the 3.48×3.48 mm standard tile, 63 per 25×33 mm scanner field (26 shots/wafer), with automated standardized-padring wafer probe &amp; KGD die sorting.</p>
+          <p class="table-note">Staff numbers are for today's methods. "10× AI" means AI cuts staff and building time tenfold, which is our belief and not yet shown in any fab. We advise against the 56-tool fab, because one long repair would stop it. Source: <code>python3 models/fast_fab.py</code>.</p>
         </div>
 
-        <div class="tab-panel" id="tab-fabs">
+        <div class="tab-panel" id="tab-risk">
           <div class="table-scroll">
           <table class="data-table">
             <thead>
-              <tr>
-                <th>Capacity Archetype (Baseline Pre-AI)</th>
-                <th class="num">Upfront Capital (Non-Gov)</th>
-                <th class="num">Annual Cost</th>
-                <th class="num">Open Lots / yr (12w eq)</th>
-                <th class="num">Breakeven Util</th>
-                <th class="num">Phase 1–2 AI Uplift</th>
-              </tr>
+              <tr><th>83 tools, 5-wafer runs, 360 runs a year</th><th class="num">Average days</th><th class="num">Nine in ten back by</th></tr>
             </thead>
             <tbody>
-              <tr><td>Hosted / Partner-Lab Shared Runs</td><td class="num">$500k ($500k)</td><td class="num">$1.63M</td><td class="num">4</td><td class="num">n/a</td><td class="num">n/a</td></tr>
-              <tr><td>US Acquired 200 mm (20k WSPM, 15% open)</td><td class="num">$113M ($113M)</td><td class="num">$187.1M</td><td class="num">2,250</td><td class="num">65.4%</td><td class="num"><strong>+$7.94M/yr (-4.3 pp)</strong></td></tr>
-              <tr class="highlight"><td><strong>Overseas Sovereign 200 mm (30k WSPM, 40% open)</strong></td><td class="num">$108M (<strong>$21.6M</strong>)</td><td class="num">$147.6M</td><td class="num"><strong>8,400</strong></td><td class="num"><strong>35.7%</strong></td><td class="num"><strong>+$6.25M/yr (-3.7 pp)</strong></td></tr>
+              <tr class="highlight"><td><strong>As planned</strong></td><td class="num"><strong>21</strong></td><td class="num"><strong>24</strong></td></tr>
+              <tr><td>60% more wafers in the line</td><td class="num">25</td><td class="num">28</td></tr>
+              <tr><td>Setup takes 30 minutes for each lot, not 15</td><td class="num">25</td><td class="num">28</td></tr>
+              <tr><td>Every run uses every voltage</td><td class="num">28</td><td class="num">31</td></tr>
+              <tr><td>Usual habits: more holds and slower moves</td><td class="num">29</td><td class="num">32</td></tr>
+              <tr><td>Repairs take 24 hours, not 10</td><td class="num">28</td><td class="num">34</td></tr>
             </tbody>
           </table>
           </div>
-          <p class="table-note">Source: <code>python3 models/foundry_model.py --sensitivity</code>. SkyWater/Infineon Fab 25 ($86.5M net cash + $120M off-market WSA) is cited as a public transaction precedent, not a quote.</p>
+          <p class="table-note">We need about 0.8 days for each mask exposure. In a <a href="https://people.eecs.berkeley.edu/~hodges/CSM_final_rept.pdf" target="_blank" rel="noopener">1990s survey</a>, the best fabs took just under 1.5 and most took 2 to 2.5. At those speeds our chips would take 35 days, or 45 to 55. Source: <code>python3 models/fast_fab.py</code>.</p>
         </div>
+
       </div>
     </section>
 
@@ -445,24 +322,24 @@
       <div class="container">
         <div class="section-head">
           <div class="eyebrow">Primary Sources</div>
-          <h2>Read the full technical whitepaper or fork the repo</h2>
+          <h2>Read the whitepaper or explore the repository</h2>
           <p>
-            The GitHub repository is the living primary source for every memo, M&amp;A precedent table, and Python model. Our PDF whitepaper is compiled automatically from the repository so both stay in sync.
+            The repository holds every document and model. The PDF is built from it.
           </p>
         </div>
 
-        <div class="resources-grid">
+        <div class="resources-grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));">
           <div class="resource-box featured">
             <div>
               <div class="eyebrow">Auto-Compiled From GitHub</div>
               <h3>Universal Foundries Whitepaper (PDF)</h3>
               <p>
-                Complete 166-page technical &amp; economic dossier covering the standardized-tile MPW model, donated heterogeneous fab operations, captive 180/130 nm mask-shop physics &amp; TCO, AI control-plane modernization, the current budget and dock-to-dock 12-bay walkthrough for a small fab built from used tools, and live Python model appendices.
+                The whole plan in one document: the 30-day goal, the draft process, the tools, staff and budget, who might use the fab, and the output of every model. Older chapters are marked where the plan has moved on.
               </p>
             </div>
             <div>
               <div class="resource-meta" style="margin-bottom:14px;">
-                <span>217 pages · Letter PDF</span>
+                <span>224 pages · Letter PDF</span>
                 <span>·</span>
                 <span>CC-BY-4.0 / Apache-2.0</span>
                 <span>·</span>
@@ -479,7 +356,7 @@
               <div class="eyebrow">Living Source of Truth</div>
               <h3>GitHub Repository &amp; Reproducible Models</h3>
               <p>
-                Inspect every citation, run <code>foundry_model.py</code> and <code>mpw_model.py</code> locally with zero external dependencies, challenge staffing or mask-shop assumptions via Pull Requests, or join discussions on governance and first experiments.
+                Read every source, run the models yourself with plain Python, and send a pull request where you think we are wrong.
               </p>
             </div>
             <div>
@@ -493,59 +370,76 @@
               </a>
             </div>
           </div>
+
+          <div class="resource-box">
+            <div>
+              <div class="eyebrow">Early Preview</div>
+              <h3>UF180, Our Open Design Kit</h3>
+              <p>
+                Draft layout rules for 3.3 V chips, a free checker, and our first simulated transistors. The rules are never looser than GF180MCU's, so a layout drawn for UF180 should pass those too. It is not ready for making chips.
+              </p>
+            </div>
+            <div>
+              <div class="resource-meta" style="margin-bottom:14px;">
+                <span>github.com/universalfoundries/uf180</span>
+                <span>·</span>
+                <span>Apache-2.0</span>
+              </div>
+              <a class="btn btn-primary" href="https://github.com/universalfoundries/uf180" target="_blank" rel="noopener">
+                Explore UF180 →
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- Open decisions for v2 -->
-    <section class="band" id="v2">
+    <section class="band" id="questions">
       <div class="container">
         <div class="section-head">
-          <div class="eyebrow">First Reviewer Feedback · Toward v2</div>
-          <h2>Two open decisions, and new evidence on where the profit is</h2>
+          <div class="eyebrow">Where We Need Help</div>
+          <h2>What we most need to find out</h2>
           <p>
-            Early reviewers agreed on the goal and pushed on two things the first draft answered too briefly: who should own the fab, and what pays its fixed cost while the long tail ramps. We have written up both, and we want your position before v2.
+            These answers could change the plan more than any further modeling.
           </p>
         </div>
 
         <div class="roadmap-grid">
-          <div class="roadmap-card">
-            <div class="pillar-num">Decision 1 · Ownership</div>
-            <div class="roadmap-amount">4 structures</div>
-            <h3>Who should own the fab?</h3>
-            <p>
-              Nonprofit parent with a taxable subsidiary, a joint venture with a separate operator, a member consortium, or a for-profit vehicle that raises about $100M and buys a fab. We compare control, the money each can take, and how each tends to fail, and say what would change our recommendation.
-            </p>
-          </div>
-
           <div class="roadmap-card featured">
-            <div class="pillar-num">Decision 2 · Early Loading</div>
-            <div class="roadmap-amount">$59M – $194M</div>
-            <h3>What pays for the loss-making years?</h3>
+            <div class="pillar-num">Fab engineers</div>
+            <div class="roadmap-amount">18 questions</div>
+            <h3>How would a small, fast line really run?</h3>
             <p>
-              Experiments in unsold slots keep shuttles on schedule but earn no cash. Under an illustrative five-year ramp the fixed-cost gap is $59M for a 5,000-wafer overseas fab and $194M for a US one, under our earlier plan. We size the founding-member purchase commitments that would cover it, on the model of the studios that keep Kodak's film line running.
+              How long repairs take on used tools, how long setup takes for a 5-wafer lot, and how many test wafers a quiet fab needs. We are guessing at all three.
             </p>
           </div>
 
           <div class="roadmap-card">
-            <div class="pillar-num">Evidence · JLC Prospectus</div>
-            <div class="roadmap-amount">36.24% vs 2.76%</div>
-            <h3>Small orders carry the margin</h3>
+            <div class="pillar-num">Chip designers</div>
+            <div class="roadmap-amount">15,000 a year</div>
+            <h3>Would enough people use it?</h3>
             <p>
-              JLC's 2026 draft IPO prospectus reports a 36.24% gross margin on sample and small-batch PCB orders and 2.76% on medium and large batches. Its largest customer is 0.28% of revenue. Figures are quoted from Tim Ansell's <a href="https://github.com/mithro/foundry.api" target="_blank" rel="noopener">foundry.api</a> evidence collection; PCBs are not chips, and the caveats are in the write-up.
+              A full fab needs about 15,000 full-size designs a year, or more people sharing them. Tiny Tapeout took 2,684 small designs in 2026, up from 1,233. We do not know if demand will grow that far.
+            </p>
+          </div>
+
+          <div class="roadmap-card">
+            <div class="pillar-num">Anyone with a site</div>
+            <div class="roadmap-amount">An existing cleanroom</div>
+            <h3>Where should it be?</h3>
+            <p>
+              Using an existing cleanroom saves roughly $86–229M over building one. We are looking for idle 200 mm fabs, and for people retiring old tools.
             </p>
           </div>
         </div>
 
         <div class="hero-actions" style="margin-top:22px;">
-          <a class="btn btn-primary" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/ownership-and-early-loading.md" target="_blank" rel="noopener">Read the ownership &amp; loading memo</a>
+          <a class="btn btn-primary" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/engineer-questions.md" target="_blank" rel="noopener">Questions for fab engineers</a>
           <a class="btn btn-gold" href="./downloads/Universal-Foundries-Whitepaper.md" target="_blank" rel="noopener">Whitepaper as one Markdown file</a>
           <a class="btn btn-outline" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/review-guide.md" target="_blank" rel="noopener">How to review it with an LLM</a>
           <a class="btn btn-outline" href="./review.html">Guided review interview (invite code)</a>
         </div>
-        <p class="table-note" style="margin-top:16px;">
-          <em>Gap and commitment figures: <code>python3 models/loading_model.py</code>. The ramp and commitment terms are illustrative assumptions for discussion, not forecasts or offers.</em>
-        </p>
       </div>
     </section>
 
@@ -556,26 +450,26 @@
           <div class="eyebrow">What It Takes</div>
           <h2>A small open fab, run as a public good</h2>
           <p>
-            Our earlier plan was to buy a running fab for $150M–$300M. We found no running fab for sale at the right size, and outside figures showed our costs were too low. We now plan to build a smaller fab from used tools and develop our own open process.
+            We found no running fab for sale at the right size. So we plan to fit used tools into an existing cleanroom and develop our own process there.
           </p>
         </div>
 
         <div class="roadmap-grid">
           <div class="roadmap-card featured">
             <div class="pillar-num">To open</div>
-            <div class="roadmap-amount">$240M – $700M</div>
-            <h3>If AI cuts staff and time tenfold</h3>
+            <div class="roadmap-amount">$169M – $515M</div>
+            <h3>If AI cuts staff and building time tenfold</h3>
             <p>
-              Covers the fab, mask shop and team until the first customer run. At today's staffing and speed we estimate $290M–$880M. An existing cleanroom would cut either figure by roughly a quarter.
+              At today's staffing and speed, we estimate $211M–$666M. This covers the tools, mask shop and team until the first customer run. It assumes we find an existing cleanroom.
             </p>
           </div>
 
           <div class="roadmap-card">
-            <div class="pillar-num">Each year at first</div>
+            <div class="pillar-num">Each year</div>
             <div class="roadmap-amount">$20M – $40M</div>
-            <h3>Public and philanthropic support</h3>
+            <h3>To run the fab</h3>
             <p>
-              At today's pace, $30M–$50M. Income from chips goes back into the fab. Breaking even is a long-term hope, not the test of success.
+              At today's staffing, $27M–$47M. Income from chips pays part of it, and we expect to need grants for the rest. Breaking even is a long-term hope, not the test of success.
             </p>
           </div>
 
@@ -590,13 +484,13 @@
         </div>
 
         <div class="hero-actions" style="margin-top:22px;">
-          <a class="btn btn-primary" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/used-tool-fab.md" target="_blank" rel="noopener">How we costed the fab</a>
-          <a class="btn btn-gold" href="./fab-tour.html">Walk the 82-tool floor in 3D</a>
-          <a class="btn btn-outline" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/public-fab-budget.md" target="_blank" rel="noopener">The full budget</a>
+          <a class="btn btn-primary" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/fifty-chips-thirty-days.md" target="_blank" rel="noopener">What the 83-tool fab costs</a>
+          <a class="btn btn-outline" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/used-tool-fab.md" target="_blank" rel="noopener">How we costed used tools</a>
+          <a class="btn btn-outline" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-staffing.md" target="_blank" rel="noopener">Who would work there</a>
           <a class="btn btn-outline" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-shortlist.md" target="_blank" rel="noopener">Fabs we looked at</a>
         </div>
         <p class="table-note" style="margin-top:16px;">
-          <em>For a 1,500 wafer-a-month fab in Southeast Asia. These are planning estimates, not quotes, and no fab engineer has checked them yet. Source: <code>python3 models/used_tool_fab.py</code>. Not a securities offering.</em>
+          <em>For a fab in Southeast Asia. These are planning estimates, not quotes. Not a securities offering.</em>
         </p>
       </div>
     </section>
@@ -614,7 +508,7 @@
               Universal Foundries is brand-neutral and in active exploration. We're gathering people who can stress-test the economics, design the standardized tile &amp; test harness, donate or maintain 200 mm tools, or co-fund a first run.
             </p>
             <ul class="role-list">
-              <li><strong>Chip Designers &amp; Shuttle Coordinators</strong>Demand signals for standardized 3.48×3.48 mm tiles, open PDKs, and KGD packaging tiers.</li>
+              <li><strong>Chip Designers &amp; Shuttle Coordinators</strong>What you would build, how many chips you need, and what 30 days would be worth to you.</li>
               <li><strong>Fab, Process &amp; Mask Engineers</strong>Ground-truth critique on legacy 200 mm operations, SECS/GEM retrofits, and captive mask shops.</li>
               <li><strong>Equipment &amp; Facility Donors</strong>IDMs or labs retiring 200 mm tools, mask writers, probers, or cleanroom shells.</li>
               <li><strong>AI / EDA / Robotics Builders</strong>Open tape-out CI/CD, Unified Namespace telemetry, AI ADC, and future cleanroom tending.</li>
@@ -682,6 +576,6 @@
   </footer>
 
   <script type="module" src="./js/nav.js?v=20261218b"></script>
-  <script type="module" src="./js/main.js?v=20261224c"></script>
+  <script type="module" src="./js/main.js?v=20261225a"></script>
 </body>
 </html>
