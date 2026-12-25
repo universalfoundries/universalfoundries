@@ -10,11 +10,11 @@ AI is lowering the skill barrier. As design gets easier, making the chip becomes
 
 ## What we found
 
-1. **It takes very few people.** Our plan averages about 6,300 full-size designs a year over five years. One person in a million worldwide, making one design a year, would more than cover it. **The plan is above all four growth cases below,** whose averages run from about 400 to 4,600.
-2. **Growth matters more than anything else.** If small designs keep growing at their three-year average, we need about 355 runs in 2034, more than the 300 we can make. At the slowest rate seen, we need 29.
-3. **A busy fab still needs support.** Most new makers want small, cheap chips, which we would sell close to cost. Support falls from $31M to $25M a year on the three-year average, not to zero.
+1. **It takes very few people.** Our plan averages about 6,200 full-size designs a year over five years. One person in a million worldwide, making one design a year, would more than cover it. **The plan is above all four growth cases below,** whose averages run from about 400 to 4,600.
+2. **Growth matters more than anything else.** If small designs keep growing at their three-year average, we need about 355 runs in 2034, more than the 288 we can make. At the slowest rate seen, we need 29.
+3. **A busy fab still needs support.** Most new makers want small, cheap chips, which we would sell close to cost. Support falls from $32M to $25M a year on the three-year average, not to zero.
 4. **The value for money becomes very good.** On that path, support per design falls from about $900 in 2030 to about $110 in 2034.
-5. **The fab could fill by 2033.** It can make 300 runs a year, which is all that one mask writer can supply. The wafer line could make 360. If growth continues at the latest rate, we pass that in 2033.
+5. **The fab could fill by 2033.** It can make 288 runs a year, which is all that one mask writer can supply. The wafer line could make 360. If growth continues at the latest rate, we pass that in 2033.
 
 ## How few people it takes
 
@@ -50,8 +50,8 @@ What that means for the fab:
 |---|---:|---:|---:|---:|
 | Slowest year seen | 11 | 29 | 600 | $33M |
 | Its own 2027 forecast | 20 | 88 | 1,800 | $31M |
-| Three-year average | 45 | 355, over the limit | 7,300 wanted, about 6,100 made | $25M |
-| Latest year | 81 | 643, over the limit | 13,200 wanted, about 6,200 made | $25M |
+| Three-year average | 45 | 355, over the limit | 7,300 wanted, about 5,900 made | $25M |
+| Latest year | 81 | 643, over the limit | 13,200 wanted, about 5,900 made | $25M |
 
 Support is the low end for Southeast Asia and leaves out income from production orders. We assume weekly runs even when they are not full, to protect turnaround.
 
@@ -60,7 +60,7 @@ Support is the low end for Southeast Asia and leaves out income from production 
 | Offer | Price | What they get | Our direct cost |
 |---|---:|---|---:|
 | Small design | $100 | One shared chip on a board, with a demo board | about $91 |
-| Quarter tile | $500 | 100 tested bare chips of their own | about $502 |
+| Quarter tile | $500 | 100 tested bare chips of their own | about $505 |
 | Full tile | $2,500 | About 760 tested bare chips early on, 1,000 at 80% yield | about $1,400 |
 
 Details are in [`cost-per-die.md`](cost-per-die.md).
@@ -82,7 +82,7 @@ Only the last has evidence behind it: wafer.space's second run had 54 whole-die 
 ## What this changes
 
 - **Lead with small and quarter-size chips.** They bring in people. Full-size designs bring in most of the income.
-- **Leave room to grow.** Going past 300 runs a year needs a second mask writer, about $3–9M. Going past 360 also needs more tools. The ramp in [`ownership-and-early-loading.md`](ownership-and-early-loading.md) reaches 500 runs in year 5; the budget now stops it at 300.
+- **Leave room to grow.** Going past 288 runs a year needs a second mask writer, about $3–9M. Going past 360 also needs more tools. The ramp in [`ownership-and-early-loading.md`](ownership-and-early-loading.md) reaches 500 runs in year 5; the budget now stops it at 288.
 - **Keep asking for lasting support.** AI-driven demand would make the fab more useful. It would not make it pay for itself at these prices.
 
 ## Limits

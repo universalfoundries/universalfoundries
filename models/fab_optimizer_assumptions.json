@@ -1,6 +1,7 @@
 {
   "_meta": {"notes": "Choosing tool counts for turnaround at the lowest cost. All values are our guesses unless a source is named. See docs/optimized-plan.md."},
-  "goal": {"promise_days": 60, "promise_share": 0.9, "formula_days": 44, "days_outside_line": 8, "plates_kept_between_runs": 1, "note": "Nine runs in ten back within 60 days of closing. The formula runs optimistic, so we size to 44 formula days and check with fab_line_sim.py. Outside the line: checks 1, masks 2, test to shipping 5, from docs/vision.md. Only the pad plate is the same in every run"},
+  "goal": {"promise_days": 60, "promise_share": 0.9, "formula_days": 45, "days_outside_line": 8, "plates_kept_between_runs": 1, "note": "Nine runs in ten back within 60 days of closing. The formula runs optimistic, so we size to 45 formula days and check with fab_line_sim.py. Outside the line: checks 1, masks 2, test to shipping 5, from docs/vision.md. Only the pad plate is the same in every run"},
+  "good_upkeep": {"availability": 0.8, "repair_hours": 10, "formula_days": 48, "note": "The set to start with, if we can keep tools this reliable. Near the middle of 1990s fabs for uptime, and the longer repairs in a public model of a modern fab (docs/engineer-question-research.md). Not measured on tools as old as ours"},
   "second_mask_writer_usd": {"value": [2800000, 9000000], "note": "From a used writer with its support tools to a new writer alone, docs/mask-shop.md. One writer cannot supply 360 runs a year and would have no backup"},
   "wafers_per_run": 50,
   "lots_per_run": {"value": 2, "note": "Each run moves as two 25-wafer lots side by side. They rejoin at tools that treat the whole run at once"},
@@ -8,6 +9,7 @@
   "availability": {"value": 0.75, "note": "Share of time a used tool is ready, with our own repairs"},
   "repair_hours": {"value": 24, "note": "Average length of a breakdown"},
   "handling_hours": {"value": 0.5, "note": "Moving and loading a lot, per visit"},
+  "changeover_hours": {"value": 1, "note": "Time for an implanter to switch between boron, phosphorus and arsenic. A public model of a modern fab uses 1 to 1.3 hours (docs/engineer-question-research.md)"},
   "hold_factor": {"value": 1.25, "note": "Time lost to holds, reviews and staffing gaps, as a multiple"},
   "fewest_per_group": {"value": 2, "note": "No group of tools may depend on one machine"},
   "run_variability": 0.25,

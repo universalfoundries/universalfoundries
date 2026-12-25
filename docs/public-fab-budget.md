@@ -26,7 +26,7 @@ Universal Foundries is a nonprofit. We treat yearly support as funding for a pub
 | **Capital** | **234** | **690** | |
 | **With running costs before opening, Southeast Asia** | **294** | **884** | |
 
-**This is the lower-cost starting set: 82 tools and one mask writer.** Our [simulation](optimized-plan.md) puts it at about 118 days a run. Getting nine runs in ten back within 60 days takes 110 tools and a second writer, about $39–126M more to open.
+**This budget is for 82 tools and one mask writer.** Our [simulation](optimized-plan.md) puts that at about 114 days a run on cautious assumptions. We now recommend opening with 90 tools, about $8–24M more, which should bring nine runs in ten back within 60 days if the tools prove reliable. If they do not, it takes 111 tools. With a second writer, that is about $40–126M more than this budget.
 
 **An existing cleanroom would cut this to about $210–660M,** after paying to refit it.
 
@@ -46,14 +46,14 @@ The base is the low end. It assumes 270 staff plus the open team, close to the m
 
 ## The whole ask
 
-Opening plus five operating years, $M, after income from chips. "Full demand" is the ramp in [`ownership-and-early-loading.md`](ownership-and-early-loading.md). Shared runs stop at 300 a year, all that one mask writer can supply at 25 new plates a run.
+Opening plus five operating years, $M, after income from chips. "Full demand" is the ramp in [`ownership-and-early-loading.md`](ownership-and-early-loading.md). Shared runs stop at 288 a year, all that one mask writer can supply at 26 new plates a run.
 
 | Location | Full demand | Half | A quarter | A tenth |
 |---|---:|---:|---:|---:|
-| Southeast Asia | 426–1,116 | 437–1,128 | 446–1,137 | 452–1,143 |
-| Japan | 511–1,224 | 522–1,236 | 531–1,245 | 537–1,251 |
-| Western Europe | 577–1,308 | 589–1,320 | 598–1,329 | 603–1,335 |
-| United States | 665–1,421 | 677–1,432 | 686–1,441 | 691–1,447 |
+| Southeast Asia | 426–1,117 | 438–1,128 | 447–1,137 | 452–1,143 |
+| Japan | 511–1,225 | 523–1,236 | 532–1,245 | 537–1,251 |
+| Western Europe | 578–1,309 | 589–1,321 | 598–1,329 | 603–1,335 |
+| United States | 666–1,421 | 677–1,433 | 686–1,442 | 691–1,447 |
 
 **The total moves little with demand,** because most of the cost is having a fab at all. What changes is how many people it serves.
 
@@ -63,8 +63,8 @@ Southeast Asia, first five operating years:
 
 | Demand | Paid designs | Open tiles | Yearly support per design | With opening cost |
 |---|---:|---:|---:|---:|
-| Full | 31,404 | 14,436 | $4,200–7,400 | $13,600–35,500 |
-| Half | 19,902 | 9,018 | $7,200–12,200 | $22,000–56,700 |
+| Full | 30,900 | 14,220 | $4,300–7,500 | $13,800–36,200 |
+| Half | 19,902 | 9,018 | $7,200–12,300 | $22,000–56,700 |
 | A quarter | 9,951 | 4,509 | $15,400–25,400 | $44,900–114,300 |
 | A tenth | 3,969 | 1,791 | $39,900–65,100 | $113,900–287,900 |
 
@@ -74,9 +74,9 @@ Open tiles are slots left for experiments and circuit blocks. They exclude the t
 - **For access alone, bought wafers are far cheaper.** The four-run test in [`demand-test.md`](demand-test.md) costs about $9,800 a design at 42 designs a run, including set-up. Compare that with the lower rows here.
 - **So the public case rests on what only the fab can give:** open recipes and production data, a line to test ideas on, and speed.
 
-**No income from production orders is counted.** At full demand, shared runs use five-sixths of the wafers by year 5. We plan for production orders to go to a partner fab.
+**No income from production orders is counted.** At full demand, shared runs use four-fifths of the wafers by year 5. We plan for production orders to go to a partner fab.
 
-**Full demand is optimistic.** It averages about 6,300 full-size designs a year. Our fastest growth case in [`maker-demand.md`](maker-demand.md) averages about 4,600.
+**Full demand is optimistic.** It averages about 6,200 full-size designs a year. Our fastest growth case in [`maker-demand.md`](maker-demand.md) averages about 4,600.
 
 **Speed.** With 30 days to redesign, one team gets about one try a year today (0.8–1.4). At 60 days and weekly runs it gets 3.9, and at 30 days 5.7, if there is no queue.
 

@@ -14,6 +14,7 @@ from __future__ import annotations
 import copy
 import json
 import math
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
@@ -53,6 +54,8 @@ class Line:
     def __init__(self, opt: dict[str, Any], tools: dict[str, Any], flow: dict[str, Any], **change: float) -> None:
         self.opt, self.cfg, self.visits = opt, tools, pool_visits(opt, flow)
         self.by_tool = {t["tool"]: t for t in tools["tools"]}
+        self.sources = {p["pool"]: Counter(s["source"] for s in flow["steps"] if "source" in s and p["tool"] in s["tools"]) for p in opt["pools"]}
+        self.changeover = change.get("changeover_hours", opt["changeover_hours"]["value"])
         self.sampled = {p["pool"]: p.get("sampled", 1) for p in opt["pools"]}
         self.tool_of = {p["pool"]: p["tool"] for p in opt["pools"]}
         self.availability = change.get("availability", opt["availability"]["value"])
@@ -70,17 +73,25 @@ class Line:
         tool = self.tool_of[pool]
         return self.opt["whole_run_hours"].get(tool) or self.sampled[pool] * self.opt["wafers_per_run"] / self.split / self.by_tool[tool]["wafers_per_hour"]
 
+    def changeover_hours(self, pool: str) -> float:
+        """Average changeover time a lot meets if lots of each element arrive at random."""
+        n = self.sources[pool]
+        return self.changeover * (1 - sum((x / n.total()) ** 2 for x in n.values())) if n else 0.0
+
+    def busy_hours(self, pool: str) -> float:
+        return self.lot_hours(pool) + self.changeover_hours(pool)
+
     def arrivals(self, pool: str) -> float:
         """Visits per hour. Some tools treat the whole run at once; elsewhere each lot is a visit."""
         lots = 1 if self.tool_of[pool] in self.opt["whole_run_hours"] else self.split
         return self.runs_per_hour * lots * self.visits[pool]
 
     def fewest(self, pool: str) -> int:
-        load = self.arrivals(pool) * self.lot_hours(pool) / self.availability
+        load = self.arrivals(pool) * self.busy_hours(pool) / self.availability
         return max(self.spare_rule, math.floor(load) + 1)
 
     def wait_hours(self, pool: str, n: int) -> float:
-        a, t0 = self.availability, self.lot_hours(pool)
+        a, t0 = self.availability, self.busy_hours(pool)
         te = t0 / a
         use = self.arrivals(pool) * te / n
         if use >= 1:
@@ -90,7 +101,7 @@ class Line:
 
     def pool_days(self, pool: str, n: int) -> float:
         a = self.availability
-        hours = self.lot_hours(pool) / a + self.opt["handling_hours"]["value"] + self.wait_hours(pool, n)
+        hours = self.busy_hours(pool) / a + self.opt["handling_hours"]["value"] + self.wait_hours(pool, n)
         return self.visits[pool] * hours * self.opt["hold_factor"]["value"] / 24
 
     def days(self, counts: Counts) -> float:
@@ -127,6 +138,13 @@ class Line:
             while pools and sum(counts[p] for p in pools) < total:
                 counts[max(pools, key=lambda p: self.pool_days(p, counts[p]) - self.pool_days(p, counts[p] + 1))] += 1
         return counts
+
+
+def two_sets(opt: dict[str, Any], tools: dict[str, Any], flow: dict[str, Any]) -> tuple[Counts, Counts]:
+    """The set to start with, which needs good upkeep, and the full set for the cautious case."""
+    good = opt["good_upkeep"]
+    start = Line(opt, tools, flow, availability=good["availability"], repair_hours=good["repair_hours"])
+    return start.optimize(good["formula_days"]), Line(opt, tools, flow).optimize(opt["goal"]["formula_days"])
 
 
 def by_tool(line: Line, counts: Counts) -> Counts:
@@ -183,26 +201,31 @@ def runs_a_year(opt: dict[str, Any], new_plates: int) -> float:
 
 
 def without_low_voltage(flow: dict[str, Any]) -> dict[str, Any]:
-    return {**flow, "steps": [s for s in flow["steps"] if not s["id"].startswith("LV")]}
+    """With no 1.8 V transistors to protect, the PMOS extension can share the P+ plate."""
+    steps = [s for s in flow["steps"] if not s["id"].startswith("LV")]
+    return {**flow, "steps": [{**s, "plate": "PSD"} if s["id"] == "PLDD" else s for s in steps]}
 
 
 def main() -> int:
     opt, cfg, flow = load()
     goal = opt["goal"]["formula_days"]
     line = Line(opt, cfg, flow)
-    now, best = current(Line(opt, cfg, flow, fewest_per_group=1)), line.optimize(goal)
-    now_t, best_t = by_tool(line, now), by_tool(line, best)
+    now = current(Line(opt, cfg, flow, fewest_per_group=1))
+    start, best = two_sets(opt, cfg, flow)
+    now_t, start_t, best_t = (by_tool(line, x) for x in (now, start, best))
+    good = opt["good_upkeep"]
     writer = tuple(opt["second_mask_writer_usd"]["value"])
     print(f"=== Cheapest Tool Set for {goal} Days by the Formula, {line.wspm:,} Wafers a Month ===")
     print("The formula runs optimistic. fab_line_sim.py gives the turnaround to expect.")
-    print(f"{'':<48}{'Now':>5}{'Best':>6}")
+    print(f"'Start' needs tools ready {good['availability']:.0%} of the time and {good['repair_hours']}-hour repairs. 'Full' is the cautious case.")
+    print(f"{'':<48}{'Now':>5}{'Start':>7}{'Full':>6}")
     for t in (t["tool"] for t in cfg["tools"]):
-        print(f"{t:<48}{now_t[t]:>5}{best_t[t]:>6}")
-    print(f"{'Total':<48}{sum(now_t.values()):>5}{sum(best_t.values()):>6}")
+        print(f"{t:<48}{now_t[t]:>5}{start_t[t]:>7}{best_t[t]:>6}")
+    print(f"{'Total':<48}{sum(now_t.values()):>5}{sum(start_t.values()):>7}{sum(best_t.values()):>6}")
 
     print("\n--- Cheapest Set for Each Formula Goal, second mask writer included ---")
     print(f"{'Days':>6}{'Tools':>7}{'To open, $M':>14}")
-    for g in (55, 50, 46, 44, 42, 40, 38, 36):
+    for g in (55, 50, 47, 45, 43, 41, 39, 37):
         try:
             tools = by_tool(line, line.optimize(g))
         except ValueError as e:
@@ -217,13 +240,15 @@ def main() -> int:
         tools = by_tool(x, x.optimize(goal))
         print(f"{label:<12}{plates(f['steps'])} plates, {exposures(f['steps'])} exposures, {sum(tools.values())} tools, "
               f"{runs_a_year(opt, new):.0f} runs a year from one mask writer")
-    unshared = exposures(flow["steps"]) - 1 - opt["goal"]["plates_kept_between_runs"]
+    unshared = exposures(flow["steps"]) - opt["goal"]["plates_kept_between_runs"]
     print(f"Without reusing the three threshold plates: {runs_a_year(opt, unshared):.0f} runs a year")
     print(f"The plan needs {cfg['wspm'] * 12 / opt['wafers_per_run']:.0f} runs a year, so it needs a second mask writer")
-    down = sum(best_t.values()) * (1 - line.availability)
-    print(f"\nRepairs: about {down:.0f} tools down at a time, and {down * 24 / line.repair:.0f} new breakdowns a day")
+    print()
+    for name, tools, ready, hours in (("Start", start_t, good["availability"], good["repair_hours"]), ("Full", best_t, line.availability, line.repair)):
+        down = sum(tools.values()) * (1 - ready)
+        print(f"{name}: about {down:.0f} tools down at a time, and {down * 24 / hours:.0f} new breakdowns a day")
 
-    print("\n--- Donations: expected gifts among the best set ---")
+    print("\n--- Donations: expected gifts among the full set ---")
     for name, scale in opt["donation"]["scenarios"].items():
         gifts, saved = donations(line, best_t, scale)
         print(f"{name:<10}{gifts:>5.0f} tools, saving ${r(*saved)}M")
@@ -237,10 +262,10 @@ def main() -> int:
 
     print("\n--- Money to Open, $M ---")
     ai = cfg["ai"]["speedup"]
-    print(f"{'':<34}{'Today':>10}{f'AI {ai}x':>10}")
-    for label, tools, extra in (("Now", now_t, (0, 0)), ("Best", best_t, writer)):
+    print(f"{'':<40}{'Today':>10}{f'AI {ai}x':>10}")
+    for label, tools, extra in (("Now", now_t, (0, 0)), ("Start, one writer", start_t, (0, 0)), ("Start", start_t, writer), ("Full", best_t, writer)):
         for case, site in CASES.items():
-            print(f"{label + ', ' + site.lower():<34}{r(*opening(cfg, tools, line.grows, extra, case=case)):>10}{r(*opening(cfg, tools, line.grows, extra, case=case, speedup=ai)):>10}")
+            print(f"{label + ', ' + site.lower():<40}{r(*opening(cfg, tools, line.grows, extra, case=case)):>10}{r(*opening(cfg, tools, line.grows, extra, case=case, speedup=ai)):>10}")
     return 0
 
 

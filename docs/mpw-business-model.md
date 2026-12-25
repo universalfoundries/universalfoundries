@@ -2,7 +2,7 @@
 
 > **Status: Draft / Core Business Model Hypothesis**
 
-**The 26-day turnaround here is a goal, not a forecast.** Our [simulation](optimized-plan.md) averages about 51 days with 110 tools, and 118 with our starting set of 82.
+**The 26-day turnaround here is a goal, not a forecast.** Our [simulation](optimized-plan.md) averages about 55 days with 90 tools, if they prove reliable. On cautious assumptions it takes 111 tools to average 52, and the 82 in our budget average about 114.
 
 ## The Core Thesis
 
@@ -63,7 +63,7 @@ Running the actual physics and accounting (see [`models/mpw_model.py`](../models
 ### Bottleneck 1: Photomask Cost & Lead Time (The #1 Unit-Economics Lever)
 - An external commercial 180 nm / 130 nm 25-layer mask set costs **$40k–$110k+** and takes **1–5 weeks**. Paying full external rush prices on every shuttle breaks low-cost weekly MPW economics.
 - **Engineering solution (phased — full technical & TCO analysis in [`docs/mask-shop.md`](mask-shop.md)):**
-  1. **Phase 1 — Merchant Full Mask Sets + Frozen Layers:** Buy full sets ($40k at standard 180 nm prices, $75k at rush or 130 nm prices) and reuse permanent frozen-layer masks for standardized passivation/pad/seal-ring layers (15–25% of plates in our early estimate, but only 1 of 26 in our [current flow](process-flow.md); up to 50–70% on an optional structured-ASIC frozen-FEOL tier). *Corrected:* 4-in-1 masks (~$16.8k) fit only about 14 tiles, not 63, so they cost no less per design and suit small pilots only ([`mask-shop-first.md`](mask-shop-first.md)). *Note:* physical two-pass "template" masks fail on raster laser writers (0% write-time savings + resist/overlay penalties); use **software pre-fractured templates + frozen reusable layers + quartz blank reclamation** instead.
+  1. **Phase 1 — Merchant Full Mask Sets + Frozen Layers:** Buy full sets ($40k at standard 180 nm prices, $75k at rush or 130 nm prices) and reuse permanent frozen-layer masks for standardized passivation/pad/seal-ring layers (15–25% of plates in our early estimate, but only 1 of 27 in our [current flow](process-flow.md); up to 50–70% on an optional structured-ASIC frozen-FEOL tier). *Corrected:* 4-in-1 masks (~$16.8k) fit only about 14 tiles, not 63, so they cost no less per design and suit small pilots only ([`mask-shop-first.md`](mask-shop-first.md)). *Note:* physical two-pass "template" masks fail on raster laser writers (0% write-time savings + resist/overlay penalties); use **software pre-fractured templates + frozen reusable layers + quartz blank reclamation** instead.
   2. **Phase 2 (>1,200–1,750 plates/yr) — Captive Automated Mycronic SLX Mask Cell:** At ~1,300–1,750 plates/yr, a **single new Mycronic SLX running 1 shift (4 FTEs)** ties a **24/7 used ALTA (7 FTEs)** on full TCO (~$2,055/plate) without Ar-ion gas-laser obsolescence, and scales to 7,500+ plates/yr at **~$1,050/plate** (marginal ~$385–$535/plate with quartz blank reclamation, AI Automatic Defect Classification, and scrap-and-rewrite instead of FIB repair).
 
 ### Bottleneck 2: Back-End Singulation, Test, KGD Selection & Packaging per Customer

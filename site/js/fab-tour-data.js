@@ -25,7 +25,7 @@ export const FAB_TOUR_DATA = /* BEGIN_FAB_TOUR_DATA_JSON */ {
     "cassettes_per_shuttle": 2,
     "wafers_per_shuttle": 50,
     "shuttles_per_year_capacity": 300,
-    "mask_layers": 26,
+    "mask_layers": 27,
     "useful_hours_share": 0.55,
     "total_process_tools": 82,
     "cleanroom_sqft": [25000, 35000],
@@ -167,9 +167,9 @@ export const FAB_TOUR_DATA = /* BEGIN_FAB_TOUR_DATA_JSON */ {
       "headline": "N2-purged 6025 reticle library (frozen layers + reorder masks), 2–8 °C DUV resist/COB epoxy cold vault, and prime 200 mm wafer stock.",
       "vs_standard": {
         "standard": "Ceiling-hung multi-floor 300 mm overhead FOUP stockers ($15M+) + proprietary reticle SMIF towers locked to OEM MES.",
-        "concept": "Modular N2 cabinets storing the reusable pad plate (1 of 26 a run) and archived shuttle sets for $0-mask re-runs, plus RFID shelf-life tracking on cold resists and COB epoxies."
+        "concept": "Modular N2 cabinets storing the reusable pad plate (1 of 27 a run) and archived shuttle sets for $0-mask re-runs, plus RFID shelf-life tracking on cold resists and COB epoxies."
       },
-      "engineer_question": "How many 6025 reticle slots and 200 mm prime/monitor wafer boxes should our N2 vault hold to support 300 runs/yr plus 2–3 years of instant graduation re-runs?"
+      "engineer_question": "How many 6025 reticle slots and 200 mm prime/monitor wafer boxes should our N2 vault hold to support 288 runs/yr plus 2–3 years of instant graduation re-runs?"
     },
     {
       "id": "bay-0",
@@ -184,12 +184,12 @@ export const FAB_TOUR_DATA = /* BEGIN_FAB_TOUR_DATA_JSON */ {
       "lighting": "cool",
       "tool_count_in_82": 0,
       "budget_note": "$12–25M dedicated in-house mask-shop line in public_fab_budget.py",
-      "headline": "Budgeted in our main plan ($12–25M): Mycronic SLX writes 25 custom 6025 plates in ~2 days with AI ADC and 45-min scrap-and-rewrite.",
+      "headline": "Budgeted in our main plan ($12–25M): Mycronic SLX writes 26 custom 6025 plates in ~2 days with AI ADC and 45-min scrap-and-rewrite.",
       "vs_standard": {
         "standard": "Orders masks from external merchant shops ($40k–$110k/set, 21–35 day wait); relies on $1M+ FIB repair tools.",
-        "concept": "Co-located Mycronic SLX (up to 300 runs/yr around the clock) writes pre-coated 6025 blanks in ~35–45 min, skips FIB repair via auto-scrap-and-rewrite, and passes pelliclized plates straight into Bay 2 Litho."
+        "concept": "Co-located Mycronic SLX (up to 288 runs/yr around the clock) writes pre-coated 6025 blanks in ~35–45 min, skips FIB repair via auto-scrap-and-rewrite, and passes pelliclized plates straight into Bay 2 Litho."
       },
-      "engineer_question": "At ~1,300–7,500 plates/yr (52–300 runs/yr), does our co-located SLX + enclosed mask track + KLA D2DB cell fit cleanly inside ~2,000 sq ft with ISO 4 mini-environments and no FIB repair tool?"
+      "engineer_question": "At ~1,300–7,500 plates/yr (52–288 runs/yr), does our co-located SLX + enclosed mask track + KLA D2DB cell fit cleanly inside ~2,000 sq ft with ISO 4 mini-environments and no FIB repair tool?"
     },
     {
       "id": "bay-2",
@@ -207,7 +207,7 @@ export const FAB_TOUR_DATA = /* BEGIN_FAB_TOUR_DATA_JSON */ {
       "headline": "Full-field 25×33 mm KrF & i-line scanners bridged inline to coat/develop tracks, exposing mixed full, half, and quad tartan reticles.",
       "vs_standard": {
         "standard": "$180M–$380M EUV / ArF immersion scanners locked behind proprietary OPC and closed vendor interfaces.",
-        "concept": "Used 248 nm KrF ($0.3–0.7M) and 365 nm full-field i-line ($0.2–0.5M) scanners printing 63 full, 126 half, or 252 quad cells per reticle across 26 masks with zero commercial queue contention."
+        "concept": "Used 248 nm KrF ($0.3–0.7M) and 365 nm full-field i-line ($0.2–0.5M) scanners printing 63 full, 126 half, or 252 quad cells per reticle across 27 masks with zero commercial queue contention."
       },
       "engineer_question": "We budget 3 KrF scanners and 2 full-field i-line scanners against 4 coat/develop tracks. Should that be 5 inline tracks (1:1 bridged) plus an offline developer, or can 1 coarse i-line scanner share a track?"
     },
@@ -1012,7 +1012,7 @@ export const FAB_TOUR_DATA = /* BEGIN_FAB_TOUR_DATA_JSON */ {
       "name": "N2-Purged 6025 Reticle Stocker (Frozen & Reorder Library)",
       "bay_id": "bay-store",
       "archetype": "storage_vault",
-      "role": "Stores the permanent pad mask (1 of 26 plates a run) plus archived shuttle mask sets for $0-mask-cost graduation re-orders.",
+      "role": "Stores the permanent pad mask (1 of 27 plates a run) plus archived shuttle mask sets for $0-mask-cost graduation re-orders.",
       "agent_control": {
         "legacy_limit": "Manual reticle cabinets lose track of cumulative UV exposure dose, pellicle age, and haze growth — risking a repeating crystal defect across all 50 wafers of a re-run.",
         "open_stack": "RFID SMIF-pod N2 cabinet + open reticle lifecycle ledger tracking cumulative KrF/i-line joules, haze inspection intervals, and instant Bay 0 / Bay 2 pull orders.",
@@ -1051,7 +1051,7 @@ export const FAB_TOUR_DATA = /* BEGIN_FAB_TOUR_DATA_JSON */ {
       "name": "Mycronic SLX Laser Mask Writer (or Open-Control ALTA)",
       "bay_id": "bay-0",
       "archetype": "mask_writer",
-      "role": "Core of our $12–25M in-house mask shop: raster SLM writes 6025 blanks in ~35–45 min regardless of OPC/ILT polygon complexity (1-shift covers ~1,850 plates/yr; 24/7 covers ~7,500 / 300 runs).",
+      "role": "Core of our $12–25M in-house mask shop: raster SLM writes 6025 blanks in ~35–45 min regardless of OPC/ILT polygon complexity (1-shift covers ~1,850 plates/yr; 24/7 covers ~7,500 / 288 runs).",
       "agent_control": {
         "legacy_limit": "Commercial MDP/OPC uses static closed rules ($1M+ EDA licenses), merchant e-beam shops penalize complex OPC/ILT shot counts, and aged used scanners have lens/etch signatures generic OPC misses.",
         "open_stack": "Open KLayout/OASIS tartan tiler + closed-loop differentiable OPC/ILT mask optimizer (Hopkins aerial-image + neural resist/etch residual) trained on Bay 2 scanner CD-SEM & PCM gauges placed in excess ramp-up slots.",
@@ -1189,7 +1189,7 @@ export const FAB_TOUR_DATA = /* BEGIN_FAB_TOUR_DATA_JSON */ {
       "summary": "Prime 200 mm wafers, pre-coated 6025 quartz blanks, and panelized 40-pin 0.1\" castellated carrier PCBs arrive at Bay R, pass through the two-stage IPA wipe-down airlock, and stage in Bay S alongside N2-stored frozen reusable masks and 2–8 °C cold-vault DUV resists.",
       "agent_control": {
         "open_stack": "OCR Certificate-of-Analysis parser + RFID 2–8 °C resist thaw-clock + N2 reticle-library lifecycle ledger",
-        "performance_gain": "Links raw wafer/blank/resist batch IDs to final yield, stages the reusable pad mask (1 of 26 plates a run) and reorder reticles ($0 mask cost), and prevents expired consumables or predictive-spares stockouts.",
+        "performance_gain": "Links raw wafer/blank/resist batch IDs to final yield, stages the reusable pad mask (1 of 27 plates a run) and reorder reticles ($0 mask cost), and prevents expired consumables or predictive-spares stockouts.",
         "safety_bound": "Electromagnetic dual-door airlock interlocks, N2 O2-depletion monitors, and two-person EHS sign-off on hazardous chemicals."
       }
     },
@@ -1216,7 +1216,7 @@ export const FAB_TOUR_DATA = /* BEGIN_FAB_TOUR_DATA_JSON */ {
       "bay_id": "bay-0",
       "cam": { "pos": [-24.5, 7.2, 1.6], "target": [-26.2, 1.1, -9.5] },
       "mask_layer": "Plates 1–24 ready",
-      "summary": "Frozen pad/seal plates pull from Bay S N2 storage while our Mycronic SLX raster-writes ~25 new 6025 plates (~40 min each — zero write-time penalty for dense serifs, SRAFs, or agent-tuned OPC/ILT!). AI ADC inspects KLA D2DB scans and auto-rewrites any defective plate in 45 min.",
+      "summary": "Frozen pad/seal plates pull from Bay S N2 storage while our Mycronic SLX raster-writes ~26 new 6025 plates (~40 min each — zero write-time penalty for dense serifs, SRAFs, or agent-tuned OPC/ILT!). AI ADC inspects KLA D2DB scans and auto-rewrites any defective plate in 45 min.",
       "agent_control": {
         "open_stack": "Differentiable open OPC/ILT (calibrated on Bay 2 scanner data) + ViT/CNN AI ADC + Hopkins printability gate",
         "performance_gain": "Writes stepper-matched OPC/ILT at $0 extra raster write time, slashes MPW nuisance defect review 80–95%, and replaces a $1M FIB repair bottleneck with 45-min plate rewrite (4 FTEs, 1 shift).",
@@ -1291,7 +1291,7 @@ export const FAB_TOUR_DATA = /* BEGIN_FAB_TOUR_DATA_JSON */ {
       "bay_id": "bay-4",
       "cam": { "pos": [-6.8, 9.5, -4.6], "target": [-6.8, 1.2, 9.5] },
       "mask_layer": "Layers 13–24 / 24",
-      "summary": "Now isolated onto back-end-dedicated tools, the lot loops through PECVD inter-metal oxides, Bay 5 rotary oxide/tungsten CMP, CVD WF6 via plugs, and PVD Ti/TiN/AlCu sputter stacks — completing all 26 masks without needing a separate 90 nm copper line.",
+      "summary": "Now isolated onto back-end-dedicated tools, the lot loops through PECVD inter-metal oxides, Bay 5 rotary oxide/tungsten CMP, CVD WF6 via plugs, and PVD Ti/TiN/AlCu sputter stacks — completing all 27 masks without needing a separate 90 nm copper line.",
       "agent_control": {
         "open_stack": "GAT Film-Thickness Virtual Metrology (Intel/ASU 2026) -> CMP motor-torque endpoint feed-forward + PVD target-kWh drift compensation",
         "performance_gain": "Skips 60–80% of physical ILD ellipsometry queues on in-control chambers, feeds predicted oxide/W overburden straight into CMP polish-time tuning, and blocks WF6 peeling excursions.",

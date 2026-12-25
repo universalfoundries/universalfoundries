@@ -8,27 +8,27 @@
 
 ## Keeping used tools running
 
-**Q1. How much of the time is a well-kept used tool ready to run?** We assume 75% for every type. At 65%, our average run slips from 51 days to 71. Which types are much better or worse?
+**Q1. How much of the time is a well-kept used tool ready to run?** We assume 75% for every type. With 111 tools, dropping to 65% takes our average run from 52 days to 73. Which types are much better or worse?
 
-**Q2. How long does a typical repair take, including getting parts and requalifying the tool?** We assume 24 hours. At 72 hours, fewer than half our runs make 60 days.
+**Q2. How long does a typical repair take, including getting parts and requalifying the tool?** We assume 24 hours. At 72 hours, only about a third of our runs make 60 days. At 10 hours, with tools ready 80% of the time, 90 tools would be enough.
 
 **Q3. Which used tools should we avoid,** because parts are gone, the software is locked, or only the maker can fix them? Which models would you buy?
 
-**Q4. How many maintenance people would 110 tools need?** Our assumptions imply about 28 breakdowns a day.
+**Q4. How many maintenance people would 90 to 111 tools need?** Our assumptions imply 28 to 43 breakdowns a day.
 
 ## The tool list
 
 **Q5. Which tools can safely share work, and which must stay apart?** We have 8 wet benches, split only into before metal and after metal. We suspect that is too simple.
 
-**Q6. Is anything missing, or badly short?** The full list of 110 is in [the plan](optimized-plan.md). For example, do we need a tool to clean the back of the wafer?
+**Q6. Is anything missing, or badly short?** The full list is in [the plan](optimized-plan.md). For example, do we need a tool to clean the back of the wafer?
 
-**Q7. How much time goes to things we left out?** These are changing implant species, scheduled maintenance, first-wafer checks, and time limits between cleaning and furnace steps.
+**Q7. How much time goes to things we left out?** We allow one hour each time an implanter changes element. We leave out scheduled maintenance, first-wafer checks, and time limits between cleaning and furnace steps.
 
 **Q8. Is 30 minutes a visit fair for moving and loading a lot** without automated handling? Each run makes 301 tool visits in our model.
 
 ## The process
 
-**Q9. Can the 1.8 V PMOS share its extension implant with the other PMOS transistors?** We assume the P+ plate can serve them all. If it is too deep for a 0.18 µm gate, we need another plate.
+**Q9. Does the 1.8 V PMOS need its own extension implant, apart from the other PMOS transistors?** We now assume it does, which costs one more plate a run. Could angled implants after the gate save it?
 
 **Q10. Can we use the three threshold plates twice,** for the threshold and extension implants? If not, we need three more plates a run.
 

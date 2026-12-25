@@ -2430,7 +2430,7 @@ function initFabTour() {
         scope: "Inbound Receiving Dock, IPA Wipe-Down Airlock, N2 6025 Reticle Library, 2–8 °C Cold Vault & Wafer/Spares Stocker",
         stations: "5 stations",
         budget: "$10–18M working capital + $5–15M first spares (+ $20–45M building)",
-        why: "Stores the reusable pad plate (1 of 26 a run), $0-mask graduation sets, cold CAR/epoxy & predictive tool spares",
+        why: "Stores the reusable pad plate (1 of 27 a run), $0-mask graduation sets, cold CAR/epoxy & predictive tool spares",
         onClick: () => jumpToStation("bay-store", "reticle-library"),
       },
       {
@@ -2438,7 +2438,7 @@ function initFabTour() {
         scope: "Mycronic SLX Laser Writer, Enclosed 6025 Develop/Etch/Clean MaskTrack & KLA D2DB + AI ADC",
         stations: "3 stations",
         budget: "$12–25M dedicated Mask shop line",
-        why: "Writes ~25 custom 180/130 nm 6025 plates in ~2 days with 45-min auto-scrap-and-rewrite (vs. 3–5 wk external masks)",
+        why: "Writes ~26 custom 180/130 nm 6025 plates in ~2 days with 45-min auto-scrap-and-rewrite (vs. 3–5 wk external masks)",
         onClick: () => jumpToStation("bay-0", "mask-slx"),
       },
       {
@@ -2446,7 +2446,7 @@ function initFabTour() {
         scope: "Thermal/RTP (14), Amber Litho (13), Plasma Etch (10), Films/Implant (17), Wet/CMP (18) & Metrology (10)",
         stations: "82 tools (23 groups)",
         budget: "$9.8–31.7M buy + $4.9–31.7M refurb + $20.5–41M install + $10–15M open control",
-        why: "1,500 WSPM at 55% useful-hours share so 50-wafer shuttle cassettes flow re-entrantly across 26 masks",
+        why: "1,500 WSPM at 55% useful-hours share so 50-wafer shuttle cassettes flow re-entrantly across 27 masks",
         onClick: () => jumpToStation("bay-2", "krf-scanner"),
       },
       {

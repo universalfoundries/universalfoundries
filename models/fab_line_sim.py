@@ -4,7 +4,8 @@
 
 Checks the quick formula in fab_optimizer.py, which cannot see one half of a run waiting for the other,
 and shows how much turnaround varies from run to run. Runs start at even intervals, because we choose
-when they close. Lots queue first come, first served. A lot on a broken tool waits for the repair.
+when they close. Lots queue first come, first served, except that implanters take lots needing the element
+they are already set up for first. A lot on a broken tool waits for the repair.
 """
 
 from __future__ import annotations
@@ -16,25 +17,25 @@ from concurrent.futures import ProcessPoolExecutor
 from itertools import count
 from typing import Any
 
-from fab_optimizer import Counts, Line, by_tool, current, load
+from fab_optimizer import Counts, Line, by_tool, current, load, two_sets
 
 YEAR = 8760.0
 WARM_UP = YEAR / 2  # several times longer than a run spends in the line
 
 
-def route(line: Line) -> list[str]:
-    """The pool used at each visit, in order. Measurement visits are spread evenly along the line."""
+def route(line: Line) -> list[tuple[str, str]]:
+    """The pool used at each visit, in order, and the element for implants. Measurement visits are spread evenly along the line."""
     front, seq = set(line.opt["front_end"]), []
     for s in load()[2]["steps"]:
         zone = "front" if s["module"] in front else "back"
         for tool in s["tools"]:
-            seq += [p["pool"] for p in line.opt["pools"] if p["tool"] == tool and "visits" not in p
+            seq += [(p["pool"], s.get("source", "")) for p in line.opt["pools"] if p["tool"] == tool and "visits" not in p
                     and s["id"] in p.get("steps", [s["id"]]) and p.get("zone", zone) == zone]
-    placed = [(i + 0.5, p) for i, p in enumerate(seq)]
+    placed = [(i + 0.5, v) for i, v in enumerate(seq)]
     for p in line.opt["pools"]:
         n = p.get("visits", 0)
-        placed += [((k + 0.75) / n * len(seq), p["pool"]) for k in range(n)]
-    return [p for _, p in sorted(placed)]
+        placed += [((k + 0.75) / n * len(seq), (p["pool"], "")) for k in range(n)]
+    return [v for _, v in sorted(placed)]
 
 
 def simulate(counts: Counts, change: dict[str, float], seed: int, years: float, random_starts: bool = False) -> list[float]:
@@ -48,6 +49,7 @@ def simulate(counts: Counts, change: dict[str, float], seed: int, years: float, 
     idle: dict[str, set[int]] = {p: set(range(n)) for p, n in counts.items()}
     queue: dict[str, deque] = {p: deque() for p in counts}
     work: dict[tuple[str, int], list] = {}  # tool -> [lots, finish time or hours left, ticket]
+    setup: dict[tuple[str, int], str] = {}  # implanter -> element it is set up for
     broken: set[tuple[str, int]] = set()
     joining: dict[tuple[int, int], int] = {}
     left: dict[int, list] = {}  # run -> [start, lots still in the line]
@@ -59,9 +61,20 @@ def simulate(counts: Counts, change: dict[str, float], seed: int, years: float, 
 
     def feed(now: float, pool: str) -> None:
         while queue[pool] and idle[pool]:
-            tool = (pool, idle[pool].pop())
-            finish, tag = now + rng.gammavariate(1 / cv2, hours[pool] * cv2), next(ticket)
-            work[tool] = [queue[pool].popleft(), finish, tag]
+            lot, extra = queue[pool][0], 0.0
+            if line.sources[pool]:
+                ready = {setup.get((pool, i)): i for i in idle[pool]}
+                lot = next((x for x in queue[pool] if seq[x[1]][1] in ready), lot)
+                need = seq[lot[1]][1]
+                tool = (pool, ready[need] if need in ready else min(idle[pool]))
+                extra = 0.0 if need in ready else line.changeover
+                idle[pool].remove(tool[1])
+                setup[tool] = need
+            else:
+                tool = (pool, idle[pool].pop())
+            queue[pool].remove(lot)
+            finish, tag = now + extra + rng.gammavariate(1 / cv2, hours[pool] * cv2), next(ticket)
+            work[tool] = [lot, finish, tag]
             at(finish, "done", tool, tag)
 
     for p, n in counts.items():
@@ -88,7 +101,7 @@ def simulate(counts: Counts, change: dict[str, float], seed: int, years: float, 
                     if begun >= WARM_UP:
                         out.append(opt["goal"]["days_outside_line"] + (now - begun) * opt["hold_factor"]["value"] / 24)
                 continue
-            pool, lots = seq[k], 1
+            pool, lots = seq[k][0], 1
             if whole[pool]:
                 joining[run, k] = joining.get((run, k), 0) + 1
                 if joining[run, k] < line.split:
@@ -142,17 +155,23 @@ def results(cases: dict[str, tuple[Counts, dict[str, float]]], reps: int = 8, ye
 def main() -> int:
     opt, cfg, flow = load()
     line = Line(opt, cfg, flow)
-    best = line.optimize(opt["goal"]["formula_days"])
+    start, best = two_sets(opt, cfg, flow)
+    good = {k: opt["good_upkeep"][k] for k in ("availability", "repair_hours")}
     now = current(Line(opt, cfg, flow, fewest_per_group=1))
     cases = {
         "Current tools": (now, {}),
-        "Best tools": (best, {}),
-        "Best, runs not split": (best, {"lots_per_run": 1}),
-        "Best, tools ready 65%": (best, {"availability": 0.65}),
-        "Best, repairs take 72 hours": (best, {"repair_hours": 72}),
-        "Best, both": (best, {"availability": 0.65, "repair_hours": 72}),
-        "Best, tools ready 85%": (best, {"availability": 0.85}),
-        "Best, 1,250 wafers a month": (best, {"wspm": 1250}),
+        "Current, good upkeep": (now, good),
+        "Start set, good upkeep": (start, good),
+        "Start set, cautious": (start, {}),
+        "Full set, cautious": (best, {}),
+        "Full set, good upkeep": (best, good),
+        "Full, no changeovers": (best, {"changeover_hours": 0}),
+        "Full, runs not split": (best, {"lots_per_run": 1}),
+        "Full, tools ready 65%": (best, {"availability": 0.65}),
+        "Full, repairs take 72 hours": (best, {"repair_hours": 72}),
+        "Full, both": (best, {"availability": 0.65, "repair_hours": 72}),
+        "Full, tools ready 85%": (best, {"availability": 0.85}),
+        "Start set, 1,200 wafers a month": (start, {**good, "wspm": 1200}),
         "Fewer tools (formula 50 days)": (line.optimize(50), {}),
         "More tools (formula 40 days)": (line.optimize(40), {}),
     }

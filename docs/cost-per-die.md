@@ -11,14 +11,14 @@ $2,500 for 100 packaged chips is $25 each. That rules out most products, and it 
 | Wafers | Yield | Chips | Price each at $2,500 | Direct cost each |
 |---:|---:|---:|---:|---:|
 | 25 | 59% (early) | 377 | $6.63 | $2.83 |
-| 50 | 59% (early) | 757 | $3.30 | $1.90 |
-| **50** | **80%** | **1,027** | **$2.43** | **$1.41** |
+| 50 | 59% (early) | 757 | $3.30 | $1.91 |
+| **50** | **80%** | **1,027** | **$2.43** | **$1.43** |
 
 - **The second 25 wafers add about $370–380 per design** and double the chips.
-- **Packaging has to cost extra.** Packaging every chip costs us about $3.35 each at 80% yield.
-- **Masks run out before wafers.** The 1,500 wafer-a-month fab we plan has wafers for 360 runs of 50 a year. One mask writer supports 300, because [our flow](process-flow.md) needs 25 new plates a run.
-- **Masks cost about $11,500 a run,** at the same $460 a plate as the $9,200 below. The baseline below still uses 20 plates.
-- **It earns a little less.** If nobody buys packaging, each full-size design brings in about $250 less than under the earlier offer, partly because of the extra plates. Over the first five years at full demand, about 31,000 designs, that is roughly $8M.
+- **Packaging has to cost extra.** Packaging every chip costs us about $3.36 each at 80% yield.
+- **Masks run out before wafers.** The 1,500 wafer-a-month fab we plan has wafers for 360 runs of 50 a year. One mask writer supports 288, because [our flow](process-flow.md) needs 26 new plates a run.
+- **Masks cost about $12,000 a run,** at the same $460 a plate as the $9,200 below. The baseline below still uses 20 plates.
+- **It earns a little less.** If nobody buys packaging, each full-size design brings in about $260 less than under the earlier offer, partly because of the extra plates. Over the first five years at full demand, about 31,000 designs, that is roughly $8M.
 - **Not yet checked:** bare-chip handling costs are placeholders, and 50 wafers may add processing days.
 
 ### Smaller and cheaper options
@@ -27,9 +27,9 @@ From [`models/chip_offers.py`](../models/chip_offers.py), on the same 50-wafer r
 
 | Offer | Price | Chips | Direct cost | Left over |
 |---|---:|---:|---:|---:|
-| Quarter tile, bare | $500 | 100 | $502 | −$2 |
-| Quarter tile, packaged | $500 | 100 | $732 | −$232 |
-| Quarter tile, every good chip, bare | $500 | about 1,100 | $658 | −$158 |
+| Quarter tile, bare | $500 | 100 | $505 | −$5 |
+| Quarter tile, packaged | $500 | 100 | $735 | −$235 |
+| Quarter tile, every good chip, bare | $500 | about 1,100 | $661 | −$161 |
 | Small design on a shared chip, with demo board | $100 | 1 | $91 | $9 |
 | Small design, small board only | $100 | 1 | $51 | $49 |
 
@@ -44,7 +44,7 @@ From [`models/chip_offers.py`](../models/chip_offers.py), on the same 50-wafer r
 
 ## Baseline Configuration
 
-**The 26-day turnaround here is a goal, not a forecast.** Our [simulation](optimized-plan.md) averages about 51 days with 110 tools, and 118 with our starting set of 82.
+**The 26-day turnaround here is a goal, not a forecast.** Our [simulation](optimized-plan.md) averages about 55 days with 90 tools, if they prove reliable. On cautious assumptions it takes 111 tools to average 52, and the 82 in our budget average about 114.
 
 - **Standardized Die & Package:** `3.48 × 3.48 mm` die (`3.56 mm` step pitch w/ 80 µm saw street) in JEDEC **QFN-48 (7×7 mm, 0.50 mm pitch)** with fixed 48-pad coordinates
 - **Lithography Fleet:** 25/26×33 mm KrF scanner (**63 tiles/reticle** = 60 customer slots + 3 PCM; **42 paid customer tiles** + **21 self-improvement experiment tiles** at 70% fill; 26 shots/wafer × 25 wafers = **650 raw dies/tile**) *(run `python3 models/cost_per_die.py --fleet stepper` for the 36-tile 22×22 mm stepper variant)*

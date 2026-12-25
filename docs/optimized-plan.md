@@ -1,60 +1,78 @@
 # The Optimized Fab Plan
 
-> **Status: Draft for critique (revised 24 December 2026).** Our recommended tool set and choices, from [`models/fab_optimizer.py`](../models/fab_optimizer.py), tested in [`models/fab_line_sim.py`](../models/fab_line_sim.py). It rests on guesses about repairs and waiting, listed below. No fab engineer has checked it.
+> **Status: Draft for critique (revised 25 December 2026).** Our recommended tool set and choices, from [`models/fab_optimizer.py`](../models/fab_optimizer.py), tested in [`models/fab_line_sim.py`](../models/fab_line_sim.py). It rests on guesses about repairs and waiting, listed below. No fab engineer has checked it.
 
 **The goal we optimized:** nine runs in ten back within 60 days of closing, at 1,500 wafers a month, for the least money to open. Turnaround is our [main measure of success](vision.md).
 
-**Correction:** our first version, earlier the same day, promised 45 days from 99 tools and one mask writer. An AI review found that its formula was too optimistic, and that one writer cannot make enough masks. This version replaces it.
+**The change in this version:** we now plan around two cases, because [public sources](engineer-question-research.md) suggest our repair guesses were cautious. We also gave the higher-voltage PMOS their own mask plate and count the time implanters take to change over.
 
 ## The plan
 
-| Choice | Recommendation | Effect |
+**Open with about 90 tools, and leave room for 111.** Buy the rest only if our own tools prove less reliable than we hope.
+
+| | Good upkeep: start here | Cautious: the fallback |
+|---|---:|---:|
+| Tools ready | 80% of the time | 75% of the time |
+| Average repair | 10 hours | 24 hours |
+| **Tools needed** | **90** | **111** |
+| Average turnaround | 55 days | 52 days |
+| Back within 60 days | 91% | 92% |
+| Extra staff over our 270 | about 13 | about 48 |
+
+**The risk is slow repairs.** If the 90 tools perform only as well as the cautious case, runs average 90 days and none make 60. Even at 80% ready, 24-hour repairs leave only 12% on time.
+
+So the first months of running decide how many tools we need. All 90 are also in the set of 111, so nothing bought early is wasted. Used tools can take months to find, so we should know where the next ones would come from.
+
+| Other choices | Recommendation | Effect |
 |---|---|---|
-| Site | An existing cleanroom | Saves about $92–247M |
-| Tools | 110, not 82 | Average turnaround about 51 days, down from about 118 |
-| Mask writers | Two, not one | One can supply only 300 of the 360 runs a year |
+| Site | An existing cleanroom | Saves about $86–229M |
+| Mask writers | One to open, a second before the fab is full | One can supply 288 of the 360 runs a year |
 | Moving wafers | Split each 50-wafer run into two halves that move side by side | About 8 days faster, for no extra tools |
-| Voltages | 1.8, 3.3, 5, 6 and 10 V together | Nine more tools than leaving out 1.8 V |
-| Masks | 26 plates for 30 exposures, using four plates twice | About 32 more runs a year from each writer |
-| Donations | Ask for them, but do not budget for them | Perhaps $4–13M |
+| Voltages | 1.8, 3.3, 5, 6 and 10 V together | Ten more tools than leaving out 1.8 V |
+| Masks | 27 plates for 30 exposures, using three plates twice | About 29 more runs a year from each writer |
+| Donations | Ask for them, but do not budget for them | Perhaps $4–14M |
 
 **Money to open, $M:**
 
 | | Today's staffing | With 10× AI |
 |---|---:|---:|
-| Current tools, new cleanroom | 295–888 | 239–707 |
-| Best tools, new cleanroom | 334–1,014 | 270–809 |
-| **Best tools, existing cleanroom** | **242–767** | **193–596** |
+| 82-tool budget, one writer, new cleanroom | 296–894 | 240–712 |
+| **90 tools, one writer, existing cleanroom** | **218–689** | **174–533** |
+| 90 tools, two writers, existing cleanroom | 221–702 | 178–546 |
+| 111 tools, two writers, existing cleanroom | 243–772 | 195–601 |
+| 111 tools, two writers, new cleanroom | 336–1,020 | 272–814 |
 
-The extra tools and mask writer cost about $39–126M to open. **An existing cleanroom more than pays for them.** They also add about $4–7M a year and about 46 staff.
+The first row includes two extra tools the load requires. **Starting with 90 instead of 111 defers about $22–70M.** Leaving room for the rest would use up part of that, and we have not priced it. The larger set also adds about $5–7M a year in running costs, against $1–2M for the smaller one.
 
-**The 10× AI column has a catch.** The turnaround assumes about 28 tools are down at any time, with 28 new breakdowns a day. About 32 people could not keep up with that. The AI case also needs tools that break less often, or robots that repair them.
+**The 10× AI column has a catch.** Either case means about 28 to 43 new breakdowns a day. About 30 people could not keep up with that. The AI case also needs tools that break less often, or robots that repair them.
 
-## The current tool set is too slow
+## The tool list
 
-With today's 82 tools plus one resist stripper, which the load requires, runs average about 118 days. The worst queues are general insulator deposition after metal and resist strip before metal.
+The 82 tools in our budget cannot carry the load without one more resist stripper and one more high-current implanter, making 84. On cautious assumptions, those 84 average about 114 days. The worst queue is general insulator deposition after metal, followed by medium-current implanters.
 
-| Tool | Now | Best |
-|---|---:|---:|
-| KrF scanner | 3 | 3 |
-| i-line scanner | 2 | 4 |
-| Coat and develop track | 4 | 5 |
-| Dry etcher | 7 | 10 |
-| Resist strip | 4 | 7 |
-| Wet bench | 8 | 8 |
-| Medium-current implanter | 2 | 3 |
-| High-current implanter | 1 | 2 |
-| High-energy implanter | 2 | 2 |
-| Furnace tube | 11 | 14 |
-| Rapid heating | 3 | 4 |
-| Metal deposition | 4 | 7 |
-| General insulator deposition | 3 | 6 |
-| Gap-fill oxide deposition | 3 | 5 |
-| Tungsten deposition | 2 | 3 |
-| Polisher | 5 | 6 |
-| Measurement and inspection | 8 | 10 |
-| Support tools | 11 | 11 |
-| **Total** | **83** | **110** |
+| Tool | Budget, corrected | Start | Full |
+|---|---:|---:|---:|
+| KrF scanner | 3 | 2 | 3 |
+| i-line scanner | 2 | 2 | 4 |
+| Coat and develop track | 4 | 3 | 5 |
+| Dry etcher | 7 | 8 | 10 |
+| Resist strip | 4 | 5 | 7 |
+| Wet bench | 8 | 6 | 8 |
+| Medium-current implanter | 2 | 3 | 4 |
+| High-current implanter | 2 | 2 | 3 |
+| High-energy implanter | 2 | 2 | 2 |
+| Furnace tube | 11 | 12 | 14 |
+| Rapid heating | 3 | 4 | 4 |
+| Metal deposition | 4 | 5 | 6 |
+| General insulator deposition | 3 | 5 | 6 |
+| Gap-fill oxide deposition | 3 | 4 | 5 |
+| Tungsten deposition | 2 | 2 | 3 |
+| Polisher | 5 | 6 | 6 |
+| Measurement and inspection | 8 | 8 | 10 |
+| Support tools | 11 | 11 | 11 |
+| **Total** | **84** | **90** | **111** |
+
+**If runs start to wait, add i-line scanners and tracks first,** then metal deposition. These save the most time per tool in our formula.
 
 Every process and measurement group in the model has at least two tools. High-current implanters now have their own backup, because we have no proof that one machine type can do both jobs. Line width and overlay are sampled after every exposure.
 
@@ -64,48 +82,52 @@ We simulated every run through all 301 tool visits, with random breakdowns:
 
 | Case | Average, days | Nine in ten back by | Within 60 days |
 |---|---:|---:|---:|
-| Current tools | 118 | 136 | 0% |
-| 101 tools | 58 | 66 | 65% |
-| **110 tools, recommended** | **51** | **58** | **94%** |
-| 125 tools | 46 | 53 | 99% |
-| 110 tools, runs not split | 59 | 66 | 61% |
-| 110 tools, each ready 65% of the time, not 75% | 71 | 81 | 5% |
-| 110 tools, repairs take 72 hours, not 24 | 63 | 79 | 44% |
-| 110 tools, both | 111 | 133 | 0% |
-| 110 tools, each ready 85% of the time | 41 | 46 | 100% |
+| 84 tools, cautious | 114 | 127 | 0% |
+| 84 tools, good upkeep | 61 | 66 | 48% |
+| **90 tools, good upkeep** | **55** | **60** | **91%** |
+| 90 tools, cautious | 90 | 101 | 0% |
+| 90 tools, good upkeep, one mask writer's worth of runs | 49 | 53 | 100% |
+| **111 tools, cautious** | **52** | **59** | **92%** |
+| 111 tools, good upkeep | 43 | 47 | 100% |
+| 111 tools, runs not split | 60 | 68 | 50% |
+| 111 tools, each ready 65% of the time | 73 | 83 | 2% |
+| 111 tools, repairs take 72 hours | 66 | 84 | 36% |
+| 111 tools, both | 115 | 140 | 0% |
 
-**Reliability matters more than tool count.** Keeping tools ready 85% of the time saves about 10 days, twice what 15 more tools would. If repairs go badly, we miss the 60-day promise.
+**Reliability matters more than tool count.** Good upkeep on 90 tools does as much as 21 extra tools with poor upkeep. **So buy tools we can keep running:** common models, spare parts on the shelf, and people or partners who can fix them.
 
-**So buy tools we can keep running:** common models, spare parts on the shelf, and people or partners who can fix them. We should not promise 60 days until we have measured our own tools.
+**Opening with one mask writer gives us slack.** It caps us at 288 runs a year, and at that pace the 90 tools have time to spare.
+
+**Real fabs were slower.** Our plan takes about 1.5 days a mask layer. Most fabs in a [Berkeley survey](https://people.eecs.berkeley.edu/~hodges/CSM_final_rept.pdf) took 2 to 2.5, which would put us at about 70–85 days. We should not promise 60 days until we have measured our own line.
 
 **Thirty days is out of reach by adding tools.** It would take faster handling, fewer holds, smaller runs or fewer steps. The [26-day figure](vision.md) in our older plan needs replacing.
 
 ## Masks
 
-At 360 runs a year and 25 new plates a run, we need about 9,000 plates. One writer tops out at about 7,500, running around the clock, and has no backup. We count only the pad plate as the same in every run.
+At 360 runs a year and 26 new plates a run, we need about 9,400 plates. One writer tops out at about 7,500, running around the clock, and has no backup. We count only the pad plate as the same in every run.
 
 - **Two writers** cover the plan. We allow $3–9M for the second, from a used writer to a new one.
-- **With one writer,** the ceiling is 300 runs a year, or 1,250 wafers a month. Planning for less would be wise, because masks would queue.
+- **With one writer,** the ceiling is 288 runs a year, or 1,200 wafers a month. Planning for less would be wise, because masks would queue.
 
 Starting with one writer is reasonable while the fab fills up.
 
 ## Keeping 1.8 V
 
-We keep 1.8 V in the main flow, so one process serves dense logic and higher voltages. Drawn simply it adds five plates.
+We keep 1.8 V in the main flow, so one process serves dense logic and higher voltages. Drawn simply it adds six plates. Reuse cuts that to four.
 
-**Reusing plates helps.** The plate that opens the 1.8 V NMOS areas for the threshold implant can open them again for the extension implant. The same works for 1.8 V PMOS and 3.3 V NMOS. Each writer can then supply 300 runs a year, not 268.
+**Reusing plates helps.** The plate that opens the 1.8 V NMOS areas for the threshold implant can open them again for the extension implant. The same works for 1.8 V PMOS and 3.3 V NMOS. Each writer can then supply 288 runs a year, not 259.
 
-A process engineer should confirm the reuse, and the [shared PMOS extension](process-flow.md), which may hurt the 1.8 V PMOS.
+**We now give the higher-voltage PMOS their own extension plate.** Sharing the P+ plate would have given the 1.8 V PMOS an extension meant for higher voltages. A process engineer should confirm both choices.
 
 ## What might be donated
 
 **We expect some gifts, but they change little.** A free tool saves only about 28–30% of its installed cost, because we still refurbish, move and install it.
 
-| Case | Tools given, of 110 | Saves, $M |
+| Case | Tools given, of 111 | Saves, $M |
 |---|---:|---:|
 | Few | 15 | 2–7 |
-| **Likely** | **30** | **4–13** |
-| Many | 49 | 6–21 |
+| **Likely** | **31** | **4–14** |
+| Many | 49 | 6–22 |
 
 These chances are our guesses, not data:
 
@@ -135,19 +157,20 @@ We should turn down a free tool that duplicates what we have or has no source of
 
 ## What this rests on
 
-These are all guesses, and none has a source:
+These are mostly guesses:
 
-- Tools are ready 75% of the time, and an average repair takes 24 hours.
+- Tools are ready 75% or 80% of the time, and an average repair takes 24 or 10 hours. [Published figures](engineer-question-research.md) support the better case, but for newer tools than ours.
+- Each change between boron, phosphorus and arsenic takes an implanter one hour. A public model of a modern fab uses slightly more. This adds less than a day, because each tool runs lots that match its setup first.
 - Moving and loading a lot takes 30 minutes a visit.
 - Holds and staffing gaps add 25% to the time in the line.
 - Test wafers and rework add 25% to the load.
 - Half of the cleanroom, power, gas, spares and staff cost grows with the number of tools.
 
-**The simulation leaves out things that would slow us down:** changing implant species, scheduled maintenance, checking a tool after repair, first-wafer checks for each new mask set, and time limits between cleaning and furnace steps. It also treats some groups as more interchangeable than they are, especially wet benches, and lets tracks run separately from scanners. So 110 tools is more likely too few than too many.
+**The simulation leaves out things that would slow us down:** scheduled maintenance, checking a tool after repair, first-wafer checks for each new mask set, and time limits between cleaning and furnace steps. It also treats some groups as more interchangeable than they are, especially wet benches, and lets tracks run separately from scanners. So both tool counts are more likely too low than too high.
 
 ## What we have not changed yet
 
-The [main budget](public-fab-budget.md) and the [fab tour](fab-walkthrough.md) still show 82 tools and one mask writer. We are keeping them as the lower-cost starting set until a fab engineer has checked this list. The budget, demand and price models now use 25 new plates a run, which stops one writer at 300 runs a year. Some older studies, marked in the text, still use 20.
+The [main budget](public-fab-budget.md) and the [fab tour](fab-walkthrough.md) still show 82 tools and one mask writer. We are keeping them until a fab engineer has checked this list. The budget, demand and price models now use 26 new plates a run, which stops one writer at 288 runs a year. Some older studies, marked in the text, still use 20.
 
 ## What to do next
 
@@ -158,5 +181,5 @@ The [main budget](public-fab-budget.md) and the [fab tour](fab-walkthrough.md) s
 
 ```bash
 python3 models/fab_optimizer.py   # tool list, cost, masks and donations
-python3 models/fab_line_sim.py    # simulated turnaround, about 20 seconds
+python3 models/fab_line_sim.py    # simulated turnaround, about 15 seconds
 ```

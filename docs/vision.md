@@ -28,7 +28,7 @@ Tiny Tapeout users wait roughly 6 to 13 months. At that pace a designer gets one
 | Test, dicing, packaging, shipping | 5 days | 5 days |
 | **Total after a run closes** | **26 days** | **56 days** |
 
-The v1 plan assumes 0.75 days a mask layer and gives no source for it. IHP's fact sheet gives about two. **We should aim for 60 days first and treat 30 as the ambition.** These figures count 24 layers. Our [current draft](process-flow.md) needs 30 exposures, and our [simulation](optimized-plan.md) averages about 51 days in our own fab, with 110 tools. All of this needs runs to close often, or people wait for the next one to start. One route to 60 days without owning a fab is our own mask shop feeding a rented line ([`mask-shop-first.md`](mask-shop-first.md)).
+The v1 plan assumes 0.75 days a mask layer and gives no source for it. IHP's fact sheet gives about two. **We should aim for 60 days first and treat 30 as the ambition.** These figures count 24 layers. Our [current draft](process-flow.md) needs 30 exposures, and our [simulation](optimized-plan.md) averages about 55 days in our own fab with 90 reliable tools, or 52 with 111 less reliable ones. All of this needs runs to close often, or people wait for the next one to start. One route to 60 days without owning a fab is our own mask shop feeding a rented line ([`mask-shop-first.md`](mask-shop-first.md)).
 
 ### 2. Open process data and free IP are scarce
 

@@ -446,8 +446,8 @@ def all_good_chips(raw_yield: float, wafers: int, shuttles_per_year: int = 250, 
 
 
 def print_all_good_chips(cfg: CostConfig, shuttles_per_year: int, price: float = 2500.0) -> None:
-    # Our own flow needs 25 new plates a run; the sections above keep the earlier 20.
-    cfg = replace(cfg, mask_cost_per_shuttle_usd=11_500.0, custom_plates_per_shuttle=25)
+    # Our own flow needs 26 new plates a run; the sections above keep the earlier 20.
+    cfg = replace(cfg, mask_cost_per_shuttle_usd=11_960.0, custom_plates_per_shuttle=26)
     print(f"\n--- 7. Ship Every Good Chip for ${price:,.0f} (Full Tile, 180 nm) ---")
     print(f"{'Wafers':>6}{'Delivered as':>14}{'Yield':>7}{'Chips':>8}{'Price each':>12}{'Direct each':>13}{'Direct/slot':>13}")
     for wafers in (25, 50):

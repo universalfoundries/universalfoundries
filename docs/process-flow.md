@@ -7,10 +7,10 @@ We plan to develop our own process in the 130–180 nm class and publish all of 
 ## What we found
 
 1. **One process for 1.8, 3.3, 5, 6 and 10 V.** It serves dense logic, sensors, power and analog on the same wafer.
-2. **The draft has 146 steps, 30 exposures and 26 mask plates,** with five layers of aluminum wiring.
-3. **Reusing plates keeps 1.8 V affordable.** Drawn simply, it adds five plates. Using two threshold plates twice cuts that to three.
+2. **The draft has 146 steps, 30 exposures and 27 mask plates,** with five layers of aluminum wiring.
+3. **Reusing plates keeps 1.8 V affordable.** Drawn simply, it adds six plates. Using two threshold plates twice cuts that to four.
 4. **10 V may cost no extra mask.** GlobalFoundries offers 10 V transistors, and its published mask list has no mask just for them.
-5. **1.8 V costs time as well.** It takes about nine more tools to keep the same speed ([`optimized-plan.md`](optimized-plan.md)).
+5. **1.8 V costs time as well.** It takes about ten more tools to keep the same speed ([`optimized-plan.md`](optimized-plan.md)).
 
 ## Why all five voltages
 
@@ -68,10 +68,10 @@ If every run used every module, we would need one more resist stripper.
 
 **Two ideas we borrowed:**
 
-- **Use one plate twice.** Berkeley uses its P+ plate for both the extension and the source and drain. We do the same for PMOS. We extend the idea to the threshold plates for 1.8 V NMOS, 1.8 V PMOS and 3.3 V NMOS, which open the same areas again for the extension implants. So 30 exposures need 26 plates.
+- **Use one plate twice.** Berkeley uses its P+ plate for both the extension and the source and drain. We extend the idea to the threshold plates for 1.8 V NMOS, 1.8 V PMOS and 3.3 V NMOS, which open the same areas again for the extension implants. So 30 exposures need 27 plates. We no longer share the P+ plate as Berkeley does, because it would give the 1.8 V PMOS an extension meant for higher voltages.
 - **Give 3.3 V transistors their own threshold implants.** GlobalFoundries has a mask for each type.
 
-With five metals, and without the optional and memory-only masks, GlobalFoundries' list has 24. We have three more for 1.8 V, and lack its mask to help polish the trench fill.
+With five metals, and without the optional and memory-only masks, GlobalFoundries' list has 24. We have four more for 1.8 V, and lack its mask to help polish the trench fill.
 
 **Rules for what we borrow:** use only sources that were published on purpose, never leaked foundry documents ([`SCOPE.md`](../SCOPE.md)). Credit and link instead of copying. Berkeley's reports are copyrighted, so we cite their facts and do not republish them. Being public does not make a method free to use, so patents need a proper check before we settle a step.
 
@@ -128,7 +128,7 @@ SKY130 shows that a 130 nm-class process can use aluminum wiring, KrF scanners a
 ## Decisions to make
 
 1. **Can the threshold plates be used twice?** If not, 1.8 V costs three more plates, and one mask writer supports fewer runs.
-2. **Does 1.8 V PMOS need its own extension?** Our P+ plate gives every PMOS the same extension first, which may be too deep for a 0.18 µm gate. Fixing it could take another plate.
+2. **Can we save the PMOS extension plate?** We now give the higher-voltage PMOS their own plate, so the 1.8 V PMOS gets only its own extension. [Published processes](engineer-question-research.md) suggest it is needed. Angled implants after the gate might save it.
 3. **How do we keep the 4 nm oxide sound?** Boron from the p+ gates can pass through it, so it probably needs added nitrogen. The oxide etches before it also need care.
 4. **How are the 10 V transistors built?** We found no public description. We need to find a drain design that uses only the masks we have.
 5. **Cobalt or titanium silicide?** Cobalt now looks better, because 1.8 V gates are narrow. Titanium is the fallback.
@@ -222,14 +222,14 @@ SKY130 shows that a 130 nm-class process can use aluminum wiring, KrF scanners a
 | `HNLDD` | **5 and 6 V NMOS extension mask** | changed | [68 HVNTM](https://sky130-process-tech.readthedocs.io/en/latest/steps/068-hvntm.html) | 1L | – | Aimed at 6 V, not 5 V |
 | `HNLDDI` | 5 and 6 V NMOS extension implant | changed | [69 HVASTI](https://sky130-process-tech.readthedocs.io/en/latest/steps/069-hvasti.html) | – | – | Aimed at 6 V, not 5 V |
 | `HNLDDS` | Resist strip | kept | [70 HVASTIS](https://sky130-process-tech.readthedocs.io/en/latest/steps/070-hvastis.html) | – | – |  |
-| `PLDD` | **PMOS extension mask** | new | – | – | 32 | Reuses the P+ plate, as Berkeley does; shared by all PMOS |
+| `PLDD` | **PMOS extension mask** | new | – | – | 32 | For 3.3 to 10 V. Has its own plate, which keeps this implant out of the 1.8 V PMOS |
 | `PLDDI` | PMOS extension implant | new | – | – | 33 |  |
 | `PLDDS` | Resist strip | new | – | – | – |  |
 | `LVNX` | **1.8 V NMOS extension mask** | kept | [64 NTM](https://sky130-process-tech.readthedocs.io/en/latest/steps/064-ntm.html) | – | – | Reuses the 1.8 V NMOS threshold plate |
 | `LVNXI` | 1.8 V NMOS extension implant | kept | [65 ASTI](https://sky130-process-tech.readthedocs.io/en/latest/steps/065-asti.html) | – | – |  |
 | `LVNXH` | 1.8 V NMOS halo implant | kept | [66 BHI](https://sky130-process-tech.readthedocs.io/en/latest/steps/066-bhi.html) | – | – |  |
 | `LVNXS` | Resist strip | kept | [67 ASTIS](https://sky130-process-tech.readthedocs.io/en/latest/steps/067-astis.html) | – | – |  |
-| `LVPX` | **1.8 V PMOS extension mask** | new | – | – | – | Reuses the 1.8 V PMOS threshold plate. Adds to the shared PMOS extension |
+| `LVPX` | **1.8 V PMOS extension mask** | new | – | – | – | Reuses the 1.8 V PMOS threshold plate. The only extension these transistors get |
 | `LVPXI` | 1.8 V PMOS extension implant | new | – | – | – |  |
 | `LVPXH` | 1.8 V PMOS halo implant | new | – | – | – |  |
 | `LVPXS` | Resist strip | new | – | – | – |  |

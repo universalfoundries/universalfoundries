@@ -1,6 +1,6 @@
 # Universal Foundries — Technical & Economic Whitepaper (Markdown edition)
 
-> Generated 2026-12-25 from https://github.com/universalfoundries/universalfoundries (rev `df8888b`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
+> Generated 2026-12-25 from https://github.com/universalfoundries/universalfoundries (rev `f3a1740`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
 
 > Reviewing this with an LLM? Start at the last chapter, "Reviewing This Whitepaper with an LLM".
 
@@ -38,7 +38,8 @@
 - 30. Which Process Node
 - 31. Which Fab Could We Actually Get
 - 32. Questions for a Fab Engineer
-- 33. Reviewing This Whitepaper with an LLM
+- 33. What Public Sources Say About Those Questions
+- 34. Reviewing This Whitepaper with an LLM
 - Appendix: Live Python Model Outputs
 
 
@@ -76,7 +77,7 @@ Tiny Tapeout users wait roughly 6 to 13 months. At that pace a designer gets one
 | Test, dicing, packaging, shipping | 5 days | 5 days |
 | **Total after a run closes** | **26 days** | **56 days** |
 
-The v1 plan assumes 0.75 days a mask layer and gives no source for it. IHP's fact sheet gives about two. **We should aim for 60 days first and treat 30 as the ambition.** These figures count 24 layers. Our [current draft](https://github.com/universalfoundries/universalfoundries/blob/main/docs/process-flow.md) needs 30 exposures, and our [simulation](https://github.com/universalfoundries/universalfoundries/blob/main/docs/optimized-plan.md) averages about 51 days in our own fab, with 110 tools. All of this needs runs to close often, or people wait for the next one to start. One route to 60 days without owning a fab is our own mask shop feeding a rented line ([`mask-shop-first.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/mask-shop-first.md)).
+The v1 plan assumes 0.75 days a mask layer and gives no source for it. IHP's fact sheet gives about two. **We should aim for 60 days first and treat 30 as the ambition.** These figures count 24 layers. Our [current draft](https://github.com/universalfoundries/universalfoundries/blob/main/docs/process-flow.md) needs 30 exposures, and our [simulation](https://github.com/universalfoundries/universalfoundries/blob/main/docs/optimized-plan.md) averages about 55 days in our own fab with 90 reliable tools, or 52 with 111 less reliable ones. All of this needs runs to close often, or people wait for the next one to start. One route to 60 days without owning a fab is our own mask shop feeding a rented line ([`mask-shop-first.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/mask-shop-first.md)).
 
 ### 2. Open process data and free IP are scarce
 
@@ -139,7 +140,7 @@ See [`models/README.md`](https://github.com/universalfoundries/universalfoundrie
 
 > **Status: Draft / Core Business Model Hypothesis**
 
-**The 26-day turnaround here is a goal, not a forecast.** Our [simulation](https://github.com/universalfoundries/universalfoundries/blob/main/docs/optimized-plan.md) averages about 51 days with 110 tools, and 118 with our starting set of 82.
+**The 26-day turnaround here is a goal, not a forecast.** Our [simulation](https://github.com/universalfoundries/universalfoundries/blob/main/docs/optimized-plan.md) averages about 55 days with 90 tools, if they prove reliable. On cautious assumptions it takes 111 tools to average 52, and the 82 in our budget average about 114.
 
 ## The Core Thesis
 
@@ -200,7 +201,7 @@ Running the actual physics and accounting (see [`models/mpw_model.py`](https://g
 ### Bottleneck 1: Photomask Cost & Lead Time (The #1 Unit-Economics Lever)
 - An external commercial 180 nm / 130 nm 25-layer mask set costs **$40k–$110k+** and takes **1–5 weeks**. Paying full external rush prices on every shuttle breaks low-cost weekly MPW economics.
 - **Engineering solution (phased — full technical & TCO analysis in [`docs/mask-shop.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/mask-shop.md)):**
-  1. **Phase 1 — Merchant Full Mask Sets + Frozen Layers:** Buy full sets ($40k at standard 180 nm prices, $75k at rush or 130 nm prices) and reuse permanent frozen-layer masks for standardized passivation/pad/seal-ring layers (15–25% of plates in our early estimate, but only 1 of 26 in our [current flow](https://github.com/universalfoundries/universalfoundries/blob/main/docs/process-flow.md); up to 50–70% on an optional structured-ASIC frozen-FEOL tier). *Corrected:* 4-in-1 masks (~$16.8k) fit only about 14 tiles, not 63, so they cost no less per design and suit small pilots only ([`mask-shop-first.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/mask-shop-first.md)). *Note:* physical two-pass "template" masks fail on raster laser writers (0% write-time savings + resist/overlay penalties); use **software pre-fractured templates + frozen reusable layers + quartz blank reclamation** instead.
+  1. **Phase 1 — Merchant Full Mask Sets + Frozen Layers:** Buy full sets ($40k at standard 180 nm prices, $75k at rush or 130 nm prices) and reuse permanent frozen-layer masks for standardized passivation/pad/seal-ring layers (15–25% of plates in our early estimate, but only 1 of 27 in our [current flow](https://github.com/universalfoundries/universalfoundries/blob/main/docs/process-flow.md); up to 50–70% on an optional structured-ASIC frozen-FEOL tier). *Corrected:* 4-in-1 masks (~$16.8k) fit only about 14 tiles, not 63, so they cost no less per design and suit small pilots only ([`mask-shop-first.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/mask-shop-first.md)). *Note:* physical two-pass "template" masks fail on raster laser writers (0% write-time savings + resist/overlay penalties); use **software pre-fractured templates + frozen reusable layers + quartz blank reclamation** instead.
   2. **Phase 2 (>1,200–1,750 plates/yr) — Captive Automated Mycronic SLX Mask Cell:** At ~1,300–1,750 plates/yr, a **single new Mycronic SLX running 1 shift (4 FTEs)** ties a **24/7 used ALTA (7 FTEs)** on full TCO (~$2,055/plate) without Ar-ion gas-laser obsolescence, and scales to 7,500+ plates/yr at **~$1,050/plate** (marginal ~$385–$535/plate with quartz blank reclamation, AI Automatic Defect Classification, and scrap-and-rewrite instead of FIB repair).
 
 ### Bottleneck 2: Back-End Singulation, Test, KGD Selection & Packaging per Customer
@@ -426,14 +427,14 @@ $2,500 for 100 packaged chips is $25 each. That rules out most products, and it 
 | Wafers | Yield | Chips | Price each at $2,500 | Direct cost each |
 |---:|---:|---:|---:|---:|
 | 25 | 59% (early) | 377 | $6.63 | $2.83 |
-| 50 | 59% (early) | 757 | $3.30 | $1.90 |
-| **50** | **80%** | **1,027** | **$2.43** | **$1.41** |
+| 50 | 59% (early) | 757 | $3.30 | $1.91 |
+| **50** | **80%** | **1,027** | **$2.43** | **$1.43** |
 
 - **The second 25 wafers add about $370–380 per design** and double the chips.
-- **Packaging has to cost extra.** Packaging every chip costs us about $3.35 each at 80% yield.
-- **Masks run out before wafers.** The 1,500 wafer-a-month fab we plan has wafers for 360 runs of 50 a year. One mask writer supports 300, because [our flow](https://github.com/universalfoundries/universalfoundries/blob/main/docs/process-flow.md) needs 25 new plates a run.
-- **Masks cost about $11,500 a run,** at the same $460 a plate as the $9,200 below. The baseline below still uses 20 plates.
-- **It earns a little less.** If nobody buys packaging, each full-size design brings in about $250 less than under the earlier offer, partly because of the extra plates. Over the first five years at full demand, about 31,000 designs, that is roughly $8M.
+- **Packaging has to cost extra.** Packaging every chip costs us about $3.36 each at 80% yield.
+- **Masks run out before wafers.** The 1,500 wafer-a-month fab we plan has wafers for 360 runs of 50 a year. One mask writer supports 288, because [our flow](https://github.com/universalfoundries/universalfoundries/blob/main/docs/process-flow.md) needs 26 new plates a run.
+- **Masks cost about $12,000 a run,** at the same $460 a plate as the $9,200 below. The baseline below still uses 20 plates.
+- **It earns a little less.** If nobody buys packaging, each full-size design brings in about $260 less than under the earlier offer, partly because of the extra plates. Over the first five years at full demand, about 31,000 designs, that is roughly $8M.
 - **Not yet checked:** bare-chip handling costs are placeholders, and 50 wafers may add processing days.
 
 ### Smaller and cheaper options
@@ -442,9 +443,9 @@ From [`models/chip_offers.py`](https://github.com/universalfoundries/universalfo
 
 | Offer | Price | Chips | Direct cost | Left over |
 |---|---:|---:|---:|---:|
-| Quarter tile, bare | $500 | 100 | $502 | −$2 |
-| Quarter tile, packaged | $500 | 100 | $732 | −$232 |
-| Quarter tile, every good chip, bare | $500 | about 1,100 | $658 | −$158 |
+| Quarter tile, bare | $500 | 100 | $505 | −$5 |
+| Quarter tile, packaged | $500 | 100 | $735 | −$235 |
+| Quarter tile, every good chip, bare | $500 | about 1,100 | $661 | −$161 |
 | Small design on a shared chip, with demo board | $100 | 1 | $91 | $9 |
 | Small design, small board only | $100 | 1 | $51 | $49 |
 
@@ -459,7 +460,7 @@ From [`models/chip_offers.py`](https://github.com/universalfoundries/universalfo
 
 ## Baseline Configuration
 
-**The 26-day turnaround here is a goal, not a forecast.** Our [simulation](https://github.com/universalfoundries/universalfoundries/blob/main/docs/optimized-plan.md) averages about 51 days with 110 tools, and 118 with our starting set of 82.
+**The 26-day turnaround here is a goal, not a forecast.** Our [simulation](https://github.com/universalfoundries/universalfoundries/blob/main/docs/optimized-plan.md) averages about 55 days with 90 tools, if they prove reliable. On cautious assumptions it takes 111 tools to average 52, and the 82 in our budget average about 114.
 
 - **Standardized Die & Package:** `3.48 × 3.48 mm` die (`3.56 mm` step pitch w/ 80 µm saw street) in JEDEC **QFN-48 (7×7 mm, 0.50 mm pitch)** with fixed 48-pad coordinates
 - **Lithography Fleet:** 25/26×33 mm KrF scanner (**63 tiles/reticle** = 60 customer slots + 3 PCM; **42 paid customer tiles** + **21 self-improvement experiment tiles** at 70% fill; 26 shots/wafer × 25 wafers = **650 raw dies/tile**) *(run `python3 models/cost_per_die.py --fleet stepper` for the 36-tile 22×22 mm stepper variant)*
@@ -573,7 +574,7 @@ python3 models/cost_per_die.py    # section 5 of the report
 
 > **Status: Business Model & Customer GTM Analysis (December 2026).** Grounded in [`models/gtm_ladder.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/gtm_ladder.py), [`docs/cost-per-die.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/cost-per-die.md), and the standardized `3.48 × 3.48 mm` QFN-48 tile ([`docs/die-size-trade-study.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/die-size-trade-study.md)).
 
-**The 26-day turnaround here is a goal, not a forecast.** Our [simulation](https://github.com/universalfoundries/universalfoundries/blob/main/docs/optimized-plan.md) averages about 51 days with 110 tools, and 118 with our starting set of 82.
+**The 26-day turnaround here is a goal, not a forecast.** Our [simulation](https://github.com/universalfoundries/universalfoundries/blob/main/docs/optimized-plan.md) averages about 55 days with 90 tools, if they prove reliable. On cautious assumptions it takes 111 tools to average 52, and the 82 in our budget average about 114.
 
 ## The Problem: Prototyping Alone Is Not a Go-To-Market Story
 
@@ -747,7 +748,7 @@ For a standardized-tile MPW foundry ("the JLCPCB of semiconductors"), photomask 
 |---|---|
 | **Can cheap/older laser writers (Heidelberg DWL 4000 / VPG+) handle 180/130 nm CMOS?** | **No for critical layers.** Their registration/overlay (160–220 nm 3σ = 40–55 nm wafer error from the mask alone) and CDU (55–180 nm 3σ) blow the 180/130 nm CMOS budget (which requires ≤25–50 nm 3σ registration and ≤10–20 nm CDU). Usable only for coarse implant, well, pad, or passivation layers. |
 | **Do two-pass physical "template" masks (pre-writing rings in downtime) save time/cost?** | **No — they fail both physics and economics.** Raster/SLM laser writers scan the entire active field regardless of pattern area (**0% write-time savings**). Latent-image storage fails on DUV CAR (post-exposure delay T-topping) and lacks chrome alignment marks on i-line DNQ. Pre-etching chrome + re-coating doubles process steps, adds a $250k–$600k spin-coater, hurts yield, and creates 30–60 nm stitch errors. |
-| **What actually delivers the "template" win?** | **(1) Software pre-fractured templates** (cached static frame/scribe/ring/PCM MEBES/MIC jobdecks), **(2) Reusable frozen-layer masks** (permanent passivation/pad/seal-ring masks cut plates 15–25% in our early estimate, but only the pad plate, 1 of 26, carries over in our [current flow](https://github.com/universalfoundries/universalfoundries/blob/main/docs/process-flow.md); optional structured-ASIC frozen-FEOL tier cuts plates 50–70%), **(3) 4-in-1 Multi-Layer Masks (MLM)** (cuts plates ~70%, but fits only ~14 tiles instead of 63, so no saving per design), and **(4) Quartz blank reclamation** (cuts blank cost 30–60%). |
+| **What actually delivers the "template" win?** | **(1) Software pre-fractured templates** (cached static frame/scribe/ring/PCM MEBES/MIC jobdecks), **(2) Reusable frozen-layer masks** (permanent passivation/pad/seal-ring masks cut plates 15–25% in our early estimate, but only the pad plate, 1 of 27, carries over in our [current flow](https://github.com/universalfoundries/universalfoundries/blob/main/docs/process-flow.md); optional structured-ASIC frozen-FEOL tier cuts plates 50–70%), **(3) 4-in-1 Multi-Layer Masks (MLM)** (cuts plates ~70%, but fits only ~14 tiles instead of 63, so no saving per design), and **(4) Quartz blank reclamation** (cuts blank cost 30–60%). |
 | **Older used writer (ALTA) vs. new solid-state (Mycronic SLX) on TCO?** | **Merchant wins below ~1,000 plates/yr** (unless used equipment is donated to the nonprofit + shared with fab litho). At **~1,300–1,750 plates/yr**, a **1-shift Mycronic SLX (4 FTEs) ties a 24/7 used ALTA (7 FTEs)** on full TCO (~$2,055/plate) while eliminating Ar-ion gas-laser obsolescence! Above **3,000 plates/yr**, a single SLX crushes multi-ALTA shops at **~$1,050/plate**. |
 | **How does automation cut mask-shop cost?** | **Automated CI/CD MDP/fracturing** (-90% CAD labor), **AI Automatic Defect Classification (AI ADC)** on KLA/Lasertec D2DB scans (-80–95% manual defect review), and **algorithmic scrap-and-rewrite** (skip the $500k–$1.5M FIB/RAVE repair tool — rewriting a ~$385–$535 binary plate in 45 min is cheaper!). Total automated cell: **4 FTEs (1-shift)** or **7–8 FTEs (24/7)**. |
 
@@ -2461,7 +2462,7 @@ They still suit a small pilot, because the bill for the run is much smaller: $16
 
 **A partner foundry:** Do you accept masks from outside suppliers today, and which ones? What would a new supplier have to show, how long does that take, and what does it cost? Would you give a mask supplier your alignment marks and pattern corrections? Would you try one coarse layer first? What does a priority slot cost, and how long is the queue?
 
-**A mask supplier:** What do 25 plates cost, on standard and rush service, if we order every week? **What is the fastest you could deliver, and at what price?** Which foundries have approved you?
+**A mask supplier:** What do 26 plates cost, on standard and rush service, if we order every week? **What is the fastest you could deliver, and at what price?** Which foundries have approved you?
 
 **Labs with an old writer:** Is it running? What fails most often? Would you share a machine, or your logs?
 
@@ -2639,9 +2640,9 @@ Taiwan's, Japan's, Korea's and Canada's public chip-access programs, imec, CEA-L
 
 ## Why this size
 
-We found [no suitable running fab for sale](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-shortlist.md) at our size. We first sized it to one mask writer, at 375 runs a year. Our current flow needs more plates, so one writer now supports [about 300](https://github.com/universalfoundries/universalfoundries/blob/main/docs/optimized-plan.md). A larger fab would sit mostly idle at first.
+We found [no suitable running fab for sale](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-shortlist.md) at our size. We first sized it to one mask writer, at 375 runs a year. Our current flow needs more plates, so one writer now supports [about 288](https://github.com/universalfoundries/universalfoundries/blob/main/docs/optimized-plan.md). A larger fab would sit mostly idle at first.
 
-300 runs carry about 12,600 full-size designs a year, twice our plan's five-year average of about 6,300. Shared runs would use most of the fab, so **production orders go to a partner fab.** Our process should match theirs closely enough to transfer.
+288 runs carry about 12,100 full-size designs a year, twice our plan's five-year average of about 6,200. Shared runs would use most of the fab, so **production orders go to a partner fab.** Our process should match theirs closely enough to transfer.
 
 ## Our own open process
 
@@ -2649,7 +2650,7 @@ We found [no suitable running fab for sale](https://github.com/universalfoundrie
 
 It is also where AI could help most: planning experiments, reading measurements and tuning recipes. Publishing as we go lets others help too.
 
-The [first draft of the process flow](https://github.com/universalfoundries/universalfoundries/blob/main/docs/process-flow.md) lists 146 steps and 26 mask plates, for transistors from 1.8 to 10 V. Tool visits in the cost model now come from it. This tool list was sized for cost, not speed: **our [optimized plan](https://github.com/universalfoundries/universalfoundries/blob/main/docs/optimized-plan.md) recommends 110 tools and a second mask writer** to bring nine runs in ten back within 60 days.
+The [first draft of the process flow](https://github.com/universalfoundries/universalfoundries/blob/main/docs/process-flow.md) lists 146 steps and 27 mask plates, for transistors from 1.8 to 10 V. Tool visits in the cost model now come from it. This tool list was sized for cost, not speed: **our [optimized plan](https://github.com/universalfoundries/universalfoundries/blob/main/docs/optimized-plan.md) recommends opening with 90 tools** to bring nine runs in ten back within 60 days, and growing to 111 if they prove less reliable than we hope.
 
 ## What a tenfold gain from AI would change
 
@@ -2742,7 +2743,7 @@ None is a close match. Conversions are approximate.
 - **90 nm:** we removed two scanners bought for later. That step also needs a separate copper line and finer masks. 130 nm is the realistic next step.
 - **Mask shop:** the low estimate used a writer that stops at about 145 runs a year, or 116 with our current flow. The budgeted one supports 300; the wafer line could make 360.
 - **Build time:** two to three years became four to six, because we are developing our own process.
-- **Turnaround:** one review expects about 33 days from run close, and 40–60 in the first two years. Our older model says 26–27; our [simulation](https://github.com/universalfoundries/universalfoundries/blob/main/docs/optimized-plan.md) gives about 118 for this tool list, and 51 for a larger one.
+- **Turnaround:** one review expects about 33 days from run close, and 40–60 in the first two years. Our older model says 26–27; our [simulation](https://github.com/universalfoundries/universalfoundries/blob/main/docs/optimized-plan.md) gives about 114 for this tool list on cautious assumptions, and 55 for a set of 90 that proves reliable.
 
 We used lower figures than the cost review in places. Its own range was $305–958M to open, and $30–55M a year.
 
@@ -2770,61 +2771,79 @@ python3 models/used_tool_fab.py
 
 # The Optimized Fab Plan
 
-> **Status: Draft for critique (revised 24 December 2026).** Our recommended tool set and choices, from [`models/fab_optimizer.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/fab_optimizer.py), tested in [`models/fab_line_sim.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/fab_line_sim.py). It rests on guesses about repairs and waiting, listed below. No fab engineer has checked it.
+> **Status: Draft for critique (revised 25 December 2026).** Our recommended tool set and choices, from [`models/fab_optimizer.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/fab_optimizer.py), tested in [`models/fab_line_sim.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/fab_line_sim.py). It rests on guesses about repairs and waiting, listed below. No fab engineer has checked it.
 
 **The goal we optimized:** nine runs in ten back within 60 days of closing, at 1,500 wafers a month, for the least money to open. Turnaround is our [main measure of success](https://github.com/universalfoundries/universalfoundries/blob/main/docs/vision.md).
 
-**Correction:** our first version, earlier the same day, promised 45 days from 99 tools and one mask writer. An AI review found that its formula was too optimistic, and that one writer cannot make enough masks. This version replaces it.
+**The change in this version:** we now plan around two cases, because [public sources](https://github.com/universalfoundries/universalfoundries/blob/main/docs/engineer-question-research.md) suggest our repair guesses were cautious. We also gave the higher-voltage PMOS their own mask plate and count the time implanters take to change over.
 
 ## The plan
 
-| Choice | Recommendation | Effect |
+**Open with about 90 tools, and leave room for 111.** Buy the rest only if our own tools prove less reliable than we hope.
+
+| | Good upkeep: start here | Cautious: the fallback |
+|---|---:|---:|
+| Tools ready | 80% of the time | 75% of the time |
+| Average repair | 10 hours | 24 hours |
+| **Tools needed** | **90** | **111** |
+| Average turnaround | 55 days | 52 days |
+| Back within 60 days | 91% | 92% |
+| Extra staff over our 270 | about 13 | about 48 |
+
+**The risk is slow repairs.** If the 90 tools perform only as well as the cautious case, runs average 90 days and none make 60. Even at 80% ready, 24-hour repairs leave only 12% on time.
+
+So the first months of running decide how many tools we need. All 90 are also in the set of 111, so nothing bought early is wasted. Used tools can take months to find, so we should know where the next ones would come from.
+
+| Other choices | Recommendation | Effect |
 |---|---|---|
-| Site | An existing cleanroom | Saves about $92–247M |
-| Tools | 110, not 82 | Average turnaround about 51 days, down from about 118 |
-| Mask writers | Two, not one | One can supply only 300 of the 360 runs a year |
+| Site | An existing cleanroom | Saves about $86–229M |
+| Mask writers | One to open, a second before the fab is full | One can supply 288 of the 360 runs a year |
 | Moving wafers | Split each 50-wafer run into two halves that move side by side | About 8 days faster, for no extra tools |
-| Voltages | 1.8, 3.3, 5, 6 and 10 V together | Nine more tools than leaving out 1.8 V |
-| Masks | 26 plates for 30 exposures, using four plates twice | About 32 more runs a year from each writer |
-| Donations | Ask for them, but do not budget for them | Perhaps $4–13M |
+| Voltages | 1.8, 3.3, 5, 6 and 10 V together | Ten more tools than leaving out 1.8 V |
+| Masks | 27 plates for 30 exposures, using three plates twice | About 29 more runs a year from each writer |
+| Donations | Ask for them, but do not budget for them | Perhaps $4–14M |
 
 **Money to open, $M:**
 
 | | Today's staffing | With 10× AI |
 |---|---:|---:|
-| Current tools, new cleanroom | 295–888 | 239–707 |
-| Best tools, new cleanroom | 334–1,014 | 270–809 |
-| **Best tools, existing cleanroom** | **242–767** | **193–596** |
+| 82-tool budget, one writer, new cleanroom | 296–894 | 240–712 |
+| **90 tools, one writer, existing cleanroom** | **218–689** | **174–533** |
+| 90 tools, two writers, existing cleanroom | 221–702 | 178–546 |
+| 111 tools, two writers, existing cleanroom | 243–772 | 195–601 |
+| 111 tools, two writers, new cleanroom | 336–1,020 | 272–814 |
 
-The extra tools and mask writer cost about $39–126M to open. **An existing cleanroom more than pays for them.** They also add about $4–7M a year and about 46 staff.
+The first row includes two extra tools the load requires. **Starting with 90 instead of 111 defers about $22–70M.** Leaving room for the rest would use up part of that, and we have not priced it. The larger set also adds about $5–7M a year in running costs, against $1–2M for the smaller one.
 
-**The 10× AI column has a catch.** The turnaround assumes about 28 tools are down at any time, with 28 new breakdowns a day. About 32 people could not keep up with that. The AI case also needs tools that break less often, or robots that repair them.
+**The 10× AI column has a catch.** Either case means about 28 to 43 new breakdowns a day. About 30 people could not keep up with that. The AI case also needs tools that break less often, or robots that repair them.
 
-## The current tool set is too slow
+## The tool list
 
-With today's 82 tools plus one resist stripper, which the load requires, runs average about 118 days. The worst queues are general insulator deposition after metal and resist strip before metal.
+The 82 tools in our budget cannot carry the load without one more resist stripper and one more high-current implanter, making 84. On cautious assumptions, those 84 average about 114 days. The worst queue is general insulator deposition after metal, followed by medium-current implanters.
 
-| Tool | Now | Best |
-|---|---:|---:|
-| KrF scanner | 3 | 3 |
-| i-line scanner | 2 | 4 |
-| Coat and develop track | 4 | 5 |
-| Dry etcher | 7 | 10 |
-| Resist strip | 4 | 7 |
-| Wet bench | 8 | 8 |
-| Medium-current implanter | 2 | 3 |
-| High-current implanter | 1 | 2 |
-| High-energy implanter | 2 | 2 |
-| Furnace tube | 11 | 14 |
-| Rapid heating | 3 | 4 |
-| Metal deposition | 4 | 7 |
-| General insulator deposition | 3 | 6 |
-| Gap-fill oxide deposition | 3 | 5 |
-| Tungsten deposition | 2 | 3 |
-| Polisher | 5 | 6 |
-| Measurement and inspection | 8 | 10 |
-| Support tools | 11 | 11 |
-| **Total** | **83** | **110** |
+| Tool | Budget, corrected | Start | Full |
+|---|---:|---:|---:|
+| KrF scanner | 3 | 2 | 3 |
+| i-line scanner | 2 | 2 | 4 |
+| Coat and develop track | 4 | 3 | 5 |
+| Dry etcher | 7 | 8 | 10 |
+| Resist strip | 4 | 5 | 7 |
+| Wet bench | 8 | 6 | 8 |
+| Medium-current implanter | 2 | 3 | 4 |
+| High-current implanter | 2 | 2 | 3 |
+| High-energy implanter | 2 | 2 | 2 |
+| Furnace tube | 11 | 12 | 14 |
+| Rapid heating | 3 | 4 | 4 |
+| Metal deposition | 4 | 5 | 6 |
+| General insulator deposition | 3 | 5 | 6 |
+| Gap-fill oxide deposition | 3 | 4 | 5 |
+| Tungsten deposition | 2 | 2 | 3 |
+| Polisher | 5 | 6 | 6 |
+| Measurement and inspection | 8 | 8 | 10 |
+| Support tools | 11 | 11 | 11 |
+| **Total** | **84** | **90** | **111** |
+
+**If runs start to wait, add i-line scanners and tracks first,** then metal deposition. These save the most time per tool in our formula.
 
 Every process and measurement group in the model has at least two tools. High-current implanters now have their own backup, because we have no proof that one machine type can do both jobs. Line width and overlay are sampled after every exposure.
 
@@ -2834,48 +2853,52 @@ We simulated every run through all 301 tool visits, with random breakdowns:
 
 | Case | Average, days | Nine in ten back by | Within 60 days |
 |---|---:|---:|---:|
-| Current tools | 118 | 136 | 0% |
-| 101 tools | 58 | 66 | 65% |
-| **110 tools, recommended** | **51** | **58** | **94%** |
-| 125 tools | 46 | 53 | 99% |
-| 110 tools, runs not split | 59 | 66 | 61% |
-| 110 tools, each ready 65% of the time, not 75% | 71 | 81 | 5% |
-| 110 tools, repairs take 72 hours, not 24 | 63 | 79 | 44% |
-| 110 tools, both | 111 | 133 | 0% |
-| 110 tools, each ready 85% of the time | 41 | 46 | 100% |
+| 84 tools, cautious | 114 | 127 | 0% |
+| 84 tools, good upkeep | 61 | 66 | 48% |
+| **90 tools, good upkeep** | **55** | **60** | **91%** |
+| 90 tools, cautious | 90 | 101 | 0% |
+| 90 tools, good upkeep, one mask writer's worth of runs | 49 | 53 | 100% |
+| **111 tools, cautious** | **52** | **59** | **92%** |
+| 111 tools, good upkeep | 43 | 47 | 100% |
+| 111 tools, runs not split | 60 | 68 | 50% |
+| 111 tools, each ready 65% of the time | 73 | 83 | 2% |
+| 111 tools, repairs take 72 hours | 66 | 84 | 36% |
+| 111 tools, both | 115 | 140 | 0% |
 
-**Reliability matters more than tool count.** Keeping tools ready 85% of the time saves about 10 days, twice what 15 more tools would. If repairs go badly, we miss the 60-day promise.
+**Reliability matters more than tool count.** Good upkeep on 90 tools does as much as 21 extra tools with poor upkeep. **So buy tools we can keep running:** common models, spare parts on the shelf, and people or partners who can fix them.
 
-**So buy tools we can keep running:** common models, spare parts on the shelf, and people or partners who can fix them. We should not promise 60 days until we have measured our own tools.
+**Opening with one mask writer gives us slack.** It caps us at 288 runs a year, and at that pace the 90 tools have time to spare.
+
+**Real fabs were slower.** Our plan takes about 1.5 days a mask layer. Most fabs in a [Berkeley survey](https://people.eecs.berkeley.edu/~hodges/CSM_final_rept.pdf) took 2 to 2.5, which would put us at about 70–85 days. We should not promise 60 days until we have measured our own line.
 
 **Thirty days is out of reach by adding tools.** It would take faster handling, fewer holds, smaller runs or fewer steps. The [26-day figure](https://github.com/universalfoundries/universalfoundries/blob/main/docs/vision.md) in our older plan needs replacing.
 
 ## Masks
 
-At 360 runs a year and 25 new plates a run, we need about 9,000 plates. One writer tops out at about 7,500, running around the clock, and has no backup. We count only the pad plate as the same in every run.
+At 360 runs a year and 26 new plates a run, we need about 9,400 plates. One writer tops out at about 7,500, running around the clock, and has no backup. We count only the pad plate as the same in every run.
 
 - **Two writers** cover the plan. We allow $3–9M for the second, from a used writer to a new one.
-- **With one writer,** the ceiling is 300 runs a year, or 1,250 wafers a month. Planning for less would be wise, because masks would queue.
+- **With one writer,** the ceiling is 288 runs a year, or 1,200 wafers a month. Planning for less would be wise, because masks would queue.
 
 Starting with one writer is reasonable while the fab fills up.
 
 ## Keeping 1.8 V
 
-We keep 1.8 V in the main flow, so one process serves dense logic and higher voltages. Drawn simply it adds five plates.
+We keep 1.8 V in the main flow, so one process serves dense logic and higher voltages. Drawn simply it adds six plates. Reuse cuts that to four.
 
-**Reusing plates helps.** The plate that opens the 1.8 V NMOS areas for the threshold implant can open them again for the extension implant. The same works for 1.8 V PMOS and 3.3 V NMOS. Each writer can then supply 300 runs a year, not 268.
+**Reusing plates helps.** The plate that opens the 1.8 V NMOS areas for the threshold implant can open them again for the extension implant. The same works for 1.8 V PMOS and 3.3 V NMOS. Each writer can then supply 288 runs a year, not 259.
 
-A process engineer should confirm the reuse, and the [shared PMOS extension](https://github.com/universalfoundries/universalfoundries/blob/main/docs/process-flow.md), which may hurt the 1.8 V PMOS.
+**We now give the higher-voltage PMOS their own extension plate.** Sharing the P+ plate would have given the 1.8 V PMOS an extension meant for higher voltages. A process engineer should confirm both choices.
 
 ## What might be donated
 
 **We expect some gifts, but they change little.** A free tool saves only about 28–30% of its installed cost, because we still refurbish, move and install it.
 
-| Case | Tools given, of 110 | Saves, $M |
+| Case | Tools given, of 111 | Saves, $M |
 |---|---:|---:|
 | Few | 15 | 2–7 |
-| **Likely** | **30** | **4–13** |
-| Many | 49 | 6–21 |
+| **Likely** | **31** | **4–14** |
+| Many | 49 | 6–22 |
 
 These chances are our guesses, not data:
 
@@ -2905,19 +2928,20 @@ We should turn down a free tool that duplicates what we have or has no source of
 
 ## What this rests on
 
-These are all guesses, and none has a source:
+These are mostly guesses:
 
-- Tools are ready 75% of the time, and an average repair takes 24 hours.
+- Tools are ready 75% or 80% of the time, and an average repair takes 24 or 10 hours. [Published figures](https://github.com/universalfoundries/universalfoundries/blob/main/docs/engineer-question-research.md) support the better case, but for newer tools than ours.
+- Each change between boron, phosphorus and arsenic takes an implanter one hour. A public model of a modern fab uses slightly more. This adds less than a day, because each tool runs lots that match its setup first.
 - Moving and loading a lot takes 30 minutes a visit.
 - Holds and staffing gaps add 25% to the time in the line.
 - Test wafers and rework add 25% to the load.
 - Half of the cleanroom, power, gas, spares and staff cost grows with the number of tools.
 
-**The simulation leaves out things that would slow us down:** changing implant species, scheduled maintenance, checking a tool after repair, first-wafer checks for each new mask set, and time limits between cleaning and furnace steps. It also treats some groups as more interchangeable than they are, especially wet benches, and lets tracks run separately from scanners. So 110 tools is more likely too few than too many.
+**The simulation leaves out things that would slow us down:** scheduled maintenance, checking a tool after repair, first-wafer checks for each new mask set, and time limits between cleaning and furnace steps. It also treats some groups as more interchangeable than they are, especially wet benches, and lets tracks run separately from scanners. So both tool counts are more likely too low than too high.
 
 ## What we have not changed yet
 
-The [main budget](https://github.com/universalfoundries/universalfoundries/blob/main/docs/public-fab-budget.md) and the [fab tour](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-walkthrough.md) still show 82 tools and one mask writer. We are keeping them as the lower-cost starting set until a fab engineer has checked this list. The budget, demand and price models now use 25 new plates a run, which stops one writer at 300 runs a year. Some older studies, marked in the text, still use 20.
+The [main budget](https://github.com/universalfoundries/universalfoundries/blob/main/docs/public-fab-budget.md) and the [fab tour](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-walkthrough.md) still show 82 tools and one mask writer. We are keeping them until a fab engineer has checked this list. The budget, demand and price models now use 26 new plates a run, which stops one writer at 288 runs a year. Some older studies, marked in the text, still use 20.
 
 ## What to do next
 
@@ -2928,7 +2952,7 @@ The [main budget](https://github.com/universalfoundries/universalfoundries/blob/
 
 ```bash
 python3 models/fab_optimizer.py   # tool list, cost, masks and donations
-python3 models/fab_line_sim.py    # simulated turnaround, about 20 seconds
+python3 models/fab_line_sim.py    # simulated turnaround, about 15 seconds
 ```
 
 
@@ -2945,10 +2969,10 @@ We plan to develop our own process in the 130–180 nm class and publish all of 
 ## What we found
 
 1. **One process for 1.8, 3.3, 5, 6 and 10 V.** It serves dense logic, sensors, power and analog on the same wafer.
-2. **The draft has 146 steps, 30 exposures and 26 mask plates,** with five layers of aluminum wiring.
-3. **Reusing plates keeps 1.8 V affordable.** Drawn simply, it adds five plates. Using two threshold plates twice cuts that to three.
+2. **The draft has 146 steps, 30 exposures and 27 mask plates,** with five layers of aluminum wiring.
+3. **Reusing plates keeps 1.8 V affordable.** Drawn simply, it adds six plates. Using two threshold plates twice cuts that to four.
 4. **10 V may cost no extra mask.** GlobalFoundries offers 10 V transistors, and its published mask list has no mask just for them.
-5. **1.8 V costs time as well.** It takes about nine more tools to keep the same speed ([`optimized-plan.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/optimized-plan.md)).
+5. **1.8 V costs time as well.** It takes about ten more tools to keep the same speed ([`optimized-plan.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/optimized-plan.md)).
 
 ## Why all five voltages
 
@@ -3006,10 +3030,10 @@ If every run used every module, we would need one more resist stripper.
 
 **Two ideas we borrowed:**
 
-- **Use one plate twice.** Berkeley uses its P+ plate for both the extension and the source and drain. We do the same for PMOS. We extend the idea to the threshold plates for 1.8 V NMOS, 1.8 V PMOS and 3.3 V NMOS, which open the same areas again for the extension implants. So 30 exposures need 26 plates.
+- **Use one plate twice.** Berkeley uses its P+ plate for both the extension and the source and drain. We extend the idea to the threshold plates for 1.8 V NMOS, 1.8 V PMOS and 3.3 V NMOS, which open the same areas again for the extension implants. So 30 exposures need 27 plates. We no longer share the P+ plate as Berkeley does, because it would give the 1.8 V PMOS an extension meant for higher voltages.
 - **Give 3.3 V transistors their own threshold implants.** GlobalFoundries has a mask for each type.
 
-With five metals, and without the optional and memory-only masks, GlobalFoundries' list has 24. We have three more for 1.8 V, and lack its mask to help polish the trench fill.
+With five metals, and without the optional and memory-only masks, GlobalFoundries' list has 24. We have four more for 1.8 V, and lack its mask to help polish the trench fill.
 
 **Rules for what we borrow:** use only sources that were published on purpose, never leaked foundry documents ([`SCOPE.md`](https://github.com/universalfoundries/universalfoundries/blob/main/SCOPE.md)). Credit and link instead of copying. Berkeley's reports are copyrighted, so we cite their facts and do not republish them. Being public does not make a method free to use, so patents need a proper check before we settle a step.
 
@@ -3066,7 +3090,7 @@ SKY130 shows that a 130 nm-class process can use aluminum wiring, KrF scanners a
 ## Decisions to make
 
 1. **Can the threshold plates be used twice?** If not, 1.8 V costs three more plates, and one mask writer supports fewer runs.
-2. **Does 1.8 V PMOS need its own extension?** Our P+ plate gives every PMOS the same extension first, which may be too deep for a 0.18 µm gate. Fixing it could take another plate.
+2. **Can we save the PMOS extension plate?** We now give the higher-voltage PMOS their own plate, so the 1.8 V PMOS gets only its own extension. [Published processes](https://github.com/universalfoundries/universalfoundries/blob/main/docs/engineer-question-research.md) suggest it is needed. Angled implants after the gate might save it.
 3. **How do we keep the 4 nm oxide sound?** Boron from the p+ gates can pass through it, so it probably needs added nitrogen. The oxide etches before it also need care.
 4. **How are the 10 V transistors built?** We found no public description. We need to find a drain design that uses only the masks we have.
 5. **Cobalt or titanium silicide?** Cobalt now looks better, because 1.8 V gates are narrow. Titanium is the fallback.
@@ -3160,14 +3184,14 @@ SKY130 shows that a 130 nm-class process can use aluminum wiring, KrF scanners a
 | `HNLDD` | **5 and 6 V NMOS extension mask** | changed | [68 HVNTM](https://sky130-process-tech.readthedocs.io/en/latest/steps/068-hvntm.html) | 1L | – | Aimed at 6 V, not 5 V |
 | `HNLDDI` | 5 and 6 V NMOS extension implant | changed | [69 HVASTI](https://sky130-process-tech.readthedocs.io/en/latest/steps/069-hvasti.html) | – | – | Aimed at 6 V, not 5 V |
 | `HNLDDS` | Resist strip | kept | [70 HVASTIS](https://sky130-process-tech.readthedocs.io/en/latest/steps/070-hvastis.html) | – | – |  |
-| `PLDD` | **PMOS extension mask** | new | – | – | 32 | Reuses the P+ plate, as Berkeley does; shared by all PMOS |
+| `PLDD` | **PMOS extension mask** | new | – | – | 32 | For 3.3 to 10 V. Has its own plate, which keeps this implant out of the 1.8 V PMOS |
 | `PLDDI` | PMOS extension implant | new | – | – | 33 |  |
 | `PLDDS` | Resist strip | new | – | – | – |  |
 | `LVNX` | **1.8 V NMOS extension mask** | kept | [64 NTM](https://sky130-process-tech.readthedocs.io/en/latest/steps/064-ntm.html) | – | – | Reuses the 1.8 V NMOS threshold plate |
 | `LVNXI` | 1.8 V NMOS extension implant | kept | [65 ASTI](https://sky130-process-tech.readthedocs.io/en/latest/steps/065-asti.html) | – | – |  |
 | `LVNXH` | 1.8 V NMOS halo implant | kept | [66 BHI](https://sky130-process-tech.readthedocs.io/en/latest/steps/066-bhi.html) | – | – |  |
 | `LVNXS` | Resist strip | kept | [67 ASTIS](https://sky130-process-tech.readthedocs.io/en/latest/steps/067-astis.html) | – | – |  |
-| `LVPX` | **1.8 V PMOS extension mask** | new | – | – | – | Reuses the 1.8 V PMOS threshold plate. Adds to the shared PMOS extension |
+| `LVPX` | **1.8 V PMOS extension mask** | new | – | – | – | Reuses the 1.8 V PMOS threshold plate. The only extension these transistors get |
 | `LVPXI` | 1.8 V PMOS extension implant | new | – | – | – |  |
 | `LVPXH` | 1.8 V PMOS halo implant | new | – | – | – |  |
 | `LVPXS` | Resist strip | new | – | – | – |  |
@@ -3380,7 +3404,7 @@ Our concept fab is built as a complete, self-contained **simulacrum of the found
 |---|---|---|
 | **Size & envelope** | 30,000–100,000+ wafers/month ballroom; $10B+ | **1,500 wafers/month** in **25,000–35,000 sq ft** of ISO 5/4 bay-and-chase cleanroom (~29,450 sq ft modeled core inside a ~37,200 sq ft / 96 × 36 m dock-to-dock plant holding **82 used 200 mm wafer tools** + 15 logistics, mask, tartan-saw, COB, and shipping stations) |
 | **Inbound & vaults** | Separate remote warehouses and multi-building material tunnels | **West logistics wing (Bay R & Bay S, $10–18M working capital + $5–15M first spares):** receiving dock, two-stage IPA wipe-down airlock, **N₂-purged 6025 reticle library** (storing reusable frozen masks and archived shuttle sets for $0-mask re-runs), 2–8 °C DUV resist/COB-epoxy cold vault, and prime 200 mm wafer + spare-chamber stock |
-| **Photomasks** | Bought from external merchant mask shops ($40k–$110k/set, 3–5 weeks) | **Budgeted in-house mask shop (Bay 0, $12–25M capital line):** automated tartan tiling, Mycronic SLX good for up to 300 runs/yr around the clock (or revived open-control ALTA), enclosed 6025 MaskTrack, KLA D2DB with AI ADC, and **45-minute scrap-and-rewrite instead of a $1M FIB repair tool** (~2-day masks; [`mask-shop.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/mask-shop.md)) |
+| **Photomasks** | Bought from external merchant mask shops ($40k–$110k/set, 3–5 weeks) | **Budgeted in-house mask shop (Bay 0, $12–25M capital line):** automated tartan tiling, Mycronic SLX good for up to 288 runs/yr around the clock (or revived open-control ALTA), enclosed 6025 MaskTrack, KLA D2DB with AI ADC, and **45-minute scrap-and-rewrite instead of a $1M FIB repair tool** (~2-day masks; [`mask-shop.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/mask-shop.md)) |
 | **Moving wafers** | $20–50M+ ceiling OHT tracks and matched FOUP load ports | **No ceiling OHT.** A single 6.4 m central spine corridor where operators with **AI dispatch tablets** push two 25-wafer cassettes on smart carts (Years 1–3), keeping the aisle ready for **cleanroom-shrouded mobile manipulators / humanoids** on night shifts (Years 3–5; [`lean-fab-strategy.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/lean-fab-strategy.md)) |
 | **Tool fleet & queueing** | Uniform vendor-matched machines run at 95%+ utilization (3–4 month queues) | **82 heterogeneous used 200 mm tools run at ~55% useful-hours share:** segregated by contamination group with spares; vacuum tools keep real **dual cassette load locks and central vacuum robots**, while spare capacity ensures tools wait for shuttle cassettes rather than cassettes queueing at tools (~26–33 day target; [`vision.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/vision.md)) |
 | **Control & safety** | Closed OEM GUIs and monolithic legacy MES | **Open control plane + aftermarket telemetry ($10–15M line):** 20–50 Hz OES plasma fibers, post-matchbox RF V/I probes, foreline RGAs, pump MCSA clamps, and `secsgem` / KVM-OCR gateways feeding an on-prem Unified Namespace — **physically air-gapped from hardwired SEMI S2 PLC/EMO safety interlocks** ([`agent-architecture.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/agent-architecture.md)) |
@@ -3409,8 +3433,8 @@ Every single wing of the `96 × 36 m` plant maps directly to an explicit capital
 | Bay | Wing & Cleanliness | Installed Equipment & Stations | Budget Line & Physical Topology |
 |---|---|---|---|
 | **Bay R** | **Inbound Receiving Dock & Airlock** *(Dock → ISO 7 → ISO 5 pass-through)* | • Roll-up receiving dock + optical COA/barcode intake gate<br>• Two-stage de-trash & HEPA/IPA wipe-down material airlock | Included in **$20–45M Building** + **$10–18M Working capital**. Strips cardboard outside clean envelope; sized to rig replacement 200 mm mainframes in/out |
-| **Bay S** | **Clean Vaults & N₂ Reticle Library** *(ISO 5/6 clean stocker)* | • **N₂-purged 6025 reticle library** *(frozen layers + archived shuttle sets)*<br>• **2–8 °C cold vault** *(DUV resists & COB glob-top epoxies + thaw staging)*<br>• **200 mm prime wafer & tested spare-chamber stocker** | Backed by **$10–18M Working capital** + **$5–15M First spare parts**. Stores the reusable pad mask (1 of 26 plates a run) and archived shuttle sets for $0-mask graduation re-runs |
-| **Bay 0** | **In-House Captive Mask Shop** *(ISO 4/5, dedicated **$12–25M** budget line)* | • **1 Mycronic SLX laser writer** *(up to 300 runs/yr around the clock; or open-control ALTA)*<br>• **1 enclosed 6025 MaskTrack** *(develop / chrome-etch / clean)*<br>• **1 KLA D2DB defect inspector + AI ADC & pellicle station** | **Explicit $12–25M `Mask shop` line in `public-fab-budget.md`.** Pre-coated 6025 blanks only; skips a $1M FIB repair tool via **45-min auto-scrap-and-rewrite**; SMIF pass-through windows connect `Bay S → Bay 0 → Bay 2` |
+| **Bay S** | **Clean Vaults & N₂ Reticle Library** *(ISO 5/6 clean stocker)* | • **N₂-purged 6025 reticle library** *(frozen layers + archived shuttle sets)*<br>• **2–8 °C cold vault** *(DUV resists & COB glob-top epoxies + thaw staging)*<br>• **200 mm prime wafer & tested spare-chamber stocker** | Backed by **$10–18M Working capital** + **$5–15M First spare parts**. Stores the reusable pad mask (1 of 27 plates a run) and archived shuttle sets for $0-mask graduation re-runs |
+| **Bay 0** | **In-House Captive Mask Shop** *(ISO 4/5, dedicated **$12–25M** budget line)* | • **1 Mycronic SLX laser writer** *(up to 288 runs/yr around the clock; or open-control ALTA)*<br>• **1 enclosed 6025 MaskTrack** *(develop / chrome-etch / clean)*<br>• **1 KLA D2DB defect inspector + AI ADC & pellicle station** | **Explicit $12–25M `Mask shop` line in `public-fab-budget.md`.** Pre-coated 6025 blanks only; skips a $1M FIB repair tool via **45-min auto-scrap-and-rewrite**; SMIF pass-through windows connect `Bay S → Bay 0 → Bay 2` |
 | **Bay 1** | **Thermal & Rapid Heating** *(14 of 82 wafer tools · ISO 5)* | • **11** vertical quartz furnace tubes *(12 steps, 17 WPH)*<br>• **3** rapid thermal processors / RTP *(5 steps, 20 WPH)* | 25–50 wafer vertical quartz boats match our 50-wafer shuttle with zero dummy-wafer waste. Segregated across **clean gate/well oxidation**, **LPCVD nitride/poly**, and **doped anneals** |
 | **Bay 2** | **Amber-Lit Photolithography** *(13 of 82 wafer tools · ISO 4/5, 580 nm light)* | • **3** KrF 248 nm DUV scanners *(11 critical steps, 50 WPH)*<br>• **2** full-field i-line 365 nm scanners *(19 coarse steps, 50 WPH)*<br>• **4** coat-and-develop tracks *(30 steps, 50 WPH)*<br>• **2** line-width CD-SEMs *(25 WPH)* + **2** optical overlay tools *(40 WPH)* | Yellow light blocks wavelengths <500 nm. Scanners sit **physically bridged inline** to coat/develop tracks, exposing mixed full (63), half (126), and quad (252) tartan reticles across a `25 × 33 mm` field |
 | **Bay 3** | **Plasma Etch & Resist Strip** *(10 of 82 wafer tools · ISO 5)* | • **7** dry etcher vacuum clusters *(16 steps, 15 WPH)*<br>• **3** downstream plasma resist strippers *(30 steps, 40 WPH)* | **Dual cassette load locks → central hexagonal vacuum transfer robot → bolt-on ICP/RIE chambers.** Segregated into FEOL Si/poly (2), dielectric/contact/via (3), and BEOL AlCu/TiN chlorine metal etch (2) |
@@ -3488,15 +3512,15 @@ Dropping one level below the cleanroom waffle slab shows why our opening budget 
 
 ## 6. Walking Route vs. Wafer Route: Following One 30-Day Shuttle (12 Stops)
 
-A visitor walks down the central spine once from West Receiving (`Bay R`) to East Outbound Shipping (`Bay X`, ~94 meters). **A wafer lot does not.** Between `Bay 0` and `Bay 7`, a 26-mask 180 nm planar CMOS shuttle lot is **re-entrant**: its two 25-wafer cassettes cycle back into `Bay 2` (Photolithography) **30 separate times** (four masks are used twice), visiting Thermal, Implant, Etch, Deposition, Wet Clean, CMP, and Inline Metrology after each mask layer (about 245 tool visits in our [draft process flow](https://github.com/universalfoundries/universalfoundries/blob/main/docs/process-flow.md), measurements included).
+A visitor walks down the central spine once from West Receiving (`Bay R`) to East Outbound Shipping (`Bay X`, ~94 meters). **A wafer lot does not.** Between `Bay 0` and `Bay 7`, a 27-mask 180 nm planar CMOS shuttle lot is **re-entrant**: its two 25-wafer cassettes cycle back into `Bay 2` (Photolithography) **30 separate times** (four masks are used twice), visiting Thermal, Implant, Etch, Deposition, Wet Clean, CMP, and Inline Metrology after each mask layer (about 245 tool visits in our [draft process flow](https://github.com/universalfoundries/universalfoundries/blob/main/docs/process-flow.md), measurements included).
 
-Commercial foundries take 60–110 days in the wafer line alone — plus months waiting for shuttle aggregation, external masks, and external OSAT packaging — because 95%-loaded tools force lots to sit in queues before every re-entrant step. Keeping spare tool capacity (~55% useful-hours share) and co-locating masks and COB assembly removes the outside queues. **The days below are the ambition, not our forecast.** Our [simulation](https://github.com/universalfoundries/universalfoundries/blob/main/docs/optimized-plan.md) averages about 118 days with these 82 tools, and 51 with 110:
+Commercial foundries take 60–110 days in the wafer line alone — plus months waiting for shuttle aggregation, external masks, and external OSAT packaging — because 95%-loaded tools force lots to sit in queues before every re-entrant step. Keeping spare tool capacity (~55% useful-hours share) and co-locating masks and COB assembly removes the outside queues. **The days below are the ambition, not our forecast.** Our [simulation](https://github.com/universalfoundries/universalfoundries/blob/main/docs/optimized-plan.md) averages about 114 days with these 82 tools on cautious assumptions, and 55 with 90 tools that prove reliable:
 
 | Stop & Timeline | Where the Lot Is | What Happens — and Why It Moves Faster |
 |---|---|---|
-| **1 · Day -1 (Inbound & Vaults)** | **Bay R → Bay S · Receiving, Airlock & N₂ Vaults** | Prime 200 mm wafers, pre-coated 6025 quartz blanks, and panelized `21×51 mm` 40-pin 0.1" castellated PCBs enter `Bay R`, pass through the two-stage IPA wipe-down airlock, and stage in `Bay S` alongside the N₂-stored reusable pad plate (1 of 26 a run), archived reorder mask sets ($0 mask cost), and 2–8 °C DUV resists |
+| **1 · Day -1 (Inbound & Vaults)** | **Bay R → Bay S · Receiving, Airlock & N₂ Vaults** | Prime 200 mm wafers, pre-coated 6025 quartz blanks, and panelized `21×51 mm` 40-pin 0.1" castellated PCBs enter `Bay R`, pass through the two-stage IPA wipe-down airlock, and stage in `Bay S` alongside the N₂-stored reusable pad plate (1 of 27 a run), archived reorder mask sets ($0 mask cost), and 2–8 °C DUV resists |
 | **2 · Day 0 (Tue 24:00)** | **Bay 0 · Clockwork Freeze & Tartan Tiler** | Shuttle closes on schedule regardless of paid fill: Full (`3.48×3.48 mm`), Half (`1.70×3.48 mm`), and Quad (`1.70×1.70 mm`) projects pack onto one tartan reticle with 100% straight saw streets, while unsold slots auto-fill with open SPICE sweeps and free open IP blocks |
-| **3 · Days 1–2** | **Bay 0 · In-House $12–25M Mask Shop** | Frozen pad/passivation plates pull from `Bay S` via the SMIF pass-through; ~25 new 6025 plates write on the Mycronic SLX (~35–45 min/plate), develop/etch in the enclosed MaskTrack, pass KLA D2DB + AI ADC (45-min scrap-and-rewrite instead of $1M FIB repair), pelliclize, and pass straight into `Bay 2` |
+| **3 · Days 1–2** | **Bay 0 · In-House $12–25M Mask Shop** | Frozen pad/passivation plates pull from `Bay S` via the SMIF pass-through; ~26 new 6025 plates write on the Mycronic SLX (~35–45 min/plate), develop/etch in the enclosed MaskTrack, pass KLA D2DB + AI ADC (45-min scrap-and-rewrite instead of $1M FIB repair), pelliclize, and pass straight into `Bay 2` |
 | **4 · Day 3** | **Bay 5 & Spine · 50-Wafer Cassette Launch** | Two 25-wafer cassettes (**50 wafers = 1,300 raw shots/reticle**) receive SEMI T7 laser-scribed genealogy IDs in `Bay 5` and roll down the 6.4 m spine on an operator's AI-dispatched cart — skipping $20–50M of rigid ceiling OHT rails |
 | **5 · Days 4–6** | **Bays 1, 2, 5, 4 · FEOL Wells, STI & Gate Oxide** | Shallow trench isolation (oxide/nitride, KrF litho, trench etch, CVD fill, `Bay 5` STI CMP), twin/triple-well implants (`Bay 4` + `Bay 1` anneal), zero-metal RCA pre-gate clean, and clean vertical-boat thermal gate-oxide growth + LPCVD poly-Si |
 | **6 · Days 7–9** | **Bay 2 · Amber-Bay 180 nm KrF Gate Litho** | Inside the 580 nm yellow room, a 248 nm KrF scanner bridged inline to a coat/develop track prints 180 nm polysilicon gates across 26 shots/wafer with zero commercial queue wait and zero manual send-ahead pilot wafers |
@@ -3521,7 +3545,7 @@ Doing that safely relies on the three-step progression in [`agent-architecture.m
 
 | Shuttle Stage | Open Stack & Agent Role | How Performance Improves vs. Legacy Closed Workflow | Hard Safety / Approval Bound |
 |---|---|---|---|
-| **1. Day -1 · Receiving & N₂ Vaults** | OCR Certificate-of-Analysis parser + RFID 2–8 °C thaw-clock + N₂ reticle-library lifecycle ledger | Links wafer/blank/resist batch IDs to final yield, stages the reusable pad mask (1 of 26 plates a run) and $0-mask reorder sets, and blocks un-thawed or expired CAR/COB epoxy | Electromagnetic dual-door airlock interlocks, N₂ O₂-depletion alarms, and two-person EHS chemical sign-off |
+| **1. Day -1 · Receiving & N₂ Vaults** | OCR Certificate-of-Analysis parser + RFID 2–8 °C thaw-clock + N₂ reticle-library lifecycle ledger | Links wafer/blank/resist batch IDs to final yield, stages the reusable pad mask (1 of 27 plates a run) and $0-mask reorder sets, and blocks un-thawed or expired CAR/COB epoxy | Electromagnetic dual-door airlock interlocks, N₂ O₂-depletion alarms, and two-person EHS chemical sign-off |
 | **2. Day 0 · Freeze & Tartan Tiling** | Open-PDK CI/CD (`KLayout`/`Magic`/`Netgen`) + tartan straight-street packer + `BoTorch` OPC/SPICE Experiment Planner | Collapses 2–6 weeks of manual CAD review into <12 hrs overnight, mixing 63–252 full/half/quad tiles/reticle and filling excess ramp-up slots with closed-loop OPC/ILT litho gauges, SPICE arrays & free IP | Customer tiles run frozen validated OPC & deterministic DRC/MRC gates; experimental agent OPC/ILT stays sandboxed in unsold slots |
 | **3. Days 1–2 · In-House Mask Shop** | Differentiable open OPC/ILT (calibrated on `Bay 2` scanner data) + ViT/CNN AI ADC + Hopkins printability gate | Writes stepper-matched serifs/SRAFs/ILT at $0 extra SLX raster write time, cuts MPW nuisance defect review 80–95%, and replaces a $1M FIB repair bottleneck with 45-min plate rewrite | Deterministic MRC, CD, registration, and aerial-image bridging gates before any reticle crosses `Bay 0 → Bay 2` |
 | **4. Day 3 · Cassette Launch & Dispatch** | Open SEMI T7 OCR genealogy + Event-Driven RL Q-time dispatcher → operator tablets & Year 4 humanoid gRPC API | Replaces $20–50M of rigid ceiling OHT with dynamic software routing across mismatched bays, enforcing strict clean-to-furnace Q-times and capturing task traces for night-shift robots | Barcode/RFID cassette-to-tool handshake blocks loading a metal-contaminated cassette into an FEOL tool |
@@ -3588,7 +3612,7 @@ No veteran 200 mm integration, equipment, mask, or packaging engineer has audite
 1. **Contamination segregation vs. spare count (82 tools):** Are 7 dry etchers, 8 wet benches, 11 furnace tubes, and 5 CMP polishers enough to maintain strict pre-metal (FEOL) vs. post-metal (Al/Cu/W/Co/Ti) separation *and* survive a single tool down without stalling a 30-day hot lot?
 2. **Track-to-scanner pairing (4 tracks, 5 scanners):** In `Bay 2` we budget 3 KrF scanners and 2 full-field i-line scanners against 4 coat/develop tracks. Should that be 5 inline tracks (1:1 bridged) plus a standalone rework/offline developer, or is 1 offline scanner workable at 1,500 WSPM?
 3. **Cluster mainframe vs. chamber counting:** Our model prices `Dry etcher` (7), `Metal deposition` (4), `General insulator deposition` (3), `Gap-fill oxide deposition` (3), and `Tungsten deposition` (2) as complete tool footprints ($90k–$500k used, plus $250k–$500k move/install each). Does each count match multi-chamber cluster mainframes (e.g., Centura / Endura / Novellus Concept) at our step count and WPH?
-4. **In-house $12–25M mask shop & N₂ reticle vault (`Bay 0` + `Bay S`):** At 1,300–7,500 plates/year (52–300 runs/year), does a 1-shift (expanding to multi-shift) Mycronic SLX + enclosed 6025 MaskTrack + KLA D2DB cell with 45-minute scrap-and-rewrite (no FIB repair) and an N₂ archive for $0-mask graduation re-runs hold up operationally inside ~2,000–3,000 sq ft?
+4. **In-house $12–25M mask shop & N₂ reticle vault (`Bay 0` + `Bay S`):** At 1,300–7,500 plates/year (52–288 runs/year), does a 1-shift (expanding to multi-shift) Mycronic SLX + enclosed 6025 MaskTrack + KLA D2DB cell with 45-minute scrap-and-rewrite (no FIB repair) and an N₂ archive for $0-mask graduation re-runs hold up operationally inside ~2,000–3,000 sq ft?
 5. **Tartan straight-scribe dicing & `21×51 mm` 0.1" COB glob-top line (`Bay 7` + `Bay 8`, $5–15M):** With `80 µm` straight saw streets across mixed `3.56 mm` and `1.78 mm` tartan pitches, followed by automated KGD wire-bonding (`140–318 µm` pad pitch) and dam-and-fill liquid glob-top encapsulation on `21 × 51 mm` castellated FR-4 panels, what equipment cell hits 3-day turnaround and clean MSL3/thermal-cycle reliability?
 6. **Sub-fab utilities & gas safety staffing floor (`B1`):** In our 10× AI scenario, total staff drops from 270 to **27 (~5–6 people on site per shift, 24/7)**. What is the true regulatory and EHS minimum shift headcount for emergency response on toxic/pyrophoric specialty gases (SiH₄, Cl₂, WF₆, dopants) and HF wet benches?
 7. **Humanoid / mobile-manipulator readiness & dock rigging (`Bay R` + Spine):** Before cleanroom-shrouded bimanual robots earn a night-shift role in Years 3–5, what physical aisle widths, dock/airlock rigging clearances, SMIF vs. open-cassette latch standards, and ISO Class 5 particle envelopes should be frozen on Day 1?
@@ -3627,7 +3651,7 @@ Universal Foundries is a nonprofit. We treat yearly support as funding for a pub
 | **Capital** | **234** | **690** | |
 | **With running costs before opening, Southeast Asia** | **294** | **884** | |
 
-**This is the lower-cost starting set: 82 tools and one mask writer.** Our [simulation](https://github.com/universalfoundries/universalfoundries/blob/main/docs/optimized-plan.md) puts it at about 118 days a run. Getting nine runs in ten back within 60 days takes 110 tools and a second writer, about $39–126M more to open.
+**This budget is for 82 tools and one mask writer.** Our [simulation](https://github.com/universalfoundries/universalfoundries/blob/main/docs/optimized-plan.md) puts that at about 114 days a run on cautious assumptions. We now recommend opening with 90 tools, about $8–24M more, which should bring nine runs in ten back within 60 days if the tools prove reliable. If they do not, it takes 111 tools. With a second writer, that is about $40–126M more than this budget.
 
 **An existing cleanroom would cut this to about $210–660M,** after paying to refit it.
 
@@ -3647,14 +3671,14 @@ The base is the low end. It assumes 270 staff plus the open team, close to the m
 
 ## The whole ask
 
-Opening plus five operating years, $M, after income from chips. "Full demand" is the ramp in [`ownership-and-early-loading.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/ownership-and-early-loading.md). Shared runs stop at 300 a year, all that one mask writer can supply at 25 new plates a run.
+Opening plus five operating years, $M, after income from chips. "Full demand" is the ramp in [`ownership-and-early-loading.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/ownership-and-early-loading.md). Shared runs stop at 288 a year, all that one mask writer can supply at 26 new plates a run.
 
 | Location | Full demand | Half | A quarter | A tenth |
 |---|---:|---:|---:|---:|
-| Southeast Asia | 426–1,116 | 437–1,128 | 446–1,137 | 452–1,143 |
-| Japan | 511–1,224 | 522–1,236 | 531–1,245 | 537–1,251 |
-| Western Europe | 577–1,308 | 589–1,320 | 598–1,329 | 603–1,335 |
-| United States | 665–1,421 | 677–1,432 | 686–1,441 | 691–1,447 |
+| Southeast Asia | 426–1,117 | 438–1,128 | 447–1,137 | 452–1,143 |
+| Japan | 511–1,225 | 523–1,236 | 532–1,245 | 537–1,251 |
+| Western Europe | 578–1,309 | 589–1,321 | 598–1,329 | 603–1,335 |
+| United States | 666–1,421 | 677–1,433 | 686–1,442 | 691–1,447 |
 
 **The total moves little with demand,** because most of the cost is having a fab at all. What changes is how many people it serves.
 
@@ -3664,8 +3688,8 @@ Southeast Asia, first five operating years:
 
 | Demand | Paid designs | Open tiles | Yearly support per design | With opening cost |
 |---|---:|---:|---:|---:|
-| Full | 31,404 | 14,436 | $4,200–7,400 | $13,600–35,500 |
-| Half | 19,902 | 9,018 | $7,200–12,200 | $22,000–56,700 |
+| Full | 30,900 | 14,220 | $4,300–7,500 | $13,800–36,200 |
+| Half | 19,902 | 9,018 | $7,200–12,300 | $22,000–56,700 |
 | A quarter | 9,951 | 4,509 | $15,400–25,400 | $44,900–114,300 |
 | A tenth | 3,969 | 1,791 | $39,900–65,100 | $113,900–287,900 |
 
@@ -3675,9 +3699,9 @@ Open tiles are slots left for experiments and circuit blocks. They exclude the t
 - **For access alone, bought wafers are far cheaper.** The four-run test in [`demand-test.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/demand-test.md) costs about $9,800 a design at 42 designs a run, including set-up. Compare that with the lower rows here.
 - **So the public case rests on what only the fab can give:** open recipes and production data, a line to test ideas on, and speed.
 
-**No income from production orders is counted.** At full demand, shared runs use five-sixths of the wafers by year 5. We plan for production orders to go to a partner fab.
+**No income from production orders is counted.** At full demand, shared runs use four-fifths of the wafers by year 5. We plan for production orders to go to a partner fab.
 
-**Full demand is optimistic.** It averages about 6,300 full-size designs a year. Our fastest growth case in [`maker-demand.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/maker-demand.md) averages about 4,600.
+**Full demand is optimistic.** It averages about 6,200 full-size designs a year. Our fastest growth case in [`maker-demand.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/maker-demand.md) averages about 4,600.
 
 **Speed.** With 30 days to redesign, one team gets about one try a year today (0.8–1.4). At 60 days and weekly runs it gets 3.9, and at 30 days 5.7, if there is no queue.
 
@@ -3715,11 +3739,11 @@ AI is lowering the skill barrier. As design gets easier, making the chip becomes
 
 ## What we found
 
-1. **It takes very few people.** Our plan averages about 6,300 full-size designs a year over five years. One person in a million worldwide, making one design a year, would more than cover it. **The plan is above all four growth cases below,** whose averages run from about 400 to 4,600.
-2. **Growth matters more than anything else.** If small designs keep growing at their three-year average, we need about 355 runs in 2034, more than the 300 we can make. At the slowest rate seen, we need 29.
-3. **A busy fab still needs support.** Most new makers want small, cheap chips, which we would sell close to cost. Support falls from $31M to $25M a year on the three-year average, not to zero.
+1. **It takes very few people.** Our plan averages about 6,200 full-size designs a year over five years. One person in a million worldwide, making one design a year, would more than cover it. **The plan is above all four growth cases below,** whose averages run from about 400 to 4,600.
+2. **Growth matters more than anything else.** If small designs keep growing at their three-year average, we need about 355 runs in 2034, more than the 288 we can make. At the slowest rate seen, we need 29.
+3. **A busy fab still needs support.** Most new makers want small, cheap chips, which we would sell close to cost. Support falls from $32M to $25M a year on the three-year average, not to zero.
 4. **The value for money becomes very good.** On that path, support per design falls from about $900 in 2030 to about $110 in 2034.
-5. **The fab could fill by 2033.** It can make 300 runs a year, which is all that one mask writer can supply. The wafer line could make 360. If growth continues at the latest rate, we pass that in 2033.
+5. **The fab could fill by 2033.** It can make 288 runs a year, which is all that one mask writer can supply. The wafer line could make 360. If growth continues at the latest rate, we pass that in 2033.
 
 ## How few people it takes
 
@@ -3755,8 +3779,8 @@ What that means for the fab:
 |---|---:|---:|---:|---:|
 | Slowest year seen | 11 | 29 | 600 | $33M |
 | Its own 2027 forecast | 20 | 88 | 1,800 | $31M |
-| Three-year average | 45 | 355, over the limit | 7,300 wanted, about 6,100 made | $25M |
-| Latest year | 81 | 643, over the limit | 13,200 wanted, about 6,200 made | $25M |
+| Three-year average | 45 | 355, over the limit | 7,300 wanted, about 5,900 made | $25M |
+| Latest year | 81 | 643, over the limit | 13,200 wanted, about 5,900 made | $25M |
 
 Support is the low end for Southeast Asia and leaves out income from production orders. We assume weekly runs even when they are not full, to protect turnaround.
 
@@ -3765,7 +3789,7 @@ Support is the low end for Southeast Asia and leaves out income from production 
 | Offer | Price | What they get | Our direct cost |
 |---|---:|---|---:|
 | Small design | $100 | One shared chip on a board, with a demo board | about $91 |
-| Quarter tile | $500 | 100 tested bare chips of their own | about $502 |
+| Quarter tile | $500 | 100 tested bare chips of their own | about $505 |
 | Full tile | $2,500 | About 760 tested bare chips early on, 1,000 at 80% yield | about $1,400 |
 
 Details are in [`cost-per-die.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/cost-per-die.md).
@@ -3787,7 +3811,7 @@ Only the last has evidence behind it: wafer.space's second run had 54 whole-die 
 ## What this changes
 
 - **Lead with small and quarter-size chips.** They bring in people. Full-size designs bring in most of the income.
-- **Leave room to grow.** Going past 300 runs a year needs a second mask writer, about $3–9M. Going past 360 also needs more tools. The ramp in [`ownership-and-early-loading.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/ownership-and-early-loading.md) reaches 500 runs in year 5; the budget now stops it at 300.
+- **Leave room to grow.** Going past 288 runs a year needs a second mask writer, about $3–9M. Going past 360 also needs more tools. The ramp in [`ownership-and-early-loading.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/ownership-and-early-loading.md) reaches 500 runs in year 5; the budget now stops it at 288.
 - **Keep asking for lasting support.** AI-driven demand would make the fab more useful. It would not make it pay for itself at these prices.
 
 ## Limits
@@ -3858,7 +3882,7 @@ We count each paid design at $9,762, its cost on bought wafers ([`demand-test.md
 
 | Demand | Designs a year | Data users needed to cover yearly support | With opening cost spread over 20 years |
 |---|---:|---:|---:|
-| Full | 6,281 | 0 | 0–11,400 |
+| Full | 6,180 | 0 | 0–11,800 |
 | Half | 3,980 | 0–3,800 | 1,000–21,000 |
 | A quarter | 1,990 | 2,500–12,100 | 5,700–29,300 |
 | A tenth | 794 | 5,300–17,100 | 8,600–34,300 |
@@ -4064,31 +4088,31 @@ Korean press puts the Samsung sale at several tens of billions of won for about 
 
 **The plan in brief:** a nonprofit, open 180 nm fab built from used 200 mm tools. It would make 1,500 wafers a month in shared runs of 50 wafers. The [draft flow](https://github.com/universalfoundries/universalfoundries/blob/main/docs/process-flow.md) has 146 steps, 30 exposures and five aluminum metal layers. Our goal is nine runs in ten back within 60 days.
 
-**If you have ten minutes, answer Q1 to Q3.**
+**If you have ten minutes, answer Q1 to Q3.** We have also collected [what public sources say](https://github.com/universalfoundries/universalfoundries/blob/main/docs/engineer-question-research.md).
 
 ## Keeping used tools running
 
-**Q1. How much of the time is a well-kept used tool ready to run?** We assume 75% for every type. At 65%, our average run slips from 51 days to 71. Which types are much better or worse?
+**Q1. How much of the time is a well-kept used tool ready to run?** We assume 75% for every type. With 111 tools, dropping to 65% takes our average run from 52 days to 73. Which types are much better or worse?
 
-**Q2. How long does a typical repair take, including getting parts and requalifying the tool?** We assume 24 hours. At 72 hours, fewer than half our runs make 60 days.
+**Q2. How long does a typical repair take, including getting parts and requalifying the tool?** We assume 24 hours. At 72 hours, only about a third of our runs make 60 days. At 10 hours, with tools ready 80% of the time, 90 tools would be enough.
 
 **Q3. Which used tools should we avoid,** because parts are gone, the software is locked, or only the maker can fix them? Which models would you buy?
 
-**Q4. How many maintenance people would 110 tools need?** Our assumptions imply about 28 breakdowns a day.
+**Q4. How many maintenance people would 90 to 111 tools need?** Our assumptions imply 28 to 43 breakdowns a day.
 
 ## The tool list
 
 **Q5. Which tools can safely share work, and which must stay apart?** We have 8 wet benches, split only into before metal and after metal. We suspect that is too simple.
 
-**Q6. Is anything missing, or badly short?** The full list of 110 is in [the plan](https://github.com/universalfoundries/universalfoundries/blob/main/docs/optimized-plan.md). For example, do we need a tool to clean the back of the wafer?
+**Q6. Is anything missing, or badly short?** The full list is in [the plan](https://github.com/universalfoundries/universalfoundries/blob/main/docs/optimized-plan.md). For example, do we need a tool to clean the back of the wafer?
 
-**Q7. How much time goes to things we left out?** These are changing implant species, scheduled maintenance, first-wafer checks, and time limits between cleaning and furnace steps.
+**Q7. How much time goes to things we left out?** We allow one hour each time an implanter changes element. We leave out scheduled maintenance, first-wafer checks, and time limits between cleaning and furnace steps.
 
 **Q8. Is 30 minutes a visit fair for moving and loading a lot** without automated handling? Each run makes 301 tool visits in our model.
 
 ## The process
 
-**Q9. Can the 1.8 V PMOS share its extension implant with the other PMOS transistors?** We assume the P+ plate can serve them all. If it is too deep for a 0.18 µm gate, we need another plate.
+**Q9. Does the 1.8 V PMOS need its own extension implant, apart from the other PMOS transistors?** We now assume it does, which costs one more plate a run. Could angled implants after the gate save it?
 
 **Q10. Can we use the three threshold plates twice,** for the threshold and extension implants? If not, we need three more plates a run.
 
@@ -4105,7 +4129,115 @@ We will change the assumptions, rerun the [simulation](https://github.com/univer
 
 ---
 
-<!-- Chapter 33. Reviewing This Whitepaper with an LLM — docs/review-guide.md -->
+<!-- Chapter 33. What Public Sources Say About Those Questions — docs/engineer-question-research.md -->
+
+# What Public Sources Say About Our Engineer Questions
+
+> **Status: Draft (25 December 2026).** A web search on the twelve [questions for a fab engineer](https://github.com/universalfoundries/universalfoundries/blob/main/docs/engineer-questions.md), done by AI. It narrows some guesses and does not replace an engineer. The [main plan](https://github.com/universalfoundries/universalfoundries/blob/main/docs/optimized-plan.md) now uses these results.
+
+## What we found
+
+1. **Our uptime and repair guesses look cautious.** Real 200 mm fabs mostly reported tools ready about 75–95% of the time. We had assumed 75%.
+2. **That could remove the need for many extra tools.** At 80% and 10-hour repairs, our simulation needs 90 tools to meet our goal, not 111. We cannot assume old tools will do that well.
+3. **Our turnaround is still ambitious.** The plan needs about 1.5 days per mask layer. Most fabs in the same survey took 2 to 2.5, which would be about 70–85 days for us.
+4. **We may have too many staff.** Two 200 mm fabs offered for sale had about one person per tool. We assume about three.
+5. **The 1.8 V PMOS needs a closer look.** A published 1.8 V and 3.3 V process gives each PMOS its own extension mask.
+
+## Keeping tools running (Q1–Q4)
+
+**Uptime.** Berkeley [surveyed ten 200 mm fabs](https://people.eecs.berkeley.edu/~hodges/CSM_final_rept.pdf) between 1996 and 2000. Its figures also count maintenance, engineering work and requalification as time a tool is not ready. We read these from its charts, using each fab's latest year:
+
+| Tool | Ready, most fabs | Worst fab |
+|---|---:|---:|
+| Metal etch | 82–90% | 74% |
+| Oxide etch | 85–95% | 80% |
+| Insulator and other CVD | 83–94% | 74% |
+| Metal deposition | 86–96% | 69% |
+| Medium-current implanter | 85–94% | 80% |
+| High-current and high-energy implanter | 78–91% | 64% |
+| Polisher | 74–85% | 65% |
+
+The best steppers reached about 95%. **Those tools were nearly new, in large fabs with vendor support.** Ours would be about 25 years older. University labs show the risk: one [reported](https://www.wnf.uw.edu/wp-content/uploads/2018/11/WNF-Annual-Report.pdf) more than 95% on many tools, but 66% on an aging etcher that then stayed down for three months.
+
+**Repairs.** We found no measured repair times for used 200 mm tools. A [public test model of a modern fab](https://github.com/prosysscience/PySCFabSim-release) assumes each tool breaks once a week, for these average times:
+
+| Tool | Average repair, hours |
+|---|---:|
+| Lithography | 12 |
+| Implant, insulator deposition | 10 |
+| Metal deposition | 8 |
+| Etch, wet clean, polish | 3–4 |
+| Furnace | 2.5 |
+
+At that rate 111 tools would break about 16 times a day, not the 28 our cautious case implies. Waiting for parts could make our repairs much longer.
+
+**What it does to turnaround.** Average days, with the share of runs back within 60 days:
+
+| Tools ready | Average repair | 84 tools, our budget corrected | 90 tools | 111 tools |
+|---:|---:|---:|---:|---:|
+| 75% | 24 hours | 114 (0%) | 90 (0%) | 52 (92%) |
+| 75% | 10 hours | 74 (0%) | 66 (10%) | 47 (100%) |
+| 80% | 24 hours | 82 (0%) | 68 (12%) | 46 (99%) |
+| 80% | 10 hours | 61 (48%) | 55 (91%) | 43 (100%) |
+| 85% | 10 hours | 51 (99%) | 47 (100%) | 40 (100%) |
+
+**Buying reliable tools and stocking parts may be worth more than buying 21 extra tools.**
+
+**Which tools to buy.**
+
+- **ASML PAS 5500 scanners look like the safer lithography choice.** A [news report](https://www.tomshardware.com/tech-industry/russia-bypasses-sanctions-and-keeps-making-chips-on-decades-old-asml-litho-machines-report) says ASML plans to support them through 2035. We have not confirmed that with ASML.
+- **They may cost more than our low estimates.** One used-tool dealer lists them at [$450,000 as is and $750,000 refurbished](https://caladansemi.com/blog/used-semiconductor-equipment-price-index-q2-2026), and [$0.8–1.5M](https://caladansemi.com/blog/state-of-used-semiconductor-equipment-market-2026) elsewhere. We allow $450,000–1.4M for a KrF scanner and $300,000–1M for an i-line, refurbished. The dealer is selling, so treat its figures with care.
+- **Implanter parts are sold by independent suppliers,** such as [Plansee](https://ionimplant.plansee.com/). We found no official end-of-support dates.
+
+**Staff.**
+
+| Fab | Staff | Front-end tools | Staff per tool |
+|---|---:|---:|---:|
+| [Greenock, Scotland](https://atreg.com/wp-content/uploads/2016/07/TI-Greenock-Scotland-fab-brochure.pdf), 150 and 200 mm | 321 | 269 | 1.2 |
+| [A US 200 mm fab for sale, 2024](https://atreg.com/newsletters/atreg-fab-disposition-newsletter-and-semi-update-q3-2024/) | about 200 | about 200 | 1.0 |
+| Our plan, today's staffing | about 283–318 | 90–111 | 2.9–3.1 |
+| Our plan, 10× AI | about 28–32 | 90–111 | 0.3 |
+
+Both fabs run simpler processes than ours, and the figures come from a sales agent. Our staff also run the mask shop, test and packaging. Even so, **our staffing at today's pace looks high, and the 10× case would be three to four times leaner than either fab.**
+
+## The tool list (Q5–Q8)
+
+- **Sharing tools (Q5).** Sources agree on keeping metal away from gate oxide steps, but mostly discuss copper, which we do not use. We found no rule for how many wet benches to keep apart. **This still needs an engineer.**
+- **Cleaning the back of the wafer (Q6).** Particles there [lift the wafer and blur the image](https://patents.google.com/patent/US7045019). We already list scrubbers, but a wet bench alone may not be enough.
+- **Changing implant species (Q7).** The same public test model charges 60 to 80 minutes a change on some implanters. We now charge one hour and run matching lots together, which adds less than a day.
+- **Cleaning before gate oxide (Q7).** One engineer [recalls a 30-minute limit](https://mtl.mit.edu/pipermail/labnetwork/2015-March/001784.html) at a production fab. If ours is similar, the furnace must be free before cleaning starts.
+- **Moving lots (Q8).** Models assume [one minute each to load and unload a cart](https://informs-sim.org/wsc00papers/208.PDF), plus walking, or 5 to 10 minutes a move by robot. Our 30 minutes allows for waiting for a person. Cutting it to 15 would save about 4 days a run.
+
+## The process (Q9–Q12)
+
+- **Sharing the PMOS extension (Q9): doubtful.** A [patent](https://patents.google.com/patent/US6217357B1/en) for 1.8 V and 3.3 V transistors uses a separate mask for each PMOS. The 1.8 V one also gets an extra "pocket" implant, to control its short gate. A [Motorola 180 nm process](https://lage.physics.ucdavis.edu/support_files/electronics_papers/Yeap_2000_00852805.pdf) says it saves one PMOS extension mask by setting the core transistors with angled implants after the gate. **So we now plan for one more plate,** which means 26 new plates a run and about 288 runs a year from one writer. Simulation may show we can save it.
+- **Using threshold plates twice (Q10): plausible, and there may be a better way.** A [patent application](https://patents.google.com/patent/US20020052083A1/en) does the extension and threshold implants through the same mask pattern, after the gate is formed. That could remove up to three exposures, not just plates. It is worth simulating.
+- **Protecting the 4 nm oxide (Q11): add nitrogen.** [One patent](https://patents.google.com/patent/US5880040A/en) says growing the oxide in N₂O and then annealing it in NO strongly slows boron. It says N₂O alone may not be enough. This needs an NO gas supply, which we have not costed.
+- **10 V transistors (Q12): promising.** Texas Instruments [reported](https://manuscript.isc.ac/Inventory/49/1514330.htm) transistors in a 0.18 µm process that break down above 10 V, with no process changes. The n-type uses the n-well as its drain, and the p-type an isolated p-well. **But they were rated for 5 V.** Running at 10 V needs a higher breakdown voltage and thicker gate oxide.
+
+Patents may still be in force or may limit what we can use. We cite them as public descriptions, and have not checked their status.
+
+## What we changed
+
+1. **The plan now has two cases:** 90 tools with good upkeep, and 111 on cautious assumptions.
+2. **The simulation now includes implanter changeovers.** It still leaves out the gate-oxide time limit.
+3. **The flow has one more mask plate,** for the PMOS extension.
+
+**Still to do:** recheck staffing by role, and do not promise 60 days yet. Few fabs in the survey were that quick per layer.
+
+## What we could not find
+
+- Measured repair times for used 200 mm tools, or uptime for tools as old as ours will be.
+- How many technicians a small fab needs per tool.
+- Which wet benches can safely share work.
+- Published extension settings for a shared 1.8 V and 3.3 V PMOS.
+
+**These are the questions to put to an engineer first.**
+
+
+---
+
+<!-- Chapter 34. Reviewing This Whitepaper with an LLM — docs/review-guide.md -->
 
 # Reviewing the Whitepaper with an LLM
 
@@ -4392,14 +4524,14 @@ same 70% fill. The carrier price is reviewer-reported, not a quote.
 
 --- 7. Ship Every Good Chip for $2,500 (Full Tile, 180 nm) ---
 Wafers  Delivered as  Yield   Chips  Price each  Direct each  Direct/slot
-    25      bare_die    59%     377       $6.63        $2.83       $1,067
-    25      bare_die    80%     512       $4.88        $2.10       $1,075
-    25         qfn48    59%     362       $6.91        $4.91       $1,776
-    25         qfn48    80%     492       $5.08        $4.11       $2,021
-    50      bare_die    59%     757       $3.30        $1.90       $1,436
-    50      bare_die    80%   1,027       $2.43        $1.41       $1,453
-    50         qfn48    59%     726       $3.44        $3.87       $2,812
-    50         qfn48    80%     986       $2.54        $3.35       $3,304
+    25      bare_die    59%     377       $6.63        $2.86       $1,078
+    25      bare_die    80%     512       $4.88        $2.12       $1,086
+    25         qfn48    59%     362       $6.91        $4.94       $1,787
+    25         qfn48    80%     492       $5.08        $4.13       $2,032
+    50      bare_die    59%     757       $3.30        $1.91       $1,447
+    50      bare_die    80%   1,027       $2.43        $1.43       $1,464
+    50         qfn48    59%     726       $3.44        $3.89       $2,823
+    50         qfn48    80%     986       $2.54        $3.36       $3,315
 Bare-die handling costs are placeholders. Fab running costs are not included.
 ```
 
@@ -4914,7 +5046,7 @@ United States
 
 ```text
 === Draft 180 nm-Class Process Flow: 1.8, 3.3, 5, 6, 10 V Transistors ===
-146 steps, 30 exposures, 26 mask plates
+146 steps, 30 exposures, 27 mask plates
 Against SKY130: 88 kept, 26 changed, 32 new; 46 of its 171 steps left out
 
 Module                           Steps  Exposures  Tool visits
@@ -4956,57 +5088,59 @@ High-energy implanter                  3            3
 ## E9c. Cheapest Tool Set for a Turnaround Goal
 
 ```text
-=== Cheapest Tool Set for 44 Days by the Formula, 1,500 Wafers a Month ===
+=== Cheapest Tool Set for 45 Days by the Formula, 1,500 Wafers a Month ===
 The formula runs optimistic. fab_line_sim.py gives the turnaround to expect.
-                                                  Now  Best
-KrF scanner                                         3     3
-i-line scanner, full field                          2     4
-Coat and develop track                              4     5
-Line-width microscope                               2     3
-Overlay metrology                                   2     3
-Dry etcher                                          7    10
-Resist strip                                        4     7
-Wet bench                                           8     8
-Medium-current implanter                            2     3
-High-current implanter                              1     2
-High-energy implanter                               2     2
-Furnace tube                                       11    14
-Rapid heating                                       3     4
-Metal deposition                                    4     7
-General insulator deposition                        3     6
-Gap-fill oxide deposition                           3     5
-Tungsten deposition                                 2     3
-Polisher                                            5     6
-Film thickness metrology                            2     2
-Defect inspection                                   2     2
-Defect review microscope and particle counter       2     2
-Wafer sorters, laser marker and scrubbers           5     5
-Resistance, stress and electrical test              4     4
-Total                                              83   110
+'Start' needs tools ready 80% of the time and 10-hour repairs. 'Full' is the cautious case.
+                                                  Now  Start  Full
+KrF scanner                                         3      2     3
+i-line scanner, full field                          2      2     4
+Coat and develop track                              4      3     5
+Line-width microscope                               2      2     3
+Overlay metrology                                   2      2     3
+Dry etcher                                          7      8    10
+Resist strip                                        4      5     7
+Wet bench                                           8      6     8
+Medium-current implanter                            2      3     4
+High-current implanter                              2      2     3
+High-energy implanter                               2      2     2
+Furnace tube                                       11     12    14
+Rapid heating                                       3      4     4
+Metal deposition                                    4      5     6
+General insulator deposition                        3      5     6
+Gap-fill oxide deposition                           3      4     5
+Tungsten deposition                                 2      2     3
+Polisher                                            5      6     6
+Film thickness metrology                            2      2     2
+Defect inspection                                   2      2     2
+Defect review microscope and particle counter       2      2     2
+Wafer sorters, laser marker and scrubbers           5      5     5
+Resistance, stress and electrical test              4      4     4
+Total                                              84     90   111
 
 --- Cheapest Set for Each Formula Goal, second mask writer included ---
   Days  Tools   To open, $M
-    55     96       315-955
-    50    101       322-975
-    46    106       329-997
-    44    110     334-1,014
-    42    116     342-1,041
-    40    125     354-1,077
-    38    146     382-1,169
-    36   Cannot reach 36 days; the floor is about 36.7
+    55     98       318-964
+    50    104       326-988
+    47    108     332-1,006
+    45    111     336-1,020
+    43    117     344-1,048
+    41    126     356-1,084
+    39    145     381-1,165
+    37   Cannot reach 37 days; the floor is about 37.4
 
 --- What 1.8 V Costs ---
-With 1.8 V  26 plates, 30 exposures, 110 tools, 300 runs a year from one mask writer
+With 1.8 V  27 plates, 30 exposures, 111 tools, 288 runs a year from one mask writer
 Without     23 plates, 25 exposures, 101 tools, 341 runs a year from one mask writer
-Without reusing the three threshold plates: 268 runs a year
+Without reusing the three threshold plates: 259 runs a year
 The plan needs 360 runs a year, so it needs a second mask writer
 
-Repairs: about 28 tools down at a time, and 28 new breakdowns a day
+Start: about 18 tools down at a time, and 43 new breakdowns a day
+Full: about 28 tools down at a time, and 28 new breakdowns a day
 
---- Donations: expected gifts among the best set ---
+--- Donations: expected gifts among the full set ---
 Few          15 tools, saving $2-7M
-Likely       30 tools, saving $4-13M
-Many         49 tools, saving $6-21M
+Likely       31 tools, saving $4-14M
+Many         49 tools, saving $6-22M
 A free tool saves only 28%-30% of its installed cost
 Expected saving, before contingency              Tools  Chance     $k
 Furnace tube                                        14     45%    709
@@ -5014,15 +5148,15 @@ Wet bench                                            8     30%    660
 Dry etcher                                          10     35%    542
 Polisher                                             6     20%    414
 Wafer sorters, laser marker and scrubbers            5     35%    376
-Metal deposition                                     7     15%    368
 Resistance, stress and electrical test               4     40%    344
+Metal deposition                                     6     15%    315
 Coat and develop track                               5     20%    275
+High-current implanter                               3     15%    270
 Gap-fill oxide deposition                            5     20%    270
 General insulator deposition                         6     20%    240
+Medium-current implanter                             4     15%    240
 Resist strip                                         7     40%    238
 i-line scanner, full field                           4     15%    210
-High-current implanter                               2     15%    180
-Medium-current implanter                             3     15%    180
 Rapid heating                                        4     25%    175
 High-energy implanter                                2     10%    160
 Film thickness metrology                             2     40%    160
@@ -5034,11 +5168,15 @@ Defect inspection                                    2     10%     80
 KrF scanner                                          3      5%     75
 
 --- Money to Open, $M ---
-                                       Today    AI 10x
-Now, new cleanroom                   295-888   239-707
-Now, existing cleanroom              211-666   169-515
-Best, new cleanroom                334-1,014   270-809
-Best, existing cleanroom             242-767   193-596
+                                             Today    AI 10x
+Now, new cleanroom                         296-894   240-712
+Now, existing cleanroom                    212-671   170-519
+Start, one writer, new cleanroom           304-918   246-730
+Start, one writer, existing cleanroom      218-689   174-533
+Start, new cleanroom                       307-930   249-743
+Start, existing cleanroom                  221-702   178-546
+Full, new cleanroom                      336-1,020   272-814
+Full, existing cleanroom                   243-772   195-601
 ```
 
 ## E9d. Simulated Turnaround
@@ -5046,16 +5184,21 @@ Best, existing cleanroom             242-767   193-596
 ```text
 === Days From Run Close to Chips, Simulated ===
                                  Tools  Formula  Average  9 in 10 by  Within 60
-Current tools                       83       90      118         136         0%
-Best tools                         110       44       51          58        94%
-Best, runs not split               110       57       59          66        61%
-Best, tools ready 65%              110       54       71          81         5%
-Best, repairs take 72 hours        110       56       63          79        44%
-Best, both                         110       78      111         133         0%
-Best, tools ready 85%              110       38       41          46       100%
-Best, 1,250 wafers a month         110       41       49          56        97%
-Fewer tools (formula 50 days)      101       50       58          66        65%
-More tools (formula 40 days)       125       40       46          53        99%
+Current tools                       84       99      114         127         0%
+Current, good upkeep                84       55       61          66        48%
+Start set, good upkeep              90       48       55          60        91%
+Start set, cautious                 90       73       90         101         0%
+Full set, cautious                 111       45       52          59        92%
+Full set, good upkeep              111       39       43          47       100%
+Full, no changeovers               111       44       51          59        93%
+Full, runs not split               111       58       60          68        50%
+Full, tools ready 65%              111       56       73          83         2%
+Full, repairs take 72 hours        111       58       66          84        36%
+Full, both                         111       82      115         140         0%
+Full, tools ready 85%              111       38       41          46       100%
+Start set, 1,200 wafers a month     90       43       49          53       100%
+Fewer tools (formula 50 days)      104       49       56          64        76%
+More tools (formula 40 days)       133       40       45          52        99%
 ```
 
 ## E10. Open Fab Budget at Today's Pace
@@ -5093,25 +5236,25 @@ United States        362-1,018
 
 --- 4. Yearly Support, Southeast Asia, Operating Years 1-5 ---
 Demand vs plan         Y1       Y2       Y3       Y4       Y5   Five years
-100%                32-52    31-51    26-46    22-42    20-40      132-232
+100%                32-52    31-51    27-47    22-42    20-40      133-233
 50%                 32-52    32-52    30-50    28-48    22-42      144-244
 25%                 32-52    32-52    31-51    30-50    28-48      153-253
 10%                 32-52    32-52    32-52    31-51    30-50      158-258
 
 --- 5. Whole Ask: Opening Plus Five Operating Years ---
 Location              100% demand     50% demand     25% demand     10% demand
-Southeast Asia          426-1,116      437-1,128      446-1,137      452-1,143
-Taiwan                  478-1,184      490-1,195      499-1,204      505-1,210
-Japan                   511-1,224      522-1,236      531-1,245      537-1,251
-Western Europe          577-1,308      589-1,320      598-1,329      603-1,335
-United States           665-1,421      677-1,432      686-1,441      691-1,447
+Southeast Asia          426-1,117      438-1,128      447-1,137      452-1,143
+Taiwan                  479-1,184      490-1,196      499-1,204      505-1,210
+Japan                   511-1,225      523-1,236      532-1,245      537-1,251
+Western Europe          578-1,309      589-1,321      598-1,329      603-1,335
+United States           666-1,421      677-1,433      686-1,442      691-1,447
 
 --- 6. What It Buys in Five Operating Years, Southeast Asia ---
 Demand      Paid designs  Open tiles   Yearly support per design   With opening cost
-100%              31,404      14,436                $4,201-7,386      $13,551-35,544
-50%               19,902       9,018               $7,223-12,248      $21,976-56,680
-25%                9,951       4,509              $15,355-25,404     $44,859-114,269
-10%                3,969       1,791              $39,898-65,093    $113,871-287,893
+100%              30,900      14,220                $4,298-7,535      $13,800-36,153
+50%               19,902       9,018               $7,234-12,259      $21,987-56,691
+25%                9,951       4,509              $15,366-25,415     $44,870-114,280
+10%                3,969       1,791              $39,909-65,104    $113,882-287,905
 
 --- 7. Design Tries a Year for One Team ---
 Today, 6-13 months, quarterly runs: 0.8-1.4
@@ -5121,10 +5264,10 @@ Today, 6-13 months, quarterly runs: 0.8-1.4
 --- 8. Users of Open Data Needed Each Year to Justify the Support, Southeast Asia ---
 Counts each paid design at $9,762 and each data user at $2,573-4,500 a year.
 Demand       Yearly support only   With opening cost
-100%                         0-0            0-11,383
-50%                      0-3,846        1,017-21,030
-25%                 2,473-12,099        5,736-29,283
-10%                 5,316-17,070        8,578-34,254
+100%                         0-0            0-11,834
+50%                      0-3,863        1,027-21,047
+25%                 2,478-12,108        5,741-29,292
+10%                 5,318-17,074        8,580-34,258
 ```
 
 ## E11. Open Fab Budget with a Tenfold AI Gain
@@ -5162,25 +5305,25 @@ United States          240-709
 
 --- 4. Yearly Support, Southeast Asia, Operating Years 1-5 ---
 Demand vs plan         Y1       Y2       Y3       Y4       Y5   Five years
-100%                21-39    20-38    15-33    10-29     8-26       74-165
-50%                 21-39    20-39    18-36    16-34    10-29       86-177
+100%                21-39    20-38    15-33    11-29     9-27       75-166
+50%                 21-39    20-39    18-37    16-34    11-29       86-177
 25%                 21-39    21-39    19-37    18-36    16-34       95-186
 10%                 21-39    21-39    20-39    20-38    19-37      101-192
 
 --- 5. Whole Ask: Opening Plus Five Operating Years ---
 Location              100% demand     50% demand     25% demand     10% demand
-Southeast Asia            312-870        324-881        333-890        338-896
-Taiwan                    316-874        328-886        337-895        342-900
-Japan                     318-876        330-888        339-897        345-903
-Western Europe            323-881        335-893        344-902        350-908
-United States             370-930        382-941        391-950        396-956
+Southeast Asia            313-871        324-882        333-891        338-896
+Taiwan                    317-875        328-886        337-895        342-900
+Japan                     319-877        330-888        339-897        345-903
+Western Europe            324-882        335-893        344-902        350-908
+United States             371-930        382-942        391-951        396-956
 
 --- 6. What It Buys in Five Operating Years, Southeast Asia ---
 Demand      Paid designs  Open tiles   Yearly support per design   With opening cost
-100%              31,404      14,436                $2,367-5,265       $9,935-27,692
-50%               19,902       9,018                $4,329-8,902      $16,270-44,290
-25%                9,951       4,509               $9,566-18,711      $33,449-89,488
-10%                3,969       1,791              $25,386-48,313     $85,264-225,764
+100%              30,900      14,220                $2,434-5,379      $10,126-28,172
+50%               19,902       9,018                $4,340-8,913      $16,282-44,301
+25%                9,951       4,509               $9,577-18,722      $33,460-89,499
+10%                3,969       1,791              $25,397-48,324     $85,275-225,775
 
 --- 7. Design Tries a Year for One Team ---
 Today, 6-13 months, quarterly runs: 0.8-1.4
@@ -5190,10 +5333,10 @@ Today, 6-13 months, quarterly runs: 0.8-1.4
 --- 8. Users of Open Data Needed Each Year to Justify the Support, Southeast Asia ---
 Counts each paid design at $9,762 and each data user at $2,573-4,500 a year.
 Demand       Yearly support only   With opening cost
-100%                         0-0             0-2,709
-50%                          0-0            0-12,355
-25%                      0-6,922        2,554-20,608
-10%                 2,756-11,893        5,397-25,580
+100%                         0-0             0-3,160
+50%                          0-0            0-12,372
+25%                      0-6,931        2,559-20,617
+10%                 2,758-11,897        5,399-25,583
 ```
 
 ## E12. Demand from the Top Down
@@ -5204,8 +5347,8 @@ People who already build software or hardware, or study it: about 65M after remo
 
 --- 1. How Few People It Takes (full-size $2,500 designs, two tries a year each) ---
 Designs a year                               People   Of that group  Of those needing a custom chip
-Plan, five-year average: 6,281                3,140     1 in 20,738                      1 in 2,074
-All the fab can make: 12,600                  6,300     1 in 10,338                      1 in 1,034
+Plan, five-year average: 6,180                3,090     1 in 21,077                      1 in 2,108
+All the fab can make: 12,096                  6,048     1 in 10,768                      1 in 1,077
 
 --- 2. Small Designs a Year, All Services ---
 Growth case                             2030      2031      2032      2033      2034
@@ -5221,26 +5364,26 @@ Its own 2027 forecast (1.49x a year)       391       577       847     1,237    
 Three-year average (1.86x a year)        922     1,649     2,859     4,724     7,275
 Latest year (2.18x a year)             1,661     3,287     5,973     9,562    13,207
 
---- 4. Runs a Year Needed (* = more than the fab can make, 300) ---
+--- 4. Runs a Year Needed (* = more than the fab can make, 288) ---
 Growth case                             2030      2031      2032      2033      2034
 Slowest year seen (1.29x a year)          11        14        18        23        29
 Its own 2027 forecast (1.49x a year)        20        29        42        61        88
 Three-year average (1.86x a year)         45        81       140       230      355*
-Latest year (2.18x a year)                81       160       291      466*      643*
+Latest year (2.18x a year)                81       160      291*      466*      643*
 
 --- 5. Yearly Support, Southeast Asia, Low End, $M ---
 Growth case                             2030      2031      2032      2033      2034
 Slowest year seen (1.29x a year)          34        33        33        33        33
 Its own 2027 forecast (1.49x a year)        33        33        32        31        31
-Three-year average (1.86x a year)         31        31        29        27        25
+Three-year average (1.86x a year)         32        31        29        27        25
 Latest year (2.18x a year)                31        29        25        25        25
 
 --- 6. Support per Design of Any Size ---
 Growth case                             2030      2031      2032      2033      2034
-Slowest year seen (1.29x a year)      $4,056    $3,141    $2,429    $1,878    $1,450
-Its own 2027 forecast (1.49x a year)    $2,249    $1,497      $993      $662      $457
-Three-year average (1.86x a year)       $907      $498      $272      $150      $107
-Latest year (2.18x a year)              $494      $232      $111      $107      $107
+Slowest year seen (1.29x a year)      $4,059    $3,143    $2,431    $1,879    $1,451
+Its own 2027 forecast (1.49x a year)    $2,250    $1,498      $994      $662      $457
+Three-year average (1.86x a year)       $907      $499      $273      $151      $114
+Latest year (2.18x a year)              $495      $232      $114      $114      $113
 
 --- 7. What Moves the Answer (runs needed in the last year, three-year average growth) ---
 As modeled                                       355
@@ -5256,12 +5399,12 @@ Growth stops at 0.1% / 5% of the group      82 / 503
 ```text
 === Three Chip Offers, 50-Wafer Runs at 180 nm ===
 Offer                                          Price   Chips  Direct cost  Left over  Price a chip
-Full tile, all good chips, bare               $2,500     757       $1,436     $1,064         $3.30
-Full tile, all good chips, mature yield       $2,500   1,027       $1,453     $1,047         $2.43
-Quarter tile, bare                              $500     100         $502        $-2         $5.00
-Quarter tile, packaged                          $500      10         $553       $-53        $50.00
-Quarter tile, packaged                          $500     100         $732      $-232         $5.00
-Quarter tile, all good chips, bare              $500   1,117         $658      $-158         $0.45
+Full tile, all good chips, bare               $2,500     757       $1,447     $1,053         $3.30
+Full tile, all good chips, mature yield       $2,500   1,027       $1,464     $1,036         $2.43
+Quarter tile, bare                              $500     100         $505        $-5         $5.00
+Quarter tile, packaged                          $500      10         $555       $-55        $50.00
+Quarter tile, packaged                          $500     100         $735      $-235         $5.00
+Quarter tile, all good chips, bare              $500   1,117         $661      $-161         $0.45
 Small design, with demo board                   $100       1          $91         $9       $100.00
 Small design, chip on small board               $100       1          $51        $49       $100.00
 

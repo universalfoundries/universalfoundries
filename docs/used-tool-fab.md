@@ -12,9 +12,9 @@
 
 ## Why this size
 
-We found [no suitable running fab for sale](fab-shortlist.md) at our size. We first sized it to one mask writer, at 375 runs a year. Our current flow needs more plates, so one writer now supports [about 300](optimized-plan.md). A larger fab would sit mostly idle at first.
+We found [no suitable running fab for sale](fab-shortlist.md) at our size. We first sized it to one mask writer, at 375 runs a year. Our current flow needs more plates, so one writer now supports [about 288](optimized-plan.md). A larger fab would sit mostly idle at first.
 
-300 runs carry about 12,600 full-size designs a year, twice our plan's five-year average of about 6,300. Shared runs would use most of the fab, so **production orders go to a partner fab.** Our process should match theirs closely enough to transfer.
+288 runs carry about 12,100 full-size designs a year, twice our plan's five-year average of about 6,200. Shared runs would use most of the fab, so **production orders go to a partner fab.** Our process should match theirs closely enough to transfer.
 
 ## Our own open process
 
@@ -22,7 +22,7 @@ We found [no suitable running fab for sale](fab-shortlist.md) at our size. We fi
 
 It is also where AI could help most: planning experiments, reading measurements and tuning recipes. Publishing as we go lets others help too.
 
-The [first draft of the process flow](process-flow.md) lists 146 steps and 26 mask plates, for transistors from 1.8 to 10 V. Tool visits in the cost model now come from it. This tool list was sized for cost, not speed: **our [optimized plan](optimized-plan.md) recommends 110 tools and a second mask writer** to bring nine runs in ten back within 60 days.
+The [first draft of the process flow](process-flow.md) lists 146 steps and 27 mask plates, for transistors from 1.8 to 10 V. Tool visits in the cost model now come from it. This tool list was sized for cost, not speed: **our [optimized plan](optimized-plan.md) recommends opening with 90 tools** to bring nine runs in ten back within 60 days, and growing to 111 if they prove less reliable than we hope.
 
 ## What a tenfold gain from AI would change
 
@@ -115,7 +115,7 @@ None is a close match. Conversions are approximate.
 - **90 nm:** we removed two scanners bought for later. That step also needs a separate copper line and finer masks. 130 nm is the realistic next step.
 - **Mask shop:** the low estimate used a writer that stops at about 145 runs a year, or 116 with our current flow. The budgeted one supports 300; the wafer line could make 360.
 - **Build time:** two to three years became four to six, because we are developing our own process.
-- **Turnaround:** one review expects about 33 days from run close, and 40–60 in the first two years. Our older model says 26–27; our [simulation](optimized-plan.md) gives about 118 for this tool list, and 51 for a larger one.
+- **Turnaround:** one review expects about 33 days from run close, and 40–60 in the first two years. Our older model says 26–27; our [simulation](optimized-plan.md) gives about 114 for this tool list on cautious assumptions, and 55 for a set of 90 that proves reliable.
 
 We used lower figures than the cost review in places. Its own range was $305–958M to open, and $30–55M a year.
 

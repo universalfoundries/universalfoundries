@@ -46,7 +46,7 @@ We count each paid design at $9,762, its cost on bought wafers ([`demand-test.md
 
 | Demand | Designs a year | Data users needed to cover yearly support | With opening cost spread over 20 years |
 |---|---:|---:|---:|
-| Full | 6,281 | 0 | 0–11,400 |
+| Full | 6,180 | 0 | 0–11,800 |
 | Half | 3,980 | 0–3,800 | 1,000–21,000 |
 | A quarter | 1,990 | 2,500–12,100 | 5,700–29,300 |
 | A tenth | 794 | 5,300–17,100 | 8,600–34,300 |
