@@ -66,7 +66,7 @@ Most fabs in a [Berkeley survey](https://people.eecs.berkeley.edu/~hodges/CSM_fi
 | Express full process, one run in ten | About 4–6 weeks | Teams on a second or third try |
 | Standard | 60 days | Everyone else |
 
-2. **Start with a wiring-only tile.** It needs only about 10 new plates a run, not 26, so one mask writer could supply over twice as many runs. The transistors are laid out in advance, as in a gate array. We need to design that tile, and [the mask shop study](mask-shop.md) already suggests one.
+2. **Start with a wiring-only tile.** It needs only about 10 new plates a run, not 26, so one mask writer could supply over twice as many runs. The transistors are laid out in advance, as in a gate array. We have a [first design](wiring-only-tile.md), which passes the public design rules and costs little space.
 3. **Pay for people before tools.** Two more operators on every shift is about 10 staff. That costs about $0.4M a year in Southeast Asia. If it brings moves down to 15 minutes, it saves about four days, far more per dollar than extra tools. We should test this as soon as tools are running.
 4. **Start wafers before all the masks are done.** The first steps need only the first few plates.
 5. **Track waiting time from the first day,** by tool and by cause.

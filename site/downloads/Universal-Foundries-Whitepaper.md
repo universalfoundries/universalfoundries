@@ -1,6 +1,6 @@
 # Universal Foundries — Technical & Economic Whitepaper (Markdown edition)
 
-> Generated 2026-12-25 from https://github.com/universalfoundries/universalfoundries (rev `007a7f7`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
+> Generated 2026-12-25 from https://github.com/universalfoundries/universalfoundries (rev `7b70256`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
 
 > Reviewing this with an LLM? Start at the last chapter, "Reviewing This Whitepaper with an LLM".
 
@@ -31,17 +31,18 @@
 - 23. The Plan: A Small Fab Built from Used Tools
 - 24. The Optimized Fab Plan
 - 25. What Would Shorten Turnaround Most
-- 26. How Many People the Fab Needs
-- 27. Our Process Flow: A First Draft
-- 28. Walking Through the Concept Fab
-- 29. Open Fab Budget: What It Costs & What It Buys
-- 30. Who Could Fill the Fab
-- 31. Evidence of Public Value
-- 32. Which Process Node
-- 33. Which Fab Could We Actually Get
-- 34. Questions for a Fab Engineer
-- 35. What Public Sources Say About Those Questions
-- 36. Reviewing This Whitepaper with an LLM
+- 26. The Wiring-Only Tile: A First Design
+- 27. How Many People the Fab Needs
+- 28. Our Process Flow: A First Draft
+- 29. Walking Through the Concept Fab
+- 30. Open Fab Budget: What It Costs & What It Buys
+- 31. Who Could Fill the Fab
+- 32. Evidence of Public Value
+- 33. Which Process Node
+- 34. Which Fab Could We Actually Get
+- 35. Questions for a Fab Engineer
+- 36. What Public Sources Say About Those Questions
+- 37. Reviewing This Whitepaper with an LLM
 - Appendix: Live Python Model Outputs
 
 
@@ -2873,7 +2874,7 @@ We simulated every run through all 301 tool visits, with random breakdowns:
 
 **Real fabs were slower.** Our plan takes about 1.5 days a mask layer. Most fabs in a [Berkeley survey](https://people.eecs.berkeley.edu/~hodges/CSM_final_rept.pdf) took 2 to 2.5, which would put us at about 70–85 days. We should not promise 60 days until we have measured our own line.
 
-**Tools are not the biggest lever.** Express runs and wafers partly made in advance save more, for much less money. See [what would shorten turnaround most](https://github.com/universalfoundries/universalfoundries/blob/main/docs/turnaround-levers.md). Adding tools alone will not reach thirty days. The [26-day figure](https://github.com/universalfoundries/universalfoundries/blob/main/docs/vision.md) in our older plan needs replacing.
+**Tools are not the biggest lever.** Express runs and wafers partly made in advance save more, for much less money. See [what would shorten turnaround most](https://github.com/universalfoundries/universalfoundries/blob/main/docs/turnaround-levers.md) and our [wiring-only tile](https://github.com/universalfoundries/universalfoundries/blob/main/docs/wiring-only-tile.md). Adding tools alone will not reach thirty days. The [26-day figure](https://github.com/universalfoundries/universalfoundries/blob/main/docs/vision.md) in our older plan needs replacing.
 
 ## Masks
 
@@ -3030,7 +3031,7 @@ Most fabs in a [Berkeley survey](https://people.eecs.berkeley.edu/~hodges/CSM_fi
 | Express full process, one run in ten | About 4–6 weeks | Teams on a second or third try |
 | Standard | 60 days | Everyone else |
 
-2. **Start with a wiring-only tile.** It needs only about 10 new plates a run, not 26, so one mask writer could supply over twice as many runs. The transistors are laid out in advance, as in a gate array. We need to design that tile, and [the mask shop study](https://github.com/universalfoundries/universalfoundries/blob/main/docs/mask-shop.md) already suggests one.
+2. **Start with a wiring-only tile.** It needs only about 10 new plates a run, not 26, so one mask writer could supply over twice as many runs. The transistors are laid out in advance, as in a gate array. We have a [first design](https://github.com/universalfoundries/universalfoundries/blob/main/docs/wiring-only-tile.md), which passes the public design rules and costs little space.
 3. **Pay for people before tools.** Two more operators on every shift is about 10 staff. That costs about $0.4M a year in Southeast Asia. If it brings moves down to 15 minutes, it saves about four days, far more per dollar than extra tools. We should test this as soon as tools are running.
 4. **Start wafers before all the masks are done.** The first steps need only the first few plates.
 5. **Track waiting time from the first day,** by tool and by cause.
@@ -3050,7 +3051,128 @@ python3 models/turnaround_levers.py   # about half a minute on a fast desktop
 
 ---
 
-<!-- Chapter 26. How Many People the Fab Needs — docs/fab-staffing.md -->
+<!-- Chapter 26. The Wiring-Only Tile: A First Design — docs/wiring-only-tile.md -->
+
+# The Wiring-Only Tile: A First Design
+
+> **Status: Draft for critique (25 December 2026).** A chip tile whose transistors are made in advance, so a run only has to add the wiring. The drawing and checks are in [`tile/`](https://github.com/universalfoundries/universalfoundries/blob/main/tile/), using GlobalFoundries' public GF180MCU rules and models. It was made by AI, and no chip or process engineer has checked it. **Nothing here has been placed and routed as a full chip, or made in silicon.**
+
+**Why we want it:** in our simulation, this is the [biggest lever on turnaround](https://github.com/universalfoundries/universalfoundries/blob/main/docs/turnaround-levers.md). It cuts the average from 55 days to about 30.
+
+## What we found
+
+1. **It costs little space.** Five open designs took 0.99 to 1.02 times the area of normal cells, in rows of the same height.
+2. **The array passes the public design rules.** We drew 384 columns and wired 136 small logic gates on them. All 651 rules we ran pass, and every gate computes the right answer.
+3. **Real designs fit.** A small RISC-V processor fills about 55% of a quarter tile's logic, or 9% of a full tile's.
+4. **It buys speed, not a lower price.** A full tile costs us about $1,270 instead of $1,450.
+5. **It cannot serve everyone.** Dense 1.8 V logic, large memories and hand-shaped analog still need the full process.
+
+## How it works
+
+![Two rows of the array, with gates wired on top](https://github.com/universalfoundries/universalfoundries/raw/main/docs/images/wiring-only-array.png)
+
+*Green is silicon, red is gates and yellow is the well for the P transistors. All of that is made in advance. The black contacts and the blue and purple metal are the designer's.*
+
+- **Every column is the same:** one P transistor above one N transistor, 0.80 µm wide and 4.48 µm tall.
+- **The two gates in a column are separate.** Flip-flops need that, because they often drive the two sides differently.
+- **There are no gaps.** To separate two circuits, the wiring switches off the column between them.
+- **The designer gets 11 layers:** contacts, five metals, four via layers and the pad opening. The pad plate never changes, so each run needs **10 new plates, not 26.**
+
+We use 3.3 V transistors, because they are the simplest to bring up first. That means the ready-made wafers can skip every 1.8 V step.
+
+## What fits
+
+| | Full tile | Quarter tile |
+|---|---:|---:|
+| Usable core, mm² | 8.5 | 1.3 |
+| Logic, mm² | 5.0 | 0.8 |
+| Logic, in simple gates (NAND2) | about 209,000 | about 33,000 |
+| Memory, built in | 4 KB, in eight blocks | 512 bytes, in one block |
+| Analog corner, mm² | 0.9 | 0.15 |
+| Power and spare, mm² | 0.95 | 0.14 |
+
+This split is our first guess. We assume a design can use 45% of the columns, close to what is usually quoted for GF180MCU's own cells. The memory size is GF180MCU's published 5 V block; ours would need its own design.
+
+| Open design | Transistor columns | Share of a full tile's logic | Share of a quarter tile's |
+|---|---:|---:|---:|
+| SERV, a tiny RISC-V processor | 4,900 | 1% | 5% |
+| PicoRV32, a small RISC-V processor | 55,000 | 9% | 55% |
+| PicoRV32, with its registers in memory | 21,900 | 3% | 22% |
+| SHA-256 hashing | 84,600 | 13% | 84% |
+| AES encryption | 111,900 | 18% | Does not fit |
+
+**Keep registers in memory.** Moving PicoRV32's registers out of the logic cuts it by 60%.
+
+## Who it suits
+
+| Good fit | Poor fit |
+|---|---|
+| Small processors, controllers, interfaces | Dense logic that needs 1.8 V |
+| Teaching and first chips | More than a few KB of memory |
+| Digital parts of a sensor or motor controller | Precise or unusual analog, custom sensors |
+| Trying an idea before a full-process run | Large 5 to 10 V power switches |
+
+The analog corner would hold ready-made transistors in several sizes, resistors and capacitors, to be joined by wiring. That suits simple amplifiers, references and oscillators. We have not designed it yet.
+
+## What it does to a run
+
+| | Full process | Wiring only |
+|---|---:|---:|
+| Steps after the run closes | 146 | 62 |
+| New mask plates | 26 | 10 |
+| Runs a year from one mask writer | 288 | 750, more than the fab can use |
+| Average turnaround, simulated | 55 days | about 30 days |
+| The same, with every other improvement | about 30 days | about 15 days |
+| Direct cost, full tile | $1,447 | $1,272 |
+| Direct cost, quarter tile | $505 | $461 |
+
+A 25-wafer run costs about $902 a full tile and $387 a quarter tile, for half the chips. That could suit wiring-only runs well, because a prototype rarely needs hundreds of chips.
+
+## How we checked it
+
+| Question | How | Result |
+|---|---|---|
+| Can it be made? | All the transistor and wiring rules in [wafer.space's copy](https://github.com/wafer-space/gf180mcu) of the GF180MCU rule deck | 651 rules, no violations |
+| Does that check work? | We broke the drawing three ways | All three caught |
+| Do the gates work? | Read the circuits back from the drawing | 136 of 136 correct |
+| Do flip-flops work with one transistor size? | Simulated the published circuit with our sizes, typical, slow and hot, fast and cold | Works in all three |
+| How fast is it? | Simulated an inverter driving four others, without wiring | 103 ps, against 220 ps for the published cells at 3.3 V |
+| How much space? | Synthesized five open designs both ways | 0.99 to 1.02 times the area |
+
+**Read the last two with care:**
+
+- **The published cells use 5 V transistors,** which are slow at 3.3 V. Cells drawn for 3.3 V would be about as fast as ours.
+- **Our rows are taller,** at 4.48 µm against 3.92. Compared with 3.3 V cells in the shorter row, we would need about 14% more area. Our narrower columns still make the array about 18% smaller than today's public cells.
+- **The rules are GlobalFoundries',** not ours. Our own process will have its own, and the array must be redrawn for it.
+- **We left out** the density and antenna checks, which need a whole chip.
+
+## What others have done
+
+Ready-made transistor arrays are an old idea, often called gate arrays. We found two public projects to learn from:
+
+- [**SASIC**](https://github.com/shalan/SASIC-Old), by Mohamed Shalan, is a design toolchain for SKY130. The ready-made wafers would hold whole logic cells, and only the top three metals would change. That needs even fewer plates, about six for us. The catch is a fixed mix of cells, so some go unused.
+- [**OCEAN**](https://github.com/JohnDMcMaster/ocean) is an older tool for filling "sea of gates" chips like ours. Its code is public, but we saw no license, so we should ask before reusing it.
+
+We found no open transistor array for GF180MCU. **If we publish this one, others could use it on today's shuttles.**
+
+## What to do next
+
+1. **Place and route a real processor on it.** This is the biggest open question. Gates here use some of the lower metals for their own wiring, and that could limit how full the tile can be.
+2. **Draw the flip-flop and about 15 other cells.** Flip-flops matter most, because each takes 14 to 16 columns.
+3. **Ask Mohamed Shalan and wafer.space to review it.**
+4. **Put a test tile on a GF180MCU shuttle.** That would prove the idea years before our fab opens.
+5. **Then design the memory, analog corner and pads.**
+
+```bash
+python3 models/wiring_tile.py   # what fits, plates and cost
+```
+
+The steps to repeat the drawing and checks are in [`tile/README.md`](https://github.com/universalfoundries/universalfoundries/blob/main/tile/README.md).
+
+
+---
+
+<!-- Chapter 27. How Many People the Fab Needs — docs/fab-staffing.md -->
 
 # How Many People the Fab Needs
 
@@ -3133,7 +3255,7 @@ python3 models/fab_staffing.py
 
 ---
 
-<!-- Chapter 27. Our Process Flow: A First Draft — docs/process-flow.md -->
+<!-- Chapter 28. Our Process Flow: A First Draft — docs/process-flow.md -->
 
 # Our Process Flow: A First Draft
 
@@ -3561,7 +3683,7 @@ python3 models/process_flow.py --write  # refresh the tables above
 
 ---
 
-<!-- Chapter 28. Walking Through the Concept Fab — docs/fab-walkthrough.md -->
+<!-- Chapter 29. Walking Through the Concept Fab — docs/fab-walkthrough.md -->
 
 # Walking Through the Concept Fab
 
@@ -3796,7 +3918,7 @@ No veteran 200 mm integration, equipment, mask, or packaging engineer has audite
 
 ---
 
-<!-- Chapter 29. Open Fab Budget: What It Costs & What It Buys — docs/public-fab-budget.md -->
+<!-- Chapter 30. Open Fab Budget: What It Costs & What It Buys — docs/public-fab-budget.md -->
 
 # Open Fab Budget: What It Costs and What It Buys
 
@@ -3900,7 +4022,7 @@ python3 models/public_fab_budget.py --buy-5000   # the earlier plan
 
 ---
 
-<!-- Chapter 30. Who Could Fill the Fab — docs/maker-demand.md -->
+<!-- Chapter 31. Who Could Fill the Fab — docs/maker-demand.md -->
 
 # Who Could Fill the Fab
 
@@ -4007,7 +4129,7 @@ python3 models/maker_demand.py
 
 ---
 
-<!-- Chapter 31. Evidence of Public Value — docs/public-value-evidence.md -->
+<!-- Chapter 32. Evidence of Public Value — docs/public-value-evidence.md -->
 
 # Public Value: What the Evidence Shows So Far
 
@@ -4088,7 +4210,7 @@ We count each paid design at $9,762, its cost on bought wafers ([`demand-test.md
 
 ---
 
-<!-- Chapter 32. Which Process Node — docs/node-tradeoff.md -->
+<!-- Chapter 33. Which Process Node — docs/node-tradeoff.md -->
 
 # Money Against Ambition: Which Process Node
 
@@ -4174,7 +4296,7 @@ python3 models/node_tradeoff.py
 
 ---
 
-<!-- Chapter 33. Which Fab Could We Actually Get — docs/fab-shortlist.md -->
+<!-- Chapter 34. Which Fab Could We Actually Get — docs/fab-shortlist.md -->
 
 # Which Fab Could We Actually Get?
 
@@ -4255,7 +4377,7 @@ Korean press puts the Samsung sale at several tens of billions of won for about 
 
 ---
 
-<!-- Chapter 34. Questions for a Fab Engineer — docs/engineer-questions.md -->
+<!-- Chapter 35. Questions for a Fab Engineer — docs/engineer-questions.md -->
 
 # Questions for a Fab Engineer
 
@@ -4304,7 +4426,7 @@ We will change the assumptions, rerun the [simulation](https://github.com/univer
 
 ---
 
-<!-- Chapter 35. What Public Sources Say About Those Questions — docs/engineer-question-research.md -->
+<!-- Chapter 36. What Public Sources Say About Those Questions — docs/engineer-question-research.md -->
 
 # What Public Sources Say About Our Engineer Questions
 
@@ -4412,7 +4534,7 @@ Patents may still be in force or may limit what we can use. We cite them as publ
 
 ---
 
-<!-- Chapter 36. Reviewing This Whitepaper with an LLM — docs/review-guide.md -->
+<!-- Chapter 37. Reviewing This Whitepaper with an LLM — docs/review-guide.md -->
 
 # Reviewing the Whitepaper with an LLM
 
@@ -5374,6 +5496,88 @@ Full, tools ready 85%              111       38       41          46       100%
 Start set, 1,200 wafers a month     90       43       49          53       100%
 Fewer tools (formula 50 days)      104       49       56          64        76%
 More tools (formula 40 days)       133       40       45          52        99%
+```
+
+## E9e. Staff by Role
+
+```text
+Lots loaded a day: 669
+
+=== 90 tools, good upkeep ===
+                                                      Lean  Middle   Heavy
+Operators                                               19      33      62
+Maintenance technicians                                 26      63     128
+Shift leaders                                            4       5      10
+Facilities: power, gas, water, air                       9      10      16
+Mask shop                                                4       7      10
+Test and packaging                                       9      14      26
+Process engineers                                       14      20      28
+Integration, yield and device engineers                  6       9      14
+Equipment engineers and parts                            6      10      16
+Facilities and safety                                    6       9      12
+Planning, software and tool control                      6       9      14
+Customers, quality, buying, finance, management         12      18      26
+Total                                                  122     207     362
+Staff per tool                                         1.4     2.3     4.0
+
+=== 111 tools, cautious ===
+                                                      Lean  Middle   Heavy
+Operators                                               19      33      62
+Maintenance technicians                                 35      97     197
+Shift leaders                                            4       5      10
+Facilities: power, gas, water, air                       9      10      16
+Mask shop                                                4       7      10
+Test and packaging                                       9      14      26
+Process engineers                                       14      20      28
+Integration, yield and device engineers                  6       9      14
+Equipment engineers and parts                            6      10      16
+Facilities and safety                                    6       9      12
+Planning, software and tool control                      6       9      14
+Customers, quality, buying, finance, management         12      18      26
+Total                                                  131     242     431
+Staff per tool                                         1.2     2.2     3.9
+
+Mask layers a day: 1,479
+At the survey's productivity: 33-148 staff, of whom 17-74 operators
+Budget: 270 staff, 5.5 layers per person a day
+AI 10x: 27 staff, about 5.6 on site at a time; the emergency team alone needs 5, or 24 staff
+
+Middle case, change in staff from one change at a time:
+  Tools ready 85%                                    -16
+  Tools ready 75%                                    +16
+  Tools ready 90%                                    -31
+  Five lots a run, not two                           +45
+```
+
+## E9f. What Fits on the Wiring-Only Tile
+
+```text
+One column: 0.8 x 4.48 um, 0.82 of the published cells' column
+=== What Fits ===
+
+Full tile: 209,263 NAND2 gates, 4,096 bytes of memory, 0.9 mm2 analog, 0.95 mm2 power and spare
+  SERV, a tiny RISC-V processor             4,886 columns      1%
+  PicoRV32, a small RISC-V processor       55,034 columns      9%
+  PicoRV32 without its registers           21,901 columns      3%
+  SHA-256 hashing                          84,627 columns     13%
+  AES encryption                          111,903 columns     18%
+
+Quarter tile: 33,482 NAND2 gates, 512 bytes of memory, 0.15 mm2 analog, 0.14 mm2 power and spare
+  SERV, a tiny RISC-V processor             4,886 columns      5%
+  PicoRV32, a small RISC-V processor       55,034 columns     55%
+  PicoRV32 without its registers           21,901 columns     22%
+  SHA-256 hashing                          84,627 columns     84%
+  AES encryption                          111,903 columns    111%
+
+=== The Run ===
+Made in advance: 67 steps and 12 plates used again and again (84 and 16 with 1.8 V)
+After the run closes: 62 steps and 10 new plates
+One mask writer: 750 runs a year
+
+Direct cost                         Full tile  Quarter tile
+Full process, 50 wafers                $1,447          $505
+Wiring only, 50 wafers                 $1,272          $461
+Wiring only, 25 wafers                   $902          $387
 ```
 
 ## E10. Open Fab Budget at Today's Pace

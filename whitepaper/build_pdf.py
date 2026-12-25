@@ -49,17 +49,18 @@ CHAPTERS: list[tuple[str, str]] = [
     ("23. The Plan: A Small Fab Built from Used Tools", "used-tool-fab.md"),
     ("24. The Optimized Fab Plan", "optimized-plan.md"),
     ("25. What Would Shorten Turnaround Most", "turnaround-levers.md"),
-    ("26. How Many People the Fab Needs", "fab-staffing.md"),
-    ("27. Our Process Flow: A First Draft", "process-flow.md"),
-    ("28. Walking Through the Concept Fab", "fab-walkthrough.md"),
-    ("29. Open Fab Budget: What It Costs & What It Buys", "public-fab-budget.md"),
-    ("30. Who Could Fill the Fab", "maker-demand.md"),
-    ("31. Evidence of Public Value", "public-value-evidence.md"),
-    ("32. Which Process Node", "node-tradeoff.md"),
-    ("33. Which Fab Could We Actually Get", "fab-shortlist.md"),
-    ("34. Questions for a Fab Engineer", "engineer-questions.md"),
-    ("35. What Public Sources Say About Those Questions", "engineer-question-research.md"),
-    ("36. Reviewing This Whitepaper with an LLM", "review-guide.md"),
+    ("26. The Wiring-Only Tile: A First Design", "wiring-only-tile.md"),
+    ("27. How Many People the Fab Needs", "fab-staffing.md"),
+    ("28. Our Process Flow: A First Draft", "process-flow.md"),
+    ("29. Walking Through the Concept Fab", "fab-walkthrough.md"),
+    ("30. Open Fab Budget: What It Costs & What It Buys", "public-fab-budget.md"),
+    ("31. Who Could Fill the Fab", "maker-demand.md"),
+    ("32. Evidence of Public Value", "public-value-evidence.md"),
+    ("33. Which Process Node", "node-tradeoff.md"),
+    ("34. Which Fab Could We Actually Get", "fab-shortlist.md"),
+    ("35. Questions for a Fab Engineer", "engineer-questions.md"),
+    ("36. What Public Sources Say About Those Questions", "engineer-question-research.md"),
+    ("37. Reviewing This Whitepaper with an LLM", "review-guide.md"),
 ]
 
 OUT_MD = ROOT / "site" / "downloads" / "Universal-Foundries-Whitepaper.md"
@@ -82,6 +83,8 @@ MODEL_RUNS: list[tuple[str, list[str]]] = [
     ("E9b. Draft Process Flow and Optional Modules", ["models/process_flow.py"]),
     ("E9c. Cheapest Tool Set for a Turnaround Goal", ["models/fab_optimizer.py"]),
     ("E9d. Simulated Turnaround", ["models/fab_line_sim.py"]),
+    ("E9e. Staff by Role", ["models/fab_staffing.py"]),
+    ("E9f. What Fits on the Wiring-Only Tile", ["models/wiring_tile.py"]),
     ("E10. Open Fab Budget at Today's Pace", ["models/public_fab_budget.py"]),
     ("E11. Open Fab Budget with a Tenfold AI Gain", ["models/public_fab_budget.py", "--speedup", "10"]),
     ("E12. Demand from the Top Down", ["models/maker_demand.py"]),
@@ -152,6 +155,7 @@ def build_markdown(model_outputs: list[tuple[str, str]]) -> str:
         # Point relative links at the repository so they resolve outside the repo tree
         md_text = re.sub(r"\]\(\.\./([^)]+)\)", rf"]({REPO_URL}/blob/main/\1)", md_text)
         md_text = re.sub(r"\]\((?!https?://|#|<)([^)]+\.md(?:#[^)]*)?)\)", rf"]({REPO_URL}/blob/main/docs/\1)", md_text)
+        md_text = md_text.replace("](images/", f"]({REPO_URL}/raw/main/docs/images/")
         parts.append(f"\n---\n\n<!-- Chapter {title} — docs/{fname} -->\n\n{md_text.strip()}\n")
     parts.append("\n---\n\n# Appendix: Live Python Model Outputs\n")
     for title, out in model_outputs:
@@ -169,7 +173,7 @@ def build_html(model_outputs: list[tuple[str, str]]) -> str:
     chapter_sections: list[str] = []
     for title, fname in CHAPTERS:
         md_text = (DOCS / fname).read_text(encoding="utf-8")
-        body_html = md_to_html(md_text)
+        body_html = md_to_html(md_text).replace('src="images/', f'src="{DOCS.as_uri()}/images/')
         chapter_sections.append(f'<section class="chapter-break">\n{body_html}\n</section>')
 
     appendix_blocks = "\n".join(
