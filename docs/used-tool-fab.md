@@ -1,6 +1,6 @@
 # Building the Fab from Used Tools
 
-> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [5-wafer runs on about 83 tools](fifty-chips-thirty-days.md).
+> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [5-wafer runs on about 85 tools](small-fab-evidence.md).
 
 > **Status: Draft (revised 22 December 2026).** The cost of a 1,500 wafer-a-month, 180 nm fab built from used 200 mm tools, from [`models/used_tool_fab.py`](../models/used_tool_fab.py). This is our main plan, used in [`public-fab-budget.md`](public-fab-budget.md) and walked bay by bay in [`fab-walkthrough.md`](fab-walkthrough.md). Two AI reviews found our first estimate, $139–393M, much too low. No fab engineer has checked it, and we have no quotes.
 

@@ -113,7 +113,7 @@
             <div class="roadmap-amount">$2,500 – $3,800</div>
             <h3>For about 73 full-size chips</h3>
             <p>
-              That is with 360 runs a year and 70% of slots sold, and it leaves out the money to open the fab. With only one run a week it is $12,600 to $21,800, so filling runs matters most.
+              That is with 360 runs a year and 70% of slots sold, and it leaves out the money to open the fab. With only one run a week it is $12,700 to $22,000, so filling runs matters most.
             </p>
           </div>
         </div>
@@ -125,7 +125,7 @@
           <a class="btn btn-outline" href="./fab-tour.html">Walk the 3D concept fab</a>
         </div>
         <p class="table-note" style="margin-top:16px;">
-          <em>These are simulations and planning estimates. AI wrote most of them, and no fab engineer has checked them yet. Source: <code>python3 models/fast_fab.py</code>.</em>
+          <em>These are simulations and planning estimates. AI wrote most of them, and no fab engineer has checked them yet. Source: <code>python3 models/safer_fab.py</code>.</em>
         </p>
       </div>
     </section>
@@ -147,7 +147,7 @@
               <div class="pillar-num">01 · Our Own Open Process</div>
               <h3>Publish how the chips are made</h3>
               <p>
-                A 180 nm class process of our own, learned from public sources. The second draft has 130 steps and covers 1.8 to 10 V. People could study it, improve it and build on it.
+                A 180 nm class process of our own. We compare what public sources do, then test and choose for ourselves. The second draft has 130 steps and covers 1.8 to 10 V. People could study it, improve it and build on it.
               </p>
             </div>
             <div style="display:flex; gap:14px; flex-wrap:wrap;">
@@ -176,7 +176,7 @@
               <div class="pillar-num">03 · A Menu by Voltage</div>
               <h3>Skip the steps you do not need</h3>
               <p>
-                A chip that needs only 3.3 V skips 16 of the 130 steps. We would start with two choices: 3.3 V only, or everything from 1.8 to 10 V.
+                A chip that needs only 3.3 V skips 16 of the 130 steps. We would start with two choices: 3.3 V only, or everything from 1.8 to 10 V. On paper, nine in ten 3.3 V runs take 29 days. Runs with every voltage take 38 to 44.
               </p>
             </div>
             <div style="display:flex; gap:14px; flex-wrap:wrap;">
@@ -200,7 +200,7 @@
           <article class="pillar-card">
             <div>
               <div class="pillar-num">05 · AI Runs the Experiments</div>
-              <h3>Learn faster than other fabs</h3>
+              <h3>Learn something from every run</h3>
               <p>
                 AI plans experiments, watches the tools and tunes recipes, inside limits it cannot override. Unsold space on each run goes to experiments and free circuit blocks, and the results are published.
               </p>
@@ -260,7 +260,7 @@
             </tbody>
           </table>
           </div>
-          <p class="table-note">Average days, then the day by which nine runs in ten are back. This table uses our 90-tool plan and ordinary habits. Our newer and more cautious estimate is under “What Could Go Wrong”. Chips and costs are for every voltage, and leave out running the fab. Source: <code>python3 models/run_size.py</code>.</p>
+          <p class="table-note">Average days, then the day by which nine runs in ten are back. This table uses our 90-tool plan, ordinary habits and the first draft of our process. Our newer and more cautious estimate is under “What Could Go Wrong”. Chips and costs are for every voltage, and leave out running the fab. Source: <code>python3 models/run_size.py</code>.</p>
         </div>
 
         <div class="tab-panel" id="tab-design">
@@ -271,12 +271,12 @@
             </thead>
             <tbody>
               <tr class="highlight"><td><strong>5 wafers, 360 runs a year</strong></td><td class="num"><strong>73</strong></td><td class="num"><strong>$694</strong></td><td class="num"><strong>$1,800–3,100</strong></td><td class="num"><strong>$2,500–3,800</strong></td><td class="num"><strong>$34–52</strong></td></tr>
-              <tr><td>5 wafers, 52 runs a year</td><td class="num">73</td><td class="num">$694</td><td class="num">$11,900–21,100</td><td class="num">$12,600–21,800</td><td class="num">$172–298</td></tr>
+              <tr><td>5 wafers, 52 runs a year</td><td class="num">73</td><td class="num">$694</td><td class="num">$12,000–21,300</td><td class="num">$12,700–22,000</td><td class="num">$174–301</td></tr>
               <tr><td>50 wafers, 360 runs a year, every voltage</td><td class="num">757</td><td class="num">$1,447</td><td class="num">$1,900–3,200</td><td class="num">$3,300–4,700</td><td class="num">$4–6</td></tr>
             </tbody>
           </table>
           </div>
-          <p class="table-note">With 70% of slots sold, in Southeast Asia at today's staffing. These figures use 83 tools, and 85 would cost about 1% more to open. Opening the fab is not included: over ten years it would add $1,400–4,400 to a design at 360 runs a year. Source: <code>python3 models/fast_fab.py</code>.</p>
+          <p class="table-note">With 70% of slots sold, in Southeast Asia at today's staffing. The 5-wafer rows use our 85-tool plan and 3.3 V chips; the 50-wafer row uses the 90-tool plan. Opening the fab is not included: over ten years it would add $1,400–4,400 to a 5-wafer design at 360 runs a year. Source: <code>python3 models/safer_fab.py</code> and <code>fast_fab.py</code>.</p>
         </div>
 
         <div class="tab-panel" id="tab-fab">
@@ -286,13 +286,13 @@
               <tr><th>Existing cleanroom, Southeast Asia</th><th class="num">Tools</th><th class="num">Staff</th><th class="num">To open</th><th class="num">To open, 10× AI</th><th class="num">Each year</th><th class="num">Each year, 10× AI</th></tr>
             </thead>
             <tbody>
-              <tr class="highlight"><td><strong>83 tools, 360 runs of 5 wafers</strong></td><td class="num"><strong>83</strong></td><td class="num"><strong>188</strong></td><td class="num"><strong>$211–666M</strong></td><td class="num"><strong>$169–515M</strong></td><td class="num"><strong>$27–47M</strong></td><td class="num"><strong>$20–40M</strong></td></tr>
+              <tr class="highlight"><td><strong>85 tools, 360 runs of 5 wafers</strong></td><td class="num"><strong>85</strong></td><td class="num"><strong>189</strong></td><td class="num"><strong>$213–671M</strong></td><td class="num"><strong>$170–519M</strong></td><td class="num"><strong>$27–47M</strong></td><td class="num"><strong>$20–40M</strong></td></tr>
               <tr><td>90 tools, 360 runs of 50 wafers</td><td class="num">90</td><td class="num">207</td><td class="num">$218–689M</td><td class="num">$174–533M</td><td class="num">$28–49M</td><td class="num">$21–41M</td></tr>
               <tr><td>56 tools, 52 runs of 5 wafers</td><td class="num">56</td><td class="num">153</td><td class="num">$184–572M</td><td class="num">$147–442M</td><td class="num">$23–40M</td><td class="num">$17–35M</td></tr>
             </tbody>
           </table>
           </div>
-          <p class="table-note">Staff numbers are for today's methods. "10× AI" means AI cuts staff and building time tenfold, which is our belief and not yet shown in any fab. We advise against the 56-tool fab, because one long repair would stop it. Source: <code>python3 models/fast_fab.py</code>.</p>
+          <p class="table-note">Spare parts are not priced yet, so they are left out. Staff numbers are for today's methods. "10× AI" means AI cuts staff and building time tenfold, which is our belief and not yet shown in any fab. We advise against the 56-tool fab, because one long repair would stop it. Source: <code>python3 models/safer_fab.py</code> and <code>fast_fab.py</code>.</p>
         </div>
 
         <div class="tab-panel" id="tab-risk">
@@ -376,7 +376,7 @@
               <div class="eyebrow">Early Preview</div>
               <h3>UF180, Our Open Design Kit</h3>
               <p>
-                Draft layout rules for 3.3 V chips, a free checker, and our first simulated transistors. The rules are never looser than GF180MCU's, so a layout drawn for UF180 should pass those too. It is not ready for making chips.
+                Draft layout rules for 3.3 V chips, a free checker, and our first simulated transistors, which are not reliable yet. The rules are never looser than GF180MCU's, so a layout drawn for UF180 should pass those too. It is not ready for making chips.
               </p>
             </div>
             <div>
@@ -429,7 +429,7 @@
             <div class="roadmap-amount">An existing cleanroom</div>
             <h3>Where should it be?</h3>
             <p>
-              Using an existing cleanroom saves roughly $86–229M over building one. We are looking for idle 200 mm fabs, and for people retiring old tools.
+              Using an existing cleanroom saves roughly $84–224M over building one. We are looking for idle 200 mm fabs, and for people retiring old tools.
             </p>
           </div>
         </div>
@@ -457,10 +457,10 @@
         <div class="roadmap-grid">
           <div class="roadmap-card featured">
             <div class="pillar-num">To open</div>
-            <div class="roadmap-amount">$169M – $515M</div>
+            <div class="roadmap-amount">$170M – $519M</div>
             <h3>If AI cuts staff and building time tenfold</h3>
             <p>
-              At today's staffing and speed, we estimate $211M–$666M. This covers the tools, mask shop and team until the first customer run. It assumes we find an existing cleanroom.
+              At today's staffing and speed, we estimate $213M–$671M. This covers the tools, mask shop and team until the first customer run. It assumes we find an existing cleanroom, and leaves out the stock of spare parts, which we have not priced.
             </p>
           </div>
 
@@ -484,7 +484,7 @@
         </div>
 
         <div class="hero-actions" style="margin-top:22px;">
-          <a class="btn btn-primary" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/fifty-chips-thirty-days.md" target="_blank" rel="noopener">What the 83-tool fab costs</a>
+          <a class="btn btn-primary" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md#what-it-costs" target="_blank" rel="noopener">What the 85-tool fab costs</a>
           <a class="btn btn-outline" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/used-tool-fab.md" target="_blank" rel="noopener">How we costed used tools</a>
           <a class="btn btn-outline" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-staffing.md" target="_blank" rel="noopener">Who would work there</a>
           <a class="btn btn-outline" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-shortlist.md" target="_blank" rel="noopener">Fabs we looked at</a>
@@ -541,7 +541,7 @@
                 <span class="chip">Equipment / Facility Donor</span>
                 <span class="chip">AI / EDA / Automation</span>
                 <span class="chip">University / Open Research</span>
-                <span class="chip">Philanthropy / Gov / Investor</span>
+                <span class="chip">Philanthropy / Government</span>
               </div>
             </div>
 

@@ -1,6 +1,6 @@
 # Standardized MPW Die-Size & Packaging Trade Study
 
-> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [5-wafer runs on about 83 tools](fifty-chips-thirty-days.md).
+> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [5-wafer runs on about 85 tools](small-fab-evidence.md).
 
 > **Status: Engineering Trade Study (December 2026).** Grounded in vintage 200 mm lithography field specs (ASML, Nikon, Canon), JEDEC MO-220/MS-026 package outlines, mechanical diamond-blade dicing constraints, open-PDK cell/SRAM densities (GF180MCU, SKY130, IHP SG13G2), and Stapper Negative Binomial yield modeling.
 

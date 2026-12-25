@@ -1,6 +1,6 @@
 # Universal Foundries — Technical & Economic Whitepaper (Markdown edition)
 
-> Generated 2026-12-25 from https://github.com/universalfoundries/universalfoundries (rev `5a9a198`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
+> Generated 2026-12-25 from https://github.com/universalfoundries/universalfoundries (rev `f1086a7`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
 
 > Reviewing this with an LLM? Start at the last chapter, "Reviewing This Whitepaper with an LLM".
 
@@ -144,7 +144,7 @@ See [`models/README.md`](https://github.com/universalfoundries/universalfoundrie
 
 # The "JLCPCB of Semiconductors": Standardized-Tile MPW & Self-Improving Foundry Model
 
-> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [5-wafer runs on about 83 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fifty-chips-thirty-days.md).
+> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [5-wafer runs on about 85 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md).
 
 > **Status: Draft / Core Business Model Hypothesis**
 
@@ -291,7 +291,7 @@ See [`models/mpw_assumptions.json`](https://github.com/universalfoundries/univer
 
 # Standardized MPW Die-Size & Packaging Trade Study
 
-> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [5-wafer runs on about 83 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fifty-chips-thirty-days.md).
+> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [5-wafer runs on about 85 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md).
 
 > **Status: Engineering Trade Study (December 2026).** Grounded in vintage 200 mm lithography field specs (ASML, Nikon, Canon), JEDEC MO-220/MS-026 package outlines, mechanical diamond-blade dicing constraints, open-PDK cell/SRAM densities (GF180MCU, SKY130, IHP SG13G2), and Stapper Negative Binomial yield modeling.
 
@@ -426,7 +426,7 @@ A reviewer who runs a merchant-foundry shuttle disputed three of this study's co
 
 # Complete End-to-End Cost per Delivered QFN-48 Die (<30-Day Turn)
 
-> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [5-wafer runs on about 83 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fifty-chips-thirty-days.md).
+> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [5-wafer runs on about 85 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md).
 
 > **Status: Quantitative Unit-Economics Analysis (December 2026).** Computed from [`models/cost_per_die.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/cost_per_die.py), grounded in our standardized `3.48 × 3.48 mm` QFN-48 trade study ([`docs/die-size-trade-study.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/die-size-trade-study.md)), captive Mycronic SLX mask-shop model ([`docs/mask-shop.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/mask-shop.md)), and SEC-benchmarked 200 mm fab opex ([`docs/economics-benchmarks.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/economics-benchmarks.md)).
 
@@ -584,7 +584,7 @@ python3 models/cost_per_die.py    # section 5 of the report
 
 # Go-To-Market Production Ladder: From $25 Prototype to $3–$4 Small-Volume Silicon
 
-> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [5-wafer runs on about 83 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fifty-chips-thirty-days.md).
+> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [5-wafer runs on about 85 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md).
 
 > **Status: Business Model & Customer GTM Analysis (December 2026).** Grounded in [`models/gtm_ladder.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/gtm_ladder.py), [`docs/cost-per-die.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/cost-per-die.md), and the standardized `3.48 × 3.48 mm` QFN-48 tile ([`docs/die-size-trade-study.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/die-size-trade-study.md)).
 
@@ -647,7 +647,7 @@ Run `python3 models/gtm_ladder.py --chips 10000 --yield 0.50 --bom 100` to explo
 
 # Lean Heterogeneous Fab Strategy: Donated Tools, KGD-Tolerant MPW & Future Humanoid Tending
 
-> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [5-wafer runs on about 83 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fifty-chips-thirty-days.md).
+> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [5-wafer runs on about 85 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md).
 
 > **Status: Draft / Strategic Architecture Memo**
 
@@ -750,7 +750,7 @@ Keeping the fab **human-ergonomic** rather than pouring CapEx into rigid 1990s-s
 
 # Captive Automated 180 nm / 130 nm Photomask Shop: Physics, Automation & TCO
 
-> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [5-wafer runs on about 83 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fifty-chips-thirty-days.md).
+> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [5-wafer runs on about 85 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md).
 
 > **Status: Technical Research Memo (December 2026).** Grounded in OEM specifications (Mycronic, Applied Materials/Etec, Heidelberg Instruments, KLA, SÜSS), ITRS optical lithography specs, secondary equipment benchmarks, and SPIE Photomask / BACUS literature.
 
@@ -1137,7 +1137,7 @@ Remaining governance design questions:
 
 # Ownership Structure & Early Loading: Two Open Decisions for v2
 
-> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [5-wafer runs on about 83 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fifty-chips-thirty-days.md).
+> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [5-wafer runs on about 85 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md).
 
 > **Status: Draft for discussion (December 2026).** Written in response to the first round of reviewer feedback on the v1 whitepaper. Entity and tax notes are working hypotheses, not legal or tax advice. Commitment figures come from [`models/loading_model.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/loading_model.py) and are illustrative assumptions, not offers.
 
@@ -1681,7 +1681,7 @@ The reviewer did not take a position on the four ownership structures, on member
 
 # Sub-Tiles on a Carrier Module: Proposal and Planning Impact
 
-> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [5-wafer runs on about 83 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fifty-chips-thirty-days.md).
+> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [5-wafer runs on about 85 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md).
 
 > **Status: Proposal for discussion (December 2026).** A response to the second review round ([`v2-disagreement-map.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/v2-disagreement-map.md), rows 1, 2, 5 and 6). Geometry comes from [`models/die_size_trade.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/die_size_trade.py), unit costs from [`models/cost_per_die.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/cost_per_die.py), and the planning results from [`models/subtile_plan.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/subtile_plan.py). Prices, the project mix and the carrier cost are assumptions. Nothing here replaces the v1 baseline yet.
 
@@ -1970,7 +1970,7 @@ python3 models/bom_compare.py
 
 # Filling a Fab: How Many Design Starts Does It Take?
 
-> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [5-wafer runs on about 83 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fifty-chips-thirty-days.md).
+> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [5-wafer runs on about 85 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md).
 
 > **Status: Working note (December 2026).** Reconstructs a public spreadsheet by Tim 'mithro' Ansell, [GF Wafer Amounts & Potential Revenue Calculations](https://docs.google.com/spreadsheets/d/1eLbDCT1iBurjGtY66-iVoDc52vsslEMquDiXNEqv-rk/), read on 21 December 2026, and compares it with our own plan. The sheet's figures are rough estimates, several marked with question marks, and are not GlobalFoundries data. Any errors in the reconstruction are ours.
 
@@ -2240,7 +2240,7 @@ Five-year gap for the overseas fab, with the year it first breaks even:
 
 # Demand Test: Run Shuttles on Bought Wafers First
 
-> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [5-wafer runs on about 83 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fifty-chips-thirty-days.md).
+> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [5-wafer runs on about 85 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md).
 
 > **Status: Proposal (December 2026).** A first phase that tests demand before anyone commits to a fab. It answers row 9 of the [`v2-disagreement-map.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/v2-disagreement-map.md) and the main risk in [`market-evidence.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/market-evidence.md). Costs come from [`models/demand_test.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/demand_test.py). The pass marks are our proposals, not industry standards, and no foundry has quoted these terms.
 
@@ -2382,7 +2382,7 @@ python3 models/demand_test.py
 
 # Mask Shop First: Own the Masks, Rent the Wafer Line
 
-> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [5-wafer runs on about 83 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fifty-chips-thirty-days.md).
+> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [5-wafer runs on about 85 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md).
 
 > **Status: Option under study (December 2026).** Early planning, not a decision. Costs come from [`models/mask_shop_model.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/mask_shop_model.py) and the estimates in [`mask-shop.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/mask-shop.md). Foundries have accepted outside masks under contract, but none has agreed to use ours, and nobody has quoted for a tool.
 
@@ -2668,7 +2668,7 @@ Taiwan's, Japan's, Korea's and Canada's public chip-access programs, imec, CEA-L
 
 # Building the Fab from Used Tools
 
-> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [5-wafer runs on about 83 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fifty-chips-thirty-days.md).
+> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [5-wafer runs on about 85 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md).
 
 > **Status: Draft (revised 22 December 2026).** The cost of a 1,500 wafer-a-month, 180 nm fab built from used 200 mm tools, from [`models/used_tool_fab.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/used_tool_fab.py). This is our main plan, used in [`public-fab-budget.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/public-fab-budget.md) and walked bay by bay in [`fab-walkthrough.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-walkthrough.md). Two AI reviews found our first estimate, $139–393M, much too low. No fab engineer has checked it, and we have no quotes.
 
@@ -3505,6 +3505,26 @@ At 52 runs a year, we assume three wafers in the line for each customer wafer.
 - **Neither price includes the spare parts.** We have no quote. Buying a second machine of a model just for its parts is one way.
 - **Buy fewer models, and more of each.** Then one set of spares covers several tools.
 
+## What it costs
+
+Existing cleanroom, Southeast Asia, without the spare parts:
+
+| | Tools | Staff | To open | Each year | To open, 10× AI | Each year, 10× AI |
+|---|---:|---:|---:|---:|---:|---:|
+| **85 tools, 360 runs of 5** | **85** | **189** | **$213–671M** | **$27–47M** | **$170–519M** | **$20–40M** |
+| 85 tools, 52 runs of 5 | 85 | 173 | $213–671M | $26–46M | $170–519M | $20–40M |
+
+One full-tile design, with 70% of slots sold, at today's staffing:
+
+| | Good chips | Direct cost | Share of running the fab | Total | Each chip |
+|---|---:|---:|---:|---:|---:|
+| **85 tools, 360 runs of 5** | **73** | **$694** | **$1,800–3,100** | **$2,500–3,800** | **$34–52** |
+| 85 tools, 52 runs of 5 | 73 | $694 | $12,000–21,300 | $12,700–22,000 | $174–301 |
+
+- **Opening the fab is extra.** Spread over ten years, it adds about $1,400–4,400 to a design at 360 runs, and $9,700–30,700 at 52.
+- **An existing cleanroom saves about $84–224M** over building one.
+- **"10× AI" is our belief,** as [before](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fifty-chips-thirty-days.md#what-it-costs). No fab has shown it.
+
 ## Which used tools to buy
 
 | Tool | What we found |
@@ -4153,7 +4173,7 @@ python3 models/process_flow.py --write  # refresh the tables above
 
 # Walking Through the Concept Fab
 
-> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [5-wafer runs on about 83 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fifty-chips-thirty-days.md).
+> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [5-wafer runs on about 85 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md).
 
 > **Status: Draft (24 December 2026).** A dock-to-dock walkthrough of our planned 1,500 wafer-a-month, 200 mm, 180 nm open foundry simulacrum — from inbound receiving, N₂ reticle vaults, and our budgeted $12–25M in-house mask shop across all 82 used 200 mm wafer tools to tartan straight-scribe full/half/quad dicing, 0.1-inch Chip-on-Board (COB) castellated packaging ($5–15M), and outbound courier shipping. Tied directly to [`public-fab-budget.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/public-fab-budget.md), [`used-tool-fab.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/used-tool-fab.md), [`subtile-carrier-plan.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/subtile-carrier-plan.md), and the interactive 3D tour at [universalfoundries.org/fab-tour.html](https://universalfoundries.org/fab-tour.html). Room sizes and bay positions are illustrative planning layouts, not architectural drawings, and no fab engineer has checked them yet.
 
@@ -4390,7 +4410,7 @@ No veteran 200 mm integration, equipment, mask, or packaging engineer has audite
 
 # Open Fab Budget: What It Costs and What It Buys
 
-> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [5-wafer runs on about 83 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fifty-chips-thirty-days.md).
+> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [5-wafer runs on about 85 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md).
 
 > **Status: Draft (updated 25 December 2026).** One budget for the open fab, from [`models/public_fab_budget.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/public_fab_budget.py). **The plan is now a 1,500 wafer-a-month fab built from used tools,** not a 5,000-wafer fab we buy ([why](https://github.com/universalfoundries/universalfoundries/blob/main/docs/used-tool-fab.md)). These are planning ranges, not quotes. Over 85% of the capital is our own estimate, with no quotes behind it. The figures were raised sharply after [two AI reviews](https://github.com/universalfoundries/universalfoundries/blob/main/docs/used-tool-fab.md). Runs are 50 wafers at 180 nm, and customers get every good chip ([`cost-per-die.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/cost-per-die.md)).
 
@@ -4496,7 +4516,7 @@ python3 models/public_fab_budget.py --buy-5000   # the earlier plan
 
 # Who Could Fill the Fab
 
-> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [5-wafer runs on about 83 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fifty-chips-thirty-days.md).
+> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [5-wafer runs on about 85 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md).
 
 > **Status: Draft (updated 25 December 2026 for the 1,500 wafer-a-month plan).** Demand for the open fab in the years it would operate, from [`models/maker_demand.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/maker_demand.py). This is a projection from a short record, not a forecast. Several inputs are guesses and are marked below.
 
@@ -6176,6 +6196,8 @@ All of them, 52 runs, with spares               23.7     26.1
 85 tools: 26.3, 29.2
 Added: Tungsten deposition +1, Overlay metrology +1
 To open, $M: 213-671
+360 runs: staff 189-189; open 213-671; year 27-47; open, AI 170-519; year, AI 20-40; existing cleanroom saves 84-224; design, share 1,775-3,116; design 2,469-3,810; chip 34-52; design, opening 1,407-4,441
+52 runs: staff 173-173; open 213-671; year 26-46; open, AI 170-519; year, AI 20-40; existing cleanroom saves 84-224; design, share 11,997-21,280; design 12,691-21,974; chip 174-301; design, opening 9,739-30,745
 goal 26.2/29.0; 52 runs 23.5/26.0; every voltage 39.9/46.5; redraft, 1.8 V only 26.2/29.0; redraft, 3.3 V only 26.4/29.3; redraft, 1.8 and 3.3 V 28.6/32.0; redraft, 3.3 to 10 V 29.2/32.7; redraft, Everything 33.4/38.4; with fallbacks, 3.3 to 10 V 32.3/36.3; with fallbacks, Everything 37.6/43.7
 
 === Buying Tools, All Changes, 360 Runs, without spares ===
@@ -6186,6 +6208,8 @@ goal 26.2/29.0; 52 runs 23.5/26.0; every voltage 39.9/46.5; redraft, 1.8 V only 
 91 tools: 26.1, 29.3
 Added: Coat and develop track +1, Etch: silicon +1, Resist strip, after metal +1, Wet bench, before metal +1, Rapid heating, silicide +1, Line-width microscope +1, Overlay metrology +2
 To open, $M: 218-690
+360 runs: staff 193-193; open 218-690; year 28-48; open, AI 174-533; year, AI 21-41; existing cleanroom saves 86-230; design, share 1,822-3,200; design 2,516-3,894; chip 34-53; design, opening 1,444-4,563
+52 runs: staff 177-177; open 218-690; year 27-48; open, AI 174-533; year, AI 21-41; existing cleanroom saves 86-230; design, share 12,325-21,860; design 13,019-22,554; chip 178-309; design, opening 9,995-31,587
 goal 26.5/30.0; 52 runs 23.9/26.4; every voltage 43.5/69.6; redraft, 1.8 V only 28.5/33.5; redraft, 3.3 V only 27.0/30.7; redraft, 1.8 and 3.3 V 30.7/37.1; redraft, 3.3 to 10 V 29.7/34.7; redraft, Everything 36.5/52.2; with fallbacks, 3.3 to 10 V 33.7/42.0; with fallbacks, Everything 45.7/78.4
 ```
 

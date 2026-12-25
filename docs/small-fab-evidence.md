@@ -67,6 +67,26 @@ At 52 runs a year, we assume three wafers in the line for each customer wafer.
 - **Neither price includes the spare parts.** We have no quote. Buying a second machine of a model just for its parts is one way.
 - **Buy fewer models, and more of each.** Then one set of spares covers several tools.
 
+## What it costs
+
+Existing cleanroom, Southeast Asia, without the spare parts:
+
+| | Tools | Staff | To open | Each year | To open, 10× AI | Each year, 10× AI |
+|---|---:|---:|---:|---:|---:|---:|
+| **85 tools, 360 runs of 5** | **85** | **189** | **$213–671M** | **$27–47M** | **$170–519M** | **$20–40M** |
+| 85 tools, 52 runs of 5 | 85 | 173 | $213–671M | $26–46M | $170–519M | $20–40M |
+
+One full-tile design, with 70% of slots sold, at today's staffing:
+
+| | Good chips | Direct cost | Share of running the fab | Total | Each chip |
+|---|---:|---:|---:|---:|---:|
+| **85 tools, 360 runs of 5** | **73** | **$694** | **$1,800–3,100** | **$2,500–3,800** | **$34–52** |
+| 85 tools, 52 runs of 5 | 73 | $694 | $12,000–21,300 | $12,700–22,000 | $174–301 |
+
+- **Opening the fab is extra.** Spread over ten years, it adds about $1,400–4,400 to a design at 360 runs, and $9,700–30,700 at 52.
+- **An existing cleanroom saves about $84–224M** over building one.
+- **"10× AI" is our belief,** as [before](fifty-chips-thirty-days.md#what-it-costs). No fab has shown it.
+
 ## Which used tools to buy
 
 | Tool | What we found |

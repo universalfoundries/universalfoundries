@@ -1,6 +1,6 @@
 # Demand Test: Run Shuttles on Bought Wafers First
 
-> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [5-wafer runs on about 83 tools](fifty-chips-thirty-days.md).
+> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [5-wafer runs on about 85 tools](small-fab-evidence.md).
 
 > **Status: Proposal (December 2026).** A first phase that tests demand before anyone commits to a fab. It answers row 9 of the [`v2-disagreement-map.md`](v2-disagreement-map.md) and the main risk in [`market-evidence.md`](market-evidence.md). Costs come from [`models/demand_test.py`](../models/demand_test.py). The pass marks are our proposals, not industry standards, and no foundry has quoted these terms.
 

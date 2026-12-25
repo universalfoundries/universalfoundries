@@ -8,6 +8,9 @@ import re
 import unittest
 from pathlib import Path
 
+from process_flow import load, plates
+from voltage_menu import kept, options
+
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -41,7 +44,7 @@ class SiteTests(unittest.TestCase):
             self.in_doc([wafers, chips, cost], doc)
 
     def test_cost_of_a_design_and_the_fab(self) -> None:
-        doc = doc_rows("fifty-chips-thirty-days.md")
+        doc = doc_rows("small-fab-evidence.md") + doc_rows("fifty-chips-thirty-days.md")
         self.assertEqual(len(site_table("design")) + len(site_table("fab")), 6)
         for row in site_table("design") + site_table("fab"):
             self.in_doc(row[1:], doc)
@@ -55,8 +58,32 @@ class SiteTests(unittest.TestCase):
 
     def test_headline_costs(self) -> None:
         text = re.sub(r"\s", "", HOME)
-        for value in ("$169M–$515M", "$211M–$666M", "$20M–$40M", "$27M–$47M"):
+        for value in ("$170M–$519M", "$213M–$671M", "$20M–$40M", "$27M–$47M"):
             self.assertIn(value, text)
+
+    def test_prices_are_for_the_fab_we_promise(self) -> None:
+        self.assertIn("about 85 tools", HOME)
+        for table in ("design", "fab"):
+            first = site_table(table)[0]
+            self.in_doc(["85 tools, 360 runs of 5", *first[1:]], doc_rows("small-fab-evidence.md"))
+        text = re.sub(r"<[^>]+>", "", HOME)
+        self.assertEqual([m.strip() for m in re.findall(r".{0,30}\b83 tools", text)], ["All of these and more, with 83 tools"])
+
+    def test_steps_match_the_process_flow(self) -> None:
+        flow = load()
+        left = kept(flow, options(flow)["3.3 V only"])
+        steps = len(flow["steps"])
+        self.assertIn(f"The second draft has {steps} steps", HOME)
+        self.assertIn(f"skips {steps - len(left)} of the {steps} steps", HOME)
+        self.assertIn(f"the {plates(left) - 1} new plates", HOME)
+        questions = (ROOT / "docs" / "engineer-questions.md").read_text(encoding="utf-8")
+        self.assertIn(f"{len(re.findall(r'^[*][*]Q[0-9]+[.]', questions, flags=re.M))} questions", HOME)
+
+    def test_days_by_voltage(self) -> None:
+        doc = doc_rows("process-flow.md")
+        self.in_doc(["3.3 V only", "Day 29"], doc)
+        self.in_doc(["Everything", "Day 38", "Day 44"], doc)
+        self.assertIn("3.3 V runs take 29 days. Runs with every voltage take 38 to 44", HOME)
 
     def test_nothing_from_the_old_plan(self) -> None:
         for old in ("25-wafer", "82-tool", "KGD", "Trickle", "explainer.js"):

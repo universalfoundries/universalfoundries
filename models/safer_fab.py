@@ -12,9 +12,11 @@ from typing import Any
 
 from fab_line_sim import results
 from fab_optimizer import Counts, by_tool, load, opening
-from fast_fab import ALL, GOAL_DAYS, QUICK, SPARE, change, cheapest, line_for, r, tools_in
+from fab_staffing import load_staffing, staff
+from fast_fab import ALL, FILLS, GOAL_DAYS, QUICK, SPARE, SPREAD_YEARS, change, cheapest, line_for, r, slot_cost, tools_in, yearly
 from process_flow import load as load_flow
-from voltage_menu import options
+from process_flow import plates
+from voltage_menu import kept, options
 
 SETUP_HOURS, HOLDS, EXTRA = 0.5, 1.25, 1.5  # a lot at a tool, time on hold, and all wafers for each customer wafer
 REPAIR_HOURS = 8  # routine: averages were 3 to 7 hours in 1990s fabs, and our tools are older
@@ -46,6 +48,23 @@ def buy(counts: Counts, c: dict[str, Any], line: Any, most: int = 40) -> list[tu
         then = {p: n + (p in best) for p, n in now.items()}
         path.append((then, results({0: (then, c)}, **SIM)[0]))
     return path
+
+
+def money(tools: Counts, runs: int) -> dict[str, tuple[float, float]]:
+    """What these tools cost to open and run in an existing cleanroom, and what one full-tile 3.3 V design costs."""
+    opt, cfg, flow = load()
+    line, ai = line_for(change(5, runs, True, True)), cfg["ai"]["speedup"]
+    counts = by_tool(line, tools)
+    people = sum(staff(load_staffing(), line, sum(counts.values()), 1).values())
+    new = plates(kept(flow, options(flow)[QUICK])) - opt["goal"]["plates_kept_between_runs"]
+    slots, chips, direct = slot_cost(5, new, FILLS[0])
+    opened, new_site = (opening(cfg, counts, line.grows, case=c) for c in ("existing_cleanroom", "new_site"))
+    year = yearly(cfg, counts, line.grows, people)
+    share = tuple(y / runs / slots for y in year)
+    return {"staff": (people, people), "open": opened, "year": year,
+            "open, AI": opening(cfg, counts, line.grows, case="existing_cleanroom", speedup=ai), "year, AI": yearly(cfg, counts, line.grows, people / ai),
+            "existing cleanroom saves": tuple(n - o for n, o in zip(new_site, opened)), "design, share": share, "design": tuple(x + direct for x in share),
+            "chip": tuple((x + direct) / chips for x in share), "design, opening": tuple(o / SPREAD_YEARS / runs / slots for o in opened)}
 
 
 def main() -> int:
@@ -82,6 +101,8 @@ def main() -> int:
         more = {p: n - start[p] for p, n in final.items() if n > start[p]}
         print("Added:", ", ".join(f"{p} +{n}" for p, n in more.items()))
         print("To open, $M:", r(opening(cfg, by_tool(line, final), line.grows, case="existing_cleanroom")))
+        for runs in (360, 52):
+            print(f"{runs} runs:", "; ".join(f"{k} {r(v, 1e6 if k.split(',')[0] in ('open', 'year', 'existing cleanroom saves') else 1)}" for k, v in money(final, runs).items()))
         again = results({"goal": (final, c), "52 runs": (final, safer(52, start, outages, skip, 3.0)), "every voltage": (final, {**c, "menu": [(1, ())]}),
                          **{f"redraft, {n}": (final, {**c, "redraft": True, "menu": [(1, tuple(o))]}) for n, o in options(load_flow()).items()},
                          **{f"with fallbacks, {n}": (final, {**c, "redraft": "fallbacks", "menu": [(1, tuple(options(load_flow())[n]))]}) for n in ("3.3 to 10 V", ALL)}}, reps=16, years=1.5)
