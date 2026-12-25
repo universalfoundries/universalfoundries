@@ -47,6 +47,7 @@
     {"pool": "Film thickness metrology", "tool": "Film thickness metrology", "visits": 6},
     {"pool": "Defect inspection", "tool": "Defect inspection", "visits": 2}
   ],
+  "grows_with_tools": {"value": 0.5, "note": "Share of cleanroom, power, gas, spares, staff and other running costs that rises in step with the number of tools. The rest is fixed"},
   "support_tools": ["Defect review microscope and particle counter", "Wafer sorters, laser marker and scrubbers", "Resistance, stress and electrical test"],
   "donation": {
     "note": "Chance that any one tool we need comes as a gift. Our guesses. Higher where tools resell for little, are common in closing lines, or have been given before; lower where buyers compete",

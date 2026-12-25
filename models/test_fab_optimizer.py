@@ -2,7 +2,7 @@
 import unittest
 from collections import Counter
 
-from fab_optimizer import Line, by_tool, current, donations, load
+from fab_optimizer import Line, by_tool, current, donations, load, opening
 from process_flow import tool_visits
 
 
@@ -44,6 +44,8 @@ class FabOptimizerTests(unittest.TestCase):
         now = current(Line(self.opt, self.cfg, self.flow, fewest_per_group=1))
         self.assertEqual((sum(by_tool(self.line, now).values()), sum(by_tool(self.line, self.best).values())), (83, 99))
         self.assertAlmostEqual(self.line.days(now), 81, delta=0.5)
+        cost = opening(self.cfg, by_tool(self.line, self.best), self.line.grows)
+        self.assertEqual([round(x / 1e6) for x in cost], [315, 951])
         gifts, saved = donations(self.line, by_tool(self.line, self.best), 1)
         self.assertEqual((round(gifts), round(saved[0] / 1e6), round(saved[1] / 1e6)), (28, 3, 12))
 

@@ -8,9 +8,9 @@
 
 | Choice | Recommendation | Effect |
 |---|---|---|
-| Site | An existing cleanroom | Saves about $84–221M |
+| Site | An existing cleanroom | Saves about $89–237M |
 | Moving wafers | Split each 50-wafer run into two halves that move side by side | About 13 days faster, for no extra tools |
-| Tools | 99, not 82 | About 36 days faster, for about $8–21M |
+| Tools | 99, not 82 | About 36 days faster, for about $20–62M to open and $2–4M a year |
 | Voltages | 1.8, 3.3, 5, 6 and 10 V together | Costs about 5 days, or 8 more tools, against leaving out 1.8 V |
 | Masks | 26 plates for 30 exposures, using four plates twice | About 40 more runs a year from one mask writer |
 | Donations | Ask for them, but do not budget for them | Perhaps $3–12M |
@@ -19,9 +19,9 @@
 
 | | Today's staffing | With 10× AI |
 |---|---:|---:|
-| Current tools, new cleanroom | 294–886 | 238–706 |
-| Best tools, new cleanroom | 302–907 | 246–727 |
-| **Best tools, existing cleanroom** | **218–686** | **176–536** |
+| Current tools, new cleanroom | 295–889 | 239–708 |
+| Best tools, new cleanroom | 315–951 | 254–756 |
+| **Best tools, existing cleanroom** | **226–714** | **180–551** |
 
 ## The current tool set is too slow
 
@@ -59,11 +59,11 @@ Every group kept apart for cleanliness has at least two tools, so one breakdown 
 
 | Goal, days | Tools | To open, $M | If tools are ready 65% of the time | If repairs take 72 hours |
 |---:|---:|---:|---:|---:|
-| 60 | 88 | 296–890 | 84 | 93 |
-| 50 | 93 | 298–897 | 69 | 74 |
-| **45** | **99** | **302–907** | **58** | **61** |
-| 40 | 111 | 308–927 | 48 | 49 |
-| 36 | 140 | 325–979 | 40 | 38 |
+| 60 | 88 | 300–905 | 84 | 93 |
+| 50 | 93 | 307–925 | 69 | 74 |
+| **45** | **99** | **315–951** | **58** | **61** |
+| 40 | 109 | 329–998 | 48 | 48 |
+| 36 | 139 | 369–1,125 | 40 | 38 |
 
 **A set built for exactly 60 days misses badly when things go wrong.** The 45-day set stays near 60 in both bad cases. Below 40 days, cost climbs quickly.
 
@@ -121,9 +121,10 @@ We should turn down a free tool that duplicates what we have or has no source of
 | Average repair | 24 hours | At 72 hours, 61 days |
 | Moving and loading | 30 minutes a visit | At one hour, 51 days |
 | Holds and staffing gaps | Add 25% | At 60%, 55 days |
+| Space, services, spares and running costs that grow with the number of tools | Half | If none do, the extra tools cost $8–21M |
 | Test wafers and rework | Add 25% | At 40%, 48 days |
 
-Waiting comes from a standard queueing formula, not a simulation of the line. It treats tool groups as independent, and does not count the wait when one half of a run falls behind the other. The larger tool set may also need more cleanroom space, staff and power, which we have not added.
+Waiting comes from a standard queueing formula, not a simulation of the line. It treats tool groups as independent, and does not count the wait when one half of a run falls behind the other. The costs above include more space, power, spares and about 26 more staff (three with 10× AI) for the larger tool set.
 
 ## What we have not changed yet
 
@@ -131,7 +132,7 @@ The [main budget](public-fab-budget.md) and the [fab tour](fab-walkthrough.md) s
 
 ## What to do next
 
-1. **Pursue an existing cleanroom.** It pays for the extra tools about ten times over.
+1. **Pursue an existing cleanroom.** It saves about four times what the extra tools cost.
 2. **Ask a fab engineer** to check the tool groups, the repair guesses and the plate reuse.
 3. **Send a donation request** with the list above to companies closing 200 mm lines.
 

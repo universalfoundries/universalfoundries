@@ -22,10 +22,11 @@ from process_flow import exposures, plates
 from process_flow import load as load_flow
 from public_fab_budget import base_plan, opening_cost
 from used_tool_fab import DEFAULT_PATH as TOOL_PATH
-from used_tool_fab import CASES, HOURS_PER_MONTH, REGION, plan, r, tool_count
+from used_tool_fab import CASES, HOURS_PER_MONTH, REGION, plan, r, tool_count, total_tools
 
 DEFAULT_PATH = Path(__file__).with_name("fab_optimizer_assumptions.json")
 Counts = dict[str, int]
+GROWING = ("first_spares_usd", "gas_and_chemical_systems_usd", "utilities_usd")
 
 
 def load() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
@@ -58,6 +59,10 @@ class Line:
         self.wspm = change.get("wspm", tools["wspm"])
         self.spare_rule = int(change.get("fewest_per_group", opt["fewest_per_group"]["value"]))
         self.split = int(change.get("lots_per_run", opt["lots_per_run"]["value"]))
+        self.grows = opt["grows_with_tools"]["value"]
+        room = tools["cleanroom"]
+        services = [sum(tools[k][i] for k in GROWING) + room["square_feet"][i] * room["usd_per_square_foot"][i] for i in (0, 1)]
+        self.services_per_tool = self.grows * sum(services) / 2 / total_tools(tools)
         self.runs_per_hour = self.wspm / opt["wafers_per_run"] / HOURS_PER_MONTH * opt["extra_load"]["value"]
 
     def lot_hours(self, pool: str) -> float:
@@ -97,7 +102,7 @@ class Line:
         return price * (1 + self.cfg["refurbish_share_of_price"][i]) + self.cfg["move_and_install_per_tool_usd"][i]
 
     def mid_usd(self, counts: Counts) -> float:
-        return sum(n * sum(self.unit_usd(self.tool_of[p], i) for i in (0, 1)) / 2 for p, n in counts.items())
+        return sum(n * (sum(self.unit_usd(self.tool_of[p], i) for i in (0, 1)) / 2 + self.services_per_tool) for p, n in counts.items())
 
     def optimize(self, goal_days: float) -> Counts:
         counts = {p: self.fewest(p) for p in self.visits}
@@ -132,9 +137,18 @@ def by_tool(line: Line, counts: Counts) -> Counts:
     return out
 
 
-def with_tools(cfg: dict[str, Any], tools: Counts) -> dict[str, Any]:
-    """The cost model's settings with this tool set in place of its own."""
+def with_tools(cfg: dict[str, Any], tools: Counts, grows: float = 0) -> dict[str, Any]:
+    """The cost model's settings with this tool set in place of its own.
+
+    grows is the share of space, services, spares and running costs that rises with the number of tools.
+    """
     c = copy.deepcopy(cfg)
+    k = 1 + grows * (sum(tools.values()) / total_tools(cfg) - 1)
+    for name in GROWING:
+        c[name] = [x * k for x in c[name]]
+    c["cleanroom"]["square_feet"] = [x * k for x in c["cleanroom"]["square_feet"]]
+    c["running"]["staff"] *= k
+    c["running"]["non_staff_usd"] = [x * k for x in c["running"]["non_staff_usd"]]
     c["tools"] = [{**t, "min": tools[t["tool"]], "steps": 0} for t in c["tools"] if tools.get(t["tool"])]
     return c
 
@@ -154,8 +168,8 @@ def donations(line: Line, tools: Counts, scale: float) -> tuple[float, tuple[flo
     return gifts, saved
 
 
-def opening(cfg: dict[str, Any], tools: Counts, **kw: Any) -> tuple[float, float]:
-    b = plan(with_tools(cfg, tools), base_plan(), **kw)
+def opening(cfg: dict[str, Any], tools: Counts, grows: float = 0, **kw: Any) -> tuple[float, float]:
+    b = plan(with_tools(cfg, tools, grows), base_plan(), **kw)
     return opening_cost(b, REGION, "low"), opening_cost(b, REGION, "high")
 
 
@@ -196,7 +210,7 @@ def main() -> int:
             print(f"{g:>6}   {e}")
             continue
         tools = by_tool(line, s)
-        print(f"{g:>6}{sum(tools.values()):>7}{r(*opening(cfg, tools)):>14}{poor.days(s):>14.0f}{slow.days(s):>22.0f}")
+        print(f"{g:>6}{sum(tools.values()):>7}{r(*opening(cfg, tools, line.grows)):>14}{poor.days(s):>14.0f}{slow.days(s):>22.0f}")
 
     print("\n--- What 1.8 V Costs ---")
     for label, f in (("With 1.8 V", flow), ("Without", without_low_voltage(flow))):
@@ -225,7 +239,7 @@ def main() -> int:
     print(f"{'':<34}{'Today':>10}{f'AI {ai}x':>10}")
     for label, tools in (("Now", now_t), ("Best", best_t)):
         for case, site in CASES.items():
-            print(f"{label + ', ' + site.lower():<34}{r(*opening(cfg, tools, case=case)):>10}{r(*opening(cfg, tools, case=case, speedup=ai)):>10}")
+            print(f"{label + ', ' + site.lower():<34}{r(*opening(cfg, tools, line.grows, case=case)):>10}{r(*opening(cfg, tools, line.grows, case=case, speedup=ai)):>10}")
     return 0
 
 

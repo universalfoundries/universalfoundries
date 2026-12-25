@@ -1,6 +1,6 @@
 # Universal Foundries — Technical & Economic Whitepaper (Markdown edition)
 
-> Generated 2026-12-24 from https://github.com/universalfoundries/universalfoundries (rev `9e0c270`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
+> Generated 2026-12-24 from https://github.com/universalfoundries/universalfoundries (rev `701029b`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
 
 > Reviewing this with an LLM? Start at the last chapter, "Reviewing This Whitepaper with an LLM".
 
@@ -29,13 +29,15 @@
 - 21. Mask Shop First: Own the Masks, Rent the Line
 - 22. The Low-Cost Silicon Ecosystem: Labs, Institutes & Shuttles
 - 23. The Plan: A Small Fab Built from Used Tools
-- 24. Walking Through the Concept Fab
-- 25. Open Fab Budget: What It Costs & What It Buys
-- 26. Who Could Fill the Fab
-- 27. Evidence of Public Value
-- 28. Which Process Node
-- 29. Which Fab Could We Actually Get
-- 30. Reviewing This Whitepaper with an LLM
+- 24. The Optimized Fab Plan
+- 25. Our Process Flow: A First Draft
+- 26. Walking Through the Concept Fab
+- 27. Open Fab Budget: What It Costs & What It Buys
+- 28. Who Could Fill the Fab
+- 29. Evidence of Public Value
+- 30. Which Process Node
+- 31. Which Fab Could We Actually Get
+- 32. Reviewing This Whitepaper with an LLM
 - Appendix: Live Python Model Outputs
 
 
@@ -73,7 +75,7 @@ Tiny Tapeout users wait roughly 6 to 13 months. At that pace a designer gets one
 | Test, dicing, packaging, shipping | 5 days | 5 days |
 | **Total after a run closes** | **26 days** | **56 days** |
 
-The v1 plan assumes 0.75 days a mask layer and gives no source for it. IHP's fact sheet gives about two. **We should aim for 60 days first and treat 30 as the ambition.** Both also need runs to close often, or people wait for the next one to start. One route to 60 days without owning a fab is our own mask shop feeding a rented line ([`mask-shop-first.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/mask-shop-first.md)).
+The v1 plan assumes 0.75 days a mask layer and gives no source for it. IHP's fact sheet gives about two. **We should aim for 60 days first and treat 30 as the ambition.** These figures count 24 layers. Our [current draft](https://github.com/universalfoundries/universalfoundries/blob/main/docs/process-flow.md) needs 30 exposures, and our [optimized plan](https://github.com/universalfoundries/universalfoundries/blob/main/docs/optimized-plan.md) aims for 45 days in our own fab. All of this needs runs to close often, or people wait for the next one to start. One route to 60 days without owning a fab is our own mask shop feeding a rented line ([`mask-shop-first.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/mask-shop-first.md)).
 
 ### 2. Open process data and free IP are scarce
 
@@ -2637,6 +2639,8 @@ We found [no suitable running fab for sale](https://github.com/universalfoundrie
 
 It is also where AI could help most: planning experiments, reading measurements and tuning recipes. Publishing as we go lets others help too.
 
+The [first draft of the process flow](https://github.com/universalfoundries/universalfoundries/blob/main/docs/process-flow.md) lists 146 steps and 26 mask plates, for transistors from 1.8 to 10 V. Tool visits in the cost model now come from it. This tool list was sized for cost, not speed: **our [optimized plan](https://github.com/universalfoundries/universalfoundries/blob/main/docs/optimized-plan.md) recommends 99 tools** to reach 45-day turnaround.
+
 ## What a tenfold gain from AI would change
 
 We plan around a tenfold gain in headcount and build time. No fab has shown that yet, but related work points the same way:
@@ -2688,6 +2692,27 @@ A slower build changes the cost little. With 27 staff, each extra year adds abou
 
 The rest is the mask shop ($12–25M), proving the process, test and packaging, software, working capital, a reserve, and 25–40% contingency.
 
+## What would move the cost
+
+Change in the money to open, one change at a time, from a new cleanroom at today's staffing:
+
+| Change | Low, $M | High, $M |
+|---|---:|---:|
+| Use an existing cleanroom | −83 | −221 |
+| A tenth of the staff and build time | −56 | −180 |
+| All tools donated, but still refurbished | −12 | −44 |
+| A cleanroom one fifth smaller | −6 | −24 |
+| Ten fewer tools | −5 | −18 |
+
+**The building and the build time matter far more than the tools.** Finding a cleanroom is still the most useful thing we can do.
+
+**The tool set is uneven.** On speed alone we need 40 process and measurement tools. The rest of the 82 are spares, tools kept apart to avoid contamination, and support tools.
+
+- **Tightest:** general insulator deposition could run about 1,800 wafers a month and resist strip only about 1,600, against our 1,500. Test wafers and rework would use up that margin.
+- **Loosest:** 11 furnace tubes and 8 wet benches could run more than four times what we need. Some must stay apart, but this is the first place to look for savings.
+
+The [optimized plan](https://github.com/universalfoundries/universalfoundries/blob/main/docs/optimized-plan.md) keeps most of these apart and adds tools where wafers wait longest. A fab engineer should say which can safely share work.
+
 ## How it compares with real projects
 
 None is a close match. Conversions are approximate.
@@ -2703,11 +2728,11 @@ None is a close match. Conversions are approximate.
 
 ## What the reviews changed
 
-- **Tools:** 58 became 82, mostly spares and tools kept apart to avoid contamination.
+- **Tools:** 58 became 82, mostly spares and tools kept apart to avoid contamination. We have since [split implanters and insulator tools by type](https://github.com/universalfoundries/universalfoundries/blob/main/docs/process-flow.md), which left the total at 82.
 - **90 nm:** we removed two scanners bought for later. That step also needs a separate copper line and finer masks. 130 nm is the realistic next step.
 - **Mask shop:** the low estimate used a writer that stops at about 145 runs a year. We need 360.
 - **Build time:** two to three years became four to six, because we are developing our own process.
-- **Turnaround:** one review expects about 33 days from run close, and 40–60 in the first two years. Our model says 26–27.
+- **Turnaround:** one review expects about 33 days from run close, and 40–60 in the first two years. Our older model says 26–27; the [optimized plan](https://github.com/universalfoundries/universalfoundries/blob/main/docs/optimized-plan.md) aims for 45.
 
 We used lower figures than the cost review in places. Its own range was $305–958M to open, and $30–55M a year.
 
@@ -2715,6 +2740,7 @@ We used lower figures than the cost review in places. Its own range was $305–9
 
 - **Installed cost of each tool.** We assume about $0.4–1.3M; one review suggests $0.6–1.5M.
 - **Staffing.** We assume about 270, plus the open-data team. That is close to the minimum crew for any 200 mm fab ([`economics-benchmarks.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/economics-benchmarks.md)).
+- **Implanters.** Five are enough only if the high-energy ones can also do high-current work ([why](https://github.com/universalfoundries/universalfoundries/blob/main/docs/process-flow.md)).
 - **Lithography field size.** Many used i-line machines cannot cover the full area our shared runs assume. We need specific models, or more of the finer KrF scanners.
 - **Costs not counted:** import duty, construction insurance, export licenses, and interest.
 
@@ -2730,7 +2756,580 @@ python3 models/used_tool_fab.py
 
 ---
 
-<!-- Chapter 24. Walking Through the Concept Fab — docs/fab-walkthrough.md -->
+<!-- Chapter 24. The Optimized Fab Plan — docs/optimized-plan.md -->
+
+# The Optimized Fab Plan
+
+> **Status: Draft for critique (24 December 2026).** Our recommended tool set and choices, from [`models/fab_optimizer.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/fab_optimizer.py). It rests on guesses about repairs and waiting, listed below. No fab engineer has checked it.
+
+**The goal we optimized:** chips back 45 days after a run closes, at 1,500 wafers a month, for the least money to open. Turnaround is our [main measure of success](https://github.com/universalfoundries/universalfoundries/blob/main/docs/vision.md). Planning for 45 days leaves room to keep a 60-day promise.
+
+## The plan
+
+| Choice | Recommendation | Effect |
+|---|---|---|
+| Site | An existing cleanroom | Saves about $89–237M |
+| Moving wafers | Split each 50-wafer run into two halves that move side by side | About 13 days faster, for no extra tools |
+| Tools | 99, not 82 | About 36 days faster, for about $20–62M to open and $2–4M a year |
+| Voltages | 1.8, 3.3, 5, 6 and 10 V together | Costs about 5 days, or 8 more tools, against leaving out 1.8 V |
+| Masks | 26 plates for 30 exposures, using four plates twice | About 40 more runs a year from one mask writer |
+| Donations | Ask for them, but do not budget for them | Perhaps $3–12M |
+
+**Money to open, $M:**
+
+| | Today's staffing | With 10× AI |
+|---|---:|---:|
+| Current tools, new cleanroom | 295–889 | 239–708 |
+| Best tools, new cleanroom | 315–951 | 254–756 |
+| **Best tools, existing cleanroom** | **226–714** | **180–551** |
+
+## The current tool set is too slow
+
+By this model, today's set would take about 81 days, even with split runs. Two groups cause most of the waiting:
+
+- **General insulator deposition after metal:** about 16 days of waiting. Two tools handle eight visits per wafer.
+- **Resist strip before metal:** about 9 days.
+
+The 82 tools also cannot quite carry 1,500 wafers a month once test wafers and repairs are counted. They need a fourth resist stripper, so "now" below is 83.
+
+| Tool | Now | Best |
+|---|---:|---:|
+| KrF scanner | 3 | 2 |
+| i-line scanner | 2 | 3 |
+| Coat and develop track | 4 | 5 |
+| Dry etcher | 7 | 10 |
+| Resist strip | 4 | 7 |
+| Wet bench | 8 | 8 |
+| Medium-current implanter | 2 | 3 |
+| High-energy and high-current implanter, combined type | 3 | 2 |
+| Furnace tube | 11 | 12 |
+| Rapid heating | 3 | 4 |
+| Metal deposition | 4 | 4 |
+| General insulator deposition | 3 | 6 |
+| Gap-fill oxide deposition | 3 | 5 |
+| Tungsten deposition | 2 | 3 |
+| Polisher | 5 | 6 |
+| Measurement and inspection | 8 | 8 |
+| Support tools | 11 | 11 |
+| **Total** | **83** | **99** |
+
+Every group kept apart for cleanliness has at least two tools, so one breakdown cannot stop the line. Today seven groups depend on one machine.
+
+## Why 45 days
+
+| Goal, days | Tools | To open, $M | If tools are ready 65% of the time | If repairs take 72 hours |
+|---:|---:|---:|---:|---:|
+| 60 | 88 | 300–905 | 84 | 93 |
+| 50 | 93 | 307–925 | 69 | 74 |
+| **45** | **99** | **315–951** | **58** | **61** |
+| 40 | 109 | 329–998 | 48 | 48 |
+| 36 | 139 | 369–1,125 | 40 | 38 |
+
+**A set built for exactly 60 days misses badly when things go wrong.** The 45-day set stays near 60 in both bad cases. Below 40 days, cost climbs quickly.
+
+**Thirty days is out of reach by buying tools.** The floor is about 35. Getting lower means faster handling, fewer holds, smaller runs or fewer steps. The [26-day figure](https://github.com/universalfoundries/universalfoundries/blob/main/docs/vision.md) in our older plan needs replacing.
+
+## Keeping 1.8 V
+
+We keep 1.8 V in the main flow, so one process serves dense logic and higher voltages. Drawn simply, that takes 29 plates, and one mask writer could then supply only about 300 runs a year.
+
+**Reusing plates recovers most of that.** The plate that opens the 1.8 V NMOS areas for the threshold implant can open them again for the extension implant. The same works for 1.8 V PMOS and 3.3 V NMOS. That gives 26 plates and about 341 runs a year, or 1,420 wafers a month. Without 1.8 V it would be 395 runs.
+
+A process engineer should confirm the reuse. To fill 1,500 wafers a month we would need one plate fewer on average, some repeat runs, or a second writer.
+
+## What might be donated
+
+**We expect some gifts, but they change little.** A free tool saves only about 27–30% of its installed cost, because we still refurbish, move and install it.
+
+| Case | Tools given, of 99 | Saves, $M |
+|---|---:|---:|
+| Few | 14 | 2–6 |
+| **Likely** | **28** | **3–12** |
+| Many | 45 | 5–19 |
+
+These chances are our guesses, not data:
+
+| Chance for each tool | Tools | Why |
+|---|---|---|
+| About 35–45% | Furnace tubes, resist strip, film measurement, electrical test, dry etchers, sorters | Low resale value, common in closing fabs. Furnace, etch and film-measurement tools have been given before |
+| About 20–30% | Wet benches, tracks, insulator, tungsten, polishers, rapid heating, line-width and overlay measurement | Useful, but costly to move or worth selling |
+| About 15% | i-line scanners, metal deposition, medium-current implanters | Buyers compete for them |
+| 10% or less | KrF scanners, high-energy implanters, defect inspection | Highest resale value. Plan to buy |
+
+**What has been given before:**
+
+- DB HiTek gave South Korean public labs [a furnace and two etch tools](https://www.thelec.net/news/articleView.html?idxno=12885) in August 2026. A government program [pays for moving and installing](https://www.digitaltoday.co.kr/en/view/89896/db-hitek-to-transfer-used-equipment-free-of-charge-to-public-nanofabs).
+- Samsung passed [a film-measurement tool](https://view.asiae.co.kr/en/article/2026111017340386941) for 200 mm wafers to another Korean public lab in November 2026.
+- SPTS, a toolmaker, gave Virginia Tech [$3M of equipment](https://news.vt.edu/articles/2024/09/eng-ece-virginia-tech-semiconductor-fabrication-kevin-crofton.html).
+
+All three went to public labs or a university, a few tools at a time. We found no gift of a whole tool set, and we may not qualify for the Korean program.
+
+**What to ask for:**
+
+1. **Money to move and install tools,** as the Korean program provides. It is worth more to us than most of the tools.
+2. **Wet benches, furnaces and etchers first.** They have the largest expected saving.
+3. **Spare parts, manuals and a second machine for parts** with every tool.
+4. **A whole line from a closing fab,** with its building if possible. That would be worth far more than single tools.
+
+We should turn down a free tool that duplicates what we have or has no source of parts.
+
+## What this rests on
+
+| Guess | Value | If it is wrong |
+|---|---|---|
+| Share of time a tool is ready | 75% | At 65%, 58 days |
+| Average repair | 24 hours | At 72 hours, 61 days |
+| Moving and loading | 30 minutes a visit | At one hour, 51 days |
+| Holds and staffing gaps | Add 25% | At 60%, 55 days |
+| Space, services, spares and running costs that grow with the number of tools | Half | If none do, the extra tools cost $8–21M |
+| Test wafers and rework | Add 25% | At 40%, 48 days |
+
+Waiting comes from a standard queueing formula, not a simulation of the line. It treats tool groups as independent, and does not count the wait when one half of a run falls behind the other. The costs above include more space, power, spares and about 26 more staff (three with 10× AI) for the larger tool set.
+
+## What we have not changed yet
+
+The [main budget](https://github.com/universalfoundries/universalfoundries/blob/main/docs/public-fab-budget.md) and the [fab tour](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-walkthrough.md) still show 82 tools. We should switch them once a fab engineer has checked this list. The shuttle prices still assume 20 new plates a run; this flow needs about 22.
+
+## What to do next
+
+1. **Pursue an existing cleanroom.** It saves about four times what the extra tools cost.
+2. **Ask a fab engineer** to check the tool groups, the repair guesses and the plate reuse.
+3. **Send a donation request** with the list above to companies closing 200 mm lines.
+
+```bash
+python3 models/fab_optimizer.py
+```
+
+
+---
+
+<!-- Chapter 25. Our Process Flow: A First Draft — docs/process-flow.md -->
+
+# Our Process Flow: A First Draft
+
+> **Status: Draft for critique (24 December 2026).** A step list for our own open process, from [`models/process_flow.json`](https://github.com/universalfoundries/universalfoundries/blob/main/models/process_flow.json). It was drafted by AI from public sources, and nobody with fab experience has checked it. It is a list of steps and targets, not a recipe.
+
+We plan to develop our own process in the 130–180 nm class and publish all of it: steps, recipes, measurements and failures. This draft gives us something to simulate, cost and argue about.
+
+## What we found
+
+1. **One process for 1.8, 3.3, 5, 6 and 10 V.** It serves dense logic, sensors, power and analog on the same wafer.
+2. **The draft has 146 steps, 30 exposures and 26 mask plates,** with five layers of aluminum wiring.
+3. **Reusing plates keeps 1.8 V affordable.** Drawn simply, it adds five plates. Using three threshold plates twice cuts the net cost to two.
+4. **10 V may cost no extra mask.** GlobalFoundries offers 10 V transistors, and its published mask list has no mask just for them.
+5. **1.8 V costs time as well.** It adds about five days to a run, or eight tools to keep the same speed ([`optimized-plan.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/optimized-plan.md)).
+
+## Why all five voltages
+
+| | 1.8 V | 3.3, 5, 6 and 10 V |
+|---|---|---|
+| Good for | Processors, memory, radio | Sensors, motor control, power, analog, USB and battery devices |
+| Logic in the same area | Up to about four times more | About [42,000 gates per mm²](https://github.com/universalfoundries/universalfoundries/blob/main/docs/die-size-trade-study.md) |
+| Shortest gate | 0.15–0.18 µm | 0.28 µm |
+| Thinnest gate oxide | About 4 nm | About 8 nm |
+| Published targets | SKY130, with a different kind of transistor | All four voltages, from GF180MCU |
+| Production elsewhere | SkyWater, but a poor match for our steps | GF180MCU is the natural match |
+
+**The price is a harder process.** Three gate oxides on one wafer are more to control than two. GF180MCU's public kit has no 1.8 V transistors, so designs that use them could not move there. We can still prove the 3.3 to 10 V transistors first and bring up 1.8 V on the same masks.
+
+## Targets
+
+These are GlobalFoundries' [published typical values](https://gf180mcu-pdk.readthedocs.io/en/latest/analog/spice/elec_specs/elec_specs.html). We aim for transistors close enough that designs could move between fabs. That still has to be proven, and even a close match would need designs to be checked again.
+
+| Transistor | Gate length, µm | Threshold, V | Drive current, µA per µm | Minimum breakdown, V |
+|---|---:|---:|---:|---:|
+| 3.3 V NMOS | 0.28 | 0.63 | 510 | 7 |
+| 3.3 V PMOS | 0.28 | −0.73 | 250 | 6.5 |
+| 5 V NMOS | 0.60 | 0.70 | 500 | 8.5 |
+| 5 V PMOS | 0.50 | −0.83 | 240 | 8.5 |
+| 6 V NMOS | 0.70 | 0.73 | 570 | 8.5 |
+| 6 V PMOS | 0.55 | −0.85 | 290 | 8.5 |
+| 10 V NMOS | 0.60 | 0.84 | 535 | 13.2 |
+| 10 V PMOS | 0.60 | −1.02 | 260 | 13.2 |
+
+**We have no 1.8 V targets yet.** SKY130 publishes some, but for a different kind of PMOS gate.
+
+The gate oxides, about 8 and 15 nm, are our calculation from the published capacitance.
+
+## Optional modules
+
+Each adds steps to the same flow. We can prove the main flow first, then add them one at a time.
+
+| Module | Extra masks | Extra tool visits | Why |
+|---|---:|---:|---|
+| 20 V transistors | 1 | 6 | Motor drivers and power. The steps follow SKY130 |
+| Precision capacitors | 1 | 7 | Analog; probably the first to add |
+| High-value resistors | 1 | 5 | Analog, in less area |
+
+If every run used every module, we would need one more resist stripper.
+
+## What we are learning from
+
+| Source | What we took | What it does not give us |
+|---|---|---|
+| [SKY130 Process Technology](https://sky130-process-tech.readthedocs.io/), by Tim 'mithro' Ansell (Apache 2.0) | The order of steps, tool types, and the 20 V module | Recipes, which are not public. The site warns that AI was used |
+| [GF180MCU](https://github.com/google/gf180mcu-pdk), GlobalFoundries (Apache 2.0) | The [mask list](https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_04_3.html), voltages and electrical targets | The order of steps, or recipes |
+| [Berkeley baseline reports](https://nanolab.berkeley.edu/public/process/baseline/baseline.shtml), 2005–2012 | Implant doses and energies, and a full step list for a working 0.35 µm process | Voltages above 3.3 V, or 180 nm wiring |
+| [SKY130 measured data](https://github.com/google/skywater-pdk-sky130-raw-data) | Not used yet. Real 5, 16 and 20 V transistors to check simulations against | How the wafers were made |
+| [IHP's open design kit](https://github.com/IHP-GmbH/IHP-Open-PDK) | Not studied yet | |
+
+**Two ideas we borrowed:**
+
+- **Use one plate twice.** Berkeley uses its P+ plate for both the extension and the source and drain. We do the same for PMOS. We extend the idea to the threshold plates for 1.8 V NMOS, 1.8 V PMOS and 3.3 V NMOS, which open the same areas again for the extension implants. So 30 exposures need 26 plates.
+- **Give 3.3 V transistors their own threshold implants.** GlobalFoundries has a mask for each type.
+
+With five metals, and without the optional and memory-only masks, GlobalFoundries' list has 24. We have three more for 1.8 V, and lack its mask to help polish the trench fill.
+
+**Rules for what we borrow:** use only sources that were published on purpose, never leaked foundry documents ([`SCOPE.md`](https://github.com/universalfoundries/universalfoundries/blob/main/SCOPE.md)). Credit and link instead of copying. Berkeley's reports are copyrighted, so we cite their facts and do not republish them. Being public does not make a method free to use, so patents need a proper check before we settle a step.
+
+## Starting points for the implants
+
+From Berkeley's [2012 run](https://www2.eecs.berkeley.edu/Pubs/TechRpts/2012/EECS-2012-118.html). These settings barely changed across five reports from 2005 to 2012.
+
+| Our step | Species | Dose per cm² | Energy, keV |
+|---|---|---:|---:|
+| `NWI1` N-well implant, deep | Phosphorus | 1×10¹³ | 150 |
+| `PWI1` P-well implant, deep | Boron | 5×10¹² | 60 |
+| `PWI2` P-well implant, shallow | Boron | 2×10¹³ | 80 |
+| `TNI` 3.3 V NMOS threshold implant | BF₂ | 3×10¹² | 50 |
+| `TPI` 3.3 V PMOS threshold implant | Phosphorus | 2×10¹² | 30 |
+| `PLDDI` PMOS extension implant | BF₂ | 1×10¹⁴ | 10 |
+| `NLDDI` 3.3 V NMOS extension implant | Arsenic | 1×10¹⁴ | 30 |
+| `PSDI` P+ implant | Boron | 3×10¹⁵ | 20 |
+| `NSDI` N+ implant | Phosphorus | 3×10¹⁵ | 40 |
+
+**Use these to test a simulator, not our wafers.** Berkeley spreads its wells with a long furnace step, while we plan deep implants that need much higher energy. The extension doses add up two tilted passes. We found no public settings for our 5, 6 and 10 V transistors.
+
+## How our flow differs from SKY130
+
+| | SKY130, as Tim's site reads it | Our draft |
+|---|---|---|
+| Main voltages | 1.8 and 5 V, with 16 and 20 V | 1.8, 3.3, 5, 6 and 10 V |
+| Silicide, which lowers resistance | Only at the bottom of contacts (inferred) | On gates, sources and drains |
+| PMOS gate | Probably n+ (inferred) | p+ |
+| Lowest wiring layer | An extra titanium nitride layer | None; contacts go straight to metal 1 |
+
+Of our 146 steps, 88 match its kind of step, 26 change it and 32 are new.
+
+## What it means for the tools
+
+| Tool | Before | Now | Visits per wafer |
+|---|---:|---:|---:|
+| Medium-current implanter | | 2 | 11 |
+| High-current implanter | 5, not split by type | 1 | 6 |
+| High-energy implanter | | 2 | 3 |
+| General insulator deposition | 6, not split by type | 3 | 10 |
+| Gap-fill oxide deposition (HDP-CVD) | | 3 | 6 |
+
+- **One high-current implanter has no twin.** We rely on buying high-energy implanters that also reach high doses. [SkyWater lists one](https://sky130-process-tech.readthedocs.io/en/latest/machines/high-energy-implanter.html) covering 10 to 3,000 keV and doses up to 5×10¹⁵ per cm². If we cannot find that type, we need a sixth implanter, at roughly $1–3M installed.
+- **Prices are the old allowance, divided up.** We need broker quotes for each type.
+- **Coarser scanners now do more.** The draft puts 19 exposures on i-line scanners and 11 on KrF. That makes the i-line field-size risk in [`used-tool-fab.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/used-tool-fab.md) more important.
+- **One tool may be missing.** Tim's site expects a single-wafer spin tool to clean the back of the wafer. We assume a wet bench for now.
+
+The counts leave out monitor wafers and rework. For what matters most to the budget, see [what would move the cost](https://github.com/universalfoundries/universalfoundries/blob/main/docs/used-tool-fab.md).
+
+## Going to 130 nm later
+
+SKY130 shows that a 130 nm-class process can use aluminum wiring, KrF scanners and 200 mm wafers, with no copper line. So the tools we buy now could take us there. Our 1.8 V transistors are the first step on that path. After it come tighter gates, contacts and lower metals, and cobalt silicide, since titanium silicide is hard to form on narrow gates.
+
+## Decisions to make
+
+1. **Can the threshold plates be used twice?** If not, 1.8 V costs three more plates, and one mask writer supports fewer runs.
+2. **How are the 10 V transistors built?** We found no public description. We need to find a drain design that uses only the masks we have.
+3. **Cobalt or titanium silicide?** Cobalt now looks better, because 1.8 V gates are narrow. Titanium is the fallback.
+4. **Do we need a mask to help polish the trench fill?** GlobalFoundries has one; our draft does not.
+5. **Do capacitors belong in the first version?**
+
+## What to do next
+
+1. **Ask Tim and the wafer.space team** which voltages their customers need most, and which parts of the SKY130 site to trust least.
+2. **Have a process engineer** mark what is missing or out of order.
+3. **Simulate the transistors.** Reproduce Berkeley's 0.35 µm results first, then aim for the targets above.
+4. **Turn unknown steps into experiments.** The 6 and 10 V drains, silicide and thick gate oxide come first, then the third gate oxide for 1.8 V. See [`experiments.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/experiments.md).
+
+## The full flow
+
+**Status** compares each step with SKY130. "Kept" means the same kind of step, not the same recipe. Mask steps are in **bold**. SKY130 links go to Tim's page for each step. GF numbers are GlobalFoundries' mask numbers. Berkeley numbers are steps in its 2012 run, and mean a similar step, not the same one.
+
+<!-- BEGIN GENERATED FLOW -->
+
+### Isolation
+
+| Step | What it does | Status | SKY130 step | GF mask | Berkeley step | Note |
+|---|---|---|---|---|---|---|
+| `START` | Starting wafer and first clean | kept | [1 SMAT](https://sky130-process-tech.readthedocs.io/en/latest/steps/001-smat.html) | – | 0 |  |
+| `PADOX` | Pad oxide | kept | [2 BOX](https://sky130-process-tech.readthedocs.io/en/latest/steps/002-box.html) | – | 16 |  |
+| `ISONIT` | Isolation nitride | kept | [3 ISONIT](https://sky130-process-tech.readthedocs.io/en/latest/steps/003-isonit.html) | – | 16 |  |
+| `STI` | **Active area mask** | kept | [4 FOM](https://sky130-process-tech.readthedocs.io/en/latest/steps/004-fom.html) | 10 | 17 |  |
+| `STINE` | Nitride etch | kept | [5 STINITE](https://sky130-process-tech.readthedocs.io/en/latest/steps/005-stinite.html) | – | 18 |  |
+| `STIE` | Trench etch | kept | [6 STIE](https://sky130-process-tech.readthedocs.io/en/latest/steps/006-stie.html) | – | – |  |
+| `LINER` | Trench liner oxide | kept | [10 LINOX](https://sky130-process-tech.readthedocs.io/en/latest/steps/010-linox.html) | – | – |  |
+| `STIFILL` | Trench fill and densify | kept | [11 FILOX](https://sky130-process-tech.readthedocs.io/en/latest/steps/011-filox.html) | – | – |  |
+| `STICMP` | Polish fill down to nitride | kept | [12 CMPNIT](https://sky130-process-tech.readthedocs.io/en/latest/steps/012-cmpnit.html) | – | – |  |
+| `NITSTRIP` | Nitride strip | kept | [13 NS19](https://sky130-process-tech.readthedocs.io/en/latest/steps/013-ns19.html) | – | 22 |  |
+| `SACOX` | Sacrificial oxide | new | – | – | 23 | SKY130's step list has none; its pages leave open what screens the well implants |
+
+### Wells
+
+| Step | What it does | Status | SKY130 step | GF mask | Berkeley step | Note |
+|---|---|---|---|---|---|---|
+| `DNW` | **Deep N-well mask** | changed | [7 DNM](https://sky130-process-tech.readthedocs.io/en/latest/steps/007-dnm.html) | 6 | – | Moved after the trench fill, next to the other wells |
+| `DNWI` | Deep N-well implant | changed | [8 DNI](https://sky130-process-tech.readthedocs.io/en/latest/steps/008-dni.html) | – | – | Moved with its mask |
+| `DNWS` | Resist strip | changed | [9 DNIS](https://sky130-process-tech.readthedocs.io/en/latest/steps/009-dnis.html) | – | – | Moved with its mask |
+| `NW` | **N-well mask** | kept | [17 NWM](https://sky130-process-tech.readthedocs.io/en/latest/steps/017-nwm.html) | 5 | 6 |  |
+| `NWI1` | N-well implant, deep | kept | [18 NWI](https://sky130-process-tech.readthedocs.io/en/latest/steps/018-nwi.html) | – | 8 |  |
+| `NWI2` | N-well implant, shallow | changed | [19 NWI2](https://sky130-process-tech.readthedocs.io/en/latest/steps/019-nwi2.html) | – | – | We assume a medium-current tool; the site lists either type |
+| `PVT` | PMOS threshold implant, 5 and 6 V | changed | [20 LVTPI](https://sky130-process-tech.readthedocs.io/en/latest/steps/020-lvtpi.html) | – | – | Through the N-well mask, so all PMOS get it |
+| `NWS` | Resist strip | kept | [21 LVTPIS](https://sky130-process-tech.readthedocs.io/en/latest/steps/021-lvtpis.html) | – | – |  |
+| `PW` | **P-well mask** | kept | [26 PWBM](https://sky130-process-tech.readthedocs.io/en/latest/steps/026-pwbm.html) | 18 | 11 |  |
+| `PWI1` | P-well implant, deep | kept | [27 PWI](https://sky130-process-tech.readthedocs.io/en/latest/steps/027-pwi.html) | – | 13 |  |
+| `PWI2` | P-well implant, shallow | changed | [28 PWI2](https://sky130-process-tech.readthedocs.io/en/latest/steps/028-pwi2.html) | – | 19, 20 | We assume a medium-current tool; the site lists either type |
+| `NVT` | NMOS threshold implant, 5 and 6 V | new | – | – | – | Through the P-well mask, so all NMOS get it |
+| `PWS` | Resist strip | kept | [29 PWIS](https://sky130-process-tech.readthedocs.io/en/latest/steps/029-pwis.html) | – | – |  |
+| `TN` | **3.3 V NMOS threshold mask** | changed | [14 LVTNM](https://sky130-process-tech.readthedocs.io/en/latest/steps/014-lvtnm.html) | 61 | 25 | GF180MCU has this mask; the thinner oxide needs its own dose |
+| `TNI` | 3.3 V NMOS threshold implant | changed | [15 LVTNI](https://sky130-process-tech.readthedocs.io/en/latest/steps/015-lvtni.html) | – | 26 | For 3.3 V transistors, not a low-threshold option |
+| `TNS` | Resist strip | kept | [16 LVTNIS](https://sky130-process-tech.readthedocs.io/en/latest/steps/016-lvtnis.html) | – | – |  |
+| `TP` | **3.3 V PMOS threshold mask** | changed | [22 HVTPM](https://sky130-process-tech.readthedocs.io/en/latest/steps/022-hvtpm.html) | 64 | 27 | GF180MCU has this mask; the thinner oxide needs its own dose |
+| `TPI` | 3.3 V PMOS threshold implant | changed | [23 PCHI](https://sky130-process-tech.readthedocs.io/en/latest/steps/023-pchi.html) | – | 28 | For 3.3 V transistors, not a high-threshold option |
+| `TPS` | Resist strip | kept | [25 PCHIS](https://sky130-process-tech.readthedocs.io/en/latest/steps/025-pchis.html) | – | – |  |
+| `LVNT` | **1.8 V NMOS threshold mask** | new | – | – | – |  |
+| `LVNTI` | 1.8 V NMOS threshold implant | new | – | – | – |  |
+| `LVNTS` | Resist strip | new | – | – | – |  |
+| `LVPT` | **1.8 V PMOS threshold mask** | new | – | – | – |  |
+| `LVPTI` | 1.8 V PMOS threshold implant | new | – | – | – |  |
+| `LVPTS` | Resist strip | new | – | – | – |  |
+| `WELLRTA` | Well anneal | kept | [34 RTAI](https://sky130-process-tech.readthedocs.io/en/latest/steps/034-rtai.html) | – | – |  |
+
+### Gate
+
+| Step | What it does | Status | SKY130 step | GF mask | Berkeley step | Note |
+|---|---|---|---|---|---|---|
+| `TKOX` | Thick gate oxide, 5 to 10 V | changed | [43 GOX100](https://sky130-process-tech.readthedocs.io/en/latest/steps/043-gox100.html) | – | – | About 15 nm, against 11 nm in SKY130 |
+| `TGO` | **Thick oxide mask** | kept | [44 LVOM](https://sky130-process-tech.readthedocs.io/en/latest/steps/044-lvom.html) | 38 | – |  |
+| `TGOE` | Remove thick oxide from 3.3 V areas | kept | [46 GOXETCH](https://sky130-process-tech.readthedocs.io/en/latest/steps/046-goxetch.html) | – | – |  |
+| `TNOX` | Thin gate oxide, 3.3 V | new | – | – | 29 | About 8 nm. SKY130 has two gate oxides; we need three |
+| `LVG` | **1.8 V oxide mask** | new | – | – | – |  |
+| `LVGE` | Remove oxide from 1.8 V areas | new | – | – | – |  |
+| `LVGOX` | Thinnest gate oxide, 1.8 V | kept | [47 LVGOX](https://sky130-process-tech.readthedocs.io/en/latest/steps/047-lvgox.html) | – | – | About 4 nm. It also thickens the other two slightly |
+| `POLY` | Undoped silicon gate film | kept | [48 SAGD](https://sky130-process-tech.readthedocs.io/en/latest/steps/048-sagd.html) | – | 29 |  |
+| `BFR` | Backside film removal | kept | [60 BFR](https://sky130-process-tech.readthedocs.io/en/latest/steps/060-bfr.html) | – | – | The site expects a single-wafer spin tool, which our tool list lacks |
+| `GATE` | **Gate mask** | kept | [61 P1M](https://sky130-process-tech.readthedocs.io/en/latest/steps/061-p1m.html) | 60 | 30 |  |
+| `GATEE` | Gate etch | changed | [62 P1ME](https://sky130-process-tech.readthedocs.io/en/latest/steps/062-p1me.html) | – | 31 | No nitride cap on the gate, because silicide must form there |
+| `REOX` | Gate re-oxidation | kept | [63 IOX45](https://sky130-process-tech.readthedocs.io/en/latest/steps/063-iox45.html) | – | – |  |
+
+### Source and drain
+
+| Step | What it does | Status | SKY130 step | GF mask | Berkeley step | Note |
+|---|---|---|---|---|---|---|
+| `NLDD` | **3.3 V NMOS extension mask** | new | – | – | 34 | Reuses the 3.3 V NMOS threshold plate, so it costs no new plate |
+| `NLDDI` | 3.3 V NMOS extension implant | new | – | – | 35 |  |
+| `NLDDS` | Resist strip | new | – | – | – |  |
+| `HNLDD` | **5 and 6 V NMOS extension mask** | changed | [68 HVNTM](https://sky130-process-tech.readthedocs.io/en/latest/steps/068-hvntm.html) | 1L | – | Aimed at 6 V, not 5 V |
+| `HNLDDI` | 5 and 6 V NMOS extension implant | changed | [69 HVASTI](https://sky130-process-tech.readthedocs.io/en/latest/steps/069-hvasti.html) | – | – | Aimed at 6 V, not 5 V |
+| `HNLDDS` | Resist strip | kept | [70 HVASTIS](https://sky130-process-tech.readthedocs.io/en/latest/steps/070-hvastis.html) | – | – |  |
+| `PLDD` | **PMOS extension mask** | new | – | – | 32 | Reuses the P+ plate, as Berkeley does; shared by all PMOS |
+| `PLDDI` | PMOS extension implant | new | – | – | 33 |  |
+| `PLDDS` | Resist strip | new | – | – | – |  |
+| `LVNX` | **1.8 V NMOS extension mask** | kept | [64 NTM](https://sky130-process-tech.readthedocs.io/en/latest/steps/064-ntm.html) | – | – | Reuses the 1.8 V NMOS threshold plate |
+| `LVNXI` | 1.8 V NMOS extension implant | kept | [65 ASTI](https://sky130-process-tech.readthedocs.io/en/latest/steps/065-asti.html) | – | – |  |
+| `LVNXH` | 1.8 V NMOS halo implant | kept | [66 BHI](https://sky130-process-tech.readthedocs.io/en/latest/steps/066-bhi.html) | – | – |  |
+| `LVNXS` | Resist strip | kept | [67 ASTIS](https://sky130-process-tech.readthedocs.io/en/latest/steps/067-astis.html) | – | – |  |
+| `LVPX` | **1.8 V PMOS extension mask** | new | – | – | – | Reuses the 1.8 V PMOS threshold plate. Adds to the shared PMOS extension |
+| `LVPXI` | 1.8 V PMOS extension implant | new | – | – | – |  |
+| `LVPXH` | 1.8 V PMOS halo implant | new | – | – | – |  |
+| `LVPXS` | Resist strip | new | – | – | – |  |
+| `TIPRTA` | Extension anneal | kept | [75 TIPRTAD](https://sky130-process-tech.readthedocs.io/en/latest/steps/075-tiprtad.html) | – | – |  |
+| `SPOX` | Spacer liner oxide | changed | [80 SPOX](https://sky130-process-tech.readthedocs.io/en/latest/steps/080-spox.html) | – | – | Moved before the nitride, as a liner |
+| `SPNIT` | Spacer nitride | kept | [76 SPNIT](https://sky130-process-tech.readthedocs.io/en/latest/steps/076-spnit.html) | – | 36 |  |
+| `SPE` | Spacer etch | kept | [77 SPE](https://sky130-process-tech.readthedocs.io/en/latest/steps/077-spe.html) | – | 37 |  |
+| `NSD` | **N+ source and drain mask** | changed | [85 NSDM](https://sky130-process-tech.readthedocs.io/en/latest/steps/085-nsdm.html) | 65 | 40 | Also dopes the NMOS gates |
+| `NSDI` | N+ implant | changed | [86 NSDI](https://sky130-process-tech.readthedocs.io/en/latest/steps/086-nsdi.html) | – | 41 | Also dopes the NMOS gates |
+| `NSDS` | Resist strip | kept | [87 NSDIS](https://sky130-process-tech.readthedocs.io/en/latest/steps/087-nsdis.html) | – | – |  |
+| `PSD` | **P+ source and drain mask** | changed | [81 PSDM](https://sky130-process-tech.readthedocs.io/en/latest/steps/081-psdm.html) | 70 | 38 | Also dopes the PMOS gates, giving p+ gates |
+| `PSDI` | P+ implant | changed | [82 PSDI](https://sky130-process-tech.readthedocs.io/en/latest/steps/082-psdi.html) | – | 39 | Also dopes the PMOS gates; one implant, not two |
+| `PSDS` | Resist strip | kept | [84 PDIS](https://sky130-process-tech.readthedocs.io/en/latest/steps/084-pdis.html) | – | – |  |
+| `SDRTA` | Source and drain anneal | kept | [88 RTAD](https://sky130-process-tech.readthedocs.io/en/latest/steps/088-rtad.html) | – | 42 |  |
+
+### Silicide
+
+| Step | What it does | Status | SKY130 step | GF mask | Berkeley step | Note |
+|---|---|---|---|---|---|---|
+| `SABOX` | Silicide-block oxide | new | – | – | – |  |
+| `SAB` | **Silicide block mask** | new | – | 68 | – | Leaves resistors and protection devices without silicide |
+| `SABE` | Silicide-block etch | new | – | – | – |  |
+| `SALMET` | Cobalt or titanium deposition | new | – | – | 43 |  |
+| `SALR1` | First silicide anneal | new | – | – | 43 |  |
+| `SALWET` | Strip unreacted metal | new | – | – | 43 |  |
+| `SALR2` | Second silicide anneal | new | – | – | 43 |  |
+
+### Contact
+
+| Step | What it does | Status | SKY130 step | GF mask | Berkeley step | Note |
+|---|---|---|---|---|---|---|
+| `CESL` | Contact etch-stop nitride | new | – | – | – |  |
+| `PMD` | First insulator, doped oxide | changed | [89 PSG](https://sky130-process-tech.readthedocs.io/en/latest/steps/089-psg.html) | – | 44 | Heat after this point is limited by the silicide |
+| `PMDCMP` | Polish first insulator | changed | [90 CMPP](https://sky130-process-tech.readthedocs.io/en/latest/steps/090-cmpp.html) | – | – | Stops in the oxide, with no gate cap to stop on |
+| `PMDCAP` | Cap oxide | kept | [91 NCAPOX](https://sky130-process-tech.readthedocs.io/en/latest/steps/091-ncapox.html) | – | – |  |
+| `CONT` | **Contact mask** | changed | [107 CTM1](https://sky130-process-tech.readthedocs.io/en/latest/steps/107-ctm1.html) | 75 | 45 | Lands on silicide, not on a local wiring layer |
+| `CONTE` | Contact etch | changed | [108 CTME](https://sky130-process-tech.readthedocs.io/en/latest/steps/108-ctme.html) | – | 46 | Deeper than in SKY130, with an etch stop |
+| `CONTB` | Contact liner | changed | [109 TIN2](https://sky130-process-tech.readthedocs.io/en/latest/steps/109-tin2.html) | – | – | Lands on silicide |
+| `CONTW` | Tungsten fill | kept | [110 WDEP2](https://sky130-process-tech.readthedocs.io/en/latest/steps/110-wdep2.html) | – | – |  |
+| `CONTCMP` | Tungsten polish | kept | [111 WCMP2](https://sky130-process-tech.readthedocs.io/en/latest/steps/111-wcmp2.html) | – | – |  |
+
+### Metal 1
+
+| Step | What it does | Status | SKY130 step | GF mask | Berkeley step | Note |
+|---|---|---|---|---|---|---|
+| `M1DEP` | Metal 1 aluminum stack | kept | [112 TIAL6](https://sky130-process-tech.readthedocs.io/en/latest/steps/112-tial6.html) | – | 47 |  |
+| `M1` | **Metal 1 mask** | kept | [113 MM1](https://sky130-process-tech.readthedocs.io/en/latest/steps/113-mm1.html) | 80 | 48 |  |
+| `M1E` | Metal 1 etch | kept | [114 MM1E](https://sky130-process-tech.readthedocs.io/en/latest/steps/114-mm1e.html) | – | 49 |  |
+| `ILD1` | Insulator over metal 1 | kept | [115 NILD3](https://sky130-process-tech.readthedocs.io/en/latest/steps/115-nild3.html) | – | – |  |
+| `ILD1CMP` | Polish insulator | kept | [116 CMPM](https://sky130-process-tech.readthedocs.io/en/latest/steps/116-cmpm.html) | – | – |  |
+| `ILD1CAP` | Cap oxide | kept | [117 NCAPOX3](https://sky130-process-tech.readthedocs.io/en/latest/steps/117-ncapox3.html) | – | – |  |
+| `V1` | **Via 1 mask** | kept | [118 VIM](https://sky130-process-tech.readthedocs.io/en/latest/steps/118-vim.html) | 85 | – |  |
+| `V1E` | Via 1 etch | kept | [119 VIME](https://sky130-process-tech.readthedocs.io/en/latest/steps/119-vime.html) | – | – |  |
+| `V1B` | Via liner | kept | [120 TIN3](https://sky130-process-tech.readthedocs.io/en/latest/steps/120-tin3.html) | – | – |  |
+| `V1W` | Tungsten fill | kept | [121 WDEP3](https://sky130-process-tech.readthedocs.io/en/latest/steps/121-wdep3.html) | – | – |  |
+| `V1CMP` | Tungsten polish | kept | [122 WCMP3](https://sky130-process-tech.readthedocs.io/en/latest/steps/122-wcmp3.html) | – | – |  |
+
+### Metal 2
+
+| Step | What it does | Status | SKY130 step | GF mask | Berkeley step | Note |
+|---|---|---|---|---|---|---|
+| `M2DEP` | Metal 2 aluminum stack | kept | [123 TIAL12](https://sky130-process-tech.readthedocs.io/en/latest/steps/123-tial12.html) | – | – |  |
+| `M2` | **Metal 2 mask** | kept | [124 MM2](https://sky130-process-tech.readthedocs.io/en/latest/steps/124-mm2.html) | 88 | – |  |
+| `M2E` | Metal 2 etch | kept | [125 MM2E](https://sky130-process-tech.readthedocs.io/en/latest/steps/125-mm2e.html) | – | – |  |
+| `ILD2` | Insulator over metal 2 | kept | [126 NILD4](https://sky130-process-tech.readthedocs.io/en/latest/steps/126-nild4.html) | – | – |  |
+| `ILD2CMP` | Polish insulator | kept | [127 CMPM2](https://sky130-process-tech.readthedocs.io/en/latest/steps/127-cmpm2.html) | – | – |  |
+| `ILD2CAP` | Cap oxide | kept | [128 NCAPOX4](https://sky130-process-tech.readthedocs.io/en/latest/steps/128-ncapox4.html) | – | – |  |
+| `V2` | **Via 2 mask** | kept | [129 VIM2](https://sky130-process-tech.readthedocs.io/en/latest/steps/129-vim2.html) | 91 | – |  |
+| `V2E` | Via 2 etch | kept | [130 VIM2E](https://sky130-process-tech.readthedocs.io/en/latest/steps/130-vim2e.html) | – | – |  |
+| `V2B` | Via liner | kept | [131 TIN4](https://sky130-process-tech.readthedocs.io/en/latest/steps/131-tin4.html) | – | – |  |
+| `V2W` | Tungsten fill | kept | [132 WDEP4](https://sky130-process-tech.readthedocs.io/en/latest/steps/132-wdep4.html) | – | – |  |
+| `V2CMP` | Tungsten polish | kept | [133 WCMP4](https://sky130-process-tech.readthedocs.io/en/latest/steps/133-wcmp4.html) | – | – |  |
+
+### Metal 3
+
+| Step | What it does | Status | SKY130 step | GF mask | Berkeley step | Note |
+|---|---|---|---|---|---|---|
+| `M3DEP` | Metal 3 aluminum stack | kept | [134 WTIAL3](https://sky130-process-tech.readthedocs.io/en/latest/steps/134-wtial3.html) | – | – |  |
+| `M3` | **Metal 3 mask** | kept | [139 MM3](https://sky130-process-tech.readthedocs.io/en/latest/steps/139-mm3.html) | 93 | – |  |
+| `M3E` | Metal 3 etch | kept | [140 MM3E](https://sky130-process-tech.readthedocs.io/en/latest/steps/140-mm3e.html) | – | – |  |
+| `ILD3` | Insulator over metal 3 | kept | [141 NILD5](https://sky130-process-tech.readthedocs.io/en/latest/steps/141-nild5.html) | – | – |  |
+| `ILD3CMP` | Polish insulator | kept | [142 CMPM3](https://sky130-process-tech.readthedocs.io/en/latest/steps/142-cmpm3.html) | – | – |  |
+| `ILD3CAP` | Cap oxide | kept | [143 NCAPOX5](https://sky130-process-tech.readthedocs.io/en/latest/steps/143-ncapox5.html) | – | – |  |
+| `V3` | **Via 3 mask** | kept | [144 VIM3](https://sky130-process-tech.readthedocs.io/en/latest/steps/144-vim3.html) | 94 | – |  |
+| `V3E` | Via 3 etch | kept | [145 VIM3E](https://sky130-process-tech.readthedocs.io/en/latest/steps/145-vim3e.html) | – | – |  |
+| `V3B` | Via liner | kept | [146 TIN5](https://sky130-process-tech.readthedocs.io/en/latest/steps/146-tin5.html) | – | – |  |
+| `V3W` | Tungsten fill | kept | [147 WDEP5](https://sky130-process-tech.readthedocs.io/en/latest/steps/147-wdep5.html) | – | – |  |
+| `V3CMP` | Tungsten polish | kept | [148 WCMP5](https://sky130-process-tech.readthedocs.io/en/latest/steps/148-wcmp5.html) | – | – |  |
+
+### Metal 4
+
+| Step | What it does | Status | SKY130 step | GF mask | Berkeley step | Note |
+|---|---|---|---|---|---|---|
+| `M4DEP` | Metal 4 aluminum stack | kept | [149 WTIAL4](https://sky130-process-tech.readthedocs.io/en/latest/steps/149-wtial4.html) | – | – |  |
+| `M4` | **Metal 4 mask** | kept | [154 MM4](https://sky130-process-tech.readthedocs.io/en/latest/steps/154-mm4.html) | 96 | – |  |
+| `M4E` | Metal 4 etch | kept | [155 MM4E](https://sky130-process-tech.readthedocs.io/en/latest/steps/155-mm4e.html) | – | – |  |
+| `ILD4` | Insulator over metal 4 | kept | [156 NILD6](https://sky130-process-tech.readthedocs.io/en/latest/steps/156-nild6.html) | – | – |  |
+| `ILD4CMP` | Polish insulator | kept | [157 CMPM4](https://sky130-process-tech.readthedocs.io/en/latest/steps/157-cmpm4.html) | – | – |  |
+| `ILD4CAP` | Cap oxide | kept | [158 NCAPOX6](https://sky130-process-tech.readthedocs.io/en/latest/steps/158-ncapox6.html) | – | – |  |
+| `V4` | **Via 4 mask** | changed | [159 VIM4](https://sky130-process-tech.readthedocs.io/en/latest/steps/159-vim4.html) | 97 | – | Small tungsten-filled via; SKY130 uses a wide one filled by metal 5 |
+| `V4E` | Via 4 etch | kept | [160 VIM4E](https://sky130-process-tech.readthedocs.io/en/latest/steps/160-vim4e.html) | – | – |  |
+| `V4B` | Via liner | new | – | – | – |  |
+| `V4W` | Tungsten fill | new | – | – | – |  |
+| `V4CMP` | Tungsten polish | new | – | – | – |  |
+
+### Metal 5
+
+| Step | What it does | Status | SKY130 step | GF mask | Berkeley step | Note |
+|---|---|---|---|---|---|---|
+| `M5DEP` | Metal 5 aluminum stack | kept | [161 WTIAL5](https://sky130-process-tech.readthedocs.io/en/latest/steps/161-wtial5.html) | – | – |  |
+| `M5` | **Metal 5 mask** | kept | [162 MM5](https://sky130-process-tech.readthedocs.io/en/latest/steps/162-mm5.html) | 98 | – |  |
+| `M5E` | Metal 5 etch | kept | [163 MM5E](https://sky130-process-tech.readthedocs.io/en/latest/steps/163-mm5e.html) | – | – |  |
+
+### Passivation and test
+
+| Step | What it does | Status | SKY130 step | GF mask | Berkeley step | Note |
+|---|---|---|---|---|---|---|
+| `PASSOX` | Passivation oxide | changed | [164 NFUSOX](https://sky130-process-tech.readthedocs.io/en/latest/steps/164-nfusox.html) | – | – | SKY130 lists this as the fuse oxide |
+| `PASSNIT` | Passivation nitride | kept | [167 NTSD](https://sky130-process-tech.readthedocs.io/en/latest/steps/167-ntsd.html) | – | – |  |
+| `PAD` | **Pad mask** | kept | [168 PDM](https://sky130-process-tech.readthedocs.io/en/latest/steps/168-pdm.html) | 95 | – |  |
+| `PADE` | Pad etch | kept | [169 PDME](https://sky130-process-tech.readthedocs.io/en/latest/steps/169-pdme.html) | – | – |  |
+| `ALLOY` | Final alloy anneal | kept | [170 ALLY](https://sky130-process-tech.readthedocs.io/en/latest/steps/170-ally.html) | – | 50 |  |
+| `WAT` | Electrical test | kept | [171 HPETEST](https://sky130-process-tech.readthedocs.io/en/latest/steps/171-hpetest.html) | – | 51 |  |
+
+### Optional: 20 V transistors
+
+Motor drivers and other power uses. SKY130 shows one extra mask is enough.
+
+| Step | What it does | Status | SKY130 step | GF mask | Berkeley step | Note |
+|---|---|---|---|---|---|---|
+| `DEW` | **Lightly doped well mask** | kept | [30 PWDEM](https://sky130-process-tech.readthedocs.io/en/latest/steps/030-pwdem.html) | – | – |  |
+| `DEWI1` | First well implant | kept | [31 PWDEI1](https://sky130-process-tech.readthedocs.io/en/latest/steps/031-pwdei1.html) | – | – |  |
+| `DEWI2` | Second well implant | kept | [32 PWDEI2](https://sky130-process-tech.readthedocs.io/en/latest/steps/032-pwdei2.html) | – | – |  |
+| `DEWS` | Resist strip | kept | [33 PWDEIS](https://sky130-process-tech.readthedocs.io/en/latest/steps/033-pwdeis.html) | – | – |  |
+
+### Optional: Precision capacitors
+
+Analog designs. GF180MCU rates its capacitors at 6.6 to 20 V, by type.
+
+| Step | What it does | Status | SKY130 step | GF mask | Berkeley step | Note |
+|---|---|---|---|---|---|---|
+| `MIMD` | Capacitor insulator | kept | [135 CAPILD](https://sky130-process-tech.readthedocs.io/en/latest/steps/135-capild.html) | – | – |  |
+| `MIMT` | Capacitor top plate | kept | [136 CAPTIW1](https://sky130-process-tech.readthedocs.io/en/latest/steps/136-captiw1.html) | – | – |  |
+| `MIM` | **Capacitor mask** | kept | [137 CAPM](https://sky130-process-tech.readthedocs.io/en/latest/steps/137-capm.html) | 92 | – |  |
+| `MIME` | Capacitor etch | kept | [138 CAPME](https://sky130-process-tech.readthedocs.io/en/latest/steps/138-capme.html) | – | – |  |
+
+### Optional: High-value resistors
+
+Analog designs, in less area.
+
+| Step | What it does | Status | SKY130 step | GF mask | Berkeley step | Note |
+|---|---|---|---|---|---|---|
+| `HRES` | **Resistor mask** | kept | [55 URPM](https://sky130-process-tech.readthedocs.io/en/latest/steps/055-urpm.html) | 63 | – |  |
+| `HRESI` | Resistor implant | kept | [56 UPRI](https://sky130-process-tech.readthedocs.io/en/latest/steps/056-upri.html) | – | – |  |
+| `HRESS` | Resist strip | kept | [57 UPRIS](https://sky130-process-tech.readthedocs.io/en/latest/steps/057-upris.html) | – | – |  |
+
+### SKY130 steps we leave out
+
+| What | Steps | Why |
+|---|---|---|
+| Second high-threshold implant | [24 PNCHI](https://sky130-process-tech.readthedocs.io/en/latest/steps/024-pnchi.html) | One implant per 3.3 V threshold assumed |
+| SONOS flash memory | [35 TUNM](https://sky130-process-tech.readthedocs.io/en/latest/steps/035-tunm.html), [36 TUNARCE](https://sky130-process-tech.readthedocs.io/en/latest/steps/036-tunarce.html), [37 PTSI](https://sky130-process-tech.readthedocs.io/en/latest/steps/037-ptsi.html), [38 DEPI](https://sky130-process-tech.readthedocs.io/en/latest/steps/038-depi.html), [39 TUNME](https://sky130-process-tech.readthedocs.io/en/latest/steps/039-tunme.html), [40 ONO](https://sky130-process-tech.readthedocs.io/en/latest/steps/040-ono.html), [41 ONOM](https://sky130-process-tech.readthedocs.io/en/latest/steps/041-onom.html), [42 ONOME](https://sky130-process-tech.readthedocs.io/en/latest/steps/042-onome.html), [71 LDNTM](https://sky130-process-tech.readthedocs.io/en/latest/steps/071-ldntm.html), [72 LDASTI](https://sky130-process-tech.readthedocs.io/en/latest/steps/072-ldasti.html), [73 LDBHI](https://sky130-process-tech.readthedocs.io/en/latest/steps/073-ldbhi.html), [74 LDASTIS](https://sky130-process-tech.readthedocs.io/en/latest/steps/074-ldastis.html) | Possible later; patents need checking first |
+| Extra channel implant in the thin-oxide window | [45 NCHI](https://sky130-process-tech.readthedocs.io/en/latest/steps/045-nchi.html) | The two 3.3 V threshold masks do this job |
+| Gate pre-doping and other precision resistors | [49 RPM](https://sky130-process-tech.readthedocs.io/en/latest/steps/049-rpm.html), [50 P1I](https://sky130-process-tech.readthedocs.io/en/latest/steps/050-p1i.html), [51 P1IS](https://sky130-process-tech.readthedocs.io/en/latest/steps/051-p1is.html), [52 RRPM](https://sky130-process-tech.readthedocs.io/en/latest/steps/052-rrpm.html), [53 PRI](https://sky130-process-tech.readthedocs.io/en/latest/steps/053-pri.html), [54 PRIS](https://sky130-process-tech.readthedocs.io/en/latest/steps/054-pris.html) | Source and drain implants dope the gates |
+| Gate cap and nitride cut | [58 GATENIT](https://sky130-process-tech.readthedocs.io/en/latest/steps/058-gatenit.html), [59 POC](https://sky130-process-tech.readthedocs.io/en/latest/steps/059-poc.html), [78 NPCM](https://sky130-process-tech.readthedocs.io/en/latest/steps/078-npcm.html), [79 NPCME](https://sky130-process-tech.readthedocs.io/en/latest/steps/079-npcme.html) | A capped gate cannot be silicided |
+| Second P+ implant | [83 2PSDI](https://sky130-process-tech.readthedocs.io/en/latest/steps/083-2psdi.html) | One implant assumed |
+| Second source and drain anneal | [92 RTAD2](https://sky130-process-tech.readthedocs.io/en/latest/steps/092-rtad2.html) | Would overheat the silicide |
+| Local interconnect and contact-bottom silicide | [93 LICM1](https://sky130-process-tech.readthedocs.io/en/latest/steps/093-licm1.html), [94 LICM1E](https://sky130-process-tech.readthedocs.io/en/latest/steps/094-licm1e.html), [95 SACETCH](https://sky130-process-tech.readthedocs.io/en/latest/steps/095-sacetch.html), [96 ALLY1](https://sky130-process-tech.readthedocs.io/en/latest/steps/096-ally1.html), [97 TI/TIN1](https://sky130-process-tech.readthedocs.io/en/latest/steps/097-ti-tin1.html), [98 CSIL](https://sky130-process-tech.readthedocs.io/en/latest/steps/098-csil.html), [99 WDEP](https://sky130-process-tech.readthedocs.io/en/latest/steps/099-wdep.html), [100 WCMPLI](https://sky130-process-tech.readthedocs.io/en/latest/steps/100-wcmpli.html), [101 LITIN](https://sky130-process-tech.readthedocs.io/en/latest/steps/101-litin.html), [102 LI1M](https://sky130-process-tech.readthedocs.io/en/latest/steps/102-li1m.html), [103 LI1ME](https://sky130-process-tech.readthedocs.io/en/latest/steps/103-li1me.html), [104 LINIT](https://sky130-process-tech.readthedocs.io/en/latest/steps/104-linit.html), [105 NILD2](https://sky130-process-tech.readthedocs.io/en/latest/steps/105-nild2.html), [106 CMPL](https://sky130-process-tech.readthedocs.io/en/latest/steps/106-cmpl.html) | Silicide and metal 1 do this job |
+| Second capacitor level | [150 CAPILD2](https://sky130-process-tech.readthedocs.io/en/latest/steps/150-capild2.html), [151 CAPTIW2](https://sky130-process-tech.readthedocs.io/en/latest/steps/151-captiw2.html), [152 CAP2M](https://sky130-process-tech.readthedocs.io/en/latest/steps/152-cap2m.html), [153 CAP2ME](https://sky130-process-tech.readthedocs.io/en/latest/steps/153-cap2me.html) | One capacitor option is enough at first |
+| Nitride seal | [165 NSM](https://sky130-process-tech.readthedocs.io/en/latest/steps/165-nsm.html), [166 NSME](https://sky130-process-tech.readthedocs.io/en/latest/steps/166-nsme.html) | Pads are opened in a single step |
+
+### GF180MCU masks we leave out
+
+| Mask | Purpose | Why |
+|---|---|---|
+| 11 | Planarization Aid | Planarization aid. We hope to polish without it |
+| 2E | MTP Cell Implant | For a type of memory we do not plan |
+| 67 | ESD implant | Optional protection implant |
+| 9Z | POLY FUSE Window | Optional fuse |
+| 9E | Metal5 | Only with six or more metals |
+| 9D | Via5 | Only with six or more metals |
+| 99 | Bond opening and Passivation opening | Optional bumping |
+| 9A | Metal FuseWindow (Optional) | Optional fuse |
+
+<!-- END GENERATED FLOW -->
+
+```bash
+python3 models/process_flow.py          # summary and tool visits
+python3 models/process_flow.py --write  # refresh the tables above
+```
+
+
+---
+
+<!-- Chapter 26. Walking Through the Concept Fab — docs/fab-walkthrough.md -->
 
 # Walking Through the Concept Fab
 
@@ -2779,11 +3378,11 @@ Every single wing of the `96 × 36 m` plant maps directly to an explicit capital
 | **Bay R** | **Inbound Receiving Dock & Airlock** *(Dock → ISO 7 → ISO 5 pass-through)* | • Roll-up receiving dock + optical COA/barcode intake gate<br>• Two-stage de-trash & HEPA/IPA wipe-down material airlock | Included in **$20–45M Building** + **$10–18M Working capital**. Strips cardboard outside clean envelope; sized to rig replacement 200 mm mainframes in/out |
 | **Bay S** | **Clean Vaults & N₂ Reticle Library** *(ISO 5/6 clean stocker)* | • **N₂-purged 6025 reticle library** *(frozen layers + archived shuttle sets)*<br>• **2–8 °C cold vault** *(DUV resists & COB glob-top epoxies + thaw staging)*<br>• **200 mm prime wafer & tested spare-chamber stocker** | Backed by **$10–18M Working capital** + **$5–15M First spare parts**. Stores reusable frozen pad/seal masks (-15–25% masks/run) and archived shuttle sets for $0-mask graduation re-runs |
 | **Bay 0** | **In-House Captive Mask Shop** *(ISO 4/5, dedicated **$12–25M** budget line)* | • **1 Mycronic SLX laser writer** *(sized for 360+ runs/yr; or open-control ALTA)*<br>• **1 enclosed 6025 MaskTrack** *(develop / chrome-etch / clean)*<br>• **1 KLA D2DB defect inspector + AI ADC & pellicle station** | **Explicit $12–25M `Mask shop` line in `public-fab-budget.md`.** Pre-coated 6025 blanks only; skips a $1M FIB repair tool via **45-min auto-scrap-and-rewrite**; SMIF pass-through windows connect `Bay S → Bay 0 → Bay 2` |
-| **Bay 1** | **Thermal & Rapid Heating** *(14 of 82 wafer tools · ISO 5)* | • **11** vertical quartz furnace tubes *(13 steps, 17 WPH)*<br>• **3** rapid thermal processors / RTP *(5 steps, 20 WPH)* | 25–50 wafer vertical quartz boats match our 50-wafer shuttle with zero dummy-wafer waste. Segregated across **clean gate/well oxidation**, **LPCVD nitride/poly**, and **doped anneals** |
-| **Bay 2** | **Amber-Lit Photolithography** *(13 of 82 wafer tools · ISO 4/5, 580 nm light)* | • **3** KrF 248 nm DUV scanners *(14 critical steps, 50 WPH)*<br>• **2** full-field i-line 365 nm scanners *(11 coarse steps, 50 WPH)*<br>• **4** coat-and-develop tracks *(25 steps, 50 WPH)*<br>• **2** line-width CD-SEMs *(25 WPH)* + **2** optical overlay tools *(40 WPH)* | Yellow light blocks wavelengths <500 nm. Scanners sit **physically bridged inline** to coat/develop tracks, exposing mixed full (63), half (126), and quad (252) tartan reticles across a `25 × 33 mm` field |
-| **Bay 3** | **Plasma Etch & Resist Strip** *(10 of 82 wafer tools · ISO 5)* | • **7** dry etcher vacuum clusters *(19 steps, 15 WPH)*<br>• **3** downstream plasma resist strippers *(26 steps, 40 WPH)* | **Dual cassette load locks → central hexagonal vacuum transfer robot → bolt-on ICP/RIE chambers.** Segregated into FEOL Si/poly (2), dielectric/contact/via (3), and BEOL AlCu/TiN chlorine metal etch (2) |
-| **Bay 4** | **Thin Films & Ion Implantation** *(17 of 82 wafer tools · ISO 5)* | • **6** insulator CVD clusters *(19 steps, 15 WPH)*<br>• **4** metal PVD sputter clusters *(14 steps, 15 WPH)*<br>• **2** tungsten CVD plug clusters *(6 steps, 15 WPH)*<br>• **5** ion implanters *(19 steps, 40 WPH)* | Multi-chamber vacuum clusters keep pre-metal dielectrics separate from Ti/TiN/W/AlCu metallization (avoiding a separate copper line). Implanters sit in HV radiation bunkers (**source → 90° analyzer magnet → beamline → endstation**) |
-| **Bay 5** | **Wet Clean, CMP & Wafer Start** *(18 of 82 wafer tools · ISO 5)* | • **8** exhausted polypropylene wet benches *(45 steps, 100 WPH)*<br>• **5** rotary multi-platen CMP polishers *(13 steps, 20 WPH)*<br>• **5** wafer sorters, SEMI T7 laser marker & post-CMP scrubbers | Robotic cassette hoists across 5-bath wet benches, strictly split between **zero-metal RCA pre-gate cleans** and **post-etch / post-metal cleans**. Rotary CMP sits in an isolated slurry chase |
+| **Bay 1** | **Thermal & Rapid Heating** *(14 of 82 wafer tools · ISO 5)* | • **11** vertical quartz furnace tubes *(12 steps, 17 WPH)*<br>• **3** rapid thermal processors / RTP *(5 steps, 20 WPH)* | 25–50 wafer vertical quartz boats match our 50-wafer shuttle with zero dummy-wafer waste. Segregated across **clean gate/well oxidation**, **LPCVD nitride/poly**, and **doped anneals** |
+| **Bay 2** | **Amber-Lit Photolithography** *(13 of 82 wafer tools · ISO 4/5, 580 nm light)* | • **3** KrF 248 nm DUV scanners *(11 critical steps, 50 WPH)*<br>• **2** full-field i-line 365 nm scanners *(19 coarse steps, 50 WPH)*<br>• **4** coat-and-develop tracks *(30 steps, 50 WPH)*<br>• **2** line-width CD-SEMs *(25 WPH)* + **2** optical overlay tools *(40 WPH)* | Yellow light blocks wavelengths <500 nm. Scanners sit **physically bridged inline** to coat/develop tracks, exposing mixed full (63), half (126), and quad (252) tartan reticles across a `25 × 33 mm` field |
+| **Bay 3** | **Plasma Etch & Resist Strip** *(10 of 82 wafer tools · ISO 5)* | • **7** dry etcher vacuum clusters *(16 steps, 15 WPH)*<br>• **3** downstream plasma resist strippers *(30 steps, 40 WPH)* | **Dual cassette load locks → central hexagonal vacuum transfer robot → bolt-on ICP/RIE chambers.** Segregated into FEOL Si/poly (2), dielectric/contact/via (3), and BEOL AlCu/TiN chlorine metal etch (2) |
+| **Bay 4** | **Thin Films & Ion Implantation** *(17 of 82 wafer tools · ISO 5)* | • **3** general insulator clusters *(10 steps, 15 WPH)*<br>• **3** gap-fill oxide (HDP-CVD) clusters *(6 steps, 15 WPH)*<br>• **4** metal PVD sputter clusters *(11 steps, 15 WPH)*<br>• **2** tungsten CVD plug clusters *(5 steps, 15 WPH)*<br>• **5** ion implanters: **2** medium-current *(11 steps)*, **1** high-current *(6 steps)*, **2** high-energy *(3 steps)*, all 40 WPH | Multi-chamber vacuum clusters keep pre-metal dielectrics separate from Ti/TiN/W/AlCu metallization (avoiding a separate copper line). Implanters sit in HV radiation bunkers (**source → 90° analyzer magnet → beamline → endstation**) |
+| **Bay 5** | **Wet Clean, CMP & Wafer Start** *(18 of 82 wafer tools · ISO 5)* | • **8** exhausted polypropylene wet benches *(47 steps, 100 WPH)*<br>• **5** rotary multi-platen CMP polishers *(11 steps, 20 WPH)*<br>• **5** wafer sorters, SEMI T7 laser marker & post-CMP scrubbers | Robotic cassette hoists across 5-bath wet benches, strictly split between **zero-metal RCA pre-gate cleans** and **post-etch / post-metal cleans**. Rotary CMP sits in an isolated slurry chase |
 | **Bay 6** | **Inline Metrology, Defectivity & PCM** *(10 of 82 wafer tools · ISO 5)* | • **2** spectroscopic ellipsometers *(6 steps, 30 WPH)*<br>• **2** patterned-wafer defect inspectors *(2 steps, 10 WPH)*<br>• **2** review microscopes / particle counters + **4** Rs/stress/PCM testers | Positioned opposite Etch, Films, and CMP so every shuttle logs film thickness, shot-to-shot MPW defect maps, and PCM transistor curves directly into the public open-PDK dataset |
 | **Bay 7** | **Shared-Padring KGD Probe & Tartan Saw** *(ISO 6 probe & singulation)* | • **Shared-padring 200 mm automated KGD wafer prober**<br>• **UV tape mounter & dual-spindle tartan straight-through wafer saw** | Part of our **$5–15M `Test and packaging line`**. One standardized probe card tests full, half, and quad cells; dual diamond spindles cut 100% straight edge-to-edge `3.56 mm` & `1.78 mm` streets |
 | **Bay 8** | **0.1" Castellated COB Packaging Line** *(ISO 6 clean assembly)* | • **KLARF KGD die sorter & COB wedge/ball wire-bonder**<br>• **Liquid glob-top dam-and-fill epoxy dispenser & UV/thermal cure tunnel**<br>• **Castellated panel router, 40-pin pogo-socket tester & 44 mm reel feeder** | Part of our **$5–15M `Test and packaging line`**. Picks only green KGDs onto panelized `21 × 51 mm` 40-pin 0.1" castellated PCBs (with onboard ESD/flash/clock), encapsulates in glob-top, tests every module, and outputs tubes, SMT reels, or bare-die waffle packs |
@@ -2856,7 +3455,7 @@ Dropping one level below the cleanroom waffle slab shows why our opening budget 
 
 ## 6. Walking Route vs. Wafer Route: Following One 30-Day Shuttle (12 Stops)
 
-A visitor walks down the central spine once from West Receiving (`Bay R`) to East Outbound Shipping (`Bay X`, ~94 meters). **A wafer lot does not.** Between `Bay 0` and `Bay 7`, a 24-mask 180 nm planar CMOS shuttle lot is **re-entrant**: its two 25-wafer cassettes cycle back into `Bay 2` (Photolithography) **24 separate times**, visiting Thermal, Implant, Etch, Deposition, Wet Clean, CMP, and Inline Metrology after each mask layer (~227–280 individual steps).
+A visitor walks down the central spine once from West Receiving (`Bay R`) to East Outbound Shipping (`Bay X`, ~94 meters). **A wafer lot does not.** Between `Bay 0` and `Bay 7`, a 26-mask 180 nm planar CMOS shuttle lot is **re-entrant**: its two 25-wafer cassettes cycle back into `Bay 2` (Photolithography) **30 separate times** (four masks are used twice), visiting Thermal, Implant, Etch, Deposition, Wet Clean, CMP, and Inline Metrology after each mask layer (about 245 tool visits in our [draft process flow](https://github.com/universalfoundries/universalfoundries/blob/main/docs/process-flow.md), measurements included).
 
 Commercial foundries take 60–110 days in the wafer line alone — plus months waiting for shuttle aggregation, external masks, and external OSAT packaging — because 95%-loaded tools force lots to sit in queues before every re-entrant step. Keeping spare tool capacity (~55% useful-hours share) and co-locating masks and COB assembly removes every external queue:
 
@@ -2914,22 +3513,22 @@ Every one of the **20 wafer-line tool groups** (82 tools in [`models/used_tool_f
 | **Bay S** | **2–8 °C CAR & epoxy vault** (1) | Under-thawed DUV resist (micro-bubbles) or expired COB glob-top syringes scrap whole lots | Continuous RTD cold-chain logger + RFID 12-hr thaw-clock tied to `Bay 2` track and `Bay 8` dispenser locks | Schedules bottle pull-and-thaw ahead of shuttle demand and blocks un-thawed or expired syringes from running |
 | **Bay S** | **Wafer & spare-chamber bay** (1) | Vintage 200 mm tools stall for weeks when a scarce RF matchbox, Ar-ion tube, or dry pump fails unspared | Predictive spares reorder engine coupling `B1` MCSA / chamber RF-drift trends to lead-time buffer thresholds | Stages pre-tested drop-in pump/matchbox spares ahead of wear-out so 30-day shuttles never wait on broker freight |
 | **Bay 0** | **Mycronic SLX / Open ALTA** (1) | Static closed commercial OPC ($1M+ EDA licenses); merchant e-beam shot-count penalties on complex OPC/ILT; EOL ALTA VME/lasers | Open `KLayout`/OASIS tartan tiler + closed-loop differentiable OPC/ILT trained on `Bay 2` scanner gauges in excess ramp-up slots | Cuts CAD-to-writer launch to <30 min and writes stepper-matched serifs/SRAFs/ILT at $0 extra SLX raster write time (widening 180 nm DOF & unlocking 130 nm) |
-| **Bay 0** | **Enclosed 6025 MaskTrack** (1) | Chrome etch bias drifts over bath life, eating 180 nm gate-CD budget before wafers start | Optical chrome-clear endpoint + closed-loop etch trim from registration metrology + blank-reclamation tracker | Holds binary mask CDU ≤15–20 nm 3σ and tracks 1–3 quartz blank reclamation cycles (-30–60% blank cost on coarse layers) |
+| **Bay 0** | **Enclosed 6025 MaskTrack** (1) | Chrome etch bias drifts over bath life, eating the gate-CD budget before wafers start | Optical chrome-clear endpoint + closed-loop etch trim from registration metrology + blank-reclamation tracker | Holds binary mask CDU ≤15–20 nm 3σ and tracks 1–3 quartz blank reclamation cycles (-30–60% blank cost on coarse layers) |
 | **Bay 0** | **KLA D2DB + AI ADC** (1) | Non-repeating 63–252 project tartan MPW plates trigger 50–500+ nuisance flags/plate and $1M FIB repair queues | Open ViT/CNN ADC + Hopkins/SOCS aerial-image litho printability simulator | Cuts manual review 80–95% and replaces a $0.5–$1.5M FIB repair tool + specialist with automated 45-min plate rewrite |
 | **Bay 1** | **Vertical furnace tube** (11) | 4–6 hr batch cycles cannot be sped up chemically; ±1.5 °C top-to-bottom boat drift shifts Vth across 50 wafers | Open SECS/Modbus 3-zone thermocouple logger + ellipsometry R2R Arrhenius zone-trim solver + boat pre-ramp | Flattens 50-wafer gate-oxide thickness top-to-bottom across aging heater elements and eliminates boat stabilization waits |
 | **Bay 1** | **Rapid heating / RTP** (3) | Mixed MPW pattern emissivity tricks single-band pyrometers into ±5–15 °C overshoot during 1,000 °C spike anneals | 100 Hz pyrometer + per-lamp V/I DAQ + emissivity-compensated observer calibrated to 4-pt probe maps | Tightens S/D junction activation and CoSi₂/TiSi₂ sheet-resistance uniformity and predicts halogen bulb burn-out early |
 | **Bay 2** | **KrF 248 nm scanner** (3) | Local per-tool alignment tables and manual send-ahead pilot wafers burn 2–4 hrs on each critical layer | Open `secsgem` HSMS gateway + cross-scanner 10-parameter R2R overlay & focus/dose solver | Eliminates send-ahead pilot wafers (saving 1–2 days/shuttle) and pools all 3 KrF scanners as interchangeable capacity |
-| **Bay 2** | **i-line full-field scanner** (2) | KrF-to-i-line mix-and-match lens-distortion residuals and Hg-lamp decay cause coarse-layer rework | Shared Unified Namespace stage-grid distortion map + automated 365 nm lamp-decay dose compensator | Pre-compensates field magnification across 11 implant/metal/pad layers and schedules Hg lamp swaps between runs |
+| **Bay 2** | **i-line full-field scanner** (2) | KrF-to-i-line mix-and-match lens-distortion residuals and Hg-lamp decay cause coarse-layer rework | Shared Unified Namespace stage-grid distortion map + automated 365 nm lamp-decay dose compensator | Pre-compensates field magnification across 14 implant/metal/pad layers and schedules Hg lamp swaps between runs |
 | **Bay 2** | **Coat and develop track** (4) | DUV chemically amplified resist shifts gate CD per °C of PEB plate drift or minute of post-exposure delay | Side-channel multi-zone PEB RTD & spin-exhaust DAQ + RL track-to-scanner wafer pacing agent | Holds post-exposure delay variance <90 s and feeds thermal offsets into CD Virtual Metrology across all 25 litho steps |
-| **Bay 2** | **Line-width CD-SEM** (2) | Proprietary 1990s pattern-recognition stalls on non-repeating MPW reticles requiring manual operator assist | Open Stage 3 Python SEM linescan edge fitter + ViT pattern lock on tartan scribe/PCM marks + etch feed-forward | Eliminates MPW pattern-lock holds and trims `Bay 3` gate-etch time per wafer so after-etch poly CD hits 180 nm nominal |
+| **Bay 2** | **Line-width CD-SEM** (2) | Proprietary 1990s pattern-recognition stalls on non-repeating MPW reticles requiring manual operator assist | Open Stage 3 Python SEM linescan edge fitter + ViT pattern lock on tartan scribe/PCM marks + etch feed-forward | Eliminates MPW pattern-lock holds and trims `Bay 3` gate-etch time per wafer so after-etch poly CD hits its target (0.18 µm for 1.8 V, 0.28 µm for 3.3 V) |
 | **Bay 2** | **Overlay metrology** (2) | Obsolete frame-grabbers and closed single-vendor alignment solvers | Industrial CMOS camera + open Stage 3 sub-pixel Fourier/box-in-box solver publishing vendor-neutral alignment models | Revives $50k–$150k used optical tools at sub-2 nm repeatability across mixed-vendor KrF and i-line scanners |
 | **Bay 3** | **Dry etcher clusters** (7) | Wall-seasoning drift across mismatched chambers; 1 Hz SECS-I misses RF micro-arcs; 100–200+ trial wafers for new recipes | 20–50 Hz viewport OES + post-matchbox RF V/I/harmonic DAQ + foreline RGA + human-first/computer-last Bayesian optimizer | Cuts open-process etch recipe splits ~2×–10× (Lam *Nature* 2023), halts on exact OES endpoint, and auto-holds micro-arcs after wafer 1 |
-| **Bay 3** | **Resist strip** (3) | Fixed-time O₂ ashing leaves high-dose implant crust or over-oxidizes exposed layers across 26 strip steps | Open Stage 3 optical CO/OH emission endpoint + chuck-temp ramp controller replacing dead DOS/OS2 logic | Cuts cumulative batch strip time ~20–30% and prevents crust-popping particle bursts after high-current S/D implants |
-| **Bay 4** | **Insulator CVD clusters** (6) | Chamber dielectric buildup shifts stress/thickness; physical ellipsometry on all 19 steps creates queues | Graph Attention (GAT) Virtual Metrology (Intel/ASU 2026) on RF V/I, temp & MFC traces + NF₃ clean OES endpoint | Predicts ILD thickness/stress at unload (skipping 60–80% of physical metrology on stable tools) and prevents showerhead over-etch |
+| **Bay 3** | **Resist strip** (3) | Fixed-time O₂ ashing leaves high-dose implant crust or over-oxidizes exposed layers across 25 strip steps | Open Stage 3 optical CO/OH emission endpoint + chuck-temp ramp controller replacing dead DOS/OS2 logic | Cuts cumulative batch strip time ~20–30% and prevents crust-popping particle bursts after high-current S/D implants |
+| **Bay 4** | **General insulator and gap-fill oxide clusters** (3 + 3) | Chamber dielectric buildup shifts stress/thickness; physical ellipsometry on all 16 steps creates queues | Graph Attention (GAT) Virtual Metrology (Intel/ASU 2026) on RF V/I, temp & MFC traces + NF₃ clean OES endpoint | Predicts ILD thickness/stress at unload (skipping 60–80% of physical metrology on stable tools) and prevents showerhead over-etch |
 | **Bay 4** | **Metal PVD clusters** (4) | Sputter-target erosion drifts sheet resistance over kWh life; trace hub H₂O silently poisons Ti/TiN contacts | Transfer-hub RGA + magnetron V/I/kWh DAQ + R2R sputter-time compensator tied to `Bay 6` 4-pt probe maps | Holds AlCu/TiN sheet resistance flat without daily manual qual wafers and blocks slit-valve opening on RGA moisture spikes |
 | **Bay 4** | **Tungsten CVD clusters** (2) | Nucleation or backside-chuck clamp leaks cause high-stress W peeling (multi-day downtime) or via voids | Millisecond backside-Ar pressure & WF₆/SiH₄ MFC transient FDC + W-overburden feed-forward to `Bay 5` W-CMP | Aborts before WF₆ main-fill on clamp/nucleation faults and passes exact tungsten thickness to CMP |
-| **Bay 4** | **Ion implanters** (5) | B/P/As species switches and filament wear cause 30–90 min tuning stalls; resist outgassing skews Faraday dose | Read/advisory SECS/GEM + beam/magnet/endstation-RGA logger + species-grouped batching *(HV/arsine controller wrapped, not replaced early)* | Minimizes species changeovers, predicts filament drop before mid-cassette beam loss, and verifies pressure-charge compensation |
-| **Bay 5** | **Wet benches** (8) | Highest step count in fab (45 steps); often non-GEM "blind" tools; pre-gate → furnace Q-time expiry forces re-cleans | PLC/Modbus + KVM-OCR bridge *(upgrading to open hoist/bath PLC)* tied to RL Q-time scheduler & 18.2 MΩ-cm rinse endpoint | Eliminates pre-gate native-oxide Q-time expirations, trims DI rinse minutes via live resistivity endpoint, and optimizes bath life |
+| **Bay 4** | **Ion implanters** (2 medium-current, 1 high-current, 2 high-energy) | B/P/As species switches and filament wear cause 30–90 min tuning stalls; resist outgassing skews Faraday dose | Read/advisory SECS/GEM + beam/magnet/endstation-RGA logger + species-grouped batching *(HV/arsine controller wrapped, not replaced early)* | Minimizes species changeovers, predicts filament drop before mid-cassette beam loss, and verifies pressure-charge compensation |
+| **Bay 5** | **Wet benches** (8) | Highest step count in fab (47 steps); often non-GEM "blind" tools; pre-gate → furnace Q-time expiry forces re-cleans | PLC/Modbus + KVM-OCR bridge *(upgrading to open hoist/bath PLC)* tied to RL Q-time scheduler & 18.2 MΩ-cm rinse endpoint | Eliminates pre-gate native-oxide Q-time expirations, trims DI rinse minutes via live resistivity endpoint, and optimizes bath life |
 | **Bay 5** | **Rotary CMP polishers** (5) | 63–252 different MPW tile pattern densities + pad glazing make fixed-time CMP under-polish vias or dish STI/W | High-rate platen/carrier motor-torque endpoint + incoming CVD Virtual Metrology feed-forward + OASIS fill model | Tunes downforce/polish time per wafer from incoming CVD thickness and friction-drop endpoint, cutting send-ahead CMP pilots |
 | **Bay 5** | **Sorters, marker & scrubbers** (5) | Manual wafer slot-swaps during multi-split experiments corrupt R&D lot provenance | Open Stage 3 sorter controller + deep-learning SEMI T7 OCR wafer-ID verification before/after every split + PVA brush-torque FDC | Guarantees 100% cryptographic wafer-to-slot genealogy on process experiments and flags glazed post-CMP brushes early |
 | **Bay 6** | **Film thickness metrology** (2) | Good vintage optical benches bricked by dead WinNT/2000 fitting dongles and summary-only CSV exports | 100% open Stage 3 Linux motion/spectrometer stack + GPU Transfer-Matrix / Bruggeman dispersion fitter | Revives cheap retired ellipsometers, fits multi-layer stacks in ms, and switches 9-pt vs. 49-pt maps dynamically on VM uncertainty |
@@ -2955,7 +3554,7 @@ No veteran 200 mm integration, equipment, mask, or packaging engineer has audite
 
 1. **Contamination segregation vs. spare count (82 tools):** Are 7 dry etchers, 8 wet benches, 11 furnace tubes, and 5 CMP polishers enough to maintain strict pre-metal (FEOL) vs. post-metal (Al/Cu/W/Co/Ti) separation *and* survive a single tool down without stalling a 30-day hot lot?
 2. **Track-to-scanner pairing (4 tracks, 5 scanners):** In `Bay 2` we budget 3 KrF scanners and 2 full-field i-line scanners against 4 coat/develop tracks. Should that be 5 inline tracks (1:1 bridged) plus a standalone rework/offline developer, or is 1 offline scanner workable at 1,500 WSPM?
-3. **Cluster mainframe vs. chamber counting:** Our model prices `Dry etcher` (7), `Metal deposition` (4), `Insulator deposition` (6), and `Tungsten deposition` (2) as complete tool footprints ($90k–$500k used, plus $250k–$500k move/install each). Does each count match multi-chamber cluster mainframes (e.g., Centura / Endura / Novellus Concept) at our step count and WPH?
+3. **Cluster mainframe vs. chamber counting:** Our model prices `Dry etcher` (7), `Metal deposition` (4), `General insulator deposition` (3), `Gap-fill oxide deposition` (3), and `Tungsten deposition` (2) as complete tool footprints ($90k–$500k used, plus $250k–$500k move/install each). Does each count match multi-chamber cluster mainframes (e.g., Centura / Endura / Novellus Concept) at our step count and WPH?
 4. **In-house $12–25M mask shop & N₂ reticle vault (`Bay 0` + `Bay S`):** At 1,300–7,200 plates/year (52–360 runs/year), does a 1-shift (expanding to multi-shift) Mycronic SLX + enclosed 6025 MaskTrack + KLA D2DB cell with 45-minute scrap-and-rewrite (no FIB repair) and an N₂ archive for $0-mask graduation re-runs hold up operationally inside ~2,000–3,000 sq ft?
 5. **Tartan straight-scribe dicing & `21×51 mm` 0.1" COB glob-top line (`Bay 7` + `Bay 8`, $5–15M):** With `80 µm` straight saw streets across mixed `3.56 mm` and `1.78 mm` tartan pitches, followed by automated KGD wire-bonding (`140–318 µm` pad pitch) and dam-and-fill liquid glob-top encapsulation on `21 × 51 mm` castellated FR-4 panels, what equipment cell hits 3-day turnaround and clean MSL3/thermal-cycle reliability?
 6. **Sub-fab utilities & gas safety staffing floor (`B1`):** In our 10× AI scenario, total staff drops from 270 to **27 (~5–6 people on site per shift, 24/7)**. What is the true regulatory and EHS minimum shift headcount for emergency response on toxic/pyrophoric specialty gases (SiH₄, Cl₂, WF₆, dopants) and HF wet benches?
@@ -2965,7 +3564,7 @@ No veteran 200 mm integration, equipment, mask, or packaging engineer has audite
 
 ---
 
-<!-- Chapter 25. Open Fab Budget: What It Costs & What It Buys — docs/public-fab-budget.md -->
+<!-- Chapter 27. Open Fab Budget: What It Costs & What It Buys — docs/public-fab-budget.md -->
 
 # Open Fab Budget: What It Costs and What It Buys
 
@@ -3067,7 +3666,7 @@ python3 models/public_fab_budget.py --buy-5000   # the earlier plan
 
 ---
 
-<!-- Chapter 26. Who Could Fill the Fab — docs/maker-demand.md -->
+<!-- Chapter 28. Who Could Fill the Fab — docs/maker-demand.md -->
 
 # Who Could Fill the Fab
 
@@ -3174,7 +3773,7 @@ python3 models/maker_demand.py
 
 ---
 
-<!-- Chapter 27. Evidence of Public Value — docs/public-value-evidence.md -->
+<!-- Chapter 29. Evidence of Public Value — docs/public-value-evidence.md -->
 
 # Public Value: What the Evidence Shows So Far
 
@@ -3255,7 +3854,7 @@ We count each paid design at $9,762, its cost on bought wafers ([`demand-test.md
 
 ---
 
-<!-- Chapter 28. Which Process Node — docs/node-tradeoff.md -->
+<!-- Chapter 30. Which Process Node — docs/node-tradeoff.md -->
 
 # Money Against Ambition: Which Process Node
 
@@ -3341,7 +3940,7 @@ python3 models/node_tradeoff.py
 
 ---
 
-<!-- Chapter 29. Which Fab Could We Actually Get — docs/fab-shortlist.md -->
+<!-- Chapter 31. Which Fab Could We Actually Get — docs/fab-shortlist.md -->
 
 # Which Fab Could We Actually Get?
 
@@ -3422,7 +4021,7 @@ Korean press puts the Samsung sale at several tens of billions of won for about 
 
 ---
 
-<!-- Chapter 30. Reviewing This Whitepaper with an LLM — docs/review-guide.md -->
+<!-- Chapter 32. Reviewing This Whitepaper with an LLM — docs/review-guide.md -->
 
 # Reviewing the Whitepaper with an LLM
 
@@ -4157,27 +4756,33 @@ Includes 1 day of checks and 5 of test and packaging; 24 layers. No queue is inc
 
 ```text
 === Building from Used 200 mm Tools: 1,500 Wafers a Month, 180 nm, Southeast Asia ===
-KrF scanner                                         3
-i-line scanner, full field                          2
-Coat and develop track                              4
-Line-width microscope                               2
-Overlay metrology                                   2
-Dry etcher                                          7
-Resist strip                                        3
-Wet bench                                           8
-Ion implanter                                       5
-Furnace tube                                       11
-Rapid heating                                       3
-Metal deposition                                    4
-Insulator deposition                                6
-Tungsten deposition                                 2
-Polisher                                            5
-Film thickness metrology                            2
-Defect inspection                                   2
-Defect review microscope and particle counter       2
-Wafer sorters, laser marker and scrubbers           5
-Resistance, stress and electrical test              4
+                                                Tools   Could run
+KrF scanner                                         3       5,475
+i-line scanner, full field                          2       2,113
+Coat and develop track                              4       2,677
+Line-width microscope                               2      10,038
+Overlay metrology                                   2      16,060
+Dry etcher                                          7       2,635
+Resist strip                                        3       1,606
+Wet bench                                           8       6,834
+Medium-current implanter                            2       2,920
+High-current implanter                              1       2,677
+High-energy implanter                               2      10,707
+Furnace tube                                       11       6,257
+Rapid heating                                       3       4,818
+Metal deposition                                    4       2,190
+General insulator deposition                        3       1,807
+Gap-fill oxide deposition                           3       3,011
+Tungsten deposition                                 2       2,409
+Polisher                                            5       3,650
+Film thickness metrology                            2       4,015
+Defect inspection                                   2       4,015
+Defect review microscope and particle counter       2           -
+Wafer sorters, laser marker and scrubbers           5           -
+Resistance, stress and electrical test              4           -
 Total                                              82
+
+Could run: wafers a month by speed alone. Speed alone needs 40 process and measurement tools; the rest are spares or kept apart
 
 $M
 Used tools                                 10-32
@@ -4189,6 +4794,13 @@ Cleanroom                                  25-88
 Water, power and waste treatment           20-50
 Building                                   20-45
 Site, design and permits                    8-25
+
+Change in the money to open, $M, new cleanroom at today's staffing
+Existing cleanroom                           -83    -221
+A tenth of the staff and build time          -56    -180
+All tools donated, still refurbished         -12     -44
+A cleanroom one fifth smaller                 -6     -24
+Ten fewer tools                               -5     -18
 
                                                All capital     To open   Each year  Staff
 Southeast Asia
@@ -4212,6 +4824,135 @@ United States
   Existing cleanroom                               166-501     262-774       64-84    270
   Existing cleanroom, 10x staff and time           166-501     170-517       29-48     27
   Existing cleanroom, and labor-heavy capital      112-336     117-351       29-48     27
+```
+
+## E9b. Draft Process Flow and Optional Modules
+
+```text
+=== Draft 180 nm-Class Process Flow: 1.8, 3.3, 5, 6, 10 V Transistors ===
+146 steps, 30 exposures, 26 mask plates
+Against SKY130: 88 kept, 26 changed, 32 new; 46 of its 171 steps left out
+
+Module                           Steps  Exposures  Tool visits
+Isolation                           11          1           18
+Wells                               26          7           41
+Gate                                12          3           23
+Source and drain                    28          7           45
+Silicide                             7          1           11
+Contact                              9          1           13
+Metal 1                             11          2           17
+Metal 2                             11          2           17
+Metal 3                             11          2           17
+Metal 4                             11          2           17
+Metal 5                              3          1            6
+Passivation and test                 6          1            8
+Optional: 20 V transistors           4          1            6
+Optional: Precision capacitors       4          1            7
+Optional: High-value resistors       3          1            5
+
+Visits to each tool, per wafer      Main  All options
+Wet bench                             47           50
+Coat and develop track                30           33
+Resist strip                          30           33
+i-line scanner, full field            19           22
+Dry etcher                            16           17
+Furnace tube                          12           12
+KrF scanner                           11           11
+Polisher                              11           11
+Medium-current implanter              11           14
+Metal deposition                      11           12
+General insulator deposition          10           11
+Gap-fill oxide deposition              6            6
+High-current implanter                 6            6
+Rapid heating                          5            5
+Tungsten deposition                    5            5
+High-energy implanter                  3            3
+```
+
+## E9c. Cheapest Tool Set for a Turnaround Goal
+
+```text
+=== Cheapest Tool Set for 45 Days, 1,500 Wafers a Month ===
+                                                  Now  Best
+KrF scanner                                         3     2
+i-line scanner, full field                          2     3
+Coat and develop track                              4     5
+Line-width microscope                               2     2
+Overlay metrology                                   2     2
+Dry etcher                                          7    10
+Resist strip                                        4     7
+Wet bench                                           8     8
+Medium-current implanter                            2     3
+High-energy implanter                               3     2
+Furnace tube                                       11    12
+Rapid heating                                       3     4
+Metal deposition                                    4     4
+General insulator deposition                        3     6
+Gap-fill oxide deposition                           3     5
+Tungsten deposition                                 2     3
+Polisher                                            5     6
+Film thickness metrology                            2     2
+Defect inspection                                   2     2
+Defect review microscope and particle counter       2     2
+Wafer sorters, laser marker and scrubbers           5     5
+Resistance, stress and electrical test              4     4
+Total                                              83    99
+Days, each run kept whole                          99    58
+Days, each run split in two                        81    45
+Longest waits now, days: General insulator, after metal 16, Resist strip, before metal 9, i-line scanner 5, Etch: insulator, after metal 2
+
+--- What Speed Costs: cheapest set for each goal ---
+  Days  Tools   To open, $M  If ready 65%  If repairs take 72 h
+    60     88       300-905            84                    93
+    55     89       302-909            80                    89
+    50     93       307-925            69                    74
+    45     99       315-951            58                    61
+    42    104       322-973            52                    54
+    40    109       329-998            48                    48
+    38    118     341-1,034            44                    43
+    36    139     369-1,125            40                    38
+    34   Cannot reach 34 days; the floor is about 34.8
+
+--- What 1.8 V Costs ---
+With 1.8 V  26 plates, 30 exposures, 44.6 days with the best set, 99 tools for 45 days, 341 runs a year from one mask writer
+Without     23 plates, 25 exposures, 40.1 days with the best set, 91 tools for 45 days, 395 runs a year from one mask writer
+Without reusing the three threshold plates: 300 runs a year
+
+--- Donations: expected gifts among the best set ---
+Few          14 tools, saving $2-6M
+Likely       28 tools, saving $3-12M
+Many         45 tools, saving $5-19M
+A free tool saves only 27%-30% of its installed cost
+Expected saving, before contingency              Tools  Chance     $k
+Wet bench                                            8     30%    660
+Furnace tube                                        12     45%    608
+Dry etcher                                          10     35%    542
+Polisher                                             6     20%    414
+Wafer sorters, laser marker and scrubbers            5     35%    376
+Resistance, stress and electrical test               4     40%    344
+Coat and develop track                               5     20%    275
+Gap-fill oxide deposition                            5     20%    270
+General insulator deposition                         6     20%    240
+Resist strip                                         7     40%    238
+Metal deposition                                     4     15%    210
+Medium-current implanter                             3     15%    180
+Rapid heating                                        4     25%    175
+High-energy implanter                                2     10%    160
+Film thickness metrology                             2     40%    160
+i-line scanner, full field                           3     15%    157
+Defect review microscope and particle counter        2     35%    150
+Tungsten deposition                                  3     20%    135
+Line-width microscope                                2     25%    100
+Defect inspection                                    2     10%     80
+Overlay metrology                                    2     30%     60
+KrF scanner                                          2      5%     50
+
+--- Money to Open, $M ---
+                                       Today    AI 10x
+Now, new cleanroom                   295-889   239-708
+Now, existing cleanroom              211-667   169-516
+Best, new cleanroom                  315-951   254-756
+Best, existing cleanroom             226-714   180-551
 ```
 
 ## E10. Open Fab Budget at Today's Pace
