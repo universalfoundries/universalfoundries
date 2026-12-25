@@ -11,6 +11,7 @@ The words come from site/js/fab-tour-data.js, where {placeholders} stand for num
 
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import re
@@ -154,7 +155,11 @@ def saved() -> dict[str, Any]:
     return json.loads(text[text.index("{"):text.rindex(";")])
 
 
-def page(text: str, w: dict[str, str]) -> str:
+def page(text: str, p: dict[str, Any]) -> str:
+    """Fill in the numbers, and mark the scripts with a hash so that browsers never mix old and new ones."""
+    w = words(p)
+    code = script(p) + "".join(x.read_text(encoding="utf-8") for x in sorted(PLAN_PATH.parent.glob("fab-*.js")) if x != PLAN_PATH)
+    text = re.sub(r"(fab-[\w-]+\.js\?v=)\w+", rf"\g<1>{hashlib.sha256(code.encode()).hexdigest()[:10]}", text)
     return re.sub(r'(<span data-plan="([^"]+)">)[^<]*(</span>)', lambda m: m[1] + w[m[2]] + m[3], text)
 
 
@@ -221,7 +226,7 @@ def doc(text: str, p: dict[str, Any]) -> str:
 
 def files(p: dict[str, Any]) -> dict[Path, str]:
     """What each generated file should hold."""
-    return {PLAN_PATH: script(p), PAGE_PATH: page(PAGE_PATH.read_text(encoding="utf-8"), words(p)),
+    return {PLAN_PATH: script(p), PAGE_PATH: page(PAGE_PATH.read_text(encoding="utf-8"), p),
             DOC_PATH: doc(DOC_PATH.read_text(encoding="utf-8"), p)}
 
 

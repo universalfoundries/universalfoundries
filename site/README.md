@@ -24,7 +24,7 @@ python3 -m http.server 8000 -d site
 ```bash
 # 1. Change PLAN in models/fab_tour_plan.py: wafers, runs a year, voltages, extra tools
 # 2. Rewrite the numbers on the page, in the tour and in docs/fab-walkthrough.md
-python3 models/fab_tour_plan.py --write
+python3 models/fab_tour_plan.py --write   # also needed after editing any fab-*.js, so browsers fetch the new copy
 # 3. Check that every tool fits, clean and metal tools stay apart, and the cleanroom fits the budget
 cd models && python3 -m unittest test_fab_tour_sync
 ```
