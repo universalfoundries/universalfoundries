@@ -30,7 +30,7 @@
 
 ## The process
 
-**Q9. Does the 1.8 V PMOS need its own extension implant, apart from the other PMOS transistors?** We now assume it does, which costs one more plate a run. Could angled implants after the gate save it?
+**Q9. Does the 1.8 V PMOS need its own extension implant, apart from the other PMOS transistors?** We now assume it does, which costs one more plate a run. One [published process](https://repository.rit.edu/theses/7154/) shares every PMOS implant. What would we give up?
 
 **Q10. Can we use the three threshold plates twice,** for the threshold and extension implants? If not, we need three more plates a run.
 

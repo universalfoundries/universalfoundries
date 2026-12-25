@@ -128,7 +128,7 @@ SKY130 shows that a 130 nm-class process can use aluminum wiring, KrF scanners a
 ## Decisions to make
 
 1. **Can the threshold plates be used twice?** If not, 1.8 V costs three more plates, and one mask writer supports fewer runs.
-2. **Can we save the PMOS extension plate?** We now give the higher-voltage PMOS their own plate, so the 1.8 V PMOS gets only its own extension. [Published processes](engineer-question-research.md) suggest it is needed. Angled implants after the gate might save it.
+2. **Can we save the PMOS extension plate?** We now give the higher-voltage PMOS their own plate, so the 1.8 V PMOS gets only its own extension. [Published processes](engineer-question-research.md) suggest it is needed. But a [2005 thesis](https://repository.rit.edu/theses/7154/) describes a working process where 1.8 V and 3.3 V PMOS share every implant, with no separate threshold masks. That could save [three plates and five exposures](small-fab-evidence.md#a-real-process-that-shares-more-masks-than-ours).
 3. **How do we keep the 4 nm oxide sound?** Boron from the p+ gates can pass through it, so it probably needs added nitrogen. The oxide etches before it also need care.
 4. **How are the 10 V transistors built?** We found no public description. We need to find a drain design that uses only the masks we have.
 5. **Cobalt or titanium silicide?** Cobalt now looks better, because 1.8 V gates are narrow. Titanium is the fallback.

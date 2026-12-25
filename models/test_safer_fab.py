@@ -4,8 +4,9 @@ import unittest
 from fab_line_sim import results
 from fab_optimizer import load
 from fast_fab import GOAL_DAYS, QUICK, SPARE, change, line_for, tools_in
-from safer_fab import OUTAGES, READY_OTHERS, SPARES, ready, safer
-from voltage_menu import options
+from process_flow import plates
+from safer_fab import OUTAGES, READY_OTHERS, SHARED, SPARES, ready, safer
+from voltage_menu import kept, options
 
 
 class SaferFabTests(unittest.TestCase):
@@ -29,6 +30,10 @@ class SaferFabTests(unittest.TestCase):
         got = results({k: (tools, safer(360, tools, o, self.skip)) for k, o in (("spares", SPARES), ("none", OUTAGES))}, reps=8, years=1.5)
         self.assertLessEqual(got["spares"]["p90"], GOAL_DAYS)
         self.assertGreater(got["none"]["p90"], got["spares"]["p90"] + 1)
+
+    def test_shared_masks_save_what_the_document_says(self) -> None:
+        left = kept(load()[2], SHARED)
+        self.assertEqual((len(left), sum(bool(s.get("mask")) for s in left), plates(left)), (134, 25, 24))
 
     def start(self) -> dict[str, int]:
         from fast_fab import cheapest

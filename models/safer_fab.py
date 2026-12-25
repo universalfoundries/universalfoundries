@@ -22,6 +22,8 @@ SPARES = (0.5, 7)  # the same outages, if we hold parts or a donor machine
 READY = {"implanter": 0.725, "Etch": 0.775, "insulator": 0.775, "Gap-fill": 0.775, "Tungsten dep": 0.775}  # with scheduled service
 READY_OTHERS = 0.85
 SIM = {"reps": 6, "years": 1.5}
+# Steps a published 0.18 um process does without: threshold masks of their own, and separate 1.8 V PMOS implants
+SHARED = ("TN", "TNS", "TP", "TPS", "LVNT", "LVNTS", "LVPT", "LVPTS", "LVPX", "LVPXI", "LVPXH", "LVPXS")
 
 
 def ready(groups: Any) -> dict[str, float]:
@@ -81,7 +83,8 @@ def main() -> int:
         more = {p: n - start[p] for p, n in final.items() if n > start[p]}
         print("Added:", ", ".join(f"{p} +{n}" for p, n in more.items()))
         print("To open, $M:", r(opening(cfg, by_tool(line, final), line.grows, case="existing_cleanroom")))
-        again = results({"goal": (final, c), "52 runs": (final, safer(52, start, outages, skip, 3.0)), "every voltage": (final, {**c, "menu": [(1, ())]})}, reps=16, years=1.5)
+        again = results({"goal": (final, c), "52 runs": (final, safer(52, start, outages, skip, 3.0)), "every voltage": (final, {**c, "menu": [(1, ())]}),
+                         "every voltage, shared masks": (final, {**c, "menu": [(1, SHARED)]})}, reps=16, years=1.5)
         print("; ".join(f"{k} {x['mean']:.1f}/{x['p90']:.1f}" for k, x in again.items()), flush=True)
     return 0
 

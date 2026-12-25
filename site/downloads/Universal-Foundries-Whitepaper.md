@@ -1,6 +1,6 @@
 # Universal Foundries — Technical & Economic Whitepaper (Markdown edition)
 
-> Generated 2026-12-25 from https://github.com/universalfoundries/universalfoundries (rev `6a2b1ec`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
+> Generated 2026-12-25 from https://github.com/universalfoundries/universalfoundries (rev `6a0bf13`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
 
 > Reviewing this with an LLM? Start at the last chapter, "Reviewing This Whitepaper with an LLM".
 
@@ -3434,7 +3434,7 @@ python3 models/fast_fab.py   # about a minute on a fast desktop
 2. **About 85 tools and a good stock of spare parts meet it, with a day to spare.** Without the spares, it takes about 91 tools and leaves no slack.
 3. **No fab like ours has shown it.** We found no 200 mm, 130–180 nm fab that moves every lot in under a day per mask exposure. Our closest match quotes two or three days.
 4. **Rare, long outages matter more than ordinary repairs.** Our old simulation left them out.
-5. **Every voltage in 30 days now looks out of reach.** With the same 85 tools, nine in ten take about 47 days.
+5. **Every voltage in 30 days now looks out of reach.** With the same 85 tools, nine in ten take about 47 days. Sharing more masks could cut that to about 39.
 
 **So 30 days is a goal to work toward, and 60 is still what we should promise first.**
 
@@ -3511,7 +3511,31 @@ At 52 runs a year, we assume three wafers in the line for each customer wafer.
 - **Nitrogen in the gate oxide has a cost.** It blocks boron, but [one study's abstract](https://www.sciencedirect.com/science/article/abs/pii/S0026271401000981) reports 7–8 times more low-frequency noise in PMOS. That would hurt analog chips.
 - **10 V transistors without extra masks look realistic.** GF180MCU [publishes dimensions](https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_10_12_1.html) we can start from.
 
-**We also tested our transistor simulator on a real one.** Using [Berkeley's published recipe](https://nanolab.berkeley.edu/public/process/baseline/reports/baselinerptIV.pdf), it came within about 0.1 V on turn-on voltage at a 0.4 µm gate, but overstated current by about 40%. The test also showed that our first PMOS recipe would have shorted out. [UF180](https://github.com/universalfoundries/uf180/blob/main/physics/README.md) now uses published implants instead.
+### A real process that shares more masks than ours
+
+A [2005 thesis](https://repository.rit.edu/theses/7154/) describes a working 0.18 µm process with 1.8 V and 3.3 V transistors and five aluminum layers. Its author reports average results from about 1,400 tests of each transistor.
+
+- **Its 1.8 V and 3.3 V PMOS share every implant.** We had planned separate ones.
+- **It has no separate threshold masks.** Implants through the well masks set the turn-on voltages.
+- **The catch:** the two PMOS types cannot be adjusted separately. The thesis says so.
+
+If we did the same, runs with every voltage would need less work:
+
+| Every voltage, 85 tools with spare parts | Steps | Exposures | Plates | Average days | Nine in ten back by |
+|---|---:|---:|---:|---:|---:|
+| Our draft | 146 | 30 | 27 | 40 | 47 |
+| **Sharing like the thesis** | **134** | **25** | **24** | **34** | **39** |
+
+This needs the spare parts. With 91 tools and no spares, sharing saves almost nothing. Runs that use only 3.3 V would not change, because they already share masks. Whether our 5, 6 and 10 V transistors still work with this sharing is not tested.
+
+### Our transistor simulator is not good enough yet
+
+We tested it on two real processes, with nothing tuned to fit:
+
+- **Berkeley's 0.35 µm process: fairly close.** Turn-on voltage was within about 0.1 V at a 0.4 µm gate, and current was 20–45% too high.
+- **The thesis's 0.18 µm process: it failed.** It put turn-on voltages 0.3 V or more too low, and said that most of these working transistors would leak badly.
+
+The tests also showed that our first PMOS recipe would have shorted out. [UF180](https://github.com/universalfoundries/uf180/blob/main/physics/README.md) has the details. **We should start from published recipes that worked, and not from our own simulations.**
 
 ## What the web could not tell us
 
@@ -3521,7 +3545,10 @@ At 52 runs a year, we assume three wafers in the line for each customer wafer.
 4. How many hours a mask plate needs after writing.
 5. How many hands-on hours each old tool needs a week.
 
-**Documents a person could open for us:** a [thesis on a 0.18 µm process with 1.8 V and 3.3 V transistors](https://repository.rit.edu/theses/7154/), and one on [repairs in a research fab](https://repository.rit.edu/cgi/viewcontent.cgi?article=6753&context=theses). Both sites refused our automated visits.
+**We also read a [thesis on running a research fab](https://repository.rit.edu/cgi/viewcontent.cgi?article=6753&context=theses).** Its repair data is on a CD attached to the printed copy, so we could not use it. Two things still help:
+
+- In its simulation of a university fab, adding one furnace and one deposition tool cut average time by 28% and raised output by 38%. That supports buying spares for the busiest tools.
+- It [cites a 2000 conference paper](https://repository.rit.edu/cgi/viewcontent.cgi?article=6753&context=theses) on a fab that reached 0.8 days per layer for its most urgent lots, and one day for pilot lots. Those were chosen lots, not every lot.
 
 
 ---
@@ -3741,7 +3768,7 @@ SKY130 shows that a 130 nm-class process can use aluminum wiring, KrF scanners a
 ## Decisions to make
 
 1. **Can the threshold plates be used twice?** If not, 1.8 V costs three more plates, and one mask writer supports fewer runs.
-2. **Can we save the PMOS extension plate?** We now give the higher-voltage PMOS their own plate, so the 1.8 V PMOS gets only its own extension. [Published processes](https://github.com/universalfoundries/universalfoundries/blob/main/docs/engineer-question-research.md) suggest it is needed. Angled implants after the gate might save it.
+2. **Can we save the PMOS extension plate?** We now give the higher-voltage PMOS their own plate, so the 1.8 V PMOS gets only its own extension. [Published processes](https://github.com/universalfoundries/universalfoundries/blob/main/docs/engineer-question-research.md) suggest it is needed. But a [2005 thesis](https://repository.rit.edu/theses/7154/) describes a working process where 1.8 V and 3.3 V PMOS share every implant, with no separate threshold masks. That could save [three plates and five exposures](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md#a-real-process-that-shares-more-masks-than-ours).
 3. **How do we keep the 4 nm oxide sound?** Boron from the p+ gates can pass through it, so it probably needs added nitrogen. The oxide etches before it also need care.
 4. **How are the 10 V transistors built?** We found no public description. We need to find a drain design that uses only the masks we have.
 5. **Cobalt or titanium silicide?** Cobalt now looks better, because 1.8 V gates are narrow. Titanium is the fallback.
@@ -4771,7 +4798,7 @@ Korean press puts the Samsung sale at several tens of billions of won for about 
 
 ## The process
 
-**Q9. Does the 1.8 V PMOS need its own extension implant, apart from the other PMOS transistors?** We now assume it does, which costs one more plate a run. Could angled implants after the gate save it?
+**Q9. Does the 1.8 V PMOS need its own extension implant, apart from the other PMOS transistors?** We now assume it does, which costs one more plate a run. One [published process](https://repository.rit.edu/theses/7154/) shares every PMOS implant. What would we give up?
 
 **Q10. Can we use the three threshold plates twice,** for the threshold and extension implants? If not, we need three more plates a run.
 
@@ -4885,6 +4912,7 @@ Both fabs run simpler processes than ours, and the figures come from a sales age
 
 ## The process (Q9–Q12)
 
+- **Newer, on Q9 and Q10:** a [2005 thesis](https://repository.rit.edu/theses/7154/) shows a working process that shares all PMOS implants between 1.8 V and 3.3 V, with no threshold masks. See [what it would save](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md#a-real-process-that-shares-more-masks-than-ours).
 - **Sharing the PMOS extension (Q9): doubtful.** A [patent](https://patents.google.com/patent/US6217357B1/en) for 1.8 V and 3.3 V transistors uses a separate mask for each PMOS. The 1.8 V one also gets an extra "pocket" implant, to control its short gate. A [Motorola 180 nm process](https://lage.physics.ucdavis.edu/support_files/electronics_papers/Yeap_2000_00852805.pdf) says it saves one PMOS extension mask by setting the core transistors with angled implants after the gate. **So we now plan for one more plate,** which means 26 new plates a run and about 288 runs a year from one writer. Simulation may show we can save it.
 - **Using threshold plates twice (Q10): plausible, and there may be a better way.** A [patent application](https://patents.google.com/patent/US20020052083A1/en) does the extension and threshold implants through the same mask pattern, after the gate is formed. That could remove up to three exposures, not just plates. It is worth simulating.
 - **Protecting the 4 nm oxide (Q11): add nitrogen.** [One patent](https://patents.google.com/patent/US5880040A/en) says growing the oxide in N₂O and then annealing it in NO strongly slows boron. It says N₂O alone may not be enough. This needs an NO gas supply, which we have not costed.
@@ -6059,7 +6087,7 @@ All of them, 52 runs, with spares               23.7     26.1
 85 tools: 26.3, 29.2
 Added: Tungsten deposition +1, Overlay metrology +1
 To open, $M: 213-671
-goal 26.2/29.0; 52 runs 23.5/26.0; every voltage 39.9/46.5
+goal 26.2/29.0; 52 runs 23.5/26.0; every voltage 39.9/46.5; every voltage, shared masks 34.3/39.0
 
 === Buying Tools, All Changes, 360 Runs, without spares ===
 83 tools: 31.2, 38.2
@@ -6069,7 +6097,7 @@ goal 26.2/29.0; 52 runs 23.5/26.0; every voltage 39.9/46.5
 91 tools: 26.1, 29.3
 Added: Coat and develop track +1, Etch: silicon +1, Resist strip, after metal +1, Wet bench, before metal +1, Rapid heating, silicide +1, Line-width microscope +1, Overlay metrology +2
 To open, $M: 218-690
-goal 26.5/30.0; 52 runs 23.9/26.4; every voltage 43.5/69.6
+goal 26.5/30.0; 52 runs 23.9/26.4; every voltage 43.5/69.6; every voltage, shared masks 42.9/74.4
 ```
 
 ## E9e. Staff by Role
