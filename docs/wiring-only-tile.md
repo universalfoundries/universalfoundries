@@ -1,8 +1,14 @@
-# The Wiring-Only Tile: A First Design
+# The Wiring-Only Tile: A Postponed Study
 
 > **Status: Draft for critique (25 December 2026).** A chip tile whose transistors are made in advance, so a run only has to add the wiring. The drawing and checks are in [`tile/`](../tile/), using GlobalFoundries' public GF180MCU rules and models. It was made by AI, and no chip or process engineer has checked it. **Nothing here has been placed and routed as a full chip, or made in silicon.**
 
-**Why we want it:** in our simulation, this is the [biggest lever on turnaround](turnaround-levers.md). It cuts the average from 55 days to about 30.
+**Postponed, and not part of our plan.** It would cut average turnaround from 55 days to about 30, but:
+
+- **We have no evidence of demand.** For purely digital designs, an FPGA works the same day and can be reprogrammed.
+- **It gives up the best reasons to make a 180 nm chip:** custom analog, sensors and higher voltages.
+- **It adds no performance** over our full process.
+
+We keep this page in case demand appears, perhaps from teaching. The plan is to [make the full process faster](turnaround-levers.md) instead.
 
 ## What we found
 
@@ -100,7 +106,9 @@ Ready-made transistor arrays are an old idea, often called gate arrays. We found
 
 We found no open transistor array for GF180MCU. **If we publish this one, others could use it on today's shuttles.**
 
-## What to do next
+## If we pick it up again
+
+First, find people who would use it. Then:
 
 1. **Place and route a real processor on it.** This is the biggest open question. Gates here use some of the lower metals for their own wiring, and that could limit how full the tile can be.
 2. **Draw the flip-flop and about 15 other cells.** Flip-flops matter most, because each takes 14 to 16 columns.

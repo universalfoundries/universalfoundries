@@ -5,7 +5,7 @@
 ## What we found
 
 1. **Tools work on the wafers for only about 23% of the time.** The rest is waiting, moving, holds and work outside the line.
-2. **The biggest lever is making part of the chip before the run closes.** It cuts about 24 days, but only suits designs that can use ready-made transistors.
+2. **The biggest lever for the full process is smaller runs.** Runs of 25 wafers save about 17 days, but each chip then carries twice the mask cost.
 3. **The cheapest big lever is an express lane.** Letting one run in ten go first saves it about 10 days and costs the others about one.
 4. **Better habits could do almost as much as buying tools.** Faster moves and fewer holds save about 9 days. The 21 extra tools in our cautious plan save about 12, for $22–70M.
 5. **Thirty days looks possible on paper.** It takes five changes working together to average 30, and we should not promise it.
@@ -24,7 +24,6 @@
 
 | Change | Average, days | Saves | What it costs |
 |---|---:|---:|---|
-| Wafers finished up to the wiring in advance | 30 | 24 | Designers get fixed transistors and choose only the wiring |
 | 25-wafer runs, same number of runs | 37 | 17 | Half the chips for the same mask cost |
 | Three metal layers, not five | 43 | 12 | Less room for wiring, so bigger chips |
 | 21 more tools | 43 | 12 | About $22–70M, and $4–5M a year |
@@ -52,33 +51,55 @@
 | Add five small lots a run | 37 | 41 |
 | Add tools ready 85% of the time | 30 | 33 |
 | **Express runs on top of that** | **25** | **28** |
-| **Wafers made in advance, on top of that instead** | **15** | **18** |
 
 Most fabs in a [Berkeley survey](https://people.eecs.berkeley.edu/~hodges/CSM_final_rept.pdf) were about 30–60% slower per mask layer than our starting case. If we are like them, these totals would be longer too.
 
+## Can we beat 60 days?
+
+**Yes, probably, even at the pace of real fabs, but not with the plan as it stands.** Our plan assumes about 1.6 days for each mask layer. Most fabs in the Berkeley survey took 2 to 2.5. So we asked what each version of the plan would do at those slower paces.
+
+| Average days / nine in ten back by | As simulated | At 2 days a layer | At 2.5 days a layer |
+|---|---:|---:|---:|
+| Our plan: 50 wafers, five metals | 55 / 60 | 68 / 74 | 83 / 91 |
+| 50 wafers, better habits | 41 / 46 | 52 / 57 | 64 / 71 |
+| 50 wafers, three metals, better habits | 32 / 35 | 40 / 44 | 49 / 54 |
+| 25 wafers, same number of runs | 37 / 41 | 46 / 50 | 55 / 61 |
+| **25 wafers, better habits** | **26 / 29** | **33 / 37** | **40 / 45** |
+| 25 wafers, three metals, better habits | 23 / 26 | 28 / 32 | 34 / 39 |
+| 25 wafers, tools as in the cautious case | 49 / 57 | 61 / 71 | 74 / 87 |
+
+*Better habits means 15-minute moves, fewer holds, and four days outside the line instead of eight.*
+
+- **Small runs help mostly because they leave the fab half as busy.** The number of runs, designs and masks stays the same. If we ran twice as many 25-wafer runs instead, the average would be 118 days.
+- **They cost less per design but more per chip.** A full tile costs us about $1,080 instead of $1,450 in direct costs, for 377 good chips instead of 757. That is about $2.90 a chip, not $1.90. The fab's fixed costs per design do not change.
+- **Reliable tools still matter most.** If tools are ready only 75% of the time and repairs take a day, small runs alone do not reliably beat 60 days at real fabs' pace.
+
+The slower columns simply stretch the time in the line. They are a stress test, not a second simulation.
+
 ## What we recommend
 
-1. **Offer three speeds from the start:**
+1. **Offer two speeds, both on the full process:**
 
 | Service | Aim, once proven | Good for |
 |---|---|---|
-| Wiring only, on ready-made wafers | About 2–4 weeks | First tries, digital logic, teaching |
 | Express full process, one run in ten | About 4–6 weeks | Teams on a second or third try |
-| Standard | 60 days | Everyone else |
+| Standard, 25 wafers | Promise 60 days, aim for 45 | Everyone else |
 
-2. **Start with a wiring-only tile.** It needs only about 10 new plates a run, not 26, so one mask writer could supply over twice as many runs. The transistors are laid out in advance, as in a gate array. We have a [first design](wiring-only-tile.md), which passes the public design rules and costs little space.
+2. **Make 25 wafers the normal run while the fab is young,** and offer 50 to people who need more chips. Promise 60 days, aim for 45, and shorten the promise only when our own records support it. We have not simulated a mix of both sizes.
 3. **Pay for people before tools.** Two more operators on every shift is about 10 staff. That costs about $0.4M a year in Southeast Asia. If it brings moves down to 15 minutes, it saves about four days, far more per dollar than extra tools. We should test this as soon as tools are running.
-4. **Start wafers before all the masks are done.** The first steps need only the first few plates.
-5. **Track waiting time from the first day,** by tool and by cause.
-6. **Keep the fab a little empty.** At 80% full, everyone's chips come back about six days sooner. That fits a nonprofit better than a business.
+4. **Offer a quick option for chips that need only 3.3 V.** It could average about 31 days in 25-wafer runs. See [a menu by voltage](voltage-menu.md).
+5. **Start wafers before all the masks are done.** The first steps need only the first few plates.
+6. **Track waiting time from the first day,** by tool and by cause.
+7. **Keep the fab a little empty.** At 80% full, everyone's chips come back about six days sooner. That fits a nonprofit better than a business.
 
 ## What this leaves out
 
 - Express runs also need spare capacity at mask, test and shipping, which we have not simulated.
 - The cost of each lever is our judgment, except tools.
 - Scheduled maintenance, and the time limit between cleaning and gate oxide, are not in the simulation.
-- Wafers made in advance would sit in storage. We have not checked how long they stay good.
+- Making transistors in advance, so a run adds only the wiring, would save about 24 days. We [studied it and postponed it](wiring-only-tile.md): it gives up most of what makes a custom 180 nm chip worth having, and we have no evidence of demand.
 
 ```bash
-python3 models/turnaround_levers.py   # about half a minute on a fast desktop
+python3 models/turnaround_levers.py    # about half a minute on a fast desktop
+python3 models/turnaround_outlook.py   # can we beat 60 days?
 ```

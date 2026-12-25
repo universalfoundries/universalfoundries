@@ -38,19 +38,38 @@ def route(line: Line) -> list[tuple[str, str, str]]:
     return [v for _, v in sorted(placed)]
 
 
+def shorten(seq: list[tuple[str, str, str]], skip: tuple[str, ...]) -> list[tuple[str, str, str]]:
+    """The route without some steps, and with measurement visits cut in proportion."""
+    keep = sum(v[2] != "" and v[2] not in skip for v in seq) / sum(v[2] != "" for v in seq)
+    out, owed = [], 0.0
+    for v in seq:
+        if v[2] == "":
+            owed += keep
+            if owed >= 1 - 1e-9:
+                owed -= 1
+                out.append(v)
+        elif v[2] not in skip:
+            out.append(v)
+    return out
+
+
 def simulate(counts: Counts, change: dict[str, Any], seed: int, years: float, random_starts: bool = False) -> list[float]:
     """Days from run close to chips shipped, for each run started after the warm-up.
 
     express: share of runs that go to the front of every queue. Only their days are returned,
     or only the other runs' days if show_rest is set.
+    menu: (share of runs, steps they leave out) for each option offered. show picks the option whose days are returned.
     from_step: start the clock when a run reaches this step, for wafers made ahead of time.
     """
     change = dict(change)
     express, from_step = change.pop("express", 0), change.pop("from_step", None)
     show_rest = change.pop("show_rest", False)
+    menu, show = change.pop("menu", [(1, ())]), change.pop("show", 0)
     opt, cfg, flow, rest = load_case(change)
     line, rng = Line(opt, cfg, flow, **rest), random.Random(seed)
     seq = route(line)
+    seqs = [shorten(seq, skip) for _, skip in menu]
+    option: dict[int, int] = {}  # run -> menu option
     clock = next(k for k, v in enumerate(seq) if from_step in (None, v[2]))
     fast: set[int] = set()
     up = line.repair * line.availability / (1 - line.availability)
@@ -75,8 +94,8 @@ def simulate(counts: Counts, change: dict[str, Any], seed: int, years: float, ra
             lot, extra = queue[pool][0], 0.0
             if line.sources[pool]:
                 ready = {setup.get((pool, i)): i for i in idle[pool]}
-                lot = lot if lot[0] in fast else next((x for x in queue[pool] if seq[x[1]][1] in ready), lot)
-                need = seq[lot[1]][1]
+                lot = lot if lot[0] in fast else next((x for x in queue[pool] if seqs[option[x[0]]][x[1]][1] in ready), lot)
+                need = seqs[option[lot[0]]][lot[1]][1]
                 tool = (pool, ready[need] if need in ready else min(idle[pool]))
                 extra = 0.0 if need in ready else line.changeover
                 idle[pool].remove(tool[1])
@@ -100,6 +119,7 @@ def simulate(counts: Counts, change: dict[str, Any], seed: int, years: float, ra
         if kind == "start":
             run = data[0]
             left[run] = [now, line.split]
+            option[run] = rng.choices(range(len(menu)), [share for share, _ in menu])[0] if len(menu) > 1 else 0
             if express and rng.random() < express:
                 fast.add(run)
             for _ in range(line.split):
@@ -107,16 +127,17 @@ def simulate(counts: Counts, change: dict[str, Any], seed: int, years: float, ra
             at(now + (rng.expovariate(line.runs_per_hour) if random_starts else 1 / line.runs_per_hour), "start", run + 1)
         elif kind == "arrive":
             run, k = data
+            steps = seqs[option[run]]
             if k == clock > 0:
                 left[run][0] = now  # the last lot to arrive sets it
-            if k == len(seq):
+            if k == len(steps):
                 left[run][1] -= 1
                 if not left[run][1]:
                     begun = left.pop(run)[0]
-                    if begun >= WARM_UP and (not express or (run in fast) != show_rest):
+                    if begun >= WARM_UP and option[run] == show and (not express or (run in fast) != show_rest):
                         out.append(opt["goal"]["days_outside_line"] + (now - begun) * opt["hold_factor"]["value"] / 24)
                 continue
-            pool, lots = seq[k][0], 1
+            pool, lots = steps[k][0], 1
             if whole[pool]:
                 joining[run, k] = joining.get((run, k), 0) + 1
                 if joining[run, k] < line.split:

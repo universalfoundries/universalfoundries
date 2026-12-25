@@ -1,5 +1,7 @@
 # Wiring-Only Tile: Drawing and Checks
 
+**Postponed:** this is a finished study, not part of our plan.
+
 The design is explained in [`docs/wiring-only-tile.md`](../docs/wiring-only-tile.md). Everything here uses public files only.
 
 | File | What it does |

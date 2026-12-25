@@ -1,6 +1,6 @@
 # Universal Foundries — Technical & Economic Whitepaper (Markdown edition)
 
-> Generated 2026-12-25 from https://github.com/universalfoundries/universalfoundries (rev `7b70256`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
+> Generated 2026-12-25 from https://github.com/universalfoundries/universalfoundries (rev `3d749b1`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
 
 > Reviewing this with an LLM? Start at the last chapter, "Reviewing This Whitepaper with an LLM".
 
@@ -31,7 +31,7 @@
 - 23. The Plan: A Small Fab Built from Used Tools
 - 24. The Optimized Fab Plan
 - 25. What Would Shorten Turnaround Most
-- 26. The Wiring-Only Tile: A First Design
+- 26. A Menu by Voltage
 - 27. How Many People the Fab Needs
 - 28. Our Process Flow: A First Draft
 - 29. Walking Through the Concept Fab
@@ -2874,7 +2874,7 @@ We simulated every run through all 301 tool visits, with random breakdowns:
 
 **Real fabs were slower.** Our plan takes about 1.5 days a mask layer. Most fabs in a [Berkeley survey](https://people.eecs.berkeley.edu/~hodges/CSM_final_rept.pdf) took 2 to 2.5, which would put us at about 70–85 days. We should not promise 60 days until we have measured our own line.
 
-**Tools are not the biggest lever.** Express runs and wafers partly made in advance save more, for much less money. See [what would shorten turnaround most](https://github.com/universalfoundries/universalfoundries/blob/main/docs/turnaround-levers.md) and our [wiring-only tile](https://github.com/universalfoundries/universalfoundries/blob/main/docs/wiring-only-tile.md). Adding tools alone will not reach thirty days. The [26-day figure](https://github.com/universalfoundries/universalfoundries/blob/main/docs/vision.md) in our older plan needs replacing.
+**Tools are not the biggest lever.** Runs of 25 wafers save more, for much less money, and could bring the average well under 60 days. Chips that need only one voltage [could be quicker still](https://github.com/universalfoundries/universalfoundries/blob/main/docs/voltage-menu.md). See [what would shorten turnaround most](https://github.com/universalfoundries/universalfoundries/blob/main/docs/turnaround-levers.md). Adding tools alone will not reach thirty days. The [26-day figure](https://github.com/universalfoundries/universalfoundries/blob/main/docs/vision.md) in our older plan needs replacing.
 
 ## Masks
 
@@ -2970,7 +2970,7 @@ python3 models/fab_line_sim.py    # simulated turnaround, about 15 seconds
 ## What we found
 
 1. **Tools work on the wafers for only about 23% of the time.** The rest is waiting, moving, holds and work outside the line.
-2. **The biggest lever is making part of the chip before the run closes.** It cuts about 24 days, but only suits designs that can use ready-made transistors.
+2. **The biggest lever for the full process is smaller runs.** Runs of 25 wafers save about 17 days, but each chip then carries twice the mask cost.
 3. **The cheapest big lever is an express lane.** Letting one run in ten go first saves it about 10 days and costs the others about one.
 4. **Better habits could do almost as much as buying tools.** Faster moves and fewer holds save about 9 days. The 21 extra tools in our cautious plan save about 12, for $22–70M.
 5. **Thirty days looks possible on paper.** It takes five changes working together to average 30, and we should not promise it.
@@ -2989,7 +2989,6 @@ python3 models/fab_line_sim.py    # simulated turnaround, about 15 seconds
 
 | Change | Average, days | Saves | What it costs |
 |---|---:|---:|---|
-| Wafers finished up to the wiring in advance | 30 | 24 | Designers get fixed transistors and choose only the wiring |
 | 25-wafer runs, same number of runs | 37 | 17 | Half the chips for the same mask cost |
 | Three metal layers, not five | 43 | 12 | Less room for wiring, so bigger chips |
 | 21 more tools | 43 | 12 | About $22–70M, and $4–5M a year |
@@ -3017,157 +3016,126 @@ python3 models/fab_line_sim.py    # simulated turnaround, about 15 seconds
 | Add five small lots a run | 37 | 41 |
 | Add tools ready 85% of the time | 30 | 33 |
 | **Express runs on top of that** | **25** | **28** |
-| **Wafers made in advance, on top of that instead** | **15** | **18** |
 
 Most fabs in a [Berkeley survey](https://people.eecs.berkeley.edu/~hodges/CSM_final_rept.pdf) were about 30–60% slower per mask layer than our starting case. If we are like them, these totals would be longer too.
 
+## Can we beat 60 days?
+
+**Yes, probably, even at the pace of real fabs, but not with the plan as it stands.** Our plan assumes about 1.6 days for each mask layer. Most fabs in the Berkeley survey took 2 to 2.5. So we asked what each version of the plan would do at those slower paces.
+
+| Average days / nine in ten back by | As simulated | At 2 days a layer | At 2.5 days a layer |
+|---|---:|---:|---:|
+| Our plan: 50 wafers, five metals | 55 / 60 | 68 / 74 | 83 / 91 |
+| 50 wafers, better habits | 41 / 46 | 52 / 57 | 64 / 71 |
+| 50 wafers, three metals, better habits | 32 / 35 | 40 / 44 | 49 / 54 |
+| 25 wafers, same number of runs | 37 / 41 | 46 / 50 | 55 / 61 |
+| **25 wafers, better habits** | **26 / 29** | **33 / 37** | **40 / 45** |
+| 25 wafers, three metals, better habits | 23 / 26 | 28 / 32 | 34 / 39 |
+| 25 wafers, tools as in the cautious case | 49 / 57 | 61 / 71 | 74 / 87 |
+
+*Better habits means 15-minute moves, fewer holds, and four days outside the line instead of eight.*
+
+- **Small runs help mostly because they leave the fab half as busy.** The number of runs, designs and masks stays the same. If we ran twice as many 25-wafer runs instead, the average would be 118 days.
+- **They cost less per design but more per chip.** A full tile costs us about $1,080 instead of $1,450 in direct costs, for 377 good chips instead of 757. That is about $2.90 a chip, not $1.90. The fab's fixed costs per design do not change.
+- **Reliable tools still matter most.** If tools are ready only 75% of the time and repairs take a day, small runs alone do not reliably beat 60 days at real fabs' pace.
+
+The slower columns simply stretch the time in the line. They are a stress test, not a second simulation.
+
 ## What we recommend
 
-1. **Offer three speeds from the start:**
+1. **Offer two speeds, both on the full process:**
 
 | Service | Aim, once proven | Good for |
 |---|---|---|
-| Wiring only, on ready-made wafers | About 2–4 weeks | First tries, digital logic, teaching |
 | Express full process, one run in ten | About 4–6 weeks | Teams on a second or third try |
-| Standard | 60 days | Everyone else |
+| Standard, 25 wafers | Promise 60 days, aim for 45 | Everyone else |
 
-2. **Start with a wiring-only tile.** It needs only about 10 new plates a run, not 26, so one mask writer could supply over twice as many runs. The transistors are laid out in advance, as in a gate array. We have a [first design](https://github.com/universalfoundries/universalfoundries/blob/main/docs/wiring-only-tile.md), which passes the public design rules and costs little space.
+2. **Make 25 wafers the normal run while the fab is young,** and offer 50 to people who need more chips. Promise 60 days, aim for 45, and shorten the promise only when our own records support it. We have not simulated a mix of both sizes.
 3. **Pay for people before tools.** Two more operators on every shift is about 10 staff. That costs about $0.4M a year in Southeast Asia. If it brings moves down to 15 minutes, it saves about four days, far more per dollar than extra tools. We should test this as soon as tools are running.
-4. **Start wafers before all the masks are done.** The first steps need only the first few plates.
-5. **Track waiting time from the first day,** by tool and by cause.
-6. **Keep the fab a little empty.** At 80% full, everyone's chips come back about six days sooner. That fits a nonprofit better than a business.
+4. **Offer a quick option for chips that need only 3.3 V.** It could average about 31 days in 25-wafer runs. See [a menu by voltage](https://github.com/universalfoundries/universalfoundries/blob/main/docs/voltage-menu.md).
+5. **Start wafers before all the masks are done.** The first steps need only the first few plates.
+6. **Track waiting time from the first day,** by tool and by cause.
+7. **Keep the fab a little empty.** At 80% full, everyone's chips come back about six days sooner. That fits a nonprofit better than a business.
 
 ## What this leaves out
 
 - Express runs also need spare capacity at mask, test and shipping, which we have not simulated.
 - The cost of each lever is our judgment, except tools.
 - Scheduled maintenance, and the time limit between cleaning and gate oxide, are not in the simulation.
-- Wafers made in advance would sit in storage. We have not checked how long they stay good.
+- Making transistors in advance, so a run adds only the wiring, would save about 24 days. We [studied it and postponed it](https://github.com/universalfoundries/universalfoundries/blob/main/docs/wiring-only-tile.md): it gives up most of what makes a custom 180 nm chip worth having, and we have no evidence of demand.
 
 ```bash
-python3 models/turnaround_levers.py   # about half a minute on a fast desktop
+python3 models/turnaround_levers.py    # about half a minute on a fast desktop
+python3 models/turnaround_outlook.py   # can we beat 60 days?
 ```
 
 
 ---
 
-<!-- Chapter 26. The Wiring-Only Tile: A First Design — docs/wiring-only-tile.md -->
+<!-- Chapter 26. A Menu by Voltage — docs/voltage-menu.md -->
 
-# The Wiring-Only Tile: A First Design
+# A Menu by Voltage
 
-> **Status: Draft for critique (25 December 2026).** A chip tile whose transistors are made in advance, so a run only has to add the wiring. The drawing and checks are in [`tile/`](https://github.com/universalfoundries/universalfoundries/blob/main/tile/), using GlobalFoundries' public GF180MCU rules and models. It was made by AI, and no chip or process engineer has checked it. **Nothing here has been placed and routed as a full chip, or made in silicon.**
+> **Status: Draft for critique (25 December 2026).** Simulated with [`models/voltage_menu.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/voltage_menu.py) on the 90-tool plan with good upkeep. It was written by AI. Which steps each option can drop is our judgment, and no process engineer has checked it.
 
-**Why we want it:** in our simulation, this is the [biggest lever on turnaround](https://github.com/universalfoundries/universalfoundries/blob/main/docs/turnaround-levers.md). It cuts the average from 55 days to about 30.
+**The idea:** a chip that needs only one voltage should not wait for steps that make the others.
 
 ## What we found
 
-1. **It costs little space.** Five open designs took 0.99 to 1.02 times the area of normal cells, in rows of the same height.
-2. **The array passes the public design rules.** We drew 384 columns and wired 136 small logic gates on them. All 651 rules we ran pass, and every gate computes the right answer.
-3. **Real designs fit.** A small RISC-V processor fills about 55% of a quarter tile's logic, or 9% of a full tile's.
-4. **It buys speed, not a lower price.** A full tile costs us about $1,270 instead of $1,450.
-5. **It cannot serve everyone.** Dense 1.8 V logic, large memories and hand-shaped analog still need the full process.
+1. **A 1.8 V chip could take about 30 days.** That is with 25-wafer runs, at our simulated pace. At a pace closer to real fabs, it is about 38.
+2. **A 3.3 V chip is just as quick.** Each needs one kind of transistor, so both use 20 mask exposures instead of 30.
+3. **All voltages together add about a week,** or 11 days in 50-wafer runs.
+4. **Run size matters as much as voltage.** Going from 50 wafers to 25 saves 13 to 18 days.
+5. **Too many options would slow everyone down at first,** because each option needs its own run to fill up.
 
-## How it works
+## The options
 
-![Two rows of the array, with gates wired on top](https://github.com/universalfoundries/universalfoundries/raw/main/docs/images/wiring-only-array.png)
+| Option | Steps | Exposures | New plates | 25 wafers, average days | At 2 days a layer | 50 wafers, average days |
+|---|---:|---:|---:|---:|---:|---:|
+| 1.8 V only | 116 | 20 | 19 | 31 | 38 | 44 |
+| **3.3 V only** | 114 | 20 | 18 | **31** | 38 | 44 |
+| 1.8 and 3.3 V | 131 | 25 | 22 | 34 | 42 | 49 |
+| 3.3, 5, 6 and 10 V | 129 | 25 | 22 | 34 | 41 | 48 |
+| **Everything** | 146 | 30 | 26 | **37** | 46 | 55 |
 
-*Green is silicon, red is gates and yellow is the well for the P transistors. All of that is made in advance. The black contacts and the blue and purple metal are the designer's.*
+All have five metals. Three metals would save another 4 to 5 days in 25-wafer runs. Running all five options side by side changed the averages by three days at most.
 
-- **Every column is the same:** one P transistor above one N transistor, 0.80 µm wide and 4.48 µm tall.
-- **The two gates in a column are separate.** Flip-flops need that, because they often drive the two sides differently.
-- **There are no gaps.** To separate two circuits, the wiring switches off the column between them.
-- **The designer gets 11 layers:** contacts, five metals, four via layers and the pad opening. The pad plate never changes, so each run needs **10 new plates, not 26.**
+The menu saves little money: a full tile costs us about $990 to $1,080 in direct costs, whichever option is chosen.
 
-We use 3.3 V transistors, because they are the simplest to bring up first. That means the ready-made wafers can skip every 1.8 V step.
+## Fewer options at first
 
-## What fits
+Everyone in a run shares its masks and steps, so they must all pick the same option. In the first year we expect about one run a week:
 
-| | Full tile | Quarter tile |
-|---|---:|---:|
-| Usable core, mm² | 8.5 | 1.3 |
-| Logic, mm² | 5.0 | 0.8 |
-| Logic, in simple gates (NAND2) | about 209,000 | about 33,000 |
-| Memory, built in | 4 KB, in eight blocks | 512 bytes, in one block |
-| Analog corner, mm² | 0.9 | 0.15 |
-| Power and spare, mm² | 0.95 | 0.14 |
+| Options offered | Each one closes | Average wait to join |
+|---:|---|---:|
+| 1 | Every week | 3.5 days |
+| 2 | Every 2 weeks | 7 days |
+| 5 | Every 5 weeks | 17.5 days |
 
-This split is our first guess. We assume a design can use 45% of the columns, close to what is usually quoted for GF180MCU's own cells. The memory size is GF180MCU's published 5 V block; ours would need its own design.
+With five options, the wait to join would cost more than the shorter process saves. **We suggest starting with two:**
 
-| Open design | Transistor columns | Share of a full tile's logic | Share of a quarter tile's |
-|---|---:|---:|---:|
-| SERV, a tiny RISC-V processor | 4,900 | 1% | 5% |
-| PicoRV32, a small RISC-V processor | 55,000 | 9% | 55% |
-| PicoRV32, with its registers in memory | 21,900 | 3% | 22% |
-| SHA-256 hashing | 84,600 | 13% | 84% |
-| AES encryption | 111,900 | 18% | Does not fit |
+- **Quick: 3.3 V only.** Most circuit boards already supply 3.3 V, and these transistors resemble GF180MCU's, so designs may be easier to move.
+- **Everything: 1.8 to 10 V.** For dense logic, or for driving motors, sensors and power.
 
-**Keep registers in memory.** Moving PicoRV32's registers out of the logic cuts it by 60%.
+Add 1.8 V only, or 1.8 and 3.3 V, when enough people ask. A 1.8 V-only chip packs logic more tightly, but most boards would need extra parts to talk to it.
 
-## Who it suits
+## Charge pumps still need the right transistors
 
-| Good fit | Poor fit |
-|---|---|
-| Small processors, controllers, interfaces | Dense logic that needs 1.8 V |
-| Teaching and first chips | More than a few KB of memory |
-| Digital parts of a sensor or motor controller | Precise or unusual analog, custom sensors |
-| Trying an idea before a full-process run | Large 5 to 10 V power switches |
+A charge pump makes a higher voltage on the chip from a lower one, usually at low current. It can save a second power supply. But the transistors that make, switch or receive that voltage must still survive it.
 
-The analog corner would hold ready-made transistors in several sizes, resistors and capacitors, to be joined by wiring. That suits simple amplifiers, references and oscillators. We have not designed it yet.
+So we have three ways to support higher voltages:
 
-## What it does to a run
-
-| | Full process | Wiring only |
-|---|---:|---:|
-| Steps after the run closes | 146 | 62 |
-| New mask plates | 26 | 10 |
-| Runs a year from one mask writer | 288 | 750, more than the fab can use |
-| Average turnaround, simulated | 55 days | about 30 days |
-| The same, with every other improvement | about 30 days | about 15 days |
-| Direct cost, full tile | $1,447 | $1,272 |
-| Direct cost, quarter tile | $505 | $461 |
-
-A 25-wafer run costs about $902 a full tile and $387 a quarter tile, for half the chips. That could suit wiring-only runs well, because a prototype rarely needs hundreds of chips.
-
-## How we checked it
-
-| Question | How | Result |
+| Approach | Extra process steps | Limits |
 |---|---|---|
-| Can it be made? | All the transistor and wiring rules in [wafer.space's copy](https://github.com/wafer-space/gf180mcu) of the GF180MCU rule deck | 651 rules, no violations |
-| Does that check work? | We broke the drawing three ways | All three caught |
-| Do the gates work? | Read the circuits back from the drawing | 136 of 136 correct |
-| Do flip-flops work with one transistor size? | Simulated the published circuit with our sizes, typical, slow and hot, fast and cold | Works in all three |
-| How fast is it? | Simulated an inverter driving four others, without wiring | 103 ps, against 220 ps for the published cells at 3.3 V |
-| How much space? | Synthesized five open designs both ways | 0.99 to 1.02 times the area |
+| Thick-oxide transistors, as planned | Yes: a third gate oxide and its implants | Handles the full voltage on every terminal |
+| 3.3 V gate with a stretched drain | Perhaps few or none | Only the drain takes the high voltage. We must design and test it |
+| Stacked 3.3 V transistors | None | More area, and careful design to share the voltage |
 
-**Read the last two with care:**
-
-- **The published cells use 5 V transistors,** which are slow at 3.3 V. Cells drawn for 3.3 V would be about as fast as ours.
-- **Our rows are taller,** at 4.48 µm against 3.92. Compared with 3.3 V cells in the shorter row, we would need about 14% more area. Our narrower columns still make the array about 18% smaller than today's public cells.
-- **The rules are GlobalFoundries',** not ours. Our own process will have its own, and the array must be redrawn for it.
-- **We left out** the density and antenna checks, which need a whole chip.
-
-## What others have done
-
-Ready-made transistor arrays are an old idea, often called gate arrays. We found two public projects to learn from:
-
-- [**SASIC**](https://github.com/shalan/SASIC-Old), by Mohamed Shalan, is a design toolchain for SKY130. The ready-made wafers would hold whole logic cells, and only the top three metals would change. That needs even fewer plates, about six for us. The catch is a fixed mix of cells, so some go unused.
-- [**OCEAN**](https://github.com/JohnDMcMaster/ocean) is an older tool for filling "sea of gates" chips like ours. Its code is public, but we saw no license, so we should ask before reusing it.
-
-We found no open transistor array for GF180MCU. **If we publish this one, others could use it on today's shuttles.**
-
-## What to do next
-
-1. **Place and route a real processor on it.** This is the biggest open question. Gates here use some of the lower metals for their own wiring, and that could limit how full the tile can be.
-2. **Draw the flip-flop and about 15 other cells.** Flip-flops matter most, because each takes 14 to 16 columns.
-3. **Ask Mohamed Shalan and wafer.space to review it.**
-4. **Put a test tile on a GF180MCU shuttle.** That would prove the idea years before our fab opens.
-5. **Then design the memory, analog corner and pads.**
+**The second is worth studying first.** If it works using our existing wells, the quick option might drive 5 to 10 V loads without the thick oxide. That is an experiment, not a promise.
 
 ```bash
-python3 models/wiring_tile.py   # what fits, plates and cost
+python3 models/voltage_menu.py   # about 20 seconds on a fast desktop
 ```
-
-The steps to repeat the drawing and checks are in [`tile/README.md`](https://github.com/universalfoundries/universalfoundries/blob/main/tile/README.md).
 
 
 ---
@@ -5498,6 +5466,55 @@ Fewer tools (formula 50 days)      104       49       56          64        76%
 More tools (formula 40 days)       133       40       45          52        99%
 ```
 
+## E9d2. Can We Beat 60 Days?
+
+```text
+Our plan runs at 1.56 days a mask layer. Average days, with nine in ten back by:
+
+                                             Simulated      At 2.0      At 2.5
+Our plan: 50 wafers, five metals               55 / 60     68 / 74     83 / 91
+50 wafers, better habits                       41 / 46     52 / 57     64 / 71
+50 wafers, three metals, better habits         32 / 35     40 / 44     49 / 54
+25 wafers, same number of runs                 37 / 41     46 / 50     55 / 61
+25 wafers, twice as many runs                118 / 142   149 / 180   184 / 223
+25 wafers, better habits                       26 / 29     33 / 37     40 / 45
+25 wafers, three metals, better habits         23 / 26     28 / 32     34 / 39
+Our plan, tools as in the cautious case       90 / 101   113 / 128   140 / 157
+25 wafers, tools as in the cautious case       49 / 57     61 / 71     74 / 87
+```
+
+## E9d3. A Menu by Voltage
+
+```text
+Option           Metals  Steps  Exposures  New plates  Full tile, 25 wafers
+1.8 V only            5    116         20          19                $1,001
+1.8 V only            3     94         16          15                  $957
+3.3 V only            5    114         20          18                  $990
+3.3 V only            3     92         16          14                  $946
+1.8 and 3.3 V         5    131         25          22                $1,034
+1.8 and 3.3 V         3    109         21          18                  $990
+3.3 to 10 V           5    129         25          22                $1,034
+3.3 to 10 V           3    107         21          18                  $990
+Everything            5    146         30          26                $1,078
+Everything            3    124         26          22                $1,034
+
+Average days / nine in ten back by, 50-wafer runs, five metals (in brackets, average at 2.0 days a layer)
+Option               Whole fab on it    All side by side        Three metals
+1.8 V only              44 / 48 (54)        45 / 49 (55)        34 / 37 (41)
+3.3 V only              44 / 48 (54)        45 / 49 (55)        34 / 37 (41)
+1.8 and 3.3 V           49 / 53 (60)        48 / 53 (60)        38 / 42 (46)
+3.3 to 10 V             48 / 52 (59)        48 / 52 (59)        38 / 41 (46)
+Everything              55 / 60 (68)        52 / 56 (64)        43 / 47 (53)
+
+Average days / nine in ten back by, 25-wafer runs, five metals (in brackets, average at 2.0 days a layer)
+Option               Whole fab on it    All side by side        Three metals
+1.8 V only              31 / 34 (38)        32 / 35 (38)        27 / 29 (32)
+3.3 V only              31 / 34 (38)        32 / 35 (38)        27 / 29 (32)
+1.8 and 3.3 V           34 / 38 (42)        34 / 38 (42)        30 / 33 (36)
+3.3 to 10 V             34 / 37 (41)        34 / 37 (41)        29 / 32 (35)
+Everything              37 / 41 (46)        37 / 41 (45)        33 / 36 (40)
+```
+
 ## E9e. Staff by Role
 
 ```text
@@ -5547,37 +5564,6 @@ Middle case, change in staff from one change at a time:
   Tools ready 75%                                    +16
   Tools ready 90%                                    -31
   Five lots a run, not two                           +45
-```
-
-## E9f. What Fits on the Wiring-Only Tile
-
-```text
-One column: 0.8 x 4.48 um, 0.82 of the published cells' column
-=== What Fits ===
-
-Full tile: 209,263 NAND2 gates, 4,096 bytes of memory, 0.9 mm2 analog, 0.95 mm2 power and spare
-  SERV, a tiny RISC-V processor             4,886 columns      1%
-  PicoRV32, a small RISC-V processor       55,034 columns      9%
-  PicoRV32 without its registers           21,901 columns      3%
-  SHA-256 hashing                          84,627 columns     13%
-  AES encryption                          111,903 columns     18%
-
-Quarter tile: 33,482 NAND2 gates, 512 bytes of memory, 0.15 mm2 analog, 0.14 mm2 power and spare
-  SERV, a tiny RISC-V processor             4,886 columns      5%
-  PicoRV32, a small RISC-V processor       55,034 columns     55%
-  PicoRV32 without its registers           21,901 columns     22%
-  SHA-256 hashing                          84,627 columns     84%
-  AES encryption                          111,903 columns    111%
-
-=== The Run ===
-Made in advance: 67 steps and 12 plates used again and again (84 and 16 with 1.8 V)
-After the run closes: 62 steps and 10 new plates
-One mask writer: 750 runs a year
-
-Direct cost                         Full tile  Quarter tile
-Full process, 50 wafers                $1,447          $505
-Wiring only, 50 wafers                 $1,272          $461
-Wiring only, 25 wafers                   $902          $387
 ```
 
 ## E10. Open Fab Budget at Today's Pace
