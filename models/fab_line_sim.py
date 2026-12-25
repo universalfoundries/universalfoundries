@@ -74,7 +74,7 @@ def simulate(counts: Counts, change: dict[str, Any], seed: int, years: float, ra
     seq = route(line)
     seqs = [shorten(seq, skip) for _, skip in menu]
     option: dict[int, int] = {}  # run -> menu option
-    clock = next(k for k, v in enumerate(seq) if from_step in (None, v[2]))
+    clocks = [next(k for k, v in enumerate(s) if from_step in (None, v[2])) for s in seqs]
     fast: set[int] = set()
     share = {p: ready_share.get(p, line.availability) for p in counts}
     up = {p: line.repair * a / (1 - a) for p, a in share.items()}  # hours between routine repairs
@@ -135,7 +135,7 @@ def simulate(counts: Counts, change: dict[str, Any], seed: int, years: float, ra
         elif kind == "arrive":
             run, k = data
             steps = seqs[option[run]]
-            if k == clock > 0:
+            if k == clocks[option[run]] > 0:
                 left[run][0] = now  # the last lot to arrive sets it
             if k == len(steps):
                 left[run][1] -= 1

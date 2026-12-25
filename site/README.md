@@ -35,6 +35,7 @@ Rooms, building size, cameras, basement and map follow from the tool counts.
 |---|---|
 | `fab-plan.js` | Nothing: `fab_tour_plan.py` writes it |
 | `fab-tour-data.js` | Words, and which bay holds each tool. `{tools}` and similar placeholders stand for numbers |
+| `tool_sizes.json`, in `models/` | Floor size of each tool, with its source |
 | `fab-layout.js` | Order of the bays, aisle width, spacing between tools |
 | `fab-equipment.js` | The shape of a tool |
 | `fab-tartan.js` | The die-size and carrier drawings |

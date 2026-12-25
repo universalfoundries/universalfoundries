@@ -1,0 +1,195 @@
+{
+  "note": "Outside sizes of used 200 mm tools, from public listings read in December 2026. Sellers' figures, not drawings from the makers. 'listed' is the kind of machine we plan to buy, 'similar' is a stand-in, and 'guess' has no source. Separate power racks, pumps and chillers are not included.",
+  "clearance_m": {
+    "value": 0.8,
+    "why": "A Hitachi S-9200 facilities sheet asks for 800 mm all round. We use it for every tool. An Ebara F-REX200 sheet also leaves 800 mm on each side.",
+    "source": "https://media-moov-co.s3.us-west-1.amazonaws.com/user_media/listingFile/91432/232e14e38b4c408aabd8e16a0bf3b7bf/5c069ef791ae447baa783a58dd15df82_hitachis9220_f.pdf",
+    "also": "https://www.fabsurplus.com/sdicatalog/download?id=50034"
+  },
+  "tools": {
+    "KrF scanner": {
+      "width_m": 2.4,
+      "depth_m": 3.8,
+      "height_m": null,
+      "basis": "guess",
+      "machine": "No public size found. Drawn larger than the i-line machine",
+      "source": null
+    },
+    "i-line scanner, full field": {
+      "width_m": 2.02,
+      "depth_m": 2.75,
+      "height_m": 2.55,
+      "basis": "similar",
+      "machine": "Canon FPA-3000 i5+, a stepper",
+      "source": "https://www.online-auctions.be/lot/588637"
+    },
+    "Coat and develop track": {
+      "width_m": 1.57,
+      "depth_m": 3.54,
+      "height_m": null,
+      "basis": "listed",
+      "machine": "TEL ACT 8",
+      "source": "https://www.4semi.com/items/265102/tel+-+act8+-+coater+developer"
+    },
+    "Line-width microscope": {
+      "width_m": 1.2,
+      "depth_m": 2.0,
+      "height_m": 1.9,
+      "basis": "listed",
+      "machine": "Hitachi S-9220",
+      "source": "https://www.online-auctions.be/lot/588670"
+    },
+    "Overlay metrology": {
+      "width_m": 1.25,
+      "depth_m": 1.25,
+      "height_m": 0.95,
+      "basis": "listed",
+      "machine": "Soluris IVS 130",
+      "source": "https://www.online-auctions.be/lot/588799"
+    },
+    "Dry etcher": {
+      "width_m": 2.4,
+      "depth_m": 2.15,
+      "height_m": 2.45,
+      "basis": "listed",
+      "machine": "Applied Materials Centura DPS",
+      "source": "https://www.online-auctions.be/lot/588656"
+    },
+    "Resist strip": {
+      "width_m": 0.85,
+      "depth_m": 1.1,
+      "height_m": 1.55,
+      "basis": "listed",
+      "machine": "Gasonics L3510",
+      "source": "https://www.online-auctions.be/lot/588784"
+    },
+    "Wet bench": {
+      "width_m": 5.55,
+      "depth_m": 1.71,
+      "height_m": 1.7,
+      "basis": "similar",
+      "machine": "Akrion bench for 150 mm wafers",
+      "source": "https://www.online-auctions.be/lot/588852"
+    },
+    "Medium-current implanter": {
+      "width_m": 3.24,
+      "depth_m": 5.01,
+      "height_m": 2.44,
+      "basis": "listed",
+      "machine": "Varian E500",
+      "source": "https://www.iessemiconductorparts.com/parts-store/e500-4"
+    },
+    "High-current implanter": {
+      "width_m": 3.03,
+      "depth_m": 5.19,
+      "height_m": 2.87,
+      "basis": "listed",
+      "machine": "Axcelis GSD 200E2",
+      "source": "https://surplus.infineon.com/items/267274/gsd+200e2,+high+current+implanter"
+    },
+    "High-energy implanter": {
+      "width_m": 3.6,
+      "depth_m": 8.1,
+      "height_m": 3.1,
+      "basis": "similar",
+      "machine": "Axcelis Purion M, a newer medium-current machine",
+      "source": "https://www.online-auctions.be/lot/588634"
+    },
+    "Furnace tube": {
+      "width_m": 0.91,
+      "depth_m": 4.0,
+      "height_m": 2.8,
+      "basis": "listed",
+      "machine": "TEL Alpha-8SE",
+      "source": "https://www.online-auctions.be/lot/588707"
+    },
+    "Rapid heating": {
+      "width_m": 1.52,
+      "depth_m": 1.3,
+      "height_m": 2.1,
+      "basis": "listed",
+      "machine": "Steag Heatpulse 8108",
+      "source": "https://www.online-auctions.be/lot/588813"
+    },
+    "Metal deposition": {
+      "width_m": 3.2,
+      "depth_m": 4.5,
+      "height_m": null,
+      "basis": "guess",
+      "machine": "No public size found for a whole Applied Materials Endura 5500. Drawn larger than a Centura",
+      "source": null
+    },
+    "General insulator deposition": {
+      "width_m": 1.3,
+      "depth_m": 2.4,
+      "height_m": 2.1,
+      "basis": "listed",
+      "machine": "Applied Materials P5000",
+      "source": "https://www.online-auctions.be/lot/588715"
+    },
+    "Gap-fill oxide deposition": {
+      "width_m": 1.72,
+      "depth_m": 2.25,
+      "height_m": 2.42,
+      "basis": "listed",
+      "machine": "Applied Materials Centura HDP",
+      "source": "https://www.online-auctions.be/lot/588658"
+    },
+    "Tungsten deposition": {
+      "width_m": 2.5,
+      "depth_m": 2.4,
+      "height_m": 2.45,
+      "basis": "listed",
+      "machine": "Applied Materials Centura for tungsten",
+      "source": "https://www.online-auctions.be/lot/588666"
+    },
+    "Polisher": {
+      "width_m": 2.0,
+      "depth_m": 3.49,
+      "height_m": 2.45,
+      "basis": "listed",
+      "machine": "Ebara F-REX200, cleaner included",
+      "source": "https://www.fabsurplus.com/sdicatalog/download?id=50034"
+    },
+    "Film thickness metrology": {
+      "width_m": 1.52,
+      "depth_m": 1.05,
+      "height_m": 1.7,
+      "basis": "listed",
+      "machine": "KLA UV-1280",
+      "source": "https://www.online-auctions.be/lot/588705"
+    },
+    "Defect inspection": {
+      "width_m": 1.85,
+      "depth_m": 2.22,
+      "height_m": 2.95,
+      "basis": "listed",
+      "machine": "KLA Altair 8920",
+      "source": "https://www.online-auctions.be/lot/588635"
+    },
+    "Defect review microscope and particle counter": {
+      "width_m": 1.2,
+      "depth_m": 2.0,
+      "height_m": 1.9,
+      "basis": "similar",
+      "machine": "Hitachi S-9220. The particle counter is smaller",
+      "source": "https://www.online-auctions.be/lot/588670"
+    },
+    "Wafer sorters, laser marker and scrubbers": {
+      "width_m": 2.21,
+      "depth_m": 1.45,
+      "height_m": 2.3,
+      "basis": "similar",
+      "machine": "DNS 80B scrubber. Sorters are usually smaller",
+      "source": "https://www.online-auctions.be/lot/588774"
+    },
+    "Resistance, stress and electrical test": {
+      "width_m": 1.2,
+      "depth_m": 1.2,
+      "height_m": 1.22,
+      "basis": "similar",
+      "machine": "TSK UF200 prober",
+      "source": "https://www.online-auctions.be/lot/588823"
+    }
+  }
+}

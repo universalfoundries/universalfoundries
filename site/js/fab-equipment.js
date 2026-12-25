@@ -154,29 +154,43 @@ export function addLoadLockPair(group, mats, zFront, yBase = 0.72) {
   }
 }
 
-export function addSensorAndSafetyRig(group, mats, radius, telemetryOriginList, worldPos, colorHex) {
+/** Stretch a drawing to a tool's real floor space, inside a group that keeps its own scale. */
+export function fitToSize(mesh, { width, depth, height }) {
+  const box = new THREE.Box3().setFromObject(mesh);
+  const now = box.getSize(new THREE.Vector3());
+  const mid = box.getCenter(new THREE.Vector3());
+  const k = new THREE.Vector3(width / now.x, height ? height / now.y : 1, depth / now.z);
+  mesh.scale.copy(k);
+  mesh.position.set(-mid.x * k.x, 0, -mid.z * k.z);
+  const group = new THREE.Group();
+  group.add(mesh);
+  return { group, height: now.y * k.y };
+}
+
+export function addSensorAndSafetyRig(group, mats, { width, depth, height }, telemetryOriginList, worldPos, colorHex) {
   const rig = new THREE.Group();
   rig.name = "xray-rig";
 
   const s2Ring = new THREE.Mesh(
-    new THREE.TorusGeometry(radius, 0.032, 10, 32),
+    new THREE.TorusGeometry(1, 0.032, 10, 32),
     mats.safetyAmber
   );
   s2Ring.rotation.x = Math.PI / 2;
+  s2Ring.scale.set(width / 2 + 0.3, depth / 2 + 0.3, 1);
   s2Ring.position.y = 0.06;
   rig.add(s2Ring);
 
   const emo = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.14, 12), mats.safetyAmber);
-  emo.position.set(radius * 0.72, 1.05, radius * 0.62);
+  emo.position.set(width * 0.4, 1.05, depth / 2 + 0.03);
   rig.add(emo);
 
   const gw = new THREE.Mesh(new THREE.OctahedronGeometry(0.13, 0), mats.sensorCyan);
-  gw.position.set(0, 2.05, 0);
+  gw.position.set(0, height + 0.2, 0);
   rig.add(gw);
 
   group.add(rig);
   telemetryOriginList.push({
-    pos: new THREE.Vector3(worldPos.x, 2.05, worldPos.z),
+    pos: new THREE.Vector3(worldPos.x, height + 0.2, worldPos.z),
     color: colorHex,
     rig,
   });

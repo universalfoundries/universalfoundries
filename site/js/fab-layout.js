@@ -7,29 +7,31 @@
 
 export const FLOORPLAN = {
   rows: {
-    north: ["bay-store", "bay-0", "bay-2", "bay-1", "bay-3", "bay-6", "bay-8"],
-    south: ["bay-recv", "bay-5", "bay-4", "bay-7", "bay-ship"],
+    north: ["bay-store", "bay-0", "bay-2", "bay-1", "bay-3", "bay-6", "bay-7", "bay-8"],
+    south: ["bay-recv", "bay-5", "bay-4", "bay-ship"],
   },
   dirty: ["bay-recv", "bay-ship"], // docks, outside the cleanroom
   windows: [["bay-store", "bay-0"], ["bay-0", "bay-2"]], // plates pass through these walls
   aisle: 6.8,
-  bayDepth: 12.1,
   bayGap: 1.0,
   minBayWidth: 12.5, // room for a label on the map
   chase: 2.5, // service space behind each row
   endWall: 1.5,
-  toolGap: 0.8, // between neighbors in a row
-  rowInset: [2.4, 2.7], // from the aisle to the front row, and from the back wall to the back row
+  toolGap: 0.8, // service space between neighbors in a row
+  front: 1.2, // from the aisle to the front row
+  between: 1.8, // from the back of the front row to the back row: service space plus room to load wafers
+  back: 0.3, // from the back row to its wall. The chase behind is its service space
+  turnDeeperThan: 4.6, // longer tools stand along the row instead of across it
   basement: -6,
 };
 
-// Width of each kind of tool as drawn in fab-equipment.js
-export const FOOTPRINTS = {
-  vacuum_cluster: 2.5, strip_cluster: 1.5, scanner_track: 1.9, track: 2.4, vertical_furnace: 1.3, rtp: 1.4, implanter: 2.6, wet_bench: 2.4,
-  cmp: 1.9, metrology_sem: 1.3, metrology_optical: 1.3, prober_parametric: 1.5, sorter_scrubber: 1.3, mask_writer: 2.3, tartan_saw: 1.8,
+// Drawn width of each station, in meters. These are guesses. Wafer tools use the sizes in models/tool_sizes.json instead.
+const STATIONS = {
+  track: 2.4, metrology_sem: 1.3, prober_parametric: 1.5, mask_writer: 2.3, tartan_saw: 1.8,
   carrier_assembly: 2.1, glob_top_line: 2.3, panel_tester_reel: 2.2, packing_station: 2.1, dock_station: 2.3, airlock_passthrough: 2.0,
   storage_vault: 2.2,
 };
+const STATION_DEPTH = 2.2;
 const PUMPED = new Set(["vacuum_cluster", "strip_cluster", "implanter"]); // one pump set drawn under each
 
 // Which wafers a tool may touch. Wafers that have met metal must stay off the "clean" ones.
@@ -42,13 +44,25 @@ export const SIDES = {
 const SQFT = 10.7639;
 const middle = ([a, b]) => (a + b) / 2;
 
+/** Floor space of a tool or station: width along the row, depth across it. */
+function sizeOf(item) {
+  const s = item.size;
+  if (!s) {
+    const width = STATIONS[item.archetype];
+    if (!width) throw new Error(`No size for ${item.tool || item.name}`);
+    return { width, depth: STATION_DEPTH, height: null, turned: false };
+  }
+  const turned = s.depth_m > FLOORPLAN.turnDeeperThan;
+  return { width: turned ? s.depth_m : s.width_m, depth: turned ? s.width_m : s.depth_m, height: s.height_m, turned };
+}
+
 /** One entry for each tool or station in a bay: clean tools first, then shared, then metal. */
 function unitsIn(bayId, data) {
   const units = [];
   for (const item of [...data.tool_groups, ...data.special_cells].filter((i) => i.bay_id === bayId)) {
     const parts = item.parts || [{ name: item.name, count: 1, side: null }];
     let n = 0;
-    for (const p of parts) for (let k = 0; k < p.count; k++) units.push({ item, unitIdx: ++n, part: p.name, side: p.side });
+    for (const p of parts) for (let k = 0; k < p.count; k++) units.push({ item, unitIdx: ++n, part: p.name, side: p.side, ...sizeOf(item) });
   }
   const mixed = units.some((u) => u.side === "clean") && units.some((u) => u.side === "metal");
   const order = Object.keys(SIDES);
@@ -60,12 +74,7 @@ function columnsOf(units) {
   const cols = [];
   for (let i = 0; i < units.length; i += 2) {
     const pair = units.slice(i, i + 2);
-    const widths = pair.map((u) => {
-      const w = FOOTPRINTS[u.item.archetype];
-      if (!w) throw new Error(`No footprint for ${u.item.archetype}`);
-      return w;
-    });
-    cols.push({ pair, width: Math.max(...widths) + FLOORPLAN.toolGap });
+    cols.push({ pair, width: Math.max(...pair.map((u) => u.width)) + FLOORPLAN.toolGap, depth: pair.reduce((s, u) => s + u.depth, 0) });
   }
   return cols;
 }
@@ -88,12 +97,13 @@ export function fitView({ pos, target, fit }, fov, aspect) {
   return { pos: line.map((d, i) => target[i] + d * k), target };
 }
 
-export function toolView([x, , z], back = 7.3) {
+export function toolView([x, , z], depth = 2.2) {
+  const back = 6.2 + depth / 2;
   return { pos: [x + 2.5, 6, z + (z < 0 ? back : -back)], target: [x, 1, z] };
 }
 
 export function layoutFab(data) {
-  const F = FLOORPLAN;
+  const F = { ...FLOORPLAN };
   const plans = Object.entries(F.rows).map(([row, ids]) => {
     const bays = ids.map((id) => {
       const columns = columnsOf(unitsIn(id, data));
@@ -102,6 +112,8 @@ export function layoutFab(data) {
     });
     return { row, bays, width: bays.reduce((s, b) => s + b.width, 0) + F.bayGap * (bays.length - 1) };
   });
+  // Bays are just deep enough for the deepest pair of tools.
+  F.bayDepth = F.front + F.between + F.back + Math.max(...plans.flatMap((p) => p.bays.flatMap((b) => b.columns.map((c) => c.depth))));
   const inner = Math.max(...plans.map((p) => p.width));
   const plant = { width: inner + 2 * F.endWall, depth: F.aisle + 2 * (F.bayDepth + F.chase) };
   const [west, east] = [-inner / 2, inner / 2];
@@ -123,8 +135,8 @@ export function layoutFab(data) {
       for (const c of b.columns) {
         const cell = c.width + spare;
         c.pair.forEach((u, i) => {
-          const z = sign * (i === 0 ? near + F.rowInset[0] : far - F.rowInset[1]);
-          tools.push({ ...u, bayId: b.id, position: [cx + cell / 2, 0, z], turn: sign < 0 ? 0 : Math.PI, width: FOOTPRINTS[u.item.archetype], cell });
+          const z = sign * (i === 0 ? near + F.front + u.depth / 2 : far - F.back - u.depth / 2);
+          tools.push({ ...u, bayId: b.id, position: [cx + cell / 2, 0, z], turn: sign < 0 ? 0 : Math.PI, cell });
           if (u.item.tool) bays[b.id].toolCount += 1;
         });
         cx += cell;

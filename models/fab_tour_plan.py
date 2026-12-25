@@ -32,10 +32,12 @@ from voltage_menu import kept, options
 SITE = Path(__file__).resolve().parent.parent / "site"
 PLAN_PATH, PAGE_PATH, DATA_PATH = SITE / "js" / "fab-plan.js", SITE / "fab-tour.html", SITE / "js" / "fab-tour-data.js"
 DOC_PATH = SITE.parent / "docs" / "fab-walkthrough.md"
+SIZES = json.loads((Path(__file__).resolve().parent / "tool_sizes.json").read_text(encoding="utf-8"))["tools"]
 PLAN = {"wafers": 5, "runs": 360, "voltages": QUICK, "extra_tools": ("Tungsten deposition", "Overlay metrology")}
 SERVICES = ("Gas and chemical systems", "Cleanroom", "Water, power and waste treatment", "Building")
 PHYSICAL = ("Used tools", "Refurbish", "Move and install", "First spare parts", *SERVICES, "Site, design and permits")
 CASSETTE = 25  # wafer slots in one carrier
+START = OUTSIDE["checks"] + OUTSIDE["first_plate"]  # days until wafers start
 SHOTS = 26  # exposure fields on a 200 mm wafer, docs/cost-per-die.md
 # The last step before each stop on the tour: wells, gate, transistors and contacts, then wiring
 MILESTONES = {"wells": "GATE", "gate": "NLDD", "transistors": "M1DEP", "wiring": None}
@@ -60,15 +62,17 @@ def side_of(pool: str, mine: list[int], first_metal: int) -> str:
     return "metal" if "after metal" in pool or min(mine) >= first_metal else "shared"
 
 
-def progress(steps: list[dict[str, Any]], start: float, days: float) -> dict[str, dict[str, float]]:
-    """Day and exposures done at each milestone, if every tool visit takes the same time."""
-    total, out, was = sum(len(s["tools"]) for s in steps), {}, 0
+def progress(steps: list[dict[str, Any]], pools: dict[str, int], case: dict[str, Any]) -> tuple[dict[str, float], dict[str, dict[str, Any]]]:
+    """Days for a run, and the average day it reaches each milestone. Both come from the same simulated runs."""
+    todo = {"all": (pools, case), **{k: (pools, {**case, "from_step": step}) for k, step in MILESTONES.items() if step}}
+    got = results(todo, reps=16, years=1.5)
+    total, was, out = got["all"]["mean"], 0, {}
     for name, before in MILESTONES.items():
         at = next((i for i, s in enumerate(steps) if s["id"] == before), len(steps))
-        done = steps[:at]
-        out[name] = {"day": round(start + days * sum(len(s["tools"]) for s in done) / total), "from": was + 1, "exposures": exposures(done)}
-        was = exposures(done)
-    return out
+        rest = got[name]["mean"] if before else sum(OUTSIDE.values())
+        out[name] = {"day": round(START + total - rest), "from": was + 1, "exposures": exposures(steps[:at])}
+        was = out[name]["exposures"]
+    return got["all"], out
 
 
 def build() -> dict[str, Any]:
@@ -78,7 +82,7 @@ def build() -> dict[str, Any]:
     skip = options(flow)[PLAN["voltages"]]
     steps = kept(flow, skip)
     c = {**safer(PLAN["runs"], pools, SPARES), "redraft": True}
-    days = results({0: (pools, {**c, "menu": [(1, tuple(skip))]})}, reps=16, years=1.5)[0]
+    days, stops = progress(steps, pools, {**c, "menu": [(1, tuple(skip))]})
     line = line_for({**change(PLAN["wafers"], PLAN["runs"], True, True), "redraft": True, "skip": set(skip)})
     visits = {p: 0 for p in pools}
     for pool, _, _ in route(line):
@@ -96,14 +100,12 @@ def build() -> dict[str, Any]:
         parts = [{"name": p.split(": ")[-1] if ": " in p else p.split(", ")[-1] if ", " in p else p, "count": pools[p],
                   "side": side_of(p, used[p], first_metal)} for p in mine]
         groups.append({"tool": t["tool"], "count": count, "visits": sum(visits[p] for p in mine),
-                       "sampled": any(line.sampled[p] < 1 for p in mine), "wafers_per_hour": t["wafers_per_hour"], "price_usd": t["price_usd"],
+                       "sampled": any(line.sampled[p] < 1 for p in mine), "wafers_per_hour": t["wafers_per_hour"], "price_usd": t["price_usd"], "size": SIZES[t["tool"]],
                        "parts": parts or [{"name": t["tool"], "count": count, "side": "shared"}]})
     cost = money(pools, PLAN["runs"])
     sized = with_tools(cfg, by_tool(line, pools), line.grows)
     new = plates(steps) - opt["goal"]["plates_kept_between_runs"]
-    before = OUTSIDE["checks"] + OUTSIDE["first_plate"]
-    inside = days["mean"] - sum(OUTSIDE.values())
-    out = before + inside
+    out = START + days["mean"] - sum(OUTSIDE.values())
     crew = cost["staff"][0]
     return {
         "tools": tools_in(line, pools), "groups": groups,
@@ -111,8 +113,8 @@ def build() -> dict[str, Any]:
                 "voltages": PLAN["voltages"].removesuffix(" only"), "good_chips": slot_cost(PLAN["wafers"], new, 0.7)[1]},
         "flow": {"steps": len(steps), "exposures": exposures(steps), "plates": plates(steps), "new_plates": new},
         "writer_runs_a_year": round(runs_a_year(opt, new)),
-        "days": {"average": round(days["mean"]), "nine_in_ten": round(days["p90"]), "wafers_start": before, "line_out": round(out),
-                 "tested": round(out + OUTSIDE["test"] + OUTSIDE["dice"]), "stops": progress(steps, before, inside)},
+        "days": {"average": round(days["mean"]), "nine_in_ten": round(days["p90"]), "wafers_start": START, "line_out": round(out),
+                 "tested": round(out + OUTSIDE["test"] + OUTSIDE["dice"]), "stops": stops},
         "staff": {"today": round(crew), "with_ai": round(crew / cfg["ai"]["speedup"]), "ai_speedup": cfg["ai"]["speedup"],
                   "with_ai_on_site": round(crew / cfg["ai"]["speedup"] / load_staffing()["people_per_post"]["value"][1])},
         "usd": {**{k: [round(x, -4) for x in v] for k, v in fab_parts(sized, "existing_cleanroom").items()},
@@ -209,10 +211,14 @@ def tables(p: dict[str, Any]) -> dict[str, str]:
               for s in d["shuttle_stops"]]
     tools = [control(f"{t['tool']} ({groups[t['tool']]['count']})", t) for t in d["tool_groups"]]
     tools += [control(s["name"], s) for s in d["special_cells"]] + [control(z["name"], z) for z in d["subfab_zones"]]
+    how = {"listed": "Seller's listing", "similar": "Listing for a similar machine", "guess": "**Our guess**"}
+    sizes = [[name, f"{x['width_m']:.1f} × {x['depth_m']:.1f} m", how[x["basis"]], f"[{x['machine']}]({x['source']})" if x["source"] else x["machine"]]
+             for name, x in SIZES.items()]
     ask = [[f"**{b['num']}**: {b['short']}", b["engineer_question"]] for b in d["bays"]]
     return {"questions": table(["Bay", "Question"], ask),
             "bays": table(["Bay", "What is in it", "Share of the plan", "What it does"], bays),
             "stops": table(["Stop", "When", "Exposures", "What happens"], stops),
+            "sizes": table(["Tool", "Width × depth", "How we know", "Machine"], sizes),
             "stages": table(["Stop", "Open tools and agents", "What improves", "Hard limit"], stages),
             "instruments": table(["Tool or station", "Limit of closed controls", "Open controls and sensors", "What improves"], tools)}
 

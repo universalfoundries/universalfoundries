@@ -10,7 +10,7 @@ import subprocess
 import unittest
 from typing import Any
 
-from fab_tour_plan import DATA_PATH, PAGE_PATH, PLAN_PATH, SITE, build, files, tour_words, words
+from fab_tour_plan import DATA_PATH, DOC_PATH, PAGE_PATH, PLAN_PATH, SITE, SIZES, build, files, tour_words, words
 from public_fab_budget import base_plan
 from safer_fab import load
 from used_tool_fab import total_tools
@@ -76,6 +76,12 @@ class PlanTests(unittest.TestCase):
         self.assertEqual(days, sorted(days))
         self.assertEqual(d["stops"]["wiring"]["exposures"], self.plan["flow"]["exposures"])
 
+    def test_every_tool_size_says_where_it_came_from(self) -> None:
+        self.assertEqual(set(SIZES), {g["tool"] for g in self.plan["groups"]})
+        for name, x in SIZES.items():
+            self.assertEqual(x["basis"] == "guess", x["source"] is None, name)
+            self.assertIn(x["basis"], ("listed", "similar", "guess"), name)
+
     def test_open_control_text_is_complete(self) -> None:
         need = {"shuttle_stops": 3, "tool_groups": 4, "special_cells": 4, "subfab_zones": 4}
         for kind, fields in need.items():
@@ -119,6 +125,19 @@ class LayoutTests(unittest.TestCase):
                     space = b["position"][0] - b["width"] / 2 - a["position"][0] - a["width"] / 2
                     self.assertGreaterEqual(space, gap - 1e-6, f"{a['item']} and {b['item']}")
 
+    def test_service_space_between_the_two_rows(self) -> None:
+        f = self.out["floorplan"]
+        for bay_id, bay in self.out["bays"].items():
+            mine = [t for t in self.out["tools"] if t["bayId"] == bay_id]
+            for t in mine:
+                self.assertLessEqual(bay["z"][0], t["position"][2] - t["depth"] / 2, t["item"])
+                self.assertGreaterEqual(bay["z"][1], t["position"][2] + t["depth"] / 2, t["item"])
+            for i, a in enumerate(mine):
+                for b in mine[i + 1:]:
+                    dx = abs(a["position"][0] - b["position"][0]) - (a["width"] + b["width"]) / 2
+                    dz = abs(a["position"][2] - b["position"][2]) - (a["depth"] + b["depth"]) / 2
+                    self.assertTrue(dx >= f["toolGap"] - 1e-6 or dz >= f["between"] - 1e-6, f"{a['item']} and {b['item']}")
+
     def test_bays_do_not_overlap_and_fill_both_rows(self) -> None:
         for row in ("north", "south"):
             bays = sorted((b for b in self.out["bays"].values() if b["row"] == row), key=lambda b: b["x"][0])
@@ -137,6 +156,7 @@ class LayoutTests(unittest.TestCase):
     def test_cleanroom_fits_the_budget(self) -> None:
         low, high = self.plan["clean_sqft"]
         self.assertTrue(low <= self.out["cleanSqft"] <= high, f"{self.out['cleanSqft']:,.0f} sq ft is outside {low:,.0f} to {high:,.0f}")
+        self.assertIn(f"about {round(self.out['cleanSqft'], -2):,.0f} square feet", DOC_PATH.read_text(encoding="utf-8"))
 
     def test_other_plans_also_lay_out(self) -> None:
         """Half and twice the tools, so the next plan should need no edits here."""

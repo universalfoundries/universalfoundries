@@ -13,6 +13,14 @@ export const FAB_PLAN = {
         300000,
         700000
       ],
+      "size": {
+        "width_m": 2.4,
+        "depth_m": 3.8,
+        "height_m": null,
+        "basis": "guess",
+        "machine": "No public size found. Drawn larger than the i-line machine",
+        "source": null
+      },
       "parts": [
         {
           "name": "KrF scanner",
@@ -31,6 +39,14 @@ export const FAB_PLAN = {
         200000,
         500000
       ],
+      "size": {
+        "width_m": 2.02,
+        "depth_m": 2.75,
+        "height_m": 2.55,
+        "basis": "similar",
+        "machine": "Canon FPA-3000 i5+, a stepper",
+        "source": "https://www.online-auctions.be/lot/588637"
+      },
       "parts": [
         {
           "name": "i-line scanner",
@@ -49,6 +65,14 @@ export const FAB_PLAN = {
         150000,
         400000
       ],
+      "size": {
+        "width_m": 1.57,
+        "depth_m": 3.54,
+        "height_m": null,
+        "basis": "listed",
+        "machine": "TEL ACT 8",
+        "source": "https://www.4semi.com/items/265102/tel+-+act8+-+coater+developer"
+      },
       "parts": [
         {
           "name": "Coat and develop track",
@@ -67,6 +91,14 @@ export const FAB_PLAN = {
         100000,
         300000
       ],
+      "size": {
+        "width_m": 1.2,
+        "depth_m": 2.0,
+        "height_m": 1.9,
+        "basis": "listed",
+        "machine": "Hitachi S-9220",
+        "source": "https://www.online-auctions.be/lot/588670"
+      },
       "parts": [
         {
           "name": "Line-width microscope",
@@ -85,6 +117,14 @@ export const FAB_PLAN = {
         50000,
         150000
       ],
+      "size": {
+        "width_m": 1.25,
+        "depth_m": 1.25,
+        "height_m": 0.95,
+        "basis": "listed",
+        "machine": "Soluris IVS 130",
+        "source": "https://www.online-auctions.be/lot/588799"
+      },
       "parts": [
         {
           "name": "Overlay metrology",
@@ -103,6 +143,14 @@ export const FAB_PLAN = {
         90000,
         220000
       ],
+      "size": {
+        "width_m": 2.4,
+        "depth_m": 2.15,
+        "height_m": 2.45,
+        "basis": "listed",
+        "machine": "Applied Materials Centura DPS",
+        "source": "https://www.online-auctions.be/lot/588656"
+      },
       "parts": [
         {
           "name": "silicon",
@@ -136,6 +184,14 @@ export const FAB_PLAN = {
         50000,
         120000
       ],
+      "size": {
+        "width_m": 0.85,
+        "depth_m": 1.1,
+        "height_m": 1.55,
+        "basis": "listed",
+        "machine": "Gasonics L3510",
+        "source": "https://www.online-auctions.be/lot/588784"
+      },
       "parts": [
         {
           "name": "before metal",
@@ -159,6 +215,14 @@ export const FAB_PLAN = {
         150000,
         400000
       ],
+      "size": {
+        "width_m": 5.55,
+        "depth_m": 1.71,
+        "height_m": 1.7,
+        "basis": "similar",
+        "machine": "Akrion bench for 150 mm wafers",
+        "source": "https://www.online-auctions.be/lot/588852"
+      },
       "parts": [
         {
           "name": "before metal",
@@ -182,6 +246,14 @@ export const FAB_PLAN = {
         200000,
         600000
       ],
+      "size": {
+        "width_m": 3.24,
+        "depth_m": 5.01,
+        "height_m": 2.44,
+        "basis": "listed",
+        "machine": "Varian E500",
+        "source": "https://www.iessemiconductorparts.com/parts-store/e500-4"
+      },
       "parts": [
         {
           "name": "Medium-current implanter",
@@ -200,6 +272,14 @@ export const FAB_PLAN = {
         300000,
         900000
       ],
+      "size": {
+        "width_m": 3.03,
+        "depth_m": 5.19,
+        "height_m": 2.87,
+        "basis": "listed",
+        "machine": "Axcelis GSD 200E2",
+        "source": "https://surplus.infineon.com/items/267274/gsd+200e2,+high+current+implanter"
+      },
       "parts": [
         {
           "name": "High-current implanter",
@@ -218,6 +298,14 @@ export const FAB_PLAN = {
         400000,
         1200000
       ],
+      "size": {
+        "width_m": 3.6,
+        "depth_m": 8.1,
+        "height_m": 3.1,
+        "basis": "similar",
+        "machine": "Axcelis Purion M, a newer medium-current machine",
+        "source": "https://www.online-auctions.be/lot/588634"
+      },
       "parts": [
         {
           "name": "High-energy implanter",
@@ -236,6 +324,14 @@ export const FAB_PLAN = {
         40000,
         185000
       ],
+      "size": {
+        "width_m": 0.91,
+        "depth_m": 4.0,
+        "height_m": 2.8,
+        "basis": "listed",
+        "machine": "TEL Alpha-8SE",
+        "source": "https://www.online-auctions.be/lot/588707"
+      },
       "parts": [
         {
           "name": "gate oxide",
@@ -274,6 +370,14 @@ export const FAB_PLAN = {
         100000,
         250000
       ],
+      "size": {
+        "width_m": 1.52,
+        "depth_m": 1.3,
+        "height_m": 2.1,
+        "basis": "listed",
+        "machine": "Steag Heatpulse 8108",
+        "source": "https://www.online-auctions.be/lot/588813"
+      },
       "parts": [
         {
           "name": "before metal",
@@ -297,6 +401,14 @@ export const FAB_PLAN = {
         200000,
         500000
       ],
+      "size": {
+        "width_m": 3.2,
+        "depth_m": 4.5,
+        "height_m": null,
+        "basis": "guess",
+        "machine": "No public size found for a whole Applied Materials Endura 5500. Drawn larger than a Centura",
+        "source": null
+      },
       "parts": [
         {
           "name": "silicide",
@@ -320,6 +432,14 @@ export const FAB_PLAN = {
         120000,
         280000
       ],
+      "size": {
+        "width_m": 1.3,
+        "depth_m": 2.4,
+        "height_m": 2.1,
+        "basis": "listed",
+        "machine": "Applied Materials P5000",
+        "source": "https://www.online-auctions.be/lot/588715"
+      },
       "parts": [
         {
           "name": "before metal",
@@ -343,6 +463,14 @@ export const FAB_PLAN = {
         180000,
         360000
       ],
+      "size": {
+        "width_m": 1.72,
+        "depth_m": 2.25,
+        "height_m": 2.42,
+        "basis": "listed",
+        "machine": "Applied Materials Centura HDP",
+        "source": "https://www.online-auctions.be/lot/588658"
+      },
       "parts": [
         {
           "name": "before metal",
@@ -366,6 +494,14 @@ export const FAB_PLAN = {
         150000,
         300000
       ],
+      "size": {
+        "width_m": 2.5,
+        "depth_m": 2.4,
+        "height_m": 2.45,
+        "basis": "listed",
+        "machine": "Applied Materials Centura for tungsten",
+        "source": "https://www.online-auctions.be/lot/588666"
+      },
       "parts": [
         {
           "name": "Tungsten deposition",
@@ -384,6 +520,14 @@ export const FAB_PLAN = {
         90000,
         600000
       ],
+      "size": {
+        "width_m": 2.0,
+        "depth_m": 3.49,
+        "height_m": 2.45,
+        "basis": "listed",
+        "machine": "Ebara F-REX200, cleaner included",
+        "source": "https://www.fabsurplus.com/sdicatalog/download?id=50034"
+      },
       "parts": [
         {
           "name": "trench oxide",
@@ -412,6 +556,14 @@ export const FAB_PLAN = {
         100000,
         300000
       ],
+      "size": {
+        "width_m": 1.52,
+        "depth_m": 1.05,
+        "height_m": 1.7,
+        "basis": "listed",
+        "machine": "KLA UV-1280",
+        "source": "https://www.online-auctions.be/lot/588705"
+      },
       "parts": [
         {
           "name": "Film thickness metrology",
@@ -430,6 +582,14 @@ export const FAB_PLAN = {
         200000,
         600000
       ],
+      "size": {
+        "width_m": 1.85,
+        "depth_m": 2.22,
+        "height_m": 2.95,
+        "basis": "listed",
+        "machine": "KLA Altair 8920",
+        "source": "https://www.online-auctions.be/lot/588635"
+      },
       "parts": [
         {
           "name": "Defect inspection",
@@ -448,6 +608,14 @@ export const FAB_PLAN = {
         30000,
         400000
       ],
+      "size": {
+        "width_m": 1.2,
+        "depth_m": 2.0,
+        "height_m": 1.9,
+        "basis": "similar",
+        "machine": "Hitachi S-9220. The particle counter is smaller",
+        "source": "https://www.online-auctions.be/lot/588670"
+      },
       "parts": [
         {
           "name": "Defect review microscope and particle counter",
@@ -466,6 +634,14 @@ export const FAB_PLAN = {
         30000,
         400000
       ],
+      "size": {
+        "width_m": 2.21,
+        "depth_m": 1.45,
+        "height_m": 2.3,
+        "basis": "similar",
+        "machine": "DNS 80B scrubber. Sorters are usually smaller",
+        "source": "https://www.online-auctions.be/lot/588774"
+      },
       "parts": [
         {
           "name": "Wafer sorters, laser marker and scrubbers",
@@ -484,6 +660,14 @@ export const FAB_PLAN = {
         30000,
         400000
       ],
+      "size": {
+        "width_m": 1.2,
+        "depth_m": 1.2,
+        "height_m": 1.22,
+        "basis": "similar",
+        "machine": "TSK UF200 prober",
+        "source": "https://www.online-auctions.be/lot/588823"
+      },
       "parts": [
         {
           "name": "Resistance, stress and electrical test",
@@ -516,17 +700,17 @@ export const FAB_PLAN = {
     "tested": 25,
     "stops": {
       "wells": {
-        "day": 6,
+        "day": 8,
         "from": 1,
         "exposures": 3
       },
       "gate": {
-        "day": 7,
+        "day": 9,
         "from": 4,
         "exposures": 4
       },
       "transistors": {
-        "day": 13,
+        "day": 15,
         "from": 5,
         "exposures": 10
       },
@@ -624,9 +808,9 @@ export const FAB_PLAN = {
     "tool_groups": "23",
     "wafers_a_year": "1,800",
     "clean_sqft": "25,500–35,600",
-    "day_wells": "6",
-    "day_gate": "7",
-    "day_transistors": "13",
+    "day_wells": "8",
+    "day_gate": "9",
+    "day_transistors": "15",
     "day_wiring": "23",
     "exp_wells": "3",
     "exp_gate": "4",

@@ -6,7 +6,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import {
-  MaterialBank, addSensorAndSafetyRig, buildCleanroomHumanoid, buildEquipmentMesh, buildOperatorWithCart, makeBannerSprite,
+  MaterialBank, addSensorAndSafetyRig, buildCleanroomHumanoid, buildEquipmentMesh, fitToSize, buildOperatorWithCart, makeBannerSprite,
 } from "./fab-equipment.js";
 import { FLOORPLAN, SIDES, fitView, spread, stopView, toolView } from "./fab-layout.js";
 import { initTartanAndCobVisualizer } from "./fab-tartan.js";
@@ -242,13 +242,13 @@ function initFabTour() {
   // =========================================================================
   LAYOUT.tools.forEach((t) => {
     const [px, , pz] = t.position;
-    const meshGroup = buildEquipmentMesh(t.item.archetype, mats, animHooks);
+    const { group: meshGroup, height } = fitToSize(buildEquipmentMesh(t.item.archetype, mats, animHooks), t);
     meshGroup.position.set(px, 0, pz);
     meshGroup.rotation.y = t.turn;
 
     if (t.side) {
       const mat = new THREE.Mesh(
-        new THREE.PlaneGeometry(t.cell - 0.12, 4.2),
+        new THREE.PlaneGeometry(t.cell - 0.12, t.depth + 0.7),
         new THREE.MeshBasicMaterial({ color: SIDES[t.side].color, transparent: true, opacity: 0.3 })
       );
       mat.rotation.x = -Math.PI / 2;
@@ -257,7 +257,7 @@ function initFabTour() {
     }
 
     const color = new THREE.Color(bayMap.get(t.bayId).color).getHex();
-    addSensorAndSafetyRig(meshGroup, mats, 1.18, telemetryOrigins, { x: px, z: pz }, color);
+    addSensorAndSafetyRig(meshGroup, mats, { ...t, height }, telemetryOrigins, { x: px, z: pz }, color);
 
     const meta = { ...t, itemId: t.item.id, group: meshGroup };
     meshGroup.userData = meta;
@@ -273,7 +273,7 @@ function initFabTour() {
   });
 
   const selectionRing = new THREE.Mesh(
-    new THREE.TorusGeometry(1.55, 0.075, 12, 48),
+    new THREE.TorusGeometry(1, 0.04, 12, 48),
     new THREE.MeshBasicMaterial({ color: 0x38bdf8 })
   );
   selectionRing.rotation.x = Math.PI / 2;
@@ -788,6 +788,7 @@ function initFabTour() {
     const chosenInst = instances[Math.min(state.selectedUnitIndex - 1, Math.max(0, instances.length - 1))];
     if (chosenInst) {
       selectionRing.position.set(chosenInst.group.position.x, 0.1, chosenInst.group.position.z);
+      selectionRing.userData = chosenInst;
       selectionRing.visible = true;
     } else {
       selectionRing.visible = false;
@@ -813,7 +814,7 @@ function initFabTour() {
           updateInspector();
           const inst = (instanceRegistry.get(it.id) || [])[0];
           if (inst) {
-            flyTo(toolView(inst.position));
+            flyTo(toolView(inst.position, inst.depth));
           }
         });
         chipsEl.appendChild(b);
@@ -890,7 +891,7 @@ function initFabTour() {
     updateInspector();
     const inst = (instanceRegistry.get(itemId) || [])[0];
     if (inst) {
-      flyTo(toolView(inst.position));
+      flyTo(toolView(inst.position, inst.depth));
     } else {
       selectBay(bayId, true);
     }
@@ -1176,7 +1177,7 @@ function initFabTour() {
       state.selectedItemId = d.itemId;
       state.selectedUnitIndex = d.unitIdx;
       updateInspector();
-      flyTo(toolView(d.position));
+      flyTo(toolView(d.position, d.depth));
     }
   });
 
@@ -1279,7 +1280,7 @@ function initFabTour() {
       updateInspector();
       const inst = (instanceRegistry.get(init.toolId) || [])[0];
       if (inst) {
-        flyTo(toolView(inst.position), true);
+        flyTo(toolView(inst.position, inst.depth), true);
       }
     }
   } else if (state.floor === "B1") {
@@ -1390,7 +1391,8 @@ function initFabTour() {
 
     if (selectionRing.visible) {
       const s = 1 + Math.sin(t * 3.4) * 0.05;
-      selectionRing.scale.set(s, s, 1);
+      const { width, depth } = selectionRing.userData;
+      selectionRing.scale.set((width / 2 + 0.5) * s, (depth / 2 + 0.5) * s, 1);
     }
 
     controls.update();
