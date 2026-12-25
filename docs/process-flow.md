@@ -6,26 +6,24 @@ We plan to develop our own process in the 130–180 nm class and publish all of 
 
 ## What we found
 
-1. **We should start with higher voltages: 3.3, 5, 6 and 10 V.** GlobalFoundries' open 180 nm process offers the same set. That gives us published targets, and a possible partner fab for production orders.
-2. **The draft has 129 steps and 24 mask plates,** with five layers of aluminum wiring. Our cost model already assumed 24 masks.
-3. **10 V may cost no extra mask.** GlobalFoundries offers 10 V transistors, and its published mask list has no mask just for them.
-4. **1.8 V becomes an option, not the starting point.** It needs five more masks. Leaving it out costs us dense, fast logic at first.
-5. **The budget and the 82 tools do not change,** as long as our high-energy implanters can also do high-current work.
+1. **One process for 1.8, 3.3, 5, 6 and 10 V.** It serves dense logic, sensors, power and analog on the same wafer.
+2. **The draft has 146 steps, 30 exposures and 26 mask plates,** with five layers of aluminum wiring.
+3. **Reusing plates keeps 1.8 V affordable.** Drawn simply, it adds five plates. Using three threshold plates twice cuts the net cost to two.
+4. **10 V may cost no extra mask.** GlobalFoundries offers 10 V transistors, and its published mask list has no mask just for them.
+5. **1.8 V costs time as well.** It adds about five days to a run, or eight tools to keep the same speed ([`optimized-plan.md`](optimized-plan.md)).
 
-## Why start with higher voltages
+## Why all five voltages
 
-| | 3.3, 5, 6 and 10 V first | 1.8 V first |
+| | 1.8 V | 3.3, 5, 6 and 10 V |
 |---|---|---|
-| Good for | Sensors, motor control, power, analog, USB and battery devices | Processors, memory, radio |
-| Logic in the same area | About [42,000 gates per mm²](die-size-trade-study.md) | Up to about four times more |
-| Shortest gate | 0.28 µm | 0.15–0.18 µm |
-| Thinnest gate oxide | About 8 nm | About 4 nm |
-| Published targets | All four voltages, from GF180MCU | SKY130, with a different kind of transistor |
-| Production elsewhere | GF180MCU is the natural match | SkyWater, but a poor match for our steps |
+| Good for | Processors, memory, radio | Sensors, motor control, power, analog, USB and battery devices |
+| Logic in the same area | Up to about four times more | About [42,000 gates per mm²](die-size-trade-study.md) |
+| Shortest gate | 0.15–0.18 µm | 0.28 µm |
+| Thinnest gate oxide | About 4 nm | About 8 nm |
+| Published targets | SKY130, with a different kind of transistor | All four voltages, from GF180MCU |
+| Production elsewhere | SkyWater, but a poor match for our steps | GF180MCU is the natural match |
 
-Longer gates and thicker oxide should also be easier to get working on used tools. The wiring stays at 180 nm rules either way.
-
-**What we give up:** a chip that is mostly logic or memory will be larger and slower. If those customers matter most, we should reverse this choice.
+**The price is a harder process.** Three gate oxides on one wafer are more to control than two. GF180MCU's public kit has no 1.8 V transistors, so designs that use them could not move there. We can still prove the 3.3 to 10 V transistors first and bring up 1.8 V on the same masks.
 
 ## Targets
 
@@ -42,6 +40,8 @@ These are GlobalFoundries' [published typical values](https://gf180mcu-pdk.readt
 | 10 V NMOS | 0.60 | 0.84 | 535 | 13.2 |
 | 10 V PMOS | 0.60 | −1.02 | 260 | 13.2 |
 
+**We have no 1.8 V targets yet.** SKY130 publishes some, but for a different kind of PMOS gate.
+
 The gate oxides, about 8 and 15 nm, are our calculation from the published capacitance.
 
 ## Optional modules
@@ -53,9 +53,8 @@ Each adds steps to the same flow. We can prove the main flow first, then add the
 | 20 V transistors | 1 | 6 | Motor drivers and power. The steps follow SKY130 |
 | Precision capacitors | 1 | 7 | Analog; probably the first to add |
 | High-value resistors | 1 | 5 | Analog, in less area |
-| 1.8 V transistors | 5 | 28 | Dense logic, and the path to 130 nm |
 
-At today's estimate of about 0.8 days per exposure, the 1.8 V module would add about four days to a run. If every run used every module, we would need one more resist stripper.
+If every run used every module, we would need one more resist stripper.
 
 ## What we are learning from
 
@@ -69,10 +68,10 @@ At today's estimate of about 0.8 days per exposure, the 1.8 V module would add a
 
 **Two ideas we borrowed:**
 
-- **Use one plate twice.** Berkeley uses its P+ plate for both the extension and the source and drain. We do the same for PMOS, so 25 exposures need 24 plates.
+- **Use one plate twice.** Berkeley uses its P+ plate for both the extension and the source and drain. We do the same for PMOS. We extend the idea to the threshold plates for 1.8 V NMOS, 1.8 V PMOS and 3.3 V NMOS, which open the same areas again for the extension implants. So 30 exposures need 26 plates.
 - **Give 3.3 V transistors their own threshold implants.** GlobalFoundries has a mask for each type.
 
-With five metals, and without the optional and memory-only masks, GlobalFoundries' list also has 24. One differs: it has a mask to help polish the trench fill, and we have one for the 3.3 V NMOS extension.
+With five metals, and without the optional and memory-only masks, GlobalFoundries' list has 24. We have three more for 1.8 V, and lack its mask to help polish the trench fill.
 
 **Rules for what we borrow:** use only sources that were published on purpose, never leaked foundry documents ([`SCOPE.md`](../SCOPE.md)). Credit and link instead of copying. Berkeley's reports are copyrighted, so we cite their facts and do not republish them. Being public does not make a method free to use, so patents need a proper check before we settle a step.
 
@@ -98,48 +97,48 @@ From Berkeley's [2012 run](https://www2.eecs.berkeley.edu/Pubs/TechRpts/2012/EEC
 
 | | SKY130, as Tim's site reads it | Our draft |
 |---|---|---|
-| Main voltages | 1.8 and 5 V, with 16 and 20 V | 3.3, 5, 6 and 10 V |
+| Main voltages | 1.8 and 5 V, with 16 and 20 V | 1.8, 3.3, 5, 6 and 10 V |
 | Silicide, which lowers resistance | Only at the bottom of contacts (inferred) | On gates, sources and drains |
 | PMOS gate | Probably n+ (inferred) | p+ |
 | Lowest wiring layer | An extra titanium nitride layer | None; contacts go straight to metal 1 |
 
-Of our 129 steps, 84 match its kind of step, 29 change it and 16 are new.
+Of our 146 steps, 88 match its kind of step, 26 change it and 32 are new.
 
 ## What it means for the tools
 
 | Tool | Before | Now | Visits per wafer |
 |---|---:|---:|---:|
-| Medium-current implanter | | 2 | 7 |
-| High-current implanter | 5, not split by type | 1 | 4 |
+| Medium-current implanter | | 2 | 11 |
+| High-current implanter | 5, not split by type | 1 | 6 |
 | High-energy implanter | | 2 | 3 |
 | General insulator deposition | 6, not split by type | 3 | 10 |
 | Gap-fill oxide deposition (HDP-CVD) | | 3 | 6 |
 
 - **One high-current implanter has no twin.** We rely on buying high-energy implanters that also reach high doses. [SkyWater lists one](https://sky130-process-tech.readthedocs.io/en/latest/machines/high-energy-implanter.html) covering 10 to 3,000 keV and doses up to 5×10¹⁵ per cm². If we cannot find that type, we need a sixth implanter, at roughly $1–3M installed.
 - **Prices are the old allowance, divided up.** We need broker quotes for each type.
-- **Coarser scanners now do more.** The draft puts 14 exposures on i-line scanners and 11 on KrF. That makes the i-line field-size risk in [`used-tool-fab.md`](used-tool-fab.md) more important.
+- **Coarser scanners now do more.** The draft puts 19 exposures on i-line scanners and 11 on KrF. That makes the i-line field-size risk in [`used-tool-fab.md`](used-tool-fab.md) more important.
 - **One tool may be missing.** Tim's site expects a single-wafer spin tool to clean the back of the wafer. We assume a wet bench for now.
 
 The counts leave out monitor wafers and rework. For what matters most to the budget, see [what would move the cost](used-tool-fab.md).
 
 ## Going to 130 nm later
 
-SKY130 shows that a 130 nm-class process can use aluminum wiring, KrF scanners and 200 mm wafers, with no copper line. So the tools we buy now could take us there. The 1.8 V module is the first step on that path. After it come tighter gates, contacts and lower metals, and cobalt silicide, since titanium silicide is hard to form on narrow gates.
+SKY130 shows that a 130 nm-class process can use aluminum wiring, KrF scanners and 200 mm wafers, with no copper line. So the tools we buy now could take us there. Our 1.8 V transistors are the first step on that path. After it come tighter gates, contacts and lower metals, and cobalt silicide, since titanium silicide is hard to form on narrow gates.
 
 ## Decisions to make
 
-1. **Do we agree to start at 3.3 V and above?** This is the biggest choice here, and the draft assumes yes.
+1. **Can the threshold plates be used twice?** If not, 1.8 V costs three more plates, and one mask writer supports fewer runs.
 2. **How are the 10 V transistors built?** We found no public description. We need to find a drain design that uses only the masks we have.
-3. **Cobalt or titanium silicide?** Titanium is older and simpler, and may be enough at 0.28 µm. Cobalt suits 1.8 V and 130 nm.
+3. **Cobalt or titanium silicide?** Cobalt now looks better, because 1.8 V gates are narrow. Titanium is the fallback.
 4. **Do we need a mask to help polish the trench fill?** GlobalFoundries has one; our draft does not.
 5. **Do capacitors belong in the first version?**
 
 ## What to do next
 
-1. **Ask Tim and the wafer.space team** whether their customers need 3.3 V and above more than dense logic, and which parts of the SKY130 site to trust least.
+1. **Ask Tim and the wafer.space team** which voltages their customers need most, and which parts of the SKY130 site to trust least.
 2. **Have a process engineer** mark what is missing or out of order.
 3. **Simulate the transistors.** Reproduce Berkeley's 0.35 µm results first, then aim for the targets above.
-4. **Turn unknown steps into experiments.** The 6 and 10 V drains, silicide and thick gate oxide come first. See [`experiments.md`](experiments.md).
+4. **Turn unknown steps into experiments.** The 6 and 10 V drains, silicide and thick gate oxide come first, then the third gate oxide for 1.8 V. See [`experiments.md`](experiments.md).
 
 ## The full flow
 
@@ -186,6 +185,12 @@ SKY130 shows that a 130 nm-class process can use aluminum wiring, KrF scanners a
 | `TP` | **3.3 V PMOS threshold mask** | changed | [22 HVTPM](https://sky130-process-tech.readthedocs.io/en/latest/steps/022-hvtpm.html) | 64 | 27 | GF180MCU has this mask; the thinner oxide needs its own dose |
 | `TPI` | 3.3 V PMOS threshold implant | changed | [23 PCHI](https://sky130-process-tech.readthedocs.io/en/latest/steps/023-pchi.html) | – | 28 | For 3.3 V transistors, not a high-threshold option |
 | `TPS` | Resist strip | kept | [25 PCHIS](https://sky130-process-tech.readthedocs.io/en/latest/steps/025-pchis.html) | – | – |  |
+| `LVNT` | **1.8 V NMOS threshold mask** | new | – | – | – |  |
+| `LVNTI` | 1.8 V NMOS threshold implant | new | – | – | – |  |
+| `LVNTS` | Resist strip | new | – | – | – |  |
+| `LVPT` | **1.8 V PMOS threshold mask** | new | – | – | – |  |
+| `LVPTI` | 1.8 V PMOS threshold implant | new | – | – | – |  |
+| `LVPTS` | Resist strip | new | – | – | – |  |
 | `WELLRTA` | Well anneal | kept | [34 RTAI](https://sky130-process-tech.readthedocs.io/en/latest/steps/034-rtai.html) | – | – |  |
 
 ### Gate
@@ -195,7 +200,10 @@ SKY130 shows that a 130 nm-class process can use aluminum wiring, KrF scanners a
 | `TKOX` | Thick gate oxide, 5 to 10 V | changed | [43 GOX100](https://sky130-process-tech.readthedocs.io/en/latest/steps/043-gox100.html) | – | – | About 15 nm, against 11 nm in SKY130 |
 | `TGO` | **Thick oxide mask** | kept | [44 LVOM](https://sky130-process-tech.readthedocs.io/en/latest/steps/044-lvom.html) | 38 | – |  |
 | `TGOE` | Remove thick oxide from 3.3 V areas | kept | [46 GOXETCH](https://sky130-process-tech.readthedocs.io/en/latest/steps/046-goxetch.html) | – | – |  |
-| `TNOX` | Thin gate oxide, 3.3 V | changed | [47 LVGOX](https://sky130-process-tech.readthedocs.io/en/latest/steps/047-lvgox.html) | – | 29 | About 8 nm, against 4 nm in SKY130, so easier to grow |
+| `TNOX` | Thin gate oxide, 3.3 V | new | – | – | 29 | About 8 nm. SKY130 has two gate oxides; we need three |
+| `LVG` | **1.8 V oxide mask** | new | – | – | – |  |
+| `LVGE` | Remove oxide from 1.8 V areas | new | – | – | – |  |
+| `LVGOX` | Thinnest gate oxide, 1.8 V | kept | [47 LVGOX](https://sky130-process-tech.readthedocs.io/en/latest/steps/047-lvgox.html) | – | – | About 4 nm. It also thickens the other two slightly |
 | `POLY` | Undoped silicon gate film | kept | [48 SAGD](https://sky130-process-tech.readthedocs.io/en/latest/steps/048-sagd.html) | – | 29 |  |
 | `BFR` | Backside film removal | kept | [60 BFR](https://sky130-process-tech.readthedocs.io/en/latest/steps/060-bfr.html) | – | – | The site expects a single-wafer spin tool, which our tool list lacks |
 | `GATE` | **Gate mask** | kept | [61 P1M](https://sky130-process-tech.readthedocs.io/en/latest/steps/061-p1m.html) | 60 | 30 |  |
@@ -206,15 +214,23 @@ SKY130 shows that a 130 nm-class process can use aluminum wiring, KrF scanners a
 
 | Step | What it does | Status | SKY130 step | GF mask | Berkeley step | Note |
 |---|---|---|---|---|---|---|
-| `NLDD` | **3.3 V NMOS extension mask** | changed | [64 NTM](https://sky130-process-tech.readthedocs.io/en/latest/steps/064-ntm.html) | – | 34 | For 3.3 V, not 1.8 V |
-| `NLDDI` | 3.3 V NMOS extension implant | changed | [65 ASTI](https://sky130-process-tech.readthedocs.io/en/latest/steps/065-asti.html) | – | 35 | For 3.3 V, not 1.8 V |
-| `NLDDS` | Resist strip | kept | [67 ASTIS](https://sky130-process-tech.readthedocs.io/en/latest/steps/067-astis.html) | – | – |  |
+| `NLDD` | **3.3 V NMOS extension mask** | new | – | – | 34 | Reuses the 3.3 V NMOS threshold plate, so it costs no new plate |
+| `NLDDI` | 3.3 V NMOS extension implant | new | – | – | 35 |  |
+| `NLDDS` | Resist strip | new | – | – | – |  |
 | `HNLDD` | **5 and 6 V NMOS extension mask** | changed | [68 HVNTM](https://sky130-process-tech.readthedocs.io/en/latest/steps/068-hvntm.html) | 1L | – | Aimed at 6 V, not 5 V |
 | `HNLDDI` | 5 and 6 V NMOS extension implant | changed | [69 HVASTI](https://sky130-process-tech.readthedocs.io/en/latest/steps/069-hvasti.html) | – | – | Aimed at 6 V, not 5 V |
 | `HNLDDS` | Resist strip | kept | [70 HVASTIS](https://sky130-process-tech.readthedocs.io/en/latest/steps/070-hvastis.html) | – | – |  |
 | `PLDD` | **PMOS extension mask** | new | – | – | 32 | Reuses the P+ plate, as Berkeley does; shared by all PMOS |
 | `PLDDI` | PMOS extension implant | new | – | – | 33 |  |
 | `PLDDS` | Resist strip | new | – | – | – |  |
+| `LVNX` | **1.8 V NMOS extension mask** | kept | [64 NTM](https://sky130-process-tech.readthedocs.io/en/latest/steps/064-ntm.html) | – | – | Reuses the 1.8 V NMOS threshold plate |
+| `LVNXI` | 1.8 V NMOS extension implant | kept | [65 ASTI](https://sky130-process-tech.readthedocs.io/en/latest/steps/065-asti.html) | – | – |  |
+| `LVNXH` | 1.8 V NMOS halo implant | kept | [66 BHI](https://sky130-process-tech.readthedocs.io/en/latest/steps/066-bhi.html) | – | – |  |
+| `LVNXS` | Resist strip | kept | [67 ASTIS](https://sky130-process-tech.readthedocs.io/en/latest/steps/067-astis.html) | – | – |  |
+| `LVPX` | **1.8 V PMOS extension mask** | new | – | – | – | Reuses the 1.8 V PMOS threshold plate. Adds to the shared PMOS extension |
+| `LVPXI` | 1.8 V PMOS extension implant | new | – | – | – |  |
+| `LVPXH` | 1.8 V PMOS halo implant | new | – | – | – |  |
+| `LVPXS` | Resist strip | new | – | – | – |  |
 | `TIPRTA` | Extension anneal | kept | [75 TIPRTAD](https://sky130-process-tech.readthedocs.io/en/latest/steps/075-tiprtad.html) | – | – |  |
 | `SPOX` | Spacer liner oxide | changed | [80 SPOX](https://sky130-process-tech.readthedocs.io/en/latest/steps/080-spox.html) | – | – | Moved before the nitride, as a liner |
 | `SPNIT` | Spacer nitride | kept | [76 SPNIT](https://sky130-process-tech.readthedocs.io/en/latest/steps/076-spnit.html) | – | 36 |  |
@@ -368,30 +384,6 @@ Analog designs, in less area.
 | `HRESI` | Resistor implant | kept | [56 UPRI](https://sky130-process-tech.readthedocs.io/en/latest/steps/056-upri.html) | – | – |  |
 | `HRESS` | Resist strip | kept | [57 UPRIS](https://sky130-process-tech.readthedocs.io/en/latest/steps/057-upris.html) | – | – |  |
 
-### Optional: 1.8 V transistors
-
-Denser, faster logic, and the path to 130 nm. Adds a third gate oxide.
-
-| Step | What it does | Status | SKY130 step | GF mask | Berkeley step | Note |
-|---|---|---|---|---|---|---|
-| `LVG` | **1.8 V oxide mask** | new | – | – | – |  |
-| `LVGE` | Oxide removal | new | – | – | – |  |
-| `LVGOX` | 1.8 V gate oxide, about 4 nm | new | – | – | – |  |
-| `LVNT` | **1.8 V NMOS threshold mask** | new | – | – | – |  |
-| `LVNTI` | Threshold implant | new | – | – | – |  |
-| `LVNTS` | Resist strip | new | – | – | – |  |
-| `LVNX` | **1.8 V NMOS extension mask** | new | – | – | – |  |
-| `LVNXI` | Extension implant | new | – | – | – |  |
-| `LVNXH` | Halo implant | new | – | – | – |  |
-| `LVNXS` | Resist strip | new | – | – | – |  |
-| `LVPT` | **1.8 V PMOS threshold mask** | new | – | – | – |  |
-| `LVPTI` | Threshold implant | new | – | – | – |  |
-| `LVPTS` | Resist strip | new | – | – | – |  |
-| `LVPX` | **1.8 V PMOS extension mask** | new | – | – | – |  |
-| `LVPXI` | Extension implant | new | – | – | – |  |
-| `LVPXH` | Halo implant | new | – | – | – |  |
-| `LVPXS` | Resist strip | new | – | – | – |  |
-
 ### SKY130 steps we leave out
 
 | What | Steps | Why |
@@ -401,7 +393,6 @@ Denser, faster logic, and the path to 130 nm. Adds a third gate oxide.
 | Extra channel implant in the thin-oxide window | [45 NCHI](https://sky130-process-tech.readthedocs.io/en/latest/steps/045-nchi.html) | The two 3.3 V threshold masks do this job |
 | Gate pre-doping and other precision resistors | [49 RPM](https://sky130-process-tech.readthedocs.io/en/latest/steps/049-rpm.html), [50 P1I](https://sky130-process-tech.readthedocs.io/en/latest/steps/050-p1i.html), [51 P1IS](https://sky130-process-tech.readthedocs.io/en/latest/steps/051-p1is.html), [52 RRPM](https://sky130-process-tech.readthedocs.io/en/latest/steps/052-rrpm.html), [53 PRI](https://sky130-process-tech.readthedocs.io/en/latest/steps/053-pri.html), [54 PRIS](https://sky130-process-tech.readthedocs.io/en/latest/steps/054-pris.html) | Source and drain implants dope the gates |
 | Gate cap and nitride cut | [58 GATENIT](https://sky130-process-tech.readthedocs.io/en/latest/steps/058-gatenit.html), [59 POC](https://sky130-process-tech.readthedocs.io/en/latest/steps/059-poc.html), [78 NPCM](https://sky130-process-tech.readthedocs.io/en/latest/steps/078-npcm.html), [79 NPCME](https://sky130-process-tech.readthedocs.io/en/latest/steps/079-npcme.html) | A capped gate cannot be silicided |
-| Halo implant | [66 BHI](https://sky130-process-tech.readthedocs.io/en/latest/steps/066-bhi.html) | Berkeley works without one at 0.35 µm; simulate before adding it at 0.28 µm |
 | Second P+ implant | [83 2PSDI](https://sky130-process-tech.readthedocs.io/en/latest/steps/083-2psdi.html) | One implant assumed |
 | Second source and drain anneal | [92 RTAD2](https://sky130-process-tech.readthedocs.io/en/latest/steps/092-rtad2.html) | Would overheat the silicide |
 | Local interconnect and contact-bottom silicide | [93 LICM1](https://sky130-process-tech.readthedocs.io/en/latest/steps/093-licm1.html), [94 LICM1E](https://sky130-process-tech.readthedocs.io/en/latest/steps/094-licm1e.html), [95 SACETCH](https://sky130-process-tech.readthedocs.io/en/latest/steps/095-sacetch.html), [96 ALLY1](https://sky130-process-tech.readthedocs.io/en/latest/steps/096-ally1.html), [97 TI/TIN1](https://sky130-process-tech.readthedocs.io/en/latest/steps/097-ti-tin1.html), [98 CSIL](https://sky130-process-tech.readthedocs.io/en/latest/steps/098-csil.html), [99 WDEP](https://sky130-process-tech.readthedocs.io/en/latest/steps/099-wdep.html), [100 WCMPLI](https://sky130-process-tech.readthedocs.io/en/latest/steps/100-wcmpli.html), [101 LITIN](https://sky130-process-tech.readthedocs.io/en/latest/steps/101-litin.html), [102 LI1M](https://sky130-process-tech.readthedocs.io/en/latest/steps/102-li1m.html), [103 LI1ME](https://sky130-process-tech.readthedocs.io/en/latest/steps/103-li1me.html), [104 LINIT](https://sky130-process-tech.readthedocs.io/en/latest/steps/104-linit.html), [105 NILD2](https://sky130-process-tech.readthedocs.io/en/latest/steps/105-nild2.html), [106 CMPL](https://sky130-process-tech.readthedocs.io/en/latest/steps/106-cmpl.html) | Silicide and metal 1 do this job |

@@ -47,14 +47,15 @@ CHAPTERS: list[tuple[str, str]] = [
     ("21. Mask Shop First: Own the Masks, Rent the Line", "mask-shop-first.md"),
     ("22. The Low-Cost Silicon Ecosystem: Labs, Institutes & Shuttles", "ecosystem.md"),
     ("23. The Plan: A Small Fab Built from Used Tools", "used-tool-fab.md"),
-    ("24. Our Process Flow: A First Draft", "process-flow.md"),
-    ("25. Walking Through the Concept Fab", "fab-walkthrough.md"),
-    ("26. Open Fab Budget: What It Costs & What It Buys", "public-fab-budget.md"),
-    ("27. Who Could Fill the Fab", "maker-demand.md"),
-    ("28. Evidence of Public Value", "public-value-evidence.md"),
-    ("29. Which Process Node", "node-tradeoff.md"),
-    ("30. Which Fab Could We Actually Get", "fab-shortlist.md"),
-    ("31. Reviewing This Whitepaper with an LLM", "review-guide.md"),
+    ("24. The Optimized Fab Plan", "optimized-plan.md"),
+    ("25. Our Process Flow: A First Draft", "process-flow.md"),
+    ("26. Walking Through the Concept Fab", "fab-walkthrough.md"),
+    ("27. Open Fab Budget: What It Costs & What It Buys", "public-fab-budget.md"),
+    ("28. Who Could Fill the Fab", "maker-demand.md"),
+    ("29. Evidence of Public Value", "public-value-evidence.md"),
+    ("30. Which Process Node", "node-tradeoff.md"),
+    ("31. Which Fab Could We Actually Get", "fab-shortlist.md"),
+    ("32. Reviewing This Whitepaper with an LLM", "review-guide.md"),
 ]
 
 OUT_MD = ROOT / "site" / "downloads" / "Universal-Foundries-Whitepaper.md"
@@ -75,6 +76,7 @@ MODEL_RUNS: list[tuple[str, list[str]]] = [
     ("E8. Own the Mask Shop, Rent the Wafer Line", ["models/mask_shop_model.py"]),
     ("E9. The Plan: Small Fab from Used Tools", ["models/used_tool_fab.py"]),
     ("E9b. Draft Process Flow and Optional Modules", ["models/process_flow.py"]),
+    ("E9c. Cheapest Tool Set for a Turnaround Goal", ["models/fab_optimizer.py"]),
     ("E10. Open Fab Budget at Today's Pace", ["models/public_fab_budget.py"]),
     ("E11. Open Fab Budget with a Tenfold AI Gain", ["models/public_fab_budget.py", "--speedup", "10"]),
     ("E12. Demand from the Top Down", ["models/maker_demand.py"]),
@@ -212,7 +214,7 @@ def build_html(model_outputs: list[tuple[str, str]]) -> str:
       <div class="cover-pillars">
         <h3>Inside This Document</h3>
         <ul>
-          <li><strong>The current plan (chapters 23–30):</strong> a 1,500 wafer-a-month, 180 nm fab built from used tools, with our own open process. Earlier chapters describe larger, acquired fabs.</li>
+          <li><strong>The current plan (chapters 23–31):</strong> a 1,500 wafer-a-month, 180 nm fab built from used tools, with our own open process. Earlier chapters describe larger, acquired fabs.</li>
           <li><strong>The "JLCPCB of Semiconductors" model:</strong> standardized-tile MPW, zero-idle-silicon experiment flywheel, and small-batch graduation ladder.</li>
           <li><strong>Lean heterogeneous fab operations:</strong> 501(c)(3) donated vintage 200 mm tools, low cassette automation, KGD probe sorting, and Year 3–5 cleanroom humanoids.</li>
           <li><strong>Captive 180/130 nm photomask shop:</strong> real physics of template masks vs. frozen reusable layers + Mycronic SLX shift-math TCO crossover.</li>

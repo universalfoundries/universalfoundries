@@ -54,7 +54,7 @@ class UsedToolFabTests(unittest.TestCase):
             "A cleanroom one fifth smaller": (-6, -24),
             "Ten fewer tools": (-5, -18),
         })
-        self.assertEqual(tools_for_speed_alone(self.cfg), 38)
+        self.assertEqual(tools_for_speed_alone(self.cfg), 40)
 
 
 if __name__ == "__main__":

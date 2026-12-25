@@ -70,6 +70,9 @@ Counts and prices the used 200 mm tools for 1,500 wafers a month, adds the clean
 ### 19. Draft Process Flow (`process_flow.py` + `process_flow.json`)
 Lists our draft steps and optional modules, maps them to public sources (SKY130, GF180MCU and Berkeley), and counts masks and tool visits for the used-tool model. See [`docs/process-flow.md`](../docs/process-flow.md).
 
+### 20. Optimized Tool Set (`fab_optimizer.py` + `fab_optimizer_assumptions.json`)
+Finds the cheapest set of used tools that meets a turnaround goal, tests it against worse repairs, and estimates likely donations. See [`docs/optimized-plan.md`](../docs/optimized-plan.md).
+
 ## Running the Models
 
 ```bash

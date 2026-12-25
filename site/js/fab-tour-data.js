@@ -25,7 +25,7 @@ export const FAB_TOUR_DATA = /* BEGIN_FAB_TOUR_DATA_JSON */ {
     "cassettes_per_shuttle": 2,
     "wafers_per_shuttle": 50,
     "shuttles_per_year_capacity": 360,
-    "mask_layers": 24,
+    "mask_layers": 26,
     "useful_hours_share": 0.55,
     "total_process_tools": 82,
     "cleanroom_sqft": [25000, 35000],
@@ -207,7 +207,7 @@ export const FAB_TOUR_DATA = /* BEGIN_FAB_TOUR_DATA_JSON */ {
       "headline": "Full-field 25×33 mm KrF & i-line scanners bridged inline to coat/develop tracks, exposing mixed full, half, and quad tartan reticles.",
       "vs_standard": {
         "standard": "$180M–$380M EUV / ArF immersion scanners locked behind proprietary OPC and closed vendor interfaces.",
-        "concept": "Used 248 nm KrF ($0.3–0.7M) and 365 nm full-field i-line ($0.2–0.5M) scanners printing 63 full, 126 half, or 252 quad cells per reticle across 24 mask layers with zero commercial queue contention."
+        "concept": "Used 248 nm KrF ($0.3–0.7M) and 365 nm full-field i-line ($0.2–0.5M) scanners printing 63 full, 126 half, or 252 quad cells per reticle across 26 masks with zero commercial queue contention."
       },
       "engineer_question": "We budget 3 KrF scanners and 2 full-field i-line scanners against 4 coat/develop tracks. Should that be 5 inline tracks (1:1 bridged) plus an offline developer, or can 1 coarse i-line scanner share a track?"
     },
@@ -307,7 +307,7 @@ export const FAB_TOUR_DATA = /* BEGIN_FAB_TOUR_DATA_JSON */ {
       "headline": "25-wafer cassette RCA/solvent wet benches, isolated rotary CMP planarization, and wafer genealogy laser scribing.",
       "vs_standard": {
         "standard": "High-throughput 300 mm stacked single-wafer spin cleaners tied to ceiling OHT stockers.",
-        "concept": "8 exhausted polypropylene batch wet benches (41 steps, 100 WPH) built around 25-wafer cassettes, paired with 5 rotary CMP polishers and dedicated post-CMP brush scrubbers."
+        "concept": "8 exhausted polypropylene batch wet benches (47 steps, 100 WPH) built around 25-wafer cassettes, paired with 5 rotary CMP polishers and dedicated post-CMP brush scrubbers."
       },
       "engineer_question": "Does our split of 8 wet benches, 5 CMP polishers, and 5 sorters/markers/scrubbers adequately isolate pre-gate RCA cleans from post-CMP slurry and post-metal solvent steps?"
     },
@@ -498,7 +498,7 @@ export const FAB_TOUR_DATA = /* BEGIN_FAB_TOUR_DATA_JSON */ {
       "bay_id": "bay-2",
       "archetype": "scanner_track",
       "count": 2,
-      "steps": 14,
+      "steps": 19,
       "wafers_per_hour": 50,
       "min": 2,
       "price_usd": [200000, 500000],
@@ -519,7 +519,7 @@ export const FAB_TOUR_DATA = /* BEGIN_FAB_TOUR_DATA_JSON */ {
       "bay_id": "bay-2",
       "archetype": "track",
       "count": 4,
-      "steps": 25,
+      "steps": 30,
       "wafers_per_hour": 50,
       "min": 4,
       "price_usd": [150000, 400000],
@@ -547,7 +547,7 @@ export const FAB_TOUR_DATA = /* BEGIN_FAB_TOUR_DATA_JSON */ {
       "contamination_zone": "Photo inline metrology (vacuum load-lock CD-SEM)",
       "open_control_stage": "Stage 3 candidate · Open measurement & image pipeline",
       "sensors": ["Top-down SEM waveform CD", "Vacuum column pressure", "Automated recipe feedback"],
-      "notes": "Automated vacuum-load-lock CD-SEM measuring critical gate poly (0.28 µm for 3.3 V) and contact after-develop and after-etch line widths.",
+      "notes": "Automated vacuum-load-lock CD-SEM measuring critical gate poly (0.18 µm for 1.8 V) and contact after-develop and after-etch line widths.",
       "agent_control": {
         "legacy_limit": "Vintage CD-SEMs run brittle pattern-recognition templates that stall on MPW reticles, and summary-only CD averages throw away the 2D corner-rounding/line-end data needed to improve mask OPC.",
         "open_stack": "Open Python SEM contour/linescan extractor & ViT pattern-locator measuring thousands of excess-slot OPC/ILT test gauges per shuttle -> feeds Bay 3 etch trim & Bay 0 mask-optimization models.",
@@ -603,7 +603,7 @@ export const FAB_TOUR_DATA = /* BEGIN_FAB_TOUR_DATA_JSON */ {
       "bay_id": "bay-3",
       "archetype": "strip_cluster",
       "count": 3,
-      "steps": 25,
+      "steps": 30,
       "wafers_per_hour": 40,
       "min": 3,
       "price_usd": [50000, 120000],
@@ -624,7 +624,7 @@ export const FAB_TOUR_DATA = /* BEGIN_FAB_TOUR_DATA_JSON */ {
       "bay_id": "bay-5",
       "archetype": "wet_bench",
       "count": 8,
-      "steps": 41,
+      "steps": 47,
       "wafers_per_hour": 100,
       "min": 8,
       "price_usd": [150000, 400000],
@@ -633,7 +633,7 @@ export const FAB_TOUR_DATA = /* BEGIN_FAB_TOUR_DATA_JSON */ {
       "sensors": ["Bath resistivity & temp", "Megasonic power", "Exhaust differential pressure", "Hardwired HF/chemical interlocks"],
       "notes": "Exhausted polypropylene/PVDF wet hoods built natively around 25-wafer cassettes with automated transfer hoists and Marangoni/IPA dryers.",
       "agent_control": {
-        "legacy_limit": "Wet cleans are the single highest step-count operation in the fab (41 steps!). Legacy benches often lack SECS/GEM entirely ('blind tools'), runs expire if pre-gate -> furnace Q-time exceeds ~2–4 hours, and chemical baths get dumped on wasteful fixed timers.",
+        "legacy_limit": "Wet cleans are the single highest step-count operation in the fab (47 steps!). Legacy benches often lack SECS/GEM entirely ('blind tools'), runs expire if pre-gate -> furnace Q-time exceeds ~2–4 hours, and chemical baths get dumped on wasteful fixed timers.",
         "open_stack": "PLC/Modbus + KVM-OCR bridge (upgrading to open hoist/bath PLC logic) coupled to the RL Q-time scheduler and real-time H2O2/NH4OH/HF concentration & DI-resistivity models.",
         "performance_gain": "Zeroes out pre-gate native-oxide Q-time expirations (coordinating Bay 5 RCA finish with Bay 1 furnace boat availability to the minute), cuts DI rinse time via live 18.2 MΩ-cm endpoint, and stretches bath life safely.",
         "safety_bound": "Hardwired sash/exhaust flow, liquid-level/over-temp heaters, and HF leak/drain-divert safety PLCs cannot be overridden by software."
@@ -645,7 +645,7 @@ export const FAB_TOUR_DATA = /* BEGIN_FAB_TOUR_DATA_JSON */ {
       "bay_id": "bay-4",
       "archetype": "implanter",
       "count": 2,
-      "steps": 7,
+      "steps": 11,
       "wafers_per_hour": 40,
       "min": 2,
       "price_usd": [200000, 600000],
@@ -671,11 +671,11 @@ export const FAB_TOUR_DATA = /* BEGIN_FAB_TOUR_DATA_JSON */ {
       "bay_id": "bay-4",
       "archetype": "implanter",
       "count": 1,
-      "steps": 4,
+      "steps": 6,
       "wafers_per_hour": 40,
       "min": 1,
       "price_usd": [300000, 900000],
-      "contamination_zone": "3.3 V extension and source/drain implants",
+      "contamination_zone": "1.8 and 3.3 V extension and source/drain implants",
       "open_control_stage": "Stage 1–2 · SECS/GEM + Faraday dose & RGA telemetry (leave HV last)",
       "sensors": [
         "Faraday cup dose integrator",
@@ -723,7 +723,7 @@ export const FAB_TOUR_DATA = /* BEGIN_FAB_TOUR_DATA_JSON */ {
       "bay_id": "bay-1",
       "archetype": "vertical_furnace",
       "count": 11,
-      "steps": 11,
+      "steps": 12,
       "wafers_per_hour": 17,
       "min": 11,
       "price_usd": [40000, 185000],
@@ -1264,7 +1264,7 @@ export const FAB_TOUR_DATA = /* BEGIN_FAB_TOUR_DATA_JSON */ {
       "summary": "Inside the 580 nm yellow room, a 248 nm KrF scanner bridged inline to a coat/develop track prints 180 nm polysilicon gates across 26 scanner shots per wafer. Because tools run at ~55% useful-hours share, the scanner waits for the shuttle rather than the shuttle waiting in a 95%-loaded queue.",
       "agent_control": {
         "open_stack": "Open secsgem cross-scanner overlay/focus R2R solver + PEB hotplate RTD tracking + open CD-SEM ViT pattern lock",
-        "performance_gain": "Eliminates manual send-ahead pilot wafers (saving 1–2 days across a 24-layer run), matches all 3 KrF and 2 i-line scanners as interchangeable capacity, and feeds gate CD forward to Bay 3 etch.",
+        "performance_gain": "Eliminates manual send-ahead pilot wafers (saving 1–2 days across a 30-exposure run), matches all 3 KrF and 2 i-line scanners as interchangeable capacity, and feeds gate CD forward to Bay 3 etch.",
         "safety_bound": "Dose/alignment offsets clamped to signed engineering envelopes; UV laser & TMAH track interlocks hardwired."
       }
     },
@@ -1291,7 +1291,7 @@ export const FAB_TOUR_DATA = /* BEGIN_FAB_TOUR_DATA_JSON */ {
       "bay_id": "bay-4",
       "cam": { "pos": [-6.8, 9.5, -4.6], "target": [-6.8, 1.2, 9.5] },
       "mask_layer": "Layers 13–24 / 24",
-      "summary": "Now isolated onto back-end-dedicated tools, the lot loops through PECVD inter-metal oxides, Bay 5 rotary oxide/tungsten CMP, CVD WF6 via plugs, and PVD Ti/TiN/AlCu sputter stacks — completing all 24 mask layers without needing a separate 90 nm copper line.",
+      "summary": "Now isolated onto back-end-dedicated tools, the lot loops through PECVD inter-metal oxides, Bay 5 rotary oxide/tungsten CMP, CVD WF6 via plugs, and PVD Ti/TiN/AlCu sputter stacks — completing all 26 masks without needing a separate 90 nm copper line.",
       "agent_control": {
         "open_stack": "GAT Film-Thickness Virtual Metrology (Intel/ASU 2026) -> CMP motor-torque endpoint feed-forward + PVD target-kWh drift compensation",
         "performance_gain": "Skips 60–80% of physical ILD ellipsometry queues on in-control chambers, feeds predicted oxide/W overburden straight into CMP polish-time tuning, and blocks WF6 peeling excursions.",

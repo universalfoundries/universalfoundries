@@ -22,7 +22,7 @@ We found [no suitable running fab for sale](fab-shortlist.md) at our size. One m
 
 It is also where AI could help most: planning experiments, reading measurements and tuning recipes. Publishing as we go lets others help too.
 
-The [first draft of the process flow](process-flow.md) lists 129 steps and 24 masks, for 3.3, 5, 6 and 10 V transistors. Tool visits in the cost model now come from it.
+The [first draft of the process flow](process-flow.md) lists 146 steps and 26 mask plates, for transistors from 1.8 to 10 V. Tool visits in the cost model now come from it. This tool list was sized for cost, not speed: **our [optimized plan](optimized-plan.md) recommends 99 tools** to reach 45-day turnaround.
 
 ## What a tenfold gain from AI would change
 
@@ -89,12 +89,12 @@ Change in the money to open, one change at a time, from a new cleanroom at today
 
 **The building and the build time matter far more than the tools.** Finding a cleanroom is still the most useful thing we can do.
 
-**The tool set is uneven.** On speed alone we need 38 process and measurement tools. The rest of the 82 are spares, tools kept apart to avoid contamination, and support tools.
+**The tool set is uneven.** On speed alone we need 40 process and measurement tools. The rest of the 82 are spares, tools kept apart to avoid contamination, and support tools.
 
-- **Tightest:** general insulator deposition could run about 1,800 wafers a month and resist strip about 1,900, against our 1,500. Test wafers and rework will use up much of that margin.
+- **Tightest:** general insulator deposition could run about 1,800 wafers a month and resist strip only about 1,600, against our 1,500. Test wafers and rework would use up that margin.
 - **Loosest:** 11 furnace tubes and 8 wet benches could run more than four times what we need. Some must stay apart, but this is the first place to look for savings.
 
-Before we trade one for the other, a fab engineer should say which tools can safely share work.
+The [optimized plan](optimized-plan.md) keeps most of these apart and adds tools where wafers wait longest. A fab engineer should say which can safely share work.
 
 ## How it compares with real projects
 
@@ -115,7 +115,7 @@ None is a close match. Conversions are approximate.
 - **90 nm:** we removed two scanners bought for later. That step also needs a separate copper line and finer masks. 130 nm is the realistic next step.
 - **Mask shop:** the low estimate used a writer that stops at about 145 runs a year. We need 360.
 - **Build time:** two to three years became four to six, because we are developing our own process.
-- **Turnaround:** one review expects about 33 days from run close, and 40–60 in the first two years. Our model says 26–27.
+- **Turnaround:** one review expects about 33 days from run close, and 40–60 in the first two years. Our older model says 26–27; the [optimized plan](optimized-plan.md) aims for 45.
 
 We used lower figures than the cost review in places. Its own range was $305–958M to open, and $30–55M a year.
 

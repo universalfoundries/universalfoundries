@@ -38,7 +38,7 @@ class ProcessFlowTests(unittest.TestCase):
         visits, steps = tool_visits(self.flow), self.flow["steps"]
         for tools in (("KrF scanner", "i-line scanner, full field"), ("Coat and develop track",), ("Resist strip",)):
             self.assertEqual(exposures(steps), sum(visits[t] for t in tools))
-        self.assertEqual((exposures(steps), plates(steps)), (25, 24))  # PMOS extension reuses the P+ plate
+        self.assertEqual((exposures(steps), plates(steps)), (30, 26))  # four plates are used twice
         self.assertEqual(plates(steps), load_tour_json()["summary"]["mask_layers"])
 
     def test_reference_implants_point_at_implant_steps(self) -> None:
