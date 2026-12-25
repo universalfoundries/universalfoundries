@@ -103,9 +103,10 @@ class Line:
         self.services_per_tool = self.grows * sum(services) / 2 / total_tools(tools)
         self.runs_per_hour = self.wspm / opt["wafers_per_run"] / HOURS_PER_MONTH * opt["extra_load"]["value"]
 
-    def lot_hours(self, pool: str) -> float:
-        tool = self.tool_of[pool]
-        return self.opt["whole_run_hours"].get(tool) or self.setup + self.sampled[pool] * self.opt["wafers_per_run"] / self.split / self.by_tool[tool]["wafers_per_hour"]
+    def lot_hours(self, pool: str, wafers: int | None = None) -> float:
+        """Hours for one lot, at the plan's run size unless told otherwise."""
+        tool, wafers = self.tool_of[pool], wafers or self.opt["wafers_per_run"]
+        return self.opt["whole_run_hours"].get(tool) or self.setup + self.sampled[pool] * wafers / self.split / self.by_tool[tool]["wafers_per_hour"]
 
     def changeover_hours(self, pool: str) -> float:
         """Average changeover time a lot meets if lots of each element arrive at random."""

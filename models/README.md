@@ -73,6 +73,9 @@ Lists our draft steps and optional modules, maps them to public sources (SKY130,
 ### 20. Optimized Tool Set (`fab_optimizer.py` + `fab_optimizer_assumptions.json`)
 Finds the cheapest set of used tools that meets a turnaround goal, and estimates likely donations. `fab_line_sim.py` then follows every run through the line, with random breakdowns, to show the turnaround to expect. See [`docs/optimized-plan.md`](../docs/optimized-plan.md).
 
+### 21. Days Against Cost per Chip (`speed_curve.py`)
+Simulates runs of 5 to 50 wafers in the 85-tool plan, and 5- and 10-wafer runs mixed in one line, then prices each. See [`docs/speed-curve.md`](../docs/speed-curve.md).
+
 ## Running the Models
 
 ```bash

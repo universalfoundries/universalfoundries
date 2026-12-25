@@ -2,7 +2,7 @@
 
 > **Status: Draft for critique (25 December 2026).** Simulated with [`models/run_size.py`](../models/run_size.py) on the 90-tool plan with good upkeep. It was written by AI, and no fab engineer has checked it.
 
-**Newer:** our goal is now 50 working chips in 30 days, and 5 wafers are enough for that. We suggest [5 as the normal run](fifty-chips-thirty-days.md), and 10 for customers who need about 150 chips. Both are much faster than 50 and cost us less per design. A customer who likes the chips can then order more wafers from the same masks.
+**Newer:** our goal is now 50 working chips in 30 days, and 5 wafers are enough for that. We suggest [5 as the normal run](fifty-chips-thirty-days.md), and 10 for customers who need about 150 chips. Both are much faster than 50 and cost us less per design. **Newest:** on the 85-tool plan, one line can [run both sizes together](speed-curve.md), with 5-wafer runs going first. A customer who likes the chips can then order more wafers from the same masks.
 
 ## What we found
 

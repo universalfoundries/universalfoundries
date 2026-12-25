@@ -53,17 +53,18 @@ CHAPTERS: list[tuple[str, str]] = [
     ("27. How Small Should a Run Be?", "run-size.md"),
     ("28. Fifty Chips in Thirty Days", "fifty-chips-thirty-days.md"),
     ("29. Does the 30-Day Plan Survive the Evidence?", "small-fab-evidence.md"),
-    ("30. How Many People the Fab Needs", "fab-staffing.md"),
-    ("31. Our Process Flow: Second Draft", "process-flow.md"),
-    ("32. Walking Through the Concept Fab", "fab-walkthrough.md"),
-    ("33. Open Fab Budget: What It Costs & What It Buys", "public-fab-budget.md"),
-    ("34. Who Could Fill the Fab", "maker-demand.md"),
-    ("35. Evidence of Public Value", "public-value-evidence.md"),
-    ("36. Which Process Node", "node-tradeoff.md"),
-    ("37. Which Fab Could We Actually Get", "fab-shortlist.md"),
-    ("38. Questions for a Fab Engineer", "engineer-questions.md"),
-    ("39. What Public Sources Say About Those Questions", "engineer-question-research.md"),
-    ("40. Reviewing This Whitepaper with an LLM", "review-guide.md"),
+    ("30. Trading Days for Chips", "speed-curve.md"),
+    ("31. How Many People the Fab Needs", "fab-staffing.md"),
+    ("32. Our Process Flow: Second Draft", "process-flow.md"),
+    ("33. Walking Through the Concept Fab", "fab-walkthrough.md"),
+    ("34. Open Fab Budget: What It Costs & What It Buys", "public-fab-budget.md"),
+    ("35. Who Could Fill the Fab", "maker-demand.md"),
+    ("36. Evidence of Public Value", "public-value-evidence.md"),
+    ("37. Which Process Node", "node-tradeoff.md"),
+    ("38. Which Fab Could We Actually Get", "fab-shortlist.md"),
+    ("39. Questions for a Fab Engineer", "engineer-questions.md"),
+    ("40. What Public Sources Say About Those Questions", "engineer-question-research.md"),
+    ("41. Reviewing This Whitepaper with an LLM", "review-guide.md"),
 ]
 
 OUT_MD = ROOT / "site" / "downloads" / "Universal-Foundries-Whitepaper.md"
@@ -230,7 +231,7 @@ def build_html(model_outputs: list[tuple[str, str]]) -> str:
       <div class="cover-pillars">
         <h3>Inside This Document</h3>
         <ul>
-          <li><strong>The current plan (chapters 23–35):</strong> an 85-tool, 180 nm fab in an existing cleanroom ($213–671M to open, or $170–519M with a tenfold AI gain), running 5-wafer shared runs with our own open process. Earlier chapters describe larger, acquired fabs and 25- or 50-wafer runs.</li>
+          <li><strong>The current plan (chapters 23–36):</strong> an 85-tool, 180 nm fab in an existing cleanroom ($213–671M to open, or $170–519M with a tenfold AI gain), running 5-wafer shared runs with our own open process. Earlier chapters describe larger, acquired fabs and 25- or 50-wafer runs.</li>
           <li><strong>The "JLCPCB of Semiconductors" model:</strong> standardized-tile MPW, zero-idle-silicon experiment flywheel, and small-batch graduation ladder.</li>
           <li><strong>Lean heterogeneous fab operations:</strong> 501(c)(3) donated vintage 200 mm tools, low cassette automation, KGD probe sorting, and Year 3–5 cleanroom humanoids.</li>
           <li><strong>Captive 180/130 nm photomask shop:</strong> real physics of template masks vs. frozen reusable layers + Mycronic SLX shift-math TCO crossover.</li>

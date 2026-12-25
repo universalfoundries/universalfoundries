@@ -1,6 +1,6 @@
 # Universal Foundries — Technical & Economic Whitepaper (Markdown edition)
 
-> Generated 2026-12-25 from https://github.com/universalfoundries/universalfoundries (rev `c96b5fc`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
+> Generated 2026-12-25 from https://github.com/universalfoundries/universalfoundries (rev `15ceaa5`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
 
 > Reviewing this with an LLM? Start at the last chapter, "Reviewing This Whitepaper with an LLM".
 
@@ -35,17 +35,18 @@
 - 27. How Small Should a Run Be?
 - 28. Fifty Chips in Thirty Days
 - 29. Does the 30-Day Plan Survive the Evidence?
-- 30. How Many People the Fab Needs
-- 31. Our Process Flow: Second Draft
-- 32. Walking Through the Concept Fab
-- 33. Open Fab Budget: What It Costs & What It Buys
-- 34. Who Could Fill the Fab
-- 35. Evidence of Public Value
-- 36. Which Process Node
-- 37. Which Fab Could We Actually Get
-- 38. Questions for a Fab Engineer
-- 39. What Public Sources Say About Those Questions
-- 40. Reviewing This Whitepaper with an LLM
+- 30. Trading Days for Chips
+- 31. How Many People the Fab Needs
+- 32. Our Process Flow: Second Draft
+- 33. Walking Through the Concept Fab
+- 34. Open Fab Budget: What It Costs & What It Buys
+- 35. Who Could Fill the Fab
+- 36. Evidence of Public Value
+- 37. Which Process Node
+- 38. Which Fab Could We Actually Get
+- 39. Questions for a Fab Engineer
+- 40. What Public Sources Say About Those Questions
+- 41. Reviewing This Whitepaper with an LLM
 - Appendix: Live Python Model Outputs
 
 
@@ -3193,7 +3194,7 @@ python3 models/voltage_menu.py   # about 20 seconds on a fast desktop
 
 > **Status: Draft for critique (25 December 2026).** Simulated with [`models/run_size.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/run_size.py) on the 90-tool plan with good upkeep. It was written by AI, and no fab engineer has checked it.
 
-**Newer:** our goal is now 50 working chips in 30 days, and 5 wafers are enough for that. We suggest [5 as the normal run](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fifty-chips-thirty-days.md), and 10 for customers who need about 150 chips. Both are much faster than 50 and cost us less per design. A customer who likes the chips can then order more wafers from the same masks.
+**Newer:** our goal is now 50 working chips in 30 days, and 5 wafers are enough for that. We suggest [5 as the normal run](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fifty-chips-thirty-days.md), and 10 for customers who need about 150 chips. Both are much faster than 50 and cost us less per design. **Newest:** on the 85-tool plan, one line can [run both sizes together](https://github.com/universalfoundries/universalfoundries/blob/main/docs/speed-curve.md), with 5-wafer runs going first. A customer who likes the chips can then order more wafers from the same masks.
 
 ## What we found
 
@@ -3593,7 +3594,85 @@ The tests also showed that our first PMOS recipe would have shorted out. [UF180]
 
 ---
 
-<!-- Chapter 30. How Many People the Fab Needs — docs/fab-staffing.md -->
+<!-- Chapter 30. Trading Days for Chips — docs/speed-curve.md -->
+
+# Trading Days for Chips
+
+> **Status: Draft for critique (25 December 2026).** How turnaround and cost per chip change with run size in our [85-tool fab](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md), from [`models/speed_curve.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/speed_curve.py). It is a simulation. No fab engineer has checked it, and no fab like ours has shown these times.
+
+**The question:** can we offer a choice between fast chips and cheap ones from the same fab?
+
+## What we found
+
+1. **Yes. Doubling a run from 5 to 10 wafers halves the cost per chip and adds about three days.**
+2. **Past about 20 wafers, waiting grows quickly.** At 360 runs a year, 50-wafer runs overload the line.
+3. **A design costs us nearly the same at any run size.** Bigger runs give the customer more chips, not a cheaper design.
+4. **One fab can sell both speeds.** 5-wafer express runs that go first come back sooner than in a fab that makes only 5-wafer runs. The 10-wafer runs beside them lose less than two days.
+5. **Selling the slots matters more than run size.** At half as many runs, each design costs 70–80% more.
+
+**We suggest 10 wafers as the standard run and 5 as the express option.** The rest of our plan still shows 5-wafer runs only.
+
+## The curve
+
+3.3 V chips, 85 tools with spare parts, 360 runs a year, 70% of slots sold, today's staffing:
+
+| Wafers | Average days | Nine in ten back by | Good chips for a full-size design | Our cost for the design | Cost per chip |
+|---:|---:|---:|---:|---:|---:|
+| 5 | 26 | 29 | 73 | $2,500–3,800 | $34–52 |
+| **10** | **30** | **33** | **149** | **$2,500–3,900** | **$17–26** |
+| 15 | 33 | 37 | 225 | $2,600–4,000 | $12–18 |
+| 20 | 38 | 43 | 301 | $2,700–4,000 | $9–13 |
+| 25 | 45 | 51 | 377 | $2,800–4,100 | $7–11 |
+| 50 | Overloads the line | | | | |
+
+- **What the cost covers:** wafers, masks, testing and a share of running the fab. Opening the fab and the extra spare parts are not included.
+- **Why the design cost barely moves:** masks and the fab's running costs are the same for any run. Five more wafers add only about $75 to a design.
+- **Days start when the run closes.** Waiting for a run to close is extra.
+
+At 180 runs a year the line is quieter, but each design carries twice the running cost:
+
+| Wafers | Average days | Nine in ten back by | Our cost for the design | Cost per chip |
+|---:|---:|---:|---:|---:|
+| 5 | 24 | 27 | $4,200–6,900 | $57–94 |
+| 10 | 26 | 29 | $4,300–7,000 | $29–47 |
+| 25 | 34 | 37 | $4,500–7,200 | $12–19 |
+| 50 | 50 | 56 | $4,900–7,600 | $6–10 |
+
+## Two speeds from one fab
+
+We mixed 5- and 10-wafer runs in one line, still at 360 runs a year. Each cell shows the average, then when nine in ten are back:
+
+| Share of runs that are express | 5-wafer express runs | 10-wafer standard runs |
+|---|---:|---:|
+| None | – | 30 / 33 |
+| 10% | 25 / 27 | 30 / 33 |
+| 25% | 25 / 28 | 30 / 33 |
+| 50% | 25 / 28 | 30 / 34 |
+
+- **Express runs must go first at every tool.** Without that, they take 27 days on average, and nine in ten are back by day 31.
+- **Two kinds of run close less often than one.** With a quarter express, an express run closes about every four days, not every day.
+- **An express run costs us about as much as a standard one,** and gives half the chips. A higher price for it would have to rest on speed.
+
+## What about $2.50 a chip?
+
+**It is not on this curve once we count the cost of running the fab.** At 25 wafers, wafers, masks and testing alone come to about $2.60 a chip. We could sell near $2.50 only if support covers the running cost. Large orders could also go to a partner fab.
+
+## What we need to learn
+
+- **Which would makers choose for the same price: 73 chips in 29 days, or 149 in 33?** We have not asked. This is the first thing to test.
+- **Do our inputs hold?** Setup time, breakdowns, spare parts and a process that works are all assumptions. Trust the shape of the curve more than the exact days.
+- **How many test wafers do larger runs need?** We assume half as many extra wafers as customer wafers at every size. Larger runs may need fewer, which would make them a little faster.
+
+## Run it
+
+```bash
+python3 models/speed_curve.py
+```
+
+
+---
+
+<!-- Chapter 31. How Many People the Fab Needs — docs/fab-staffing.md -->
 
 # How Many People the Fab Needs
 
@@ -3676,7 +3755,7 @@ python3 models/fab_staffing.py
 
 ---
 
-<!-- Chapter 31. Our Process Flow: Second Draft — docs/process-flow.md -->
+<!-- Chapter 32. Our Process Flow: Second Draft — docs/process-flow.md -->
 
 # Our Process Flow: Second Draft
 
@@ -4169,7 +4248,7 @@ python3 models/process_flow.py --write  # refresh the tables above
 
 ---
 
-<!-- Chapter 32. Walking Through the Concept Fab — docs/fab-walkthrough.md -->
+<!-- Chapter 33. Walking Through the Concept Fab — docs/fab-walkthrough.md -->
 
 # Walking Through the Concept Fab
 
@@ -4468,7 +4547,7 @@ We also have four questions that no single bay answers:
 
 ---
 
-<!-- Chapter 33. Open Fab Budget: What It Costs & What It Buys — docs/public-fab-budget.md -->
+<!-- Chapter 34. Open Fab Budget: What It Costs & What It Buys — docs/public-fab-budget.md -->
 
 # Open Fab Budget: What It Costs and What It Buys
 
@@ -4577,7 +4656,7 @@ python3 models/public_fab_budget.py --buy-5000   # the earlier 5,000-wafer bough
 
 ---
 
-<!-- Chapter 34. Who Could Fill the Fab — docs/maker-demand.md -->
+<!-- Chapter 35. Who Could Fill the Fab — docs/maker-demand.md -->
 
 # Who Could Fill the Fab
 
@@ -4648,7 +4727,7 @@ On 5-wafer runs of 3.3 V chips (18 new plates a run, [`chip_offers.py`](https://
 
 Direct costs cover wafers, masks, probing, dicing and delivery at 70% slot fill, before the cost of running the fab ([`small-fab-evidence.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md); underlying die and board math in [`cost-per-die.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/cost-per-die.md)).
 
-**The biggest untested guess here is the price.** The same $2,500 used to buy about 760 chips from a 50-wafer run. It now buys about 73, or roughly $34 a chip instead of $3. We assume people will pay that for speed, and we use the same demand as before. If they do not, income falls and the support figures above are too low.
+**The biggest untested guess here is the price.** The same $2,500 used to buy about 760 chips from a 50-wafer run. It now buys about 73, or roughly $34 a chip instead of $3. We assume people will pay that for speed, and we use the same demand as before. If they do not, income falls and the support figures above are too low. [Runs of 10 wafers](https://github.com/universalfoundries/universalfoundries/blob/main/docs/speed-curve.md) would give about 149 chips for nearly the same cost, about three days later.
 
 ## The guesses that matter
 
@@ -4688,7 +4767,7 @@ python3 models/maker_demand.py
 
 ---
 
-<!-- Chapter 35. Evidence of Public Value — docs/public-value-evidence.md -->
+<!-- Chapter 36. Evidence of Public Value — docs/public-value-evidence.md -->
 
 # Public Value: What the Evidence Shows So Far
 
@@ -4769,7 +4848,7 @@ We count each paid design at $9,762, its cost on bought wafers ([`demand-test.md
 
 ---
 
-<!-- Chapter 36. Which Process Node — docs/node-tradeoff.md -->
+<!-- Chapter 37. Which Process Node — docs/node-tradeoff.md -->
 
 # Money Against Ambition: Which Process Node
 
@@ -4855,7 +4934,7 @@ python3 models/node_tradeoff.py
 
 ---
 
-<!-- Chapter 37. Which Fab Could We Actually Get — docs/fab-shortlist.md -->
+<!-- Chapter 38. Which Fab Could We Actually Get — docs/fab-shortlist.md -->
 
 # Which Fab Could We Actually Get?
 
@@ -4936,7 +5015,7 @@ Korean press puts the Samsung sale at several tens of billions of won for about 
 
 ---
 
-<!-- Chapter 38. Questions for a Fab Engineer — docs/engineer-questions.md -->
+<!-- Chapter 39. Questions for a Fab Engineer — docs/engineer-questions.md -->
 
 # Questions for a Fab Engineer
 
@@ -5003,7 +5082,7 @@ We will change the assumptions, rerun the [simulation](https://github.com/univer
 
 ---
 
-<!-- Chapter 39. What Public Sources Say About Those Questions — docs/engineer-question-research.md -->
+<!-- Chapter 40. What Public Sources Say About Those Questions — docs/engineer-question-research.md -->
 
 # What Public Sources Say About Our Engineer Questions
 
@@ -5112,7 +5191,7 @@ Patents may still be in force or may limit what we can use. We cite them as publ
 
 ---
 
-<!-- Chapter 40. Reviewing This Whitepaper with an LLM — docs/review-guide.md -->
+<!-- Chapter 41. Reviewing This Whitepaper with an LLM — docs/review-guide.md -->
 
 # Reviewing the Whitepaper with an LLM
 

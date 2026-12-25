@@ -60,6 +60,7 @@ def simulate(counts: Counts, change: dict[str, Any], seed: int, years: float, ra
     express: share of runs that go to the front of every queue. Only their days are returned,
     or only the other runs' days if show_rest is set.
     menu: (share of runs, steps they leave out) for each option offered. show picks the option whose days are returned.
+    sizes: wafers in a run for each option, where they differ. first: options that go to the front of every queue.
     ready: share of time ready for each pool, where it differs from the line's.
     outages: (how many a year for each tool, average days), for rare long ones on top of routine repairs.
     from_step: start the clock when a run reaches this step, for wafers made ahead of time.
@@ -69,6 +70,7 @@ def simulate(counts: Counts, change: dict[str, Any], seed: int, years: float, ra
     show_rest = change.pop("show_rest", False)
     ready_share, (outages, outage_days) = change.pop("ready", {}), change.pop("outages", (0, 0))
     menu, show = change.pop("menu", [(1, ())]), change.pop("show", 0)
+    sizes, first = change.pop("sizes", None), change.pop("first", ())
     opt, cfg, flow, rest = load_case(change)
     line, rng = Line(opt, cfg, flow, **rest), random.Random(seed)
     seq = route(line)
@@ -80,7 +82,7 @@ def simulate(counts: Counts, change: dict[str, Any], seed: int, years: float, ra
     up = {p: line.repair * a / (1 - a) for p, a in share.items()}  # hours between routine repairs
     cv2, handling = opt["run_variability"], opt["handling_hours"]["value"]
     whole = {p: line.tool_of[p] in opt["whole_run_hours"] for p in counts}
-    hours = {p: line.lot_hours(p) for p in counts}
+    hours = [{p: line.lot_hours(p, n) for p in counts} for n in sizes or [None] * len(menu)]
     idle: dict[str, set[int]] = {p: set(range(n)) for p, n in counts.items()}
     queue: dict[str, deque] = {p: deque() for p in counts}
     work: dict[tuple[str, int], list] = {}  # tool -> [lots, finish time or hours left, ticket]
@@ -108,7 +110,7 @@ def simulate(counts: Counts, change: dict[str, Any], seed: int, years: float, ra
             else:
                 tool = (pool, idle[pool].pop())
             queue[pool].remove(lot)
-            finish, tag = now + extra + rng.gammavariate(1 / cv2, hours[pool] * cv2), next(ticket)
+            finish, tag = now + extra + rng.gammavariate(1 / cv2, hours[option[lot[0]]][pool] * cv2), next(ticket)
             work[tool] = [lot, finish, tag]
             at(finish, "done", tool, tag)
 
@@ -127,7 +129,7 @@ def simulate(counts: Counts, change: dict[str, Any], seed: int, years: float, ra
             run = data[0]
             left[run] = [now, line.split]
             option[run] = rng.choices(range(len(menu)), [share for share, _ in menu])[0] if len(menu) > 1 else 0
-            if express and rng.random() < express:
+            if option[run] in first or (express and rng.random() < express):
                 fast.add(run)
             for _ in range(line.split):
                 at(now, "arrive", run, 0)
