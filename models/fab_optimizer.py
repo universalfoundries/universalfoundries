@@ -20,7 +20,7 @@ from typing import Any
 
 from mpw_model import DEFAULT_MPW_ASSUMPTIONS_PATH
 from process_flow import DEFAULT_PATH as REDRAFT_PATH
-from process_flow import FIRST_PATH, exposures, plates
+from process_flow import FIRST_PATH, exposures, plates, with_fallbacks
 from process_flow import load as load_flow
 from public_fab_budget import base_plan, opening_cost
 from used_tool_fab import DEFAULT_PATH as TOOL_PATH
@@ -40,6 +40,7 @@ def load_case(change: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any], d
 
     set: new values for entries in fab_optimizer_assumptions.json. skip: steps to leave out.
     redraft: use the newer flow, which shares more masks, on tools chosen for the first draft.
+        "fallbacks" puts back the masks we would need if sharing fails at 5 to 10 V.
     """
     opt, tools, flow = load()
     change = dict(change)
@@ -53,8 +54,10 @@ def load_case(change: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any], d
         else:
             opt[key] = value
     before = exposures(flow["steps"])
-    if change.pop("redraft", False):
+    redraft = change.pop("redraft", False)
+    if redraft:
         flow = load_flow(REDRAFT_PATH)
+        flow = with_fallbacks(flow) if redraft == "fallbacks" else flow
     skip = set(change.pop("skip", ()))
     if skip or before != exposures(flow["steps"]):
         flow["steps"] = [s for s in flow["steps"] if s["id"] not in skip]

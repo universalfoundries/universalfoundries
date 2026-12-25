@@ -18,7 +18,7 @@ $2,500 for 100 packaged chips is $25 each. That rules out most products, and it 
 
 - **The second 25 wafers add about $370–380 per design** and double the chips.
 - **Packaging has to cost extra.** Packaging every chip costs us about $3.36 each at 80% yield.
-- **Masks run out before wafers.** The 1,500 wafer-a-month fab we plan has wafers for 360 runs of 50 a year. One mask writer supports 288, because [our flow](process-flow.md) needs 26 new plates a run.
+- **Masks run out before wafers.** The 1,500 wafer-a-month fab we plan has wafers for 360 runs of 50 a year. One mask writer supports 288, because the first draft of [our flow](process-flow.md) needs 26 new plates a run.
 - **Masks cost about $12,000 a run,** at the same $460 a plate as the $9,200 below. The baseline below still uses 20 plates.
 - **It earns a little less.** If nobody buys packaging, each full-size design brings in about $260 less than under the earlier offer, partly because of the extra plates. Over the first five years at full demand, about 31,000 designs, that is roughly $8M.
 - **Not yet checked:** bare-chip handling costs are placeholders, and 50 wafers may add processing days.

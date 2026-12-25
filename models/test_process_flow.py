@@ -3,7 +3,7 @@ import json
 import unittest
 from collections import Counter
 
-from process_flow import DOC_PATH, FIRST_PATH, STATUSES, exposures, load, plates, tool_visits, with_tables
+from process_flow import DOC_PATH, FIRST_PATH, STATUSES, exposures, load, plates, tool_visits, with_fallbacks, with_tables
 from test_fab_tour_sync import load_tour_json
 from used_tool_fab import DEFAULT_PATH, tool_count
 
@@ -66,6 +66,14 @@ class ProcessFlowTests(unittest.TestCase):
     def test_every_kind_of_transistor_gets_its_implants(self) -> None:
         ids = {s["id"] for s in self.flow["steps"]}
         self.assertLessEqual({"NLDDI", "NLDDH", "HNLDDI", "LVNXI", "LVNXH", "PLDDI", "PLDDH"}, ids)
+
+    def test_fallbacks_cost_what_the_document_says(self) -> None:
+        steps = with_fallbacks(self.flow)["steps"]
+        self.assertEqual((len(steps), exposures(steps), plates(steps)), (139, 28, 28))
+        ids = [s["id"] for s in steps]
+        self.assertLess(ids.index("TPS"), ids.index("WELLRTA"))
+        self.assertLess(ids.index("HPLDDI"), ids.index("TIPRTA"))
+        self.assertEqual(plates(self.flow["steps"]), 24)  # the main flow is unchanged
 
     def test_doc_tables_are_current(self) -> None:
         doc = DOC_PATH.read_text(encoding="utf-8")

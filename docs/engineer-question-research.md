@@ -77,9 +77,9 @@ Both fabs run simpler processes than ours, and the figures come from a sales age
 
 ## The process (Q9–Q12)
 
-- **Newer, on Q9 and Q10:** a [2005 thesis](https://repository.rit.edu/theses/7154/) shows a working process that shares all PMOS implants between 1.8 V and 3.3 V, with no threshold masks. Our [second draft](process-flow.md) now does the same, and Q9 and Q10 have changed to match. The notes below answer the older questions.
-- **Sharing the PMOS extension (Q9): doubtful.** A [patent](https://patents.google.com/patent/US6217357B1/en) for 1.8 V and 3.3 V transistors uses a separate mask for each PMOS. The 1.8 V one also gets an extra "pocket" implant, to control its short gate. A [Motorola 180 nm process](https://lage.physics.ucdavis.edu/support_files/electronics_papers/Yeap_2000_00852805.pdf) says it saves one PMOS extension mask by setting the core transistors with angled implants after the gate. **So we now plan for one more plate,** which means 26 new plates a run and about 288 runs a year from one writer. Simulation may show we can save it.
-- **Using threshold plates twice (Q10): plausible, and there may be a better way.** A [patent application](https://patents.google.com/patent/US20020052083A1/en) does the extension and threshold implants through the same mask pattern, after the gate is formed. That could remove up to three exposures, not just plates. It is worth simulating.
+- **Sharing the PMOS extension (Q9): good evidence up to 3.3 V, little above it.** [Motorola's 180 nm process](https://lage.physics.ucdavis.edu/support_files/electronics_papers/Yeap_2000_00852805.pdf) and a [2005 thesis](https://repository.rit.edu/theses/7154/) both use one mask for 1.8 V and 3.3 V. An [NEC patent](https://patents.google.com/patent/US6217357B1/en) gives each its own, and warns that a pocket implant raises leakage in 3.3 V PMOS. GF180MCU's [mask list](https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_04_3.html) has no PMOS extension mask, which suggests its 3.3 to 10 V PMOS share one.
+- **Dropping the threshold masks (Q10): the same pattern.** Motorola and the thesis both do it for 1.8 V and 3.3 V. GF180MCU keeps two masks to set its 3.3 V transistors apart from 5 to 10 V. A [Texas Instruments application](https://patents.google.com/patent/US20020052083A1/en) shows another way: threshold implants after the gate, through the extension masks.
+- **What we did:** the [second draft](process-flow.md) shares both, and prices three fallback masks in case 5 to 10 V transistors cannot.
 - **Protecting the 4 nm oxide (Q11): add nitrogen.** [One patent](https://patents.google.com/patent/US5880040A/en) says growing the oxide in N₂O and then annealing it in NO strongly slows boron. It says N₂O alone may not be enough. This needs an NO gas supply, which we have not costed.
 - **10 V transistors (Q12): promising.** Texas Instruments [reported](https://manuscript.isc.ac/Inventory/49/1514330.htm) transistors in a 0.18 µm process that break down above 10 V, with no process changes. The n-type uses the n-well as its drain, and the p-type an isolated p-well. **But they were rated for 5 V.** Running at 10 V needs a higher breakdown voltage and thicker gate oxide.
 
@@ -89,7 +89,7 @@ Patents may still be in force or may limit what we can use. We cite them as publ
 
 1. **The plan now has two cases:** 90 tools with good upkeep, and 111 on cautious assumptions.
 2. **The simulation now includes implanter changeovers.** It still leaves out the gate-oxide time limit.
-3. **The flow has one more mask plate,** for the PMOS extension.
+3. **The flow gained one mask plate,** for the PMOS extension. The second draft has since removed it.
 
 **Since then** we have [counted staff by role](fab-staffing.md). Do not promise 60 days yet. Few fabs in the survey were that quick per layer.
 
@@ -98,6 +98,6 @@ Patents may still be in force or may limit what we can use. We cite them as publ
 - Measured repair times for used 200 mm tools, or uptime for tools as old as ours will be.
 - How many technicians a small fab needs per tool.
 - Which wet benches can safely share work.
-- Published extension settings for a shared 1.8 V and 3.3 V PMOS.
+- A published process that shares wells and extensions between 3.3 V and 5 to 10 V, with its settings.
 
 **These are the questions to put to an engineer first.**

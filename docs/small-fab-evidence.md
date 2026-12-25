@@ -10,7 +10,7 @@
 2. **About 85 tools and a good stock of spare parts meet it, with a day to spare.** Without the spares, it takes about 91 tools and leaves no slack.
 3. **No fab like ours has shown it.** We found no 200 mm, 130–180 nm fab that moves every lot in under a day per mask exposure. Our closest match quotes two or three days.
 4. **Rare, long outages matter more than ordinary repairs.** Our old simulation left them out.
-5. **Every voltage in 30 days now looks out of reach.** With the same 85 tools, nine in ten take about 47 days. [Sharing more masks](process-flow.md) could cut that to about 38.
+5. **Every voltage in 30 days now looks out of reach.** With the same 85 tools, nine in ten take about 47 days. [Sharing more masks](process-flow.md) could cut that to between 38 and 44.
 
 **So 30 days is a goal to work toward, and 60 is still what we should promise first.**
 
@@ -87,33 +87,37 @@ At 52 runs a year, we assume three wafers in the line for each customer wafer.
 - **Nitrogen in the gate oxide has a cost.** It blocks boron, but [one study's abstract](https://www.sciencedirect.com/science/article/abs/pii/S0026271401000981) reports 7–8 times more low-frequency noise in PMOS. That would hurt analog chips.
 - **10 V transistors without extra masks look realistic.** GF180MCU [publishes dimensions](https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_10_12_1.html) we can start from.
 
-### A real process that shares more masks than ours
+### Published processes that share more masks than ours
 
-A [2005 thesis](https://repository.rit.edu/theses/7154/) describes a working 0.18 µm process with 1.8 V and 3.3 V transistors and five aluminum layers. Its author reports average results from about 1,400 tests of each transistor.
+Our first draft gave the 1.8 V and 3.3 V transistors separate threshold masks, and their PMOS separate extension masks. Two published processes do not:
 
-- **Its 1.8 V and 3.3 V PMOS share every implant.** We had planned separate ones.
-- **It has no separate threshold masks.** Implants through the well masks set the turn-on voltages.
-- **The catch:** the two PMOS types cannot be adjusted separately. The thesis says so.
+- **Motorola, 2000:** a [180 nm process](https://lage.physics.ucdavis.edu/support_files/electronics_papers/Yeap_2000_00852805.pdf) for phone chips skips two threshold masks and one PMOS extension mask. Pocket implants do the work instead.
+- **A [2005 thesis](https://repository.rit.edu/theses/7154/):** a working 0.18 µm process with aluminum wiring has no threshold masks, and its 1.8 V and 3.3 V PMOS share every implant. It reports average results from about 1,400 tests of each transistor.
+- **Others disagree in part.** An [NEC patent](https://patents.google.com/patent/US6217357B1/en) gives 3.3 V PMOS their own extension and no pocket, and says a pocket would raise leakage.
+- **The catch:** transistors that share an implant cannot be adjusted separately.
 
-We have [redrafted our process flow](process-flow.md) around this. On the same 85 tools with spare parts:
+**These are data points, not a design to copy.** We are developing our own process, and [compare the sources choice by choice](process-flow.md#what-the-sources-say-about-each-choice).
+
+We have [redrafted our process flow](process-flow.md) with this in mind. On the same 85 tools with spare parts:
 
 | Voltages | Steps | Exposures | Plates | Average days | Nine in ten back by |
 |---|---:|---:|---:|---:|---:|
 | Everything, first draft | 146 | 30 | 27 | 40 | 47 |
 | **Everything, new draft** | **130** | **25** | **24** | **33** | **38** |
+| Everything, new draft with all fallback masks | 139 | 28 | 28 | 38 | 44 |
 | 1.8 and 3.3 V, first draft | 131 | 25 | 23 | 32 | 35 |
 | **1.8 and 3.3 V, new draft** | **121** | **22** | **21** | **29** | **32** |
 
-This needs the spare parts. Runs that use only 3.3 V do not change, because they already share masks. Whether our 5, 6 and 10 V transistors still work with this sharing is not tested.
+This needs the spare parts. Runs that use only 3.3 V do not change, because they already share masks. Neither process has transistors above 3.3 V, so sharing with our 5, 6 and 10 V ones is untested. The fallback row shows the cost if it fails.
 
 ### Our transistor simulator is not good enough yet
 
 We tested it on two real processes, with nothing tuned to fit:
 
 - **Berkeley's 0.35 µm process: fairly close.** Turn-on voltage was within about 0.1 V at a 0.4 µm gate, and current was 20–45% too high.
-- **The thesis's 0.18 µm process: it failed.** It put turn-on voltages 0.3 V or more too low, and said that most of these working transistors would leak badly.
+- **The 0.18 µm process in the 2005 thesis: it failed.** It put turn-on voltages 0.3 V or more too low, and said that most of these working transistors would leak badly.
 
-The tests also showed that our first PMOS recipe would have shorted out. [UF180](https://github.com/universalfoundries/uf180/blob/main/physics/README.md) has the details. **We should start from published recipes that worked, and not from our own simulations.**
+The tests also showed that our first PMOS recipe would have shorted out. [UF180](https://github.com/universalfoundries/uf180/blob/main/physics/README.md) has the details. **So we should compare several published recipes, then settle our own on test wafers. Simulation alone will not do it.**
 
 ## What the web could not tell us
 

@@ -51,6 +51,23 @@ def links(flow: dict[str, Any], numbers: list[int]) -> str:
     return ", ".join(f"[{n} {ref[str(n)]['code']}]({base}{ref[str(n)]['page']}.html)" for n in numbers) or "–"
 
 
+def title(module: dict[str, Any]) -> str:
+    return module["name"] if module.get("fallback") else "Optional: " + module["name"]
+
+
+def with_fallbacks(flow: dict[str, Any]) -> dict[str, Any]:
+    """The flow with every fallback module put back, in case sharing masks does not work for 5 to 10 V."""
+    steps = [dict(s) for s in flow["steps"]]
+    for o in flow["optional"]:
+        if o.get("fallback"):
+            at = next(i for i, s in enumerate(steps) if s["id"] == o["before"])
+            steps[at:at] = o["steps"]
+            for s in steps:
+                if s["id"] in o.get("own_plates", ()):
+                    s.pop("plate", None)
+    return {**flow, "steps": steps}
+
+
 def step_table(flow: dict[str, Any], steps: list[dict[str, Any]]) -> list[str]:
     lines = ["| Step | What it does | Status | SKY130 step | GF mask | Berkeley step | Note |", "|---|---|---|---|---|---|---|"]
     for s in steps:
@@ -65,7 +82,7 @@ def markdown(flow: dict[str, Any]) -> str:
     for module in modules(flow):
         lines += [f"### {module}", "", *step_table(flow, [s for s in flow["steps"] if s["module"] == module])]
     for o in flow["optional"]:
-        lines += [f"### Optional: {o['name']}", "", f"{o['why']}.", "", *step_table(flow, o["steps"])]
+        lines += [f"### {title(o)}", "", f"{o['why']}.", "", *step_table(flow, o["steps"])]
     lines += ["### SKY130 steps we leave out", "", "| What | Steps | Why |", "|---|---|---|"]
     lines += [f"| {x['what']} | {links(flow, x['sky130'])} | {x['why']} |" for x in flow["left_out"]]
     lines += ["", "### GF180MCU masks we leave out", "", "| Mask | Purpose | Why |", "|---|---|---|"]
@@ -90,14 +107,16 @@ def main() -> int:
     volts = ", ".join(f"{v:g}" for v in flow["assumptions"]["volts"])
     print(f"=== Draft 180 nm-Class Process Flow: {volts} V Transistors ===")
     print(f"{len(steps)} steps, {exposures(steps)} exposures, {plates(steps)} mask plates")
+    safe = with_fallbacks(flow)["steps"]
+    print(f"With every fallback mask: {len(safe)} steps, {exposures(safe)} exposures, {plates(safe)} mask plates")
     old = load(FIRST_PATH)["steps"]
     print(f"First draft, still used for tools and budgets: {len(old)} steps, {exposures(old)} exposures, {plates(old)} mask plates")
     print("Against SKY130: " + ", ".join(f"{status[s]} {s}" for s in STATUSES) + f"; {left_out} of its {len(flow['sky130_steps'])} steps left out\n")
-    print(f"{'Module':<32}{'Steps':>6}{'Exposures':>11}{'Tool visits':>13}")
+    print(f"{'Module':<46}{'Steps':>6}{'Exposures':>11}{'Tool visits':>13}")
     groups = [(m, [s for s in steps if s["module"] == m]) for m in modules(flow)]
-    groups += [("Optional: " + o["name"], o["steps"]) for o in flow["optional"]]
+    groups += [(title(o), o["steps"]) for o in flow["optional"]]
     for name, mine in groups:
-        print(f"{name:<32}{len(mine):>6}{exposures(mine):>11}{sum(len(s['tools']) for s in mine):>13}")
+        print(f"{name:<46}{len(mine):>6}{exposures(mine):>11}{sum(len(s['tools']) for s in mine):>13}")
     base, full = tool_visits(flow), tool_visits(flow, with_options=True)
     print(f"\n{'Visits to each tool, per wafer':<34}{'Main':>6}{'All options':>13}")
     for tool, visits in base.most_common():

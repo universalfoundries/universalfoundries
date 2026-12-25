@@ -30,9 +30,9 @@
 
 ## The process
 
-**Q9. Can 5, 6 and 10 V PMOS share one extension and pocket implant with 1.8 V and 3.3 V?** One [published process](https://repository.rit.edu/theses/7154/) shares them between 1.8 V and 3.3 V. What would we give up?
+**Q9. Can 5, 6 and 10 V PMOS share one extension and pocket implant with 1.8 V and 3.3 V?** [Two published processes](process-flow.md#what-the-sources-say-about-each-choice) share an extension mask up to 3.3 V. Would the pocket hurt leakage or breakdown at 5 to 10 V?
 
-**Q10. Can the well implants set every turn-on voltage,** with no threshold masks, across three gate oxides? If not, which transistor most needs its own mask?
+**Q10. Can the well implants set every turn-on voltage,** with no threshold masks, across three gate oxides? GF180MCU uses two masks for this. Which transistor most needs its own?
 
 **Q11. How would you protect a 4 nm gate oxide** from boron, and from the oxide etches before it is grown?
 

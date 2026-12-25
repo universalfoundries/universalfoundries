@@ -12,7 +12,7 @@ from typing import Any
 
 from fab_line_sim import results
 from fab_optimizer import Counts, by_tool, load, opening
-from fast_fab import GOAL_DAYS, QUICK, SPARE, change, cheapest, line_for, r, tools_in
+from fast_fab import ALL, GOAL_DAYS, QUICK, SPARE, change, cheapest, line_for, r, tools_in
 from process_flow import load as load_flow
 from voltage_menu import options
 
@@ -83,7 +83,8 @@ def main() -> int:
         print("Added:", ", ".join(f"{p} +{n}" for p, n in more.items()))
         print("To open, $M:", r(opening(cfg, by_tool(line, final), line.grows, case="existing_cleanroom")))
         again = results({"goal": (final, c), "52 runs": (final, safer(52, start, outages, skip, 3.0)), "every voltage": (final, {**c, "menu": [(1, ())]}),
-                         **{f"redraft, {n}": (final, {**c, "redraft": True, "menu": [(1, tuple(o))]}) for n, o in options(load_flow()).items()}}, reps=16, years=1.5)
+                         **{f"redraft, {n}": (final, {**c, "redraft": True, "menu": [(1, tuple(o))]}) for n, o in options(load_flow()).items()},
+                         **{f"with fallbacks, {n}": (final, {**c, "redraft": "fallbacks", "menu": [(1, tuple(options(load_flow())[n]))]}) for n in ("3.3 to 10 V", ALL)}}, reps=16, years=1.5)
         print("; ".join(f"{k} {x['mean']:.1f}/{x['p90']:.1f}" for k, x in again.items()), flush=True)
     return 0
 
