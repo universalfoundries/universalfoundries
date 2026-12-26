@@ -26,7 +26,7 @@ Universal Foundries is a nonprofit. We treat yearly support as funding for a pub
 | **Capital** | **167** | **507** | |
 | **With running costs before opening, Southeast Asia** | **213** | **671** | |
 
-**This budget is for 85 tools and one mask writer in an existing cleanroom.** In our [evidence-checked simulation](small-fab-evidence.md), those 85 tools bring nine 5-wafer express runs in ten back within 30 days, and [standard 10-wafer runs](speed-curve.md) by day 33 — provided we hold extra spare parts or donor machines on site so long outages last a week instead of three. Those extra spares are not priced yet; without them, meeting the 30-day goal takes 91 tools ($218–690M to open).
+**This budget is for 85 tools and one mask writer in an existing cleanroom.** In our [evidence-checked simulation](small-fab-evidence.md), those 85 tools bring nine 5-wafer express runs in ten back within 30 days, and [standard 10-wafer runs](speed-curve.md) by day 33 — provided we hold extra spare parts or donor machines on site so long outages last a week instead of three. Those extra spares are left out of the totals here (our [first spare-parts estimate](spare-parts.md) adds $3.1–9.6M to open and $0.48–1.29M a year); without them, meeting the 30-day goal takes 91 tools ($218–690M to open).
 
 **Building a new cleanroom instead would raise this to $297–895M** ($237–698M of capital), so finding an existing cleanroom saves about $84–224M.
 

@@ -8,7 +8,7 @@
 2. **If AI cuts staff and build time tenfold, opening falls to about $170–519M** in an existing cleanroom ($240–713M in a new one), and the yearly running cost from **$27–47M** to **$20–40M**.
 3. **AI would also free us to choose the location.** With 19 operating staff, an existing cleanroom in the US costs **$172–523M** to open — nearly the same as Southeast Asia.
 4. **What AI does not cut is things:** tools, buildings, power and gases. These become almost the whole budget.
-5. **The extra spare parts that protect 30-day runs are not priced yet.** Our 85-tool simulation assumes shelf spares or donor machines so rare, multi-week outages last one week instead of three ([`small-fab-evidence.md`](small-fab-evidence.md)). Without them, meeting the same turnaround takes 91 tools ($218–690M to open).
+5. **The extra spare parts that protect 30-day runs are left out of the totals below** (+$3.1–9.6M to open and +$0.48–1.29M a year in our [first spare-parts estimate](spare-parts.md)). Our 85-tool simulation assumes shelf spares or donor machines so rare, multi-week outages last one week instead of three ([`small-fab-evidence.md`](small-fab-evidence.md)). Without them, meeting the same turnaround takes 91 tools ($218–690M to open).
 
 ## Why this size
 
@@ -16,7 +16,7 @@ We found [no suitable running fab for sale](fab-shortlist.md) at our size. Our 1
 
 At 18 new plates a run for 3.3 V chips, **one mask writer can supply up to 416 runs a year** (or 326 runs if every run uses all 23 new plates of our [all-voltage flow](process-flow.md)), so the 85-tool wafer line sets the 360-run limit.
 
-360 runs carry about **15,100 full-size designs a year** at 70% fill, more than twice our plan's five-year average of about 6,800. Shared runs keep the line busy enough that **large production orders still go to a partner fab.** Our process should match theirs closely enough to transfer.
+360 runs carry about **15,100 full-size designs a year** at 70% fill, more than twice our plan's five-year average of about 6,800. Small-to-medium production orders (`100` to `35,000+` chips) can ride empty shuttle slots and background 25-wafer cassettes in the same line ([`product-ladder.md`](product-ladder.md)), while **large volume orders still go to a partner fab.** Our process should match theirs closely enough to transfer.
 
 ## Our own open process
 

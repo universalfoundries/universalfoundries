@@ -38,7 +38,7 @@ Modern 300 mm fabs use one giant ballroom because overhead hoists carry sealed F
 
 ## 3. All 12 `L1` Bays and How They Map to Our Capital Budget
 
-Every wing belongs to a line in our budget. Opening the fab in an existing cleanroom would cost about <!--n usd:To open-->$213–671M<!--/n-->, or <!--n usd:To open, with AI-->$170–519M<!--/n--> if AI does as much of the work as we hope. Spare parts that keep the days short are not priced yet ([what it costs](small-fab-evidence.md)).
+Every wing belongs to a line in our budget. Opening the fab in an existing cleanroom would cost about <!--n usd:To open-->$213–671M<!--/n-->, or <!--n usd:To open, with AI-->$170–519M<!--/n--> if AI does as much of the work as we hope. The extra donor machines and long-lead modules that keep multi-week breakdowns short add about $3.1–9.6M ([spare-parts estimate](spare-parts.md); [base 85-tool costs](small-fab-evidence.md)).
 
 <!-- tour:bays -->
 | Bay | What is in it | Share of the plan | What it does |

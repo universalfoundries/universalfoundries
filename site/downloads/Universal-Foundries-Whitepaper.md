@@ -1,6 +1,6 @@
 # Universal Foundries — Technical & Economic Whitepaper (Markdown edition)
 
-> Generated 2026-12-25 from https://github.com/universalfoundries/universalfoundries (rev `e7206e2`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
+> Generated 2026-12-25 from https://github.com/universalfoundries/universalfoundries (rev `34a327e`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
 
 > Reviewing this with an LLM? Start at the last chapter, "Reviewing This Whitepaper with an LLM".
 
@@ -593,7 +593,7 @@ python3 models/cost_per_die.py    # section 5 of the report
 
 # Go-To-Market Production Ladder: From $25 Prototype to $3–$4 Small-Volume Silicon
 
-> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [10-wafer runs on about 85 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/speed-curve.md).
+> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. For the current 85-tool plan — optimizing daily shuttles for **20 castellated COB prototype modules on 5-wafer priority runs** and graduating into daily shuttle infill and background 25-wafer production cassettes — see [`product-ladder.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/product-ladder.md) and [`speed-curve.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/speed-curve.md).
 
 > **Status: Business Model & Customer GTM Analysis (December 2026).** Grounded in [`models/gtm_ladder.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/gtm_ladder.py), [`docs/cost-per-die.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/cost-per-die.md), and the standardized `3.48 × 3.48 mm` QFN-48 tile ([`docs/die-size-trade-study.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/die-size-trade-study.md)).
 
@@ -1686,7 +1686,7 @@ The reviewer did not take a position on the four ownership structures, on member
 
 # Sub-Tiles on a Carrier Module: Proposal and Planning Impact
 
-> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [10-wafer runs on about 85 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/speed-curve.md).
+> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. The `3.48 × 3.48 mm` / `1.70 mm` tartan sub-tiles and 40-pin `0.1"` castellated COB carrier carry directly into our current 85-tool plan: see [`product-ladder.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/product-ladder.md) (5-wafer / 20-COB priority prototypes → daily shuttle infill → background 25-wafer production cassettes) and [`speed-curve.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/speed-curve.md).
 
 > **Status: Proposal for discussion (December 2026).** A response to the second review round ([`v2-disagreement-map.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/v2-disagreement-map.md), rows 1, 2, 5 and 6). Geometry comes from [`models/die_size_trade.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/die_size_trade.py), unit costs from [`models/cost_per_die.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/cost_per_die.py), and the planning results from [`models/subtile_plan.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/subtile_plan.py). Prices, the project mix and the carrier cost are assumptions. Nothing here replaces the v1 baseline yet.
 
@@ -2681,7 +2681,7 @@ Taiwan's, Japan's, Korea's and Canada's public chip-access programs, imec, CEA-L
 2. **If AI cuts staff and build time tenfold, opening falls to about $170–519M** in an existing cleanroom ($240–713M in a new one), and the yearly running cost from **$27–47M** to **$20–40M**.
 3. **AI would also free us to choose the location.** With 19 operating staff, an existing cleanroom in the US costs **$172–523M** to open — nearly the same as Southeast Asia.
 4. **What AI does not cut is things:** tools, buildings, power and gases. These become almost the whole budget.
-5. **The extra spare parts that protect 30-day runs are not priced yet.** Our 85-tool simulation assumes shelf spares or donor machines so rare, multi-week outages last one week instead of three ([`small-fab-evidence.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md)). Without them, meeting the same turnaround takes 91 tools ($218–690M to open).
+5. **The extra spare parts that protect 30-day runs are left out of the totals below** (+$3.1–9.6M to open and +$0.48–1.29M a year in our [first spare-parts estimate](https://github.com/universalfoundries/universalfoundries/blob/main/docs/spare-parts.md)). Our 85-tool simulation assumes shelf spares or donor machines so rare, multi-week outages last one week instead of three ([`small-fab-evidence.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md)). Without them, meeting the same turnaround takes 91 tools ($218–690M to open).
 
 ## Why this size
 
@@ -2689,7 +2689,7 @@ We found [no suitable running fab for sale](https://github.com/universalfoundrie
 
 At 18 new plates a run for 3.3 V chips, **one mask writer can supply up to 416 runs a year** (or 326 runs if every run uses all 23 new plates of our [all-voltage flow](https://github.com/universalfoundries/universalfoundries/blob/main/docs/process-flow.md)), so the 85-tool wafer line sets the 360-run limit.
 
-360 runs carry about **15,100 full-size designs a year** at 70% fill, more than twice our plan's five-year average of about 6,800. Shared runs keep the line busy enough that **large production orders still go to a partner fab.** Our process should match theirs closely enough to transfer.
+360 runs carry about **15,100 full-size designs a year** at 70% fill, more than twice our plan's five-year average of about 6,800. Small-to-medium production orders (`100` to `35,000+` chips) can ride empty shuttle slots and background 25-wafer cassettes in the same line ([`product-ladder.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/product-ladder.md)), while **large volume orders still go to a partner fab.** Our process should match theirs closely enough to transfer.
 
 ## Our own open process
 
@@ -3681,7 +3681,7 @@ We mixed 5- and 10-wafer runs in one line, still at 360 runs a year. Each cell s
 
 ## What we need to learn
 
-- **Which would makers choose for the same price: 73 chips in 29 days, or 149 in 33?** Our first poll had only five answers. Three chose 149, and two said $2,500 is too much.
+- **Which would makers choose for the same price: 73 chips in 29 days, or 149 in 33?** Our first poll had only five answers. Three chose 149, and two said $2,500 is too much. Note that those counts are unpackaged bare dies: if prototypes ship as **20 ready-to-plug `0.1"` castellated COB modules** instead, 5-wafer priority runs already provide 3.7× yield headroom, cut wafer-probe time sevenfold, and pair cleanly with daily shuttle infill and background 25-wafer production cassettes ([`product-ladder.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/product-ladder.md)).
 - **Do our inputs hold?** Setup time, breakdowns, spare parts and a process that works are all assumptions. Trust the shape of the curve more than the exact days.
 - **How many test wafers do larger runs need?** We assume half as many extra wafers as customer wafers at every size. Larger runs may need fewer, which would make them a little faster.
 
@@ -4859,7 +4859,7 @@ Modern 300 mm fabs use one giant ballroom because overhead hoists carry sealed F
 
 ## 3. All 12 `L1` Bays and How They Map to Our Capital Budget
 
-Every wing belongs to a line in our budget. Opening the fab in an existing cleanroom would cost about <!--n usd:To open-->$213–671M<!--/n-->, or <!--n usd:To open, with AI-->$170–519M<!--/n--> if AI does as much of the work as we hope. Spare parts that keep the days short are not priced yet ([what it costs](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md)).
+Every wing belongs to a line in our budget. Opening the fab in an existing cleanroom would cost about <!--n usd:To open-->$213–671M<!--/n-->, or <!--n usd:To open, with AI-->$170–519M<!--/n--> if AI does as much of the work as we hope. The extra donor machines and long-lead modules that keep multi-week breakdowns short add about $3.1–9.6M ([spare-parts estimate](https://github.com/universalfoundries/universalfoundries/blob/main/docs/spare-parts.md); [base 85-tool costs](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md)).
 
 <!-- tour:bays -->
 | Bay | What is in it | Share of the plan | What it does |
@@ -5160,7 +5160,7 @@ Universal Foundries is a nonprofit. We treat yearly support as funding for a pub
 | **Capital** | **167** | **507** | |
 | **With running costs before opening, Southeast Asia** | **213** | **671** | |
 
-**This budget is for 85 tools and one mask writer in an existing cleanroom.** In our [evidence-checked simulation](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md), those 85 tools bring nine 5-wafer express runs in ten back within 30 days, and [standard 10-wafer runs](https://github.com/universalfoundries/universalfoundries/blob/main/docs/speed-curve.md) by day 33 — provided we hold extra spare parts or donor machines on site so long outages last a week instead of three. Those extra spares are not priced yet; without them, meeting the 30-day goal takes 91 tools ($218–690M to open).
+**This budget is for 85 tools and one mask writer in an existing cleanroom.** In our [evidence-checked simulation](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md), those 85 tools bring nine 5-wafer express runs in ten back within 30 days, and [standard 10-wafer runs](https://github.com/universalfoundries/universalfoundries/blob/main/docs/speed-curve.md) by day 33 — provided we hold extra spare parts or donor machines on site so long outages last a week instead of three. Those extra spares are left out of the totals here (our [first spare-parts estimate](https://github.com/universalfoundries/universalfoundries/blob/main/docs/spare-parts.md) adds $3.1–9.6M to open and $0.48–1.29M a year); without them, meeting the 30-day goal takes 91 tools ($218–690M to open).
 
 **Building a new cleanroom instead would raise this to $297–895M** ($237–698M of capital), so finding an existing cleanroom saves about $84–224M.
 
@@ -5308,7 +5308,7 @@ On standard 10-wafer runs of 3.3 V chips (18 new plates a run, [`chip_offers.py`
 | Quarter tile | $500 | 100 tested bare chips of their own (221 if all good chips ship) | about $365 |
 | Full tile | $2,500 | About 149 tested bare chips early on, 203 at 80% yield | about $768 |
 
-Direct costs cover wafers, masks, probing, dicing and delivery at 70% slot fill, before the cost of running the fab ([`small-fab-evidence.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md); underlying die and board math in [`cost-per-die.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/cost-per-die.md)).
+Direct costs cover wafers, masks, probing, dicing and delivery at 70% slot fill, before the cost of running the fab ([`small-fab-evidence.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md); underlying die and board math in [`cost-per-die.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/cost-per-die.md)). For what happens when prototype slots ship **20 tested `0.1"` castellated COB modules on 5-wafer priority runs** and successful designs graduate into daily shuttle infill and background 25-wafer production cassettes — adding $3.3–6.5M/yr in net contribution toward operating break-even — see [`product-ladder.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/product-ladder.md).
 
 **The biggest untested guess here is the price.** The same $2,500 used to buy about 760 chips from a 50-wafer run. It now buys about 149, or roughly $17 a chip instead of $3. We assume people will pay that for speed, and we use the same demand as before. If they do not, income falls and the support figures above are too low.
 
@@ -5914,14 +5914,17 @@ python3 models/brownfield_sites.py     # section 5 has the break-even rents
 
 **The question:** our [main budget](https://github.com/universalfoundries/universalfoundries/blob/main/docs/public-fab-budget.md) assumes Southeast Asia, but our [best building lead](https://github.com/universalfoundries/universalfoundries/blob/main/docs/pocatello-site.md) is in Pocatello, Idaho. India is another serious option. What does each choice really trade?
 
+**Our planning case is that AI and robots cut staff about tenfold,** with humanoid robots at work within about five years. That comes first here. Today's staffing is shown as the fallback.
+
 ## What we found
 
-1. **Asia is cheaper to run today.** Over ten years, a new building in Southeast Asia or India costs about $200M less than Pocatello at today's staffing.
-2. **That gap mostly closes if AI works.** With 20 to 40 staff instead of 189, the ranges overlap and we cannot say which is cheaper.
-3. **Only Idaho has a building we can point to.** We found no empty 200 mm cleanroom in Southeast Asia or India. If one appeared, Asia would win on cost.
-4. **India's largest chip grant is not open to a fab like ours.** It asks for 300 mm wafers and at least 40,000 wafers a month. We plan about 300 a month on 200 mm wafers.
-5. **India already runs a public 180 nm line.** It could be a rival or our best partner.
-6. **The big US tax credit is about to close.** It needs construction to begin by 31 December 2026, and we cannot do that.
+1. **If the tenfold gain covers building and running, Idaho and Asia cost about the same.** The ranges overlap, from $39M cheaper to $39M dearer over ten years.
+2. **If it covers only the running, Idaho costs about $70–80M more.** Building at today's pace takes many people, and they cost more in the US.
+3. **If the robots never come, Idaho costs about $200M more.**
+4. **Only Idaho has a building we can point to.** We found no empty 200 mm cleanroom in Southeast Asia or India. If one appeared, Asia would win on cost.
+5. **India's largest chip grant is not open to a fab like ours.** It asks for 300 mm wafers and at least 40,000 wafers a month. We plan about 300 a month on 200 mm wafers.
+6. **India already runs a public 180 nm line.** It could be a rival or our best partner.
+7. **The big US tax credit is about to close.** It needs construction to begin by 31 December 2026, and we cannot do that.
 
 ## Side by side
 
@@ -5939,33 +5942,48 @@ python3 models/brownfield_sites.py     # section 5 has the break-even rents
 
 $M, for 85 tools. "Ten years" adds the cost to open and ten years of running, at a 5% discount rate:
 
-| | To open | Each year | Ten years | Ten years, 10× AI |
+| | **Ten years, 10× AI** | Ten years, today | To open, today | Each year, today |
 |---|---:|---:|---:|---:|
-| **Pocatello, existing cleanroom** | 292–878 | 54–74 | 710–1,453 | 431–985 |
-| New building in Southeast Asia | 297–895 | 27–47 | 504–1,259 | 395–1,024 |
-| New building in India | 286–895 | 23–47 | 464–1,259 | 392–1,024 |
-| *Existing cleanroom in Southeast Asia, if one appears* | 213–671 | 27–47 | 420–1,035 | 325–830 |
-| *Existing cleanroom in India, if one appears* | 204–671 | 23–47 | 382–1,035 | 322–830 |
+| **Pocatello, existing cleanroom** | 431–985 | 710–1,453 | 292–878 | 54–74 |
+| New building in Southeast Asia | 395–1,024 | 504–1,259 | 297–895 | 27–47 |
+| New building in India | 392–1,024 | 464–1,259 | 286–895 | 23–47 |
+| *Existing cleanroom in Southeast Asia, if one appears* | 325–830 | 420–1,035 | 213–671 | 27–47 |
+| *Existing cleanroom in India, if one appears* | 322–830 | 382–1,035 | 204–671 | 23–47 |
 
-**The money to open is about the same** for Pocatello and a new building in Asia. The difference is in running costs, so it depends on staff:
+**At today's staffing, the money to open is about the same** for Pocatello and a new building in Asia. The difference is in running costs, so it depends on staff:
 
 | Staff running the fab | Southeast Asia, compared with Pocatello | India, compared with Pocatello |
 |---:|---:|---:|
-| 189 (today) | $193–205M cheaper | $193–246M cheaper |
-| 94 | $43–103M cheaper | $43–120M cheaper |
-| 63 | $6–74M cheaper | $6–85M cheaper |
+| **19 (ten times fewer)** | $36M cheaper to $39M dearer | $39M cheaper to $39M dearer |
 | 38 | $52M cheaper to $21M dearer | $58M cheaper to $21M dearer |
-| 19 (ten times fewer) | $36M cheaper to $39M dearer | $39M cheaper to $39M dearer |
+| 63 | $6–74M cheaper | $6–85M cheaper |
+| 94 | $43–103M cheaper | $43–120M cheaper |
+| 189 (today) | $193–205M cheaper | $193–246M cheaper |
+
+That table assumes the gain covers the building work too.
+
+### If the robots come late
+
+Here the fab is built at today's pace, and the tenfold gain starts later. Ten-year cost of Pocatello, compared with a new building in Southeast Asia:
+
+| Tenfold gain starts | Pocatello costs more by |
+|---|---:|
+| On opening day | $68–81M |
+| 2 years after opening | $99–111M |
+| 5 years after opening | $138–151M |
+| Not within ten years | $193–205M |
+
+Opening takes three to five years, so robots within five years would arrive around opening day. To be ready for them, we wrote [design rules for a robot-ready fab](https://github.com/universalfoundries/universalfoundries/blob/main/docs/robot-ready-fab.md).
 
 - **These gaps are smaller than our uncertainty.** Each total could be off by hundreds of millions of dollars.
 - **Part of the gap is an old benchmark.** Our budget assumes a US fab costs about $9M a year more, apart from pay. Without that, Asia's lead at today's staffing falls to about $92–121M.
 - **Buildings, tools and permits cost the same everywhere here.** New buildings in Asia are probably cheaper, which would help Asia.
 - **Pocatello's figures include a guessed purchase price and restart cost.** Nobody has inspected it.
-- **No fab has shown the AI savings.** Choosing Idaho for its cost means betting on them.
+- **No fab has shown the AI savings.** Robot prices are not included. At [about $4M at most](https://github.com/universalfoundries/universalfoundries/blob/main/docs/robot-ready-fab.md) for loading, they are small beside these totals, but repair robots would add more.
 
 ## The best case for each
 
-**Idaho.** There is a real 180 nm building, already sized for us, in a town that wants it reopened. AI servers need no export license, and chips for US customers pay no import tariff. If AI cuts staff as we hope, it costs about the same as Asia.
+**Idaho.** There is a real 180 nm building, already sized for us, in a town that wants it reopened. AI servers need no export license, and chips for US customers pay no import tariff. If AI cuts staff as we plan, in building as well as running, it costs about the same as Asia.
 
 **Southeast Asia.** It has people who run 200 mm fabs today, along with suppliers and repair shops. That is the scarcest thing for a new team with old tools. It also stays affordable if the AI savings never come, which makes it the safer bet on cost.
 
@@ -7902,6 +7920,12 @@ United States, existing cleanroom          172-523       31-51       408-915
     63         -74 to -6     -85 to -6                       -1 to +73
     38        -52 to +21    -58 to +21                      +19 to +95
     19        -36 to +39    -39 to +39                     +33 to +110
+
+=== Pocatello's Extra Ten-Year Cost Over a New Building in Southeast Asia, by Years of Running Before the Tenfold Gain ($M) ===
+   0 years: 81 to 68
+   2 years: 111 to 99
+   5 years: 151 to 138
+  10 years: 205 to 193
 
 Power, US cents a kWh: Quebec 5.3, Monterrey 11.5
 ```
