@@ -8,7 +8,7 @@ Universal Foundries is a nonprofit. We treat yearly support as funding for a pub
 
 1. **Opening the fab in an existing cleanroom takes about $213–671M in Southeast Asia** at today's staffing and speed, including part of the running costs during a three- to five-year refit. If AI cuts staff and build time tenfold, that falls to [about $170–519M](used-tool-fab.md). Building a new cleanroom instead would cost **$297–895M** ($240–713M with 10× AI).
 2. **Running the fab takes about $27–47M a year in Southeast Asia** (about $29–49M of net support in year 1 while early weekly runs fly partly empty), or **$20–40M** with the tenfold AI gain. That includes replacing old tools and the people who publish data and support contributors.
-3. **Location matters.** The base running cost is at least $23M a year in Southeast Asia, $31M in Japan, $38M in Western Europe and $50M in the United States, before those extras.
+3. **Location matters, and we have not chosen one.** We use Southeast Asia as the main case, but our best building lead is in Idaho ([comparison](where-to-build.md)). The base running cost is at least $23M a year in Southeast Asia, $31M in Japan, $38M in Western Europe and $50M in the United States, before those extras.
 4. **Demand sets the value for money.** Yearly support per design ranges from about **$2,700 to $61,000** ($9,000 to $230,000 including opening cost over five years).
 
 ## Money to open

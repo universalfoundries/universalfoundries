@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Rough cost of our 85-tool fab in Quebec or Mexico, beside Pocatello, a new US building and Southeast Asia.
+"""Rough cost of our 85-tool fab in Quebec, Mexico, India or Southeast Asia, beside Pocatello and a new US building.
 
 Only pay, electricity and other yearly costs change by country. Building, tool and permit costs stay the same everywhere, which is
-a guess. See docs/north-america-sites.md.
+a guess. See docs/north-america-sites.md and docs/where-to-build.md.
 """
 
 from __future__ import annotations
@@ -20,11 +20,13 @@ CAD, MXN = 1.4222, 18.4163  # per US dollar, October 2026
 PAY = {  # loaded cost per person a year, low and high; our guesses from public pay data
     "Quebec": (75_000, 105_000),
     "Mexico": (25_000, 45_000),
+    "India": (20_000, 40_000),
     "Southeast Asia": (40_000, 40_000),
     US: (135_000, 135_000),
 }
 MWH_HOURS, LOAD_FACTOR = 8760, 0.85
 US_COSTS = ("Quebec",)  # places given the US figure for costs other than pay; the rest get our overseas figure, about $9M a year lower
+SPEEDUPS = (1, 2, 3, 5, 10)
 CASES = {"New building": "new_site", "Existing cleanroom": "existing_cleanroom"}
 
 
@@ -47,7 +49,7 @@ def power_change(cfg: dict[str, Any], place: str) -> tuple[float, float]:
     return tuple(mw[i] * 1000 * MWH_HOURS * (cents_per_kwh(place) / 100 - ref[i]) for i in (0, 1))
 
 
-def site(place: str, case: str, speedup: float = 1) -> dict[str, tuple[float, float]]:
+def site(place: str, case: str, speedup: float = 1, us_costs: bool = False) -> dict[str, tuple[float, float]]:
     """Money to open, yearly cost, and ten years of both in today's money."""
     cfg, used = load_assumptions(), json.loads(USED_TOOL_PATH.read_text(encoding="utf-8"))
     power, years = power_change(cfg, place), pv_annuity_factor(10, 0.05)
@@ -57,7 +59,7 @@ def site(place: str, case: str, speedup: float = 1) -> dict[str, tuple[float, fl
         if place != US:
             for part in (plan, plan["build_phase"]):
                 run = part["running"]
-                if place in US_COSTS:
+                if us_costs or place in US_COSTS:
                     run["non_staff_fixed_usd"] = run["us_fixed_usd"] - run["staff"] * used["ai"]["us_salary_usd"]
                 run["regions_loaded_salary_usd"] = {place: PAY[place][i]}
         opening.append(opening_cost(plan, place, end))
@@ -68,6 +70,12 @@ def site(place: str, case: str, speedup: float = 1) -> dict[str, tuple[float, fl
 def pocatello(speedup: float = 1) -> dict[str, tuple[float, float]]:
     e = evaluate_option(load_assumptions(), json.loads(USED_TOOL_PATH.read_text(encoding="utf-8")), base_plan(), "pocatello_id", speedup=speedup)
     return {"open": e.opening_usd, "yearly": e.net_annual_usd, "ten_years": e.npv_10yr_usd}
+
+
+def gap(place: str, speedup: float = 1, us_costs: bool = False) -> tuple[float, float]:
+    """Ten-year cost of a new building there, less Pocatello's."""
+    there, here = site(place, "New building", speedup, us_costs)["ten_years"], pocatello(speedup)["ten_years"]
+    return (there[0] - here[0], there[1] - here[1])
 
 
 def table(speedup: float = 1) -> dict[str, dict[str, tuple[float, float]]]:
@@ -83,6 +91,11 @@ def main() -> int:
         for name, x in table(speedup).items():
             cells = [f"{lo / 1e6:,.0f}-{hi / 1e6:,.0f}" for lo, hi in x.values()]
             print(f"{name:<38}{cells[0]:>12}{cells[1]:>12}{cells[2]:>14}")
+    print("\n=== Ten Years in a New Building Abroad, Less Pocatello ($M; negative means abroad is cheaper) ===")
+    print(f"{'Staff':>6}{'Southeast Asia':>18}{'India':>14}{'SE Asia, US-level other costs':>32}")
+    for speedup in SPEEDUPS:
+        gaps = [f"{lo / 1e6:+,.0f} to {hi / 1e6:+,.0f}" for lo, hi in (gap("Southeast Asia", speedup), gap("India", speedup), gap("Southeast Asia", speedup, True))]
+        print(f"{189 / speedup:>6.0f}{gaps[0]:>18}{gaps[1]:>14}{gaps[2]:>32}")
     print(f"\nPower, US cents a kWh: Quebec {cents_per_kwh('Quebec'):.1f}, Monterrey {cents_per_kwh('Mexico'):.1f}")
     return 0
 

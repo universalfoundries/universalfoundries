@@ -68,9 +68,10 @@ CHAPTERS: list[tuple[str, str]] = [
     ("42. An Empty 180 nm Fab in Pocatello, Idaho", "pocatello-site.md"),
     ("43. Two Empty US Fabs, and What Oversized Buildings Cost to Keep", "eugene-and-brownfield-costs.md"),
     ("44. Could We Build in Canada or Mexico", "north-america-sites.md"),
-    ("45. Questions for a Fab Engineer", "engineer-questions.md"),
-    ("46. What Public Sources Say About Those Questions", "engineer-question-research.md"),
-    ("47. Reviewing This Whitepaper with an LLM", "review-guide.md"),
+    ("45. Idaho, Southeast Asia or India", "where-to-build.md"),
+    ("46. Questions for a Fab Engineer", "engineer-questions.md"),
+    ("47. What Public Sources Say About Those Questions", "engineer-question-research.md"),
+    ("48. Reviewing This Whitepaper with an LLM", "review-guide.md"),
 ]
 
 OUT_MD = ROOT / "site" / "downloads" / "Universal-Foundries-Whitepaper.md"
@@ -107,7 +108,7 @@ MODEL_RUNS: list[tuple[str, list[str]]] = [
     ("E13. Three Chip Offers", ["models/chip_offers.py"]),
     ("E14. Money by Process Node", ["models/node_tradeoff.py"]),
     ("E15. Two Empty US 200 mm Shells & Excess-Building Costs", ["models/brownfield_sites.py"]),
-    ("E16. The Fab in Canada or Mexico", ["models/north_america_sites.py"]),
+    ("E16. The Fab in Other Countries", ["models/north_america_sites.py"]),
     ("F. 200 mm Fab Archetype Comparison & Sensitivity Sweeps", ["models/foundry_model.py", "--sensitivity"]),
     ("G. Phase 1–2 AI Instrumentation & Control-Plane Uplift", ["models/foundry_model.py", "--ai-uplift"]),
 ]

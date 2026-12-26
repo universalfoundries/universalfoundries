@@ -88,8 +88,8 @@ Partitions all wet-clean visits across Stanford EE410's four contamination class
 ### 25. Brownfield Shells, Cold Restart & Excess-Building Carry (`brownfield_sites.py` + `brownfield_sites_assumptions.json`)
 Compares Pocatello, ID (<1 yr cold, 554k sq ft) and Eugene, OR (~18 yrs cold, 1.19M sq ft) against a right-sized new building and leased carve-out across OpenStreetMap footprints, published Idaho Power Schedule 19 and EWEB Schedule G-3 tariffs, mothballed vs. conditioned excess-shell carry, and 10-year NPV. See [`docs/eugene-and-brownfield-costs.md`](../docs/eugene-and-brownfield-costs.md).
 
-### 26. Canada and Mexico (`north_america_sites.py`)
-Compares the cost of our 85-tool fab in Quebec and Mexico with Pocatello, a new US building and Southeast Asia. Only pay, power and other yearly costs differ by country. See [`docs/north-america-sites.md`](../docs/north-america-sites.md).
+### 26. Places to Build (`north_america_sites.py`)
+Compares the cost of our 85-tool fab in Quebec, Mexico, India and Southeast Asia with Pocatello and a new US building, and how the gap changes as AI cuts staff. Only pay, power and other yearly costs differ by country. See [`docs/north-america-sites.md`](../docs/north-america-sites.md) and [`docs/where-to-build.md`](../docs/where-to-build.md).
 
 ## Running the Models
 

@@ -7,10 +7,12 @@ import unittest
 from pathlib import Path
 
 from brownfield_sites import USED_TOOL_PATH, breakeven_rent, evaluate_option, load_assumptions
-from north_america_sites import cents_per_kwh, site, table
+from north_america_sites import cents_per_kwh, gap, site, table
 from public_fab_budget import US, base_plan, main_plan, opening_cost, running_cost
 
 DOC = (Path(__file__).resolve().parent.parent / "docs" / "north-america-sites.md").read_text(encoding="utf-8")
+
+CHOICE = (Path(__file__).resolve().parent.parent / "docs" / "where-to-build.md").read_text(encoding="utf-8")
 
 
 def span(x: tuple[float, float]) -> str:
@@ -38,6 +40,27 @@ class NorthAmericaTests(unittest.TestCase):
             x = now[key]
             row = f"| {label} | {span(x['open'])} | {span(x['yearly'])} | {span(x['ten_years'])} | {span(ai[key]['ten_years'])} |"
             self.assertIn(row, DOC)
+
+    def test_where_to_build(self) -> None:
+        now, ai = table(1), table(10)
+        for label, key in {
+            "**Pocatello, existing cleanroom**": "Pocatello, Idaho",
+            "New building in Southeast Asia": "Southeast Asia, new building",
+            "New building in India": "India, new building",
+            "*Existing cleanroom in Southeast Asia, if one appears*": "Southeast Asia, existing cleanroom",
+            "*Existing cleanroom in India, if one appears*": "India, existing cleanroom",
+        }.items():
+            x = now[key]
+            self.assertIn(f"| {label} | {span(x['open'])} | {span(x['yearly'])} | {span(x['ten_years'])} | {span(ai[key]['ten_years'])} |", CHOICE)
+
+        def words(x: tuple[float, float]) -> str:
+            a, b = sorted(round(v / 1e6) for v in x)
+            return f"${-b}–{-a}M cheaper" if b < 0 else f"${-a}M cheaper to ${b}M dearer"
+
+        for speedup in (1, 2, 3, 5, 10):
+            self.assertIn(f"| {words(gap('Southeast Asia', speedup))} | {words(gap('India', speedup))} |", CHOICE)
+        self.assertIn("$92–121M", CHOICE)
+        self.assertEqual(words(gap("Southeast Asia", 1, True)), "$92–121M cheaper")
 
     def test_power_by_hand(self) -> None:
         self.assertAlmostEqual(cents_per_kwh("Quebec"), (18.242 / 620.5 + 0.04666) / 1.4222 * 100, places=6)
