@@ -41,12 +41,13 @@ Rooms, building size, cameras, basement and map follow from the tool counts.
 | `fab-tartan.js` | The die-size and carrier drawings |
 | `fab-tour.js` | Scene, controls and side panel |
 
-## Rebuild the Whitepaper PDF
+## Rebuild the Whitepaper & Donor Summary PDFs
 
-`site/downloads/Universal-Foundries-Whitepaper.pdf` and the single-file `Universal-Foundries-Whitepaper.md` edition (for LLM-assisted review) are generated directly from `docs/*.md` and live outputs of the models in `models/`:
+`site/downloads/Universal-Foundries-Whitepaper.pdf`, the single-file `Universal-Foundries-Whitepaper.md` edition (for LLM-assisted review), and the strict 2-page `site/downloads/Universal-Foundries-Donor-Summary.pdf` (`whitepaper/build_donor_pdf.py`) are generated directly from `docs/*.md` and live outputs of the models in `models/`:
 
 ```bash
-python3 whitepaper/build_pdf.py
+python3 whitepaper/build_pdf.py        # builds Whitepaper.{pdf,md} and invokes build_donor_pdf.py
+python3 whitepaper/build_donor_pdf.py  # rebuilds only the 2-page Donor Summary PDF
 ```
 
 Requires `pandoc` and `weasyprint`.
