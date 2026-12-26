@@ -4,7 +4,7 @@
 // writes, and positions come from fab-layout.js. models/test_fab_tour_sync.py checks that they all agree.
 
 import { FAB_PLAN } from "./fab-plan.js";
-import { layoutFab } from "./fab-layout.js";
+import { POCATELLO_CAMPUS, layoutFab, layoutPocatelloFab } from "./fab-layout.js";
 
 const TEXT = /* BEGIN_FAB_TOUR_DATA_JSON */ {
   "meta": {
@@ -1300,6 +1300,8 @@ FAB_TOUR_DATA.plan = FAB_PLAN;
 for (const t of FAB_TOUR_DATA.tool_groups) Object.assign(t, FAB_PLAN.groups.find((g) => g.tool === t.tool));
 
 export const LAYOUT = layoutFab(FAB_TOUR_DATA);
+export const POCATELLO_LAYOUT = layoutPocatelloFab(FAB_TOUR_DATA);
+export { POCATELLO_CAMPUS };
 for (const bay of FAB_TOUR_DATA.bays) {
   Object.assign(bay, LAYOUT.bays[bay.id]);
   bay.budget_note ??= `${bay.toolCount} of ${FAB_PLAN.tools} tools`;

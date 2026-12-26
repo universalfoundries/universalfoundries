@@ -8,12 +8,12 @@
   },
   "tools": {
     "KrF scanner": {
-      "width_m": 2.4,
-      "depth_m": 3.8,
-      "height_m": null,
-      "basis": "guess",
-      "machine": "No public size found. Drawn larger than the i-line machine",
-      "source": null
+      "width_m": 1.9,
+      "depth_m": 2.5,
+      "height_m": 2.6,
+      "basis": "similar",
+      "machine": "Canon FPA-3000EX5, a KrF stepper; laser excluded",
+      "source": "https://www.wotol.com/product/canon-fpa-3000ex5/2779357"
     },
     "i-line scanner, full field": {
       "width_m": 2.02,

@@ -17,13 +17,20 @@ from used_tool_fab import total_tools
 
 STOPS = 12
 LAYOUT_JS = """
-const { LAYOUT, FAB_TOUR_DATA } = await import(process.argv[1]);
+const { LAYOUT, POCATELLO_LAYOUT, POCATELLO_CAMPUS, FAB_TOUR_DATA } = await import(process.argv[1]);
 const { FLOORPLAN, fitView, layoutFab, stopView } = await import(process.argv[2]);
 const resized = (k) => layoutFab({ ...FAB_TOUR_DATA, tool_groups: FAB_TOUR_DATA.tool_groups.map((t) => (
   { ...t, parts: t.parts.map((p) => ({ ...p, count: Math.max(1, Math.round(p.count * k)) })) })) });
+const cleanPoca = {
+  ...POCATELLO_LAYOUT,
+  tools: POCATELLO_LAYOUT.tools.map((t) => ({ ...t, item: t.item.id, group: t.item.tool })),
+  stops: FAB_TOUR_DATA.shuttle_stops.map((s) => [0.8, 1.3, 2].map((shape) => fitView(stopView(s, POCATELLO_LAYOUT), 44, shape))),
+};
 console.log(JSON.stringify({
   other: [0.5, 2].map(resized).map((l) => ({ ...l, tools: l.tools.map((t) => [t.bayId, t.position[0], t.width]) })), ...LAYOUT, floorplan: FLOORPLAN, tools: LAYOUT.tools.map((t) => ({ ...t, item: t.item.id, group: t.item.tool })),
   stops: FAB_TOUR_DATA.shuttle_stops.map((s) => [0.8, 1.3, 2].map((shape) => fitView(stopView(s, LAYOUT), 44, shape))),
+  pocatello: cleanPoca,
+  pocatelloCampus: POCATELLO_CAMPUS,
 }));
 """
 
@@ -181,6 +188,75 @@ class LayoutTests(unittest.TestCase):
     def test_every_stop_has_a_view(self) -> None:
         self.assertEqual(len(self.out["stops"]), STOPS)
         for views in self.out["stops"]:
+            for v in views:
+                self.assertTrue(all(isinstance(x, (int, float)) for x in v["pos"] + v["target"]))
+
+    def test_pocatello_places_every_tool_without_overlap(self) -> None:
+        poca = self.out["pocatello"]
+        f = self.out["floorplan"]
+        placed = [t for t in poca["tools"] if t.get("group")]
+        self.assertEqual(len(placed), self.plan["tools"])
+        self.assertEqual(len(poca["tools"]), len(self.out["tools"]))
+        for bay_id, bay in poca["bays"].items():
+            mine = [t for t in poca["tools"] if t["bayId"] == bay_id]
+            for t in mine:
+                self.assertGreaterEqual(t["position"][0] - t["width"] / 2, bay["x"][0], t["item"])
+                self.assertLessEqual(t["position"][0] + t["width"] / 2, bay["x"][1], t["item"])
+                self.assertLessEqual(bay["z"][0], t["position"][2] - t["depth"] / 2, t["item"])
+                self.assertGreaterEqual(bay["z"][1], t["position"][2] + t["depth"] / 2, t["item"])
+            for i, a in enumerate(mine):
+                for b in mine[i + 1:]:
+                    dx = abs(a["position"][0] - b["position"][0]) - (a["width"] + b["width"]) / 2
+                    dz = abs(a["position"][2] - b["position"][2]) - (a["depth"] + b["depth"]) / 2
+                    self.assertTrue(dx >= f["toolGap"] - 1e-6 or dz >= f["between"] - 1e-6, f"{a['item']} and {b['item']}")
+            at = {s: [t["position"][0] for t in mine if t.get("side") == s] for s in ("clean", "metal")}
+            if at["clean"] and at["metal"]:
+                self.assertLessEqual(max(at["clean"]), min(at["metal"]) + 1e-6, bay_id)
+
+    def test_pocatello_bays_fit_inside_osm_buildings(self) -> None:
+        poca = self.out["pocatello"]
+        campus = self.out["pocatelloCampus"]
+        polys = {b["id"]: b["pts"] for b in campus["buildings"]}
+
+        def point_in_poly(x: float, z: float, poly: list[list[float]]) -> bool:
+            inside = False
+            for (x1, z1), (x2, z2) in zip(poly, poly[1:]):
+                if (z1 > z) != (z2 > z) and x < (x2 - x1) * (z - z1) / (z2 - z1 + 1e-12) + x1:
+                    inside = not inside
+            return inside
+
+        def area_sqft(poly: list[list[float]]) -> float:
+            m2 = abs(sum(x1 * z2 - x2 * z1 for (x1, z1), (x2, z2) in zip(poly, poly[1:]))) / 2
+            return m2 * 10.7639
+
+        # OSM ground footprints: Fab 10 ~93,700 sq ft, Fab 9 ~144,900 sq ft
+        self.assertTrue(92000 <= area_sqft(polys["fab10"]) <= 95500)
+        self.assertTrue(143000 <= area_sqft(polys["fab9"]) <= 147000)
+        self.assertLessEqual(poca["fab10UsedSqft"], campus["fab10CleanSqft"])
+        self.assertLessEqual(poca["probeUsedSqft"], campus["probeCleanSqft"])
+
+        bays = list(poca["bays"].items())
+        for i, (bay_id, bay) in enumerate(bays):
+            poly = polys[bay["buildingId"]]
+            for x in bay["x"]:
+                for z in bay["z"]:
+                    self.assertTrue(point_in_poly(x, z, poly), f"{bay_id} corner ({x}, {z}) outside {bay['buildingId']}")
+            for other_id, other in bays[i + 1:]:
+                apart = any(bay[k][1] <= other[k][0] or other[k][1] <= bay[k][0] for k in ("x", "z"))
+                self.assertTrue(apart, f"{bay_id} overlaps {other_id}")
+
+    def test_pocatello_subfab_and_stop_views(self) -> None:
+        poca = self.out["pocatello"]
+        zones = list(poca["zones"].items())
+        for i, (a, p) in enumerate(zones):
+            self.assertLess(p["x"][0], p["x"][1], a)
+            for b, q in zones[i + 1:]:
+                apart = any(p[k][1] <= q[k][0] or q[k][1] <= p[k][0] for k in ("x", "z"))
+                self.assertTrue(apart, f"{a} and {b}")
+        vac = poca["zones"]["sub-vacuum"]
+        self.assertTrue(all(vac["x"][0] <= px <= vac["x"][1] and vac["z"][0] <= pz <= vac["z"][1] for px, pz in poca["pumps"]))
+        self.assertEqual(len(poca["stops"]), STOPS)
+        for views in poca["stops"]:
             for v in views:
                 self.assertTrue(all(isinstance(x, (int, float)) for x in v["pos"] + v["target"]))
 

@@ -14,11 +14,11 @@
       "imports": {
         "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
         "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
-        "./js/fab-tour-data.js": "./js/fab-tour-data.js?v=4334a37ef4",
-        "./js/fab-plan.js": "./js/fab-plan.js?v=4334a37ef4",
-        "./js/fab-layout.js": "./js/fab-layout.js?v=4334a37ef4",
-        "./js/fab-equipment.js": "./js/fab-equipment.js?v=4334a37ef4",
-        "./js/fab-tartan.js": "./js/fab-tartan.js?v=4334a37ef4"
+        "./js/fab-tour-data.js": "./js/fab-tour-data.js?v=23633a9a29",
+        "./js/fab-plan.js": "./js/fab-plan.js?v=23633a9a29",
+        "./js/fab-layout.js": "./js/fab-layout.js?v=23633a9a29",
+        "./js/fab-equipment.js": "./js/fab-equipment.js?v=23633a9a29",
+        "./js/fab-tartan.js": "./js/fab-tartan.js?v=23633a9a29"
       }
     }
   </script>
@@ -236,6 +236,40 @@
       display: block;
       background: var(--bg-elev);
       border: 1px solid var(--border);
+    }
+    #minimap-svg.pocatello-map {
+      max-height: 410px;
+    }
+    .pocatello-reality-bar {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border-grid, var(--border));
+      border-left: 3px solid var(--emerald);
+      padding: 11px 14px;
+      margin-bottom: 14px;
+      font-size: 12.6px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .pocatello-reality-bar.visible {
+      display: block;
+    }
+    .pocatello-reality-bar strong {
+      color: var(--ink);
+    }
+    .pocatello-kpis {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-family: var(--mono);
+      font-size: 11px;
+      margin-top: 6px;
+      color: var(--ink);
+    }
+    .pocatello-kpis span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
     #minimap-svg .mm-zone {
       cursor: pointer;
@@ -795,6 +829,12 @@
             <button type="button" class="t-btn" id="btn-mode-explore">Explore 12-Bay Plant</button>
           </div>
 
+          <div class="toolbar-group" role="group" aria-label="Plant floorplan">
+            <span class="toolbar-lbl">Site</span>
+            <button type="button" class="t-btn active" id="btn-site-schematic" title="Compact single-aisle schematic floorplan sized directly around the 12 bays">Schematic Strip</button>
+            <button type="button" class="t-btn" id="btn-site-pocatello" title="1:1 OpenStreetMap building shell of the empty 200 mm, 180 nm campus at 2300 W. Buckskin Rd, Pocatello, ID (Fab 10 + clean-linked Fab 9 + utility plant)">Pocatello, ID (1:1) <span class="kbd">P</span></button>
+          </div>
+
           <div class="toolbar-group" role="group" aria-label="Building level">
             <span class="toolbar-lbl">Level</span>
             <button type="button" class="t-btn active" id="btn-floor-l1">L1 Full Plant (12 Bays)</button>
@@ -812,6 +852,16 @@
             <button type="button" class="t-btn" id="btn-toggle-compare" aria-pressed="false" title="Overlay ghosted 300 mm ceiling OHT rails and high-WIP FOUP queues that our lean fab eliminates">
               vs. 300 mm Fab <span class="kbd">C</span>
             </button>
+          </div>
+        </div>
+
+        <div class="pocatello-reality-bar" id="pocatello-reality-bar" role="region" aria-label="Pocatello brownfield site fit">
+          <div>
+            <strong>1:1 Brownfield Fit Check · 2300 W. Buckskin Rd, Pocatello, Idaho</strong> — Exterior building walls follow public <a href="https://www.openstreetmap.org/way/610295141" target="_blank" rel="noopener">OpenStreetMap polygons</a> for <strong>Fab 10</strong> (opened 1997 for 200 mm submicron wafers; ~175,000 sq ft across <code>L1</code> + <code>B1</code> with a 40,000 sq ft cleanroom) and clean-linked <strong>Fab 9</strong> (bringing primary cleanroom to <strong>57,000+ sq ft</strong> + 16,000 sq ft expansion, plus an existing <strong>7,000 sq ft probe &amp; test cleanroom</strong> and <strong>prototype assembly lab</strong>). <em>Internal bay partitions are an illustrative fit — interior blueprints are not public, and we have made no offer on the site</em> (<a href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/pocatello-site.md" target="_blank" rel="noopener">site notes &amp; risks</a>).
+          </div>
+          <div class="pocatello-kpis">
+            <span><span class="swatch" style="background:#38bdf8"></span><strong>Fits cleanly:</strong> Bays 0–6 use ~37,900 of 57,000+ sq ft main cleanroom; Bay 7 &amp; Bay 8 match the 7,000 sq ft probe lab &amp; assembly lab</span>
+            <span><span class="swatch" style="background:#f43f5e"></span><strong>Real-world friction:</strong> 554,000+ sq ft on 31 acres (~11× our building need → upkeep cost), idle since spring 2026 layoffs, remaining tools &amp; utility health unverified</span>
           </div>
         </div>
 
@@ -833,6 +883,7 @@
                 </div>
                 <div class="vp-cam-btns">
                   <button type="button" class="vp-mini-btn" id="btn-cam-overview" title="Bird's-eye floor overview">Overview</button>
+                  <button type="button" class="vp-mini-btn" id="btn-cam-fab10" title="Zoom into two-level Fab 10 200 mm wafer core" style="display:none;">Fab 10 Core</button>
                   <button type="button" class="vp-mini-btn" id="btn-cam-corridor" title="Eye-level central corridor view">Aisle Eye-Level</button>
                 </div>
               </div>
@@ -841,7 +892,7 @@
             <div class="minimap-card">
               <div class="minimap-head">
                 <span class="minimap-title" id="minimap-title">L1 Full-Plant Map · Tap Any Bay</span>
-                <span class="minimap-note">West Receiving &amp; Mask Shop → Wafer core (<span data-plan="exposures">20</span> exposures) → East Tartan Saw, COB &amp; Shipping</span>
+                <span class="minimap-note" id="minimap-note">West Receiving &amp; Mask Shop → Wafer core (<span data-plan="exposures">20</span> exposures) → East Tartan Saw, COB &amp; Shipping</span>
               </div>
               <svg id="minimap-svg" viewBox="0 0 960 360" role="img" aria-label="Clickable 12-bay floorplan map of the concept fab"></svg>
               <div class="mobile-bay-grid" id="mobile-bay-grid" aria-label="Quick bay selector"></div>
@@ -1173,6 +1224,6 @@
   </footer>
 
   <script type="module" src="./js/nav.js?v=20261218b"></script>
-  <script type="module" src="./js/fab-tour.js?v=4334a37ef4"></script>
+  <script type="module" src="./js/fab-tour.js?v=23633a9a29"></script>
 </body>
 </html>
