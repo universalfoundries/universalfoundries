@@ -575,6 +575,7 @@ def evaluate_fab_profitability() -> tuple[dict[str, list[float]], list[Profitabi
     shared_half = next(r for r in prod_rows if r.rung.startswith("Rung 3") and r.tier == "half")
     ded_first = next(r for r in prod_rows if r.rung == "Rung 4: Dedicated 25w first run" and r.tier == "full")
     ded_reord = next(r for r in prod_rows if r.rung == "Rung 4: Dedicated 25w re-order" and r.tier == "full")
+    bare_reord = next(r for r in prod_rows if r.tier == "quarter_bare")
 
     # Blended Rung 2 infill slot (mature yield: 40% Full, 35% Half, 25% Quarter across sold infill slots)
     infill_weights = {"full": 0.40, "half": 0.35, "quarter": 0.25}
@@ -677,6 +678,20 @@ def evaluate_fab_profitability() -> tuple[dict[str, list[float]], list[Profitabi
             "bg_shared": 32,
             "bg_ded_first": 16,
             "bg_ded_reord": 24,
+            "bg_bare_reord": 0,
+        },
+        {
+            "key": "steady_360_max_single_slx",
+            "label": "Stage 3d: Full 360 runs/yr, 70% fill — Startup mix + Infill + 108 bg cassettes (1-SLX max)",
+            "runs": 360,
+            "fill": 0.70,
+            "mix": startup_mix,
+            "stage": "mature",
+            "infill_sell_share": 0.90,  # ~10.8 of 12 daily non-experiment spare slots sold to infill
+            "bg_shared": 32,
+            "bg_ded_first": 16,
+            "bg_ded_reord": 24,
+            "bg_bare_reord": 36,  # Bay 1 N2-vault consumer bare-KGD re-orders (0 new SLX plates)
         },
     ]
 
@@ -725,7 +740,9 @@ def evaluate_fab_profitability() -> tuple[dict[str, list[float]], list[Profitabi
         # Production Rungs 3 & 4: background 25-wafer cassettes (50/50 Full & Half on Rung 3 shared reticles)
         sh_c = sp["bg_shared"]
         df_c = sp["bg_ded_first"]
-        dr_c = sp["bg_ded_reord"]
+        dr_c = sp["bg_ded_reord"] + sp.get("bg_bare_reord", 0)
+        dr_full_c = sp["bg_ded_reord"]
+        dr_bare_c = sp.get("bg_bare_reord", 0)
 
         def cass_rev_net(row: ProductionCassetteRow) -> tuple[float, float]:
             chips = row.delivered_chips_per_customer_early if use_early else row.delivered_chips_per_customer_mature
@@ -737,9 +754,10 @@ def evaluate_fab_profitability() -> tuple[dict[str, list[float]], list[Profitabi
         r_sh_h, n_sh_h = cass_rev_net(shared_half)
         r_df, n_df = cass_rev_net(ded_first)
         r_dr, n_dr = cass_rev_net(ded_reord)
+        r_br, n_br = cass_rev_net(bare_reord)
 
-        bg_rev = sh_c * 0.5 * (r_sh_f + r_sh_h) + df_c * r_df + dr_c * r_dr
-        bg_net = sh_c * 0.5 * (n_sh_f + n_sh_h) + df_c * n_df + dr_c * n_dr
+        bg_rev = sh_c * 0.5 * (r_sh_f + r_sh_h) + df_c * r_df + dr_full_c * r_dr + dr_bare_c * r_br
+        bg_net = sh_c * 0.5 * (n_sh_f + n_sh_h) + df_c * n_df + dr_full_c * n_dr + dr_bare_c * n_br
         bg_dir = bg_rev - bg_net
 
         prod_rev = infill_rev + bg_rev
@@ -886,7 +904,7 @@ def print_report(rep: dict[str, Any]) -> None:
     )
     print(
         f"{'Operating scenario':<56}{'Rev':>8}{'Proto net':>11}{'Prod net':>10}{'Total net':>11}"
-        f"{'vs SEA 10xAI':>16}{'vs SEA today':>16}{'vs Poc 10xAI':>16}"
+        f"{'vs SEA 10xAI':>20}{'vs SEA today':>20}{'vs Poc 10xAI':>20}"
     )
     for s in rep["fab_profitability_scenarios"]:
         sv = s["surplus_or_gap_vs_baselines_usd"]
@@ -899,7 +917,7 @@ def print_report(rep: dict[str, Any]) -> None:
             f"{'$' + format(s['proto_contribution_usd']/1e6, '.1f') + 'M':>11}"
             f"{'$' + format(s['production_contribution_usd']/1e6, '.1f') + 'M':>10}"
             f"{'$' + format(s['total_net_contribution_usd']/1e6, '.1f') + 'M':>11}"
-            f"{s_ai:>16}{s_td:>16}{p_ai:>16}"
+            f"{s_ai:>20}{s_td:>20}{p_ai:>20}"
         )
 
 

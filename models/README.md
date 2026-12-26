@@ -91,6 +91,9 @@ Compares Pocatello, ID (<1 yr cold, 554k sq ft) and Eugene, OR (~18 yrs cold, 1.
 ### 26. Places to Build (`north_america_sites.py`)
 Compares the cost of our 85-tool fab in Quebec, Mexico, India and Southeast Asia with Pocatello and a new US building, and how the gap changes as AI cuts staff. Only pay, power and other yearly costs differ by country. See [`docs/north-america-sites.md`](../docs/north-america-sites.md) and [`docs/where-to-build.md`](../docs/where-to-build.md).
 
+### 27. Four-Rung 5-Wafer / 20-COB Product Ladder & Fab Profitability (`product_ladder.py`)
+Models unit costs, smart-KGD prober hours, mixed-queue turnaround, single-SLX plate limits, and annual operating cash-flow break-even when daily shuttles ship 20 tested `0.1"` castellated COB modules on priority 5-wafer runs and graduate designs into daily 5-wafer shuttle infill (`$0` mask/wafer NRE) and background 25-wafer shared or dedicated production cassettes (`Bay 1` `N₂`-vault re-orders). See [`docs/product-ladder.md`](../docs/product-ladder.md).
+
 ## Running the Models
 
 ```bash

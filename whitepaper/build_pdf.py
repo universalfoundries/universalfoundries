@@ -54,24 +54,25 @@ CHAPTERS: list[tuple[str, str]] = [
     ("28. Fifty Chips in Thirty Days", "fifty-chips-thirty-days.md"),
     ("29. Does the 30-Day Plan Survive the Evidence?", "small-fab-evidence.md"),
     ("30. Trading Days for Chips", "speed-curve.md"),
-    ("31. What the Spare Parts Would Cost", "spare-parts.md"),
-    ("32. Tools We May Have Missed, and Splitting Wet Benches Four Ways", "equipment-gaps.md"),
-    ("33. How Many People the Fab Needs", "fab-staffing.md"),
-    ("34. Our Process Flow: Second Draft", "process-flow.md"),
-    ("35. Our First Process Experiment: Test Plan", "first-experiment.md"),
-    ("36. Walking Through the Concept Fab", "fab-walkthrough.md"),
-    ("37. Open Fab Budget: What It Costs & What It Buys", "public-fab-budget.md"),
-    ("38. Who Could Fill the Fab", "maker-demand.md"),
-    ("39. Evidence of Public Value", "public-value-evidence.md"),
-    ("40. Which Process Node", "node-tradeoff.md"),
-    ("41. Which Fab Could We Actually Get", "fab-shortlist.md"),
-    ("42. An Empty 180 nm Fab in Pocatello, Idaho", "pocatello-site.md"),
-    ("43. Two Empty US Fabs, and What Oversized Buildings Cost to Keep", "eugene-and-brownfield-costs.md"),
-    ("44. Could We Build in Canada or Mexico", "north-america-sites.md"),
-    ("45. Idaho, Southeast Asia or India", "where-to-build.md"),
-    ("46. Questions for a Fab Engineer", "engineer-questions.md"),
-    ("47. What Public Sources Say About Those Questions", "engineer-question-research.md"),
-    ("48. Reviewing This Whitepaper with an LLM", "review-guide.md"),
+    ("31. From Twenty Prototype Modules to Production: A Four-Rung Product Ladder", "product-ladder.md"),
+    ("32. What the Spare Parts Would Cost", "spare-parts.md"),
+    ("33. Tools We May Have Missed, and Splitting Wet Benches Four Ways", "equipment-gaps.md"),
+    ("34. How Many People the Fab Needs", "fab-staffing.md"),
+    ("35. Our Process Flow: Second Draft", "process-flow.md"),
+    ("36. Our First Process Experiment: Test Plan", "first-experiment.md"),
+    ("37. Walking Through the Concept Fab", "fab-walkthrough.md"),
+    ("38. Open Fab Budget: What It Costs & What It Buys", "public-fab-budget.md"),
+    ("39. Who Could Fill the Fab", "maker-demand.md"),
+    ("40. Evidence of Public Value", "public-value-evidence.md"),
+    ("41. Which Process Node", "node-tradeoff.md"),
+    ("42. Which Fab Could We Actually Get", "fab-shortlist.md"),
+    ("43. An Empty 180 nm Fab in Pocatello, Idaho", "pocatello-site.md"),
+    ("44. Two Empty US Fabs, and What Oversized Buildings Cost to Keep", "eugene-and-brownfield-costs.md"),
+    ("45. Could We Build in Canada or Mexico", "north-america-sites.md"),
+    ("46. Idaho, Southeast Asia or India", "where-to-build.md"),
+    ("47. Questions for a Fab Engineer", "engineer-questions.md"),
+    ("48. What Public Sources Say About Those Questions", "engineer-question-research.md"),
+    ("49. Reviewing This Whitepaper with an LLM", "review-guide.md"),
 ]
 
 OUT_MD = ROOT / "site" / "downloads" / "Universal-Foundries-Whitepaper.md"
@@ -101,6 +102,7 @@ MODEL_RUNS: list[tuple[str, list[str]]] = [
     ("E9d6. The 30-Day Plan with Safer Inputs", ["models/safer_fab.py"]),
     ("E9d7. Spare Parts, Donor Carcasses & Pre-Tested Module Pool", ["models/spare_parts.py"]),
     ("E9d8. Four-Way Wet Benches & Three Omitted Auxiliary Tool Groups", ["models/equipment_gaps.py"]),
+    ("E9d9. Four-Rung 5-Wafer / 20-COB Product Ladder & Fab Profitability", ["models/product_ladder.py"]),
     ("E9e. Staff by Role", ["models/fab_staffing.py"]),
     ("E10. Open Fab Budget at Today's Pace", ["models/public_fab_budget.py"]),
     ("E11. Open Fab Budget with a Tenfold AI Gain", ["models/public_fab_budget.py", "--speedup", "10"]),
@@ -242,7 +244,7 @@ def build_html(model_outputs: list[tuple[str, str]]) -> str:
       <div class="cover-pillars">
         <h3>Inside This Document</h3>
         <ul>
-          <li><strong>The current plan (chapters 23–38):</strong> an 85-tool, 180 nm fab in an existing cleanroom ($213–671M to open, or $170–519M with a tenfold AI gain), making shared runs of 10 wafers, or 5 for express, with our own open process. Earlier chapters describe larger, acquired fabs and 25- or 50-wafer runs.</li>
+          <li><strong>The current plan (chapters 23–39):</strong> an 85-tool, 180 nm fab in an existing cleanroom ($213–671M to open, or $170–519M with a tenfold AI gain), making shared runs of 10 wafers, or 5 for express, with our own open process. Earlier chapters describe larger, acquired fabs and 25- or 50-wafer runs.</li>
           <li><strong>The "JLCPCB of Semiconductors" model:</strong> standardized-tile MPW, zero-idle-silicon experiment flywheel, and small-batch graduation ladder.</li>
           <li><strong>Lean heterogeneous fab operations:</strong> 501(c)(3) donated vintage 200 mm tools, low cassette automation, KGD probe sorting, and Year 3–5 cleanroom humanoids.</li>
           <li><strong>Captive 180/130 nm photomask shop:</strong> real physics of template masks vs. frozen reusable layers + Mycronic SLX shift-math TCO crossover.</li>

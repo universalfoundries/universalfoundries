@@ -52,6 +52,7 @@
 | [`docs/fifty-chips-thirty-days.md`](docs/fifty-chips-thirty-days.md) | **Fifty chips in thirty days:** the tools, staff and money for 5-wafer runs of 3.3 V chips, and a plan for the days outside the line |
 | [`docs/small-fab-evidence.md`](docs/small-fab-evidence.md) | **Does the 30-day plan survive the evidence?** What public sources say about small fast lots and old tools, and the 85 tools and spares it now needs |
 | [`docs/speed-curve.md`](docs/speed-curve.md) | **Trading days for chips:** why 10 wafers is our standard run and 5 the express option, with days and cost per chip for each |
+| [`docs/product-ladder.md`](docs/product-ladder.md) | **From twenty prototype modules to production:** four-rung product ladder (5-wafer / 20-castellated-COB priority prototypes → daily 5-wafer shuttle infill → background 25-wafer shared & dedicated cassettes), mixed-queue turnaround, single-SLX plate budget, and annual fab operating break-even |
 | [`docs/spare-parts.md`](docs/spare-parts.md) | **What the spare parts would cost:** standardizing 85 tools onto 15 chassis families, 18 unhooked donor carcasses in dry storage plus a 62-unit pre-tested module pool, and why deep spares beat buying 91 live tools |
 | [`docs/equipment-gaps.md`](docs/equipment-gaps.md) | **Tools we may have missed, and splitting wet benches four ways:** Stanford four-class wet-bench separation (8–9 benches) plus post-metal solvent spray, UV resist cure, and cassette washers (94–95 tools, still fitting inside Pocatello `Fab 10`) |
 | [`docs/fab-staffing.md`](docs/fab-staffing.md) | **How many people the fab needs:** staff by role, checked against real fabs |
@@ -129,6 +130,9 @@ python3 models/equipment_gaps.py
 
 # Compare Pocatello, ID vs. Eugene, OR brownfield shells, mothballing & cold-restart NPV
 python3 models/brownfield_sites.py
+
+# Four-rung 5-wafer/20-COB product ladder, mixed-queue turnaround & fab profitability
+python3 models/product_ladder.py
 
 # Output machine-readable JSON
 python3 models/foundry_model.py --json
