@@ -1,6 +1,7 @@
 {
-  "version": "0.29.59",
-  "commit": "e1a3202",
+  "version": "0.31.4",
+  "commit": "1d18a02b",
+  "tag": "v0.31.4",
   "layout_version": 2,
   "dev": false,
   "filtered": false,
