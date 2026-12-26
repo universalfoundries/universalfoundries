@@ -1,0 +1,289 @@
+{
+  "_meta": {
+    "status": "DRAFT - public-source comparison of real US 200 mm brownfield building shells (Pocatello, ID vs. Eugene, OR) against right-sized greenfield and leased shells, plus excess-shell mothballing and cold-restart cost model (25 December 2026).",
+    "currency": "USD",
+    "public_boundary": "Strictly public sources only per SCOPE.md (OpenStreetMap Overpass building polygons, Evertiq, Cleanroom Technology, ATREG public press releases, OPB, KLCC, Idaho State Journal, SEC filings, EWEB and Idaho Power published industrial tariffs, LBNL cleanroom energy benchmarks, and commercial/industrial vacant-building carrying benchmarks). No confidential broker CIMs, teasers, or quotes.",
+    "basis_discipline": "campuses and electric_tariffs record cited primary public facts; acquisition_usd, restart_breakdown_pre_contingency_usd, and carrying_rates_usd_per_sqft_year are illustrative engineering ranges to be refined."
+  },
+  "horizon": {
+    "operating_years": 10,
+    "real_discount_rate": 0.05,
+    "ai_physical_delay_divisor": 2.0,
+    "ai_delay_note": "Physical UPW sanitization, chiller manufacturing lead times, ballroom bulkhead construction, and environmental discharge permits cannot shrink tenfold with AI; under the 10x AI scenario we halve extra cold-restart schedule drag rather than dividing by 10."
+  },
+  "active_fab_power": {
+    "average_mw": [2.2, 3.5],
+    "load_factor": 0.85,
+    "hours_per_year": 8760,
+    "basis": "placeholder",
+    "note": "38,000-40,500 sq ft active ISO 5/6 cleanroom HVAC, chillers, UPW, CDA, vacuum backing pumps, and scrubbers (~1.4-2.1 MW continuous, ~300-450 kWh/sq ft/yr per LBNL cleanroom benchmarks) plus 85 wafer tools and 15 mask/probe/COB stations idling between 360 five-wafer runs/yr (~0.8-1.4 MW)."
+  },
+  "electric_tariffs": {
+    "us_industrial_reference": {
+      "label": "US industrial average / multi-tenant park reference",
+      "kind": "flat",
+      "energy_usd_per_kwh": [0.085, 0.115],
+      "basis": "sourced",
+      "source": "US EIA Electric Power Monthly industrial sector average (~8.2-8.5 c/kWh national average to ~11.5 c/kWh mid-cost semiconductor states)."
+    },
+    "idaho_power_schedule_19": {
+      "label": "Idaho Power Schedule 19 (Large Power Service, Primary TOU >= 1 MW)",
+      "kind": "idaho_power_19",
+      "service_usd_per_month": 450.0,
+      "basic_usd_per_kw_month": 2.32,
+      "demand_summer_usd_per_kw_month": 15.65,
+      "demand_nonsummer_usd_per_kw_month": 12.68,
+      "summer_months": 4,
+      "blended_tou_energy_usd_per_kwh": [0.0395, 0.0435],
+      "pca_usd_per_kwh": 0.005392,
+      "basis": "sourced",
+      "source": "https://www.idahopower.com/accounts-service/understand-your-bill/pricing/idaho-pricing/business/schedule-19/ (Primary TOU: $450/mo + $2.32/kW basic; $13.51/kW + $2.14/kW summer demand Jun-Sep, $12.68/kW non-summer Oct-May; 3.60-5.37 c/kWh TOU energy + 0.5392 c/kWh PCA)."
+    },
+    "eweb_schedule_g3_primary": {
+      "label": "Eugene Water & Electric Board (EWEB) Schedule G-3 Primary (501-10,000 kW)",
+      "kind": "eweb_g3",
+      "basic_usd_per_month": [3337.0, 3467.0],
+      "demand_free_kw": 300.0,
+      "demand_usd_per_kw_month": [9.90, 10.29],
+      "energy_usd_per_kwh": [0.0612, 0.0636],
+      "basis": "sourced",
+      "source": "https://www.eweb.org/documents/board-meetings/2024/11-12-24/m10_2025_proposed_budgets_and_prices.pdf and Dec 2025 Resolution No. 2522 (+3.9% 2026 adjustment: https://www.eweb.org/documents/board-meetings/2025/12-02-25/m12c_no_2522_2026_electric_prices.pdf)."
+    }
+  },
+  "carrying_rates_usd_per_sqft_year": {
+    "idle_cleanroom_mothballed": {
+      "range": [4.0, 9.0],
+      "basis": "placeholder",
+      "note": "Partitioned cleanroom shell with FFUs turned down to 5-10% positive-pressure trickle to prevent condensation/mold and filter media sag, plus fire suppression, roof/plenum checks, vacant-facility insurance, and property tax."
+    },
+    "idle_cleanroom_conditioned": {
+      "range": [18.0, 38.0],
+      "basis": "placeholder",
+      "note": "Unpartitioned idle cleanroom left on 24/7 ISO 5/6 recirculation and chilled-water humidity control (150-450 kWh/sq ft/yr per LBNL-50219 cleanroom energy benchmarks, plus filter/chiller upkeep, insurance, and tax)."
+    },
+    "nonclean_mothballed_pocatello": {
+      "range": [1.5, 3.4],
+      "basis": "placeholder",
+      "note": "Drained/winterized legacy office and warehouse wings on 31 acres in Bannock County, ID: minimum 45-50 F freeze protection, roof and sprinkler upkeep, security patrols, vacant-property insurance ($0.25-0.85/sq ft), and property taxes ($0.45-1.10/sq ft)."
+    },
+    "nonclean_mothballed_eugene": {
+      "range": [1.75, 3.9],
+      "basis": "placeholder",
+      "note": "Drained/winterized 3-story sub-fab, CUP, interstitial, and office halls across 197 acres in Lane County, OR: roof/drainage upkeep on 345k sq ft roof deck, 197-acre perimeter security, vacant-property insurance, and Oregon E-1 industrial property taxes."
+    },
+    "nonclean_conditioned": {
+      "range": [5.5, 10.5],
+      "basis": "placeholder",
+      "note": "Heated, cooled, ventilated, and lit commercial/industrial building space (BOMA/IFMA industrial-office operating range)."
+    }
+  },
+  "campuses": {
+    "pocatello_id": {
+      "name": "Former AMI / onsemi / LA Semiconductor 200 mm Campus",
+      "address": "2300 W. Buckskin Road, Pocatello, ID 83201",
+      "coordinates": [42.8659, -112.4151],
+      "built_years": "1970s campus; 200 mm Fab 10 opened November 1997",
+      "closed_date": "Spring 2026 (~342 staff laid off in receivership)",
+      "years_idle_at_late_2026": 0.7,
+      "process_heritage": "200 mm (8-inch), 0.18-1.5 um CMOS/BCD/analog/mixed-signal; 2025 sale notice states lithography reaches 0.13 um",
+      "installed_tools_status": "Uncertain: Dec 2024 court order returned ~$118M of Macquarie-leased tools, though Sept 2025/2026 notices referenced remaining installed equipment; modeled conservatively as a shell",
+      "acres": 31,
+      "gross_building_sqft": 554000,
+      "gross_building_note": "2025 sale notice reports 554,000+ sq ft on 31 acres (onsemi SEC filings reported ~575,000 gross sq ft; 2003 AMI filings reported 443,000 sq ft before later warehouse additions).",
+      "total_cleanroom_sqft": 64000,
+      "wafer_cleanroom_sqft": 57000,
+      "fab10_cleanroom_sqft": 40000,
+      "probe_cleanroom_sqft": 7000,
+      "cleanroom_expansion_shell_sqft": 16000,
+      "substation_voltage_kv": 138,
+      "substation_capacity_note": "Dedicated dual-line 138 kV substation yard (46,449 sq ft, 470 m WNW)",
+      "historical_sales": [
+        {"year": 2022, "buyer": "LA Semiconductor (from onsemi)", "price_usd": 80000000, "note": "Operating fab with 342 staff and transitional wafer supply agreement"},
+        {"year": 2026, "buyer": "No qualified bids (FTI receivership -> Evergreen Advantage lender)", "price_usd": null, "note": "Stalled Sept 2026 sale against $37.5M secured lender claim"}
+      ],
+      "osm_buildings": [
+        {"osm_way": 610295141, "role": "Fab 10 (1997 two-level 200 mm submicron building, L1 + B1 sub-fab)", "footprint_sqft": 93704, "footprint_m2": 8705.4, "obb_m": [95.5, 112.0], "bbox": [42.864867, -112.41565, 42.865973, -112.414181]},
+        {"osm_way": 610295139, "role": "Clean-linked Fab 9, 7,000 sq ft probe cleanroom, prototype assembly lab & offices", "footprint_sqft": 144979, "footprint_m2": 13469.0, "obb_m": [97.9, 206.4], "bbox": [42.86606, -112.415116, 42.867451, -112.412963]},
+        {"osm_way": 610295149, "role": "Far-southeast warehouse & support building", "footprint_sqft": 57911, "footprint_m2": 5380.1, "obb_m": [99.7, 106.7], "bbox": [42.861524, -112.414546, 42.862443, -112.413106]},
+        {"osm_way": 610295153, "role": "Southeast warehouse & logistics building", "footprint_sqft": 42101, "footprint_m2": 3911.3, "obb_m": [46.9, 102.6], "bbox": [42.863274, -112.413484, 42.864234, -112.412713]},
+        {"osm_way": 610295145, "role": "East facilities & maintenance building", "footprint_sqft": 14496, "footprint_m2": 1346.7, "obb_m": [31.8, 45.5], "bbox": [42.865462, -112.412674, 42.865929, -112.412169]},
+        {"osm_way": 610295140, "role": "North campus annex", "footprint_sqft": 10749, "footprint_m2": 998.6, "obb_m": [28.7, 36.6], "bbox": [42.867383, -112.413331, 42.867783, -112.412773]},
+        {"osm_way": 610295144, "role": "Central utility / chiller plant east of Fab 10", "footprint_sqft": 10539, "footprint_m2": 979.1, "obb_m": [15.6, 67.3], "bbox": [42.86466, -112.414417, 42.865262, -112.413916]},
+        {"osm_way": 610295143, "role": "Bulk gas & chemical support building A", "footprint_sqft": 6622, "footprint_m2": 615.2, "obb_m": [23.7, 33.6], "bbox": [42.865996, -112.4139, 42.866287, -112.413449]},
+        {"osm_way": 610295142, "role": "Bulk gas & waste-treatment building B", "footprint_sqft": 4487, "footprint_m2": 416.9, "obb_m": [16.7, 27.1], "bbox": [42.866138, -112.413538, 42.866394, -112.413163]}
+      ],
+      "osm_power": [
+        {"osm_way": 591053340, "role": "Dedicated dual-line 138 kV electrical substation yard (470 m WNW)", "footprint_sqft": 46449, "footprint_m2": 4315.2, "obb_m": [61.2, 71.6], "voltage_kv": 138}
+      ],
+      "sources": [
+        "https://www.semiconductor-digest.com/la-semiconductor-launches-sale-process-for-domestic-wafer-fabrication-facility/",
+        "https://www.wirelessdesignonline.com/doc/ami-opens-8-inch-wafer-fab-facility-0001",
+        "https://www.idahostatejournal.com/news/local/nearly-a-year-into-receivership-la-semiconductors-pocatello-plant-sits-empty-as-sale-stalls-and/article_99afe0a5-ebbc-4d3a-84ef-505ba7c38417.html",
+        "https://www.openstreetmap.org/way/610295141"
+      ]
+    },
+    "eugene_or": {
+      "name": "Former Hyundai / Hynix / SK hynix 200 mm DRAM Campus",
+      "address": "1830 Willow Creek Circle, Eugene, OR 97402",
+      "coordinates": [44.0392, -123.1851],
+      "built_years": "1995-1998 ($1.2-1.5B Hyundai Electronics 200 mm DRAM build; opened 1998)",
+      "closed_date": "September 2008 (~1,400 Hynix staff laid off; wafer fab never reopened)",
+      "years_idle_at_late_2026": 18.2,
+      "process_heritage": "200 mm (8-inch) high-volume DRAM memory",
+      "installed_tools_status": "Stripped shell: zero semiconductor wafer-processing tools confirmed",
+      "acres": 197,
+      "gross_building_sqft": 1190000,
+      "gross_building_note": "OPB (Sept 2026) reports 1.19M sq ft on 197 acres across four lots; ATREG, Evertiq, and Cleanroom Technology (Oct 2026) round to ~1.2M sq ft across three floors on nearly 200 acres.",
+      "total_cleanroom_sqft": 170000,
+      "wafer_cleanroom_sqft": 120000,
+      "fab10_cleanroom_sqft": 120000,
+      "probe_cleanroom_sqft": 0,
+      "secondary_potential_cleanroom_sqft": 50000,
+      "cleanroom_expansion_shell_sqft": 0,
+      "ballroom_height_ft": 21,
+      "substation_voltage_kv": 115,
+      "substation_capacity_mw": 84,
+      "substation_capacity_note": "On-site 115 kV EWEB Hyundai Substation (way/982440460, 84 MW cited in property listings) fed by dual redundant underground 115 kV cables (Willow Creek - Hyundai 1 & 2) from EWEB/BPA Willow Creek Substation",
+      "zoning_restriction": "Zoned E-1 (Campus Employment); in September 2026 the City of Eugene formally ruled data centers prohibited under E-1 zoning, restricting buyers/subtenants to manufacturing and R&D.",
+      "historical_sales": [
+        {"year": 1998, "buyer": "Hyundai Electronics (original greenfield build)", "price_usd": 1500000000, "note": "Built for high-volume 200 mm DRAM"},
+        {"year": 2015, "buyer": "Avago Technologies (later Broadcom)", "price_usd": 21000000, "note": "Announced then abandoned retool after Broadcom merger"},
+        {"year": 2017, "buyer": "Corning (at auction)", "price_usd": 13390000, "note": "Left idle without manufacturing operations"},
+        {"year": 2020, "buyer": "Stratacache (at auction)", "price_usd": 6300000, "note": "Cleaned/renovated shell for micro-LED plan; listed for sale via ATREG in Sept-Oct 2026 after federal grant bids stalled"}
+      ],
+      "osm_buildings": [
+        {"osm_way": 417514357, "role": "Main 3-story 200 mm ballroom fab block (sub-fab + 120k sq ft 21-ft ballroom + interstitial fan deck)", "footprint_sqft": 243887, "footprint_m2": 22657.9, "obb_m": [98.3, 254.6], "bbox": [44.038348, -123.185686, 44.040639, -123.18446]},
+        {"osm_way": 417514355, "role": "South Central Utility Plant (CUP) block immediately north of Hyundai Substation", "footprint_sqft": 51237, "footprint_m2": 4760.1, "obb_m": [46.3, 103.3], "bbox": [44.037756, -123.185875, 44.038173, -123.184586]},
+        {"osm_way": 417514360, "role": "North multi-story administration & engineering wing", "footprint_sqft": 37387, "footprint_m2": 3473.3, "obb_m": [37.6, 102.3], "bbox": [44.040794, -123.185116, 44.041132, -123.18384]},
+        {"osm_way": 417514369, "role": "South bulk-gas & utility yard building alongside 115 kV substation", "footprint_sqft": 5145, "footprint_m2": 477.9, "obb_m": [9.0, 55.3], "bbox": [44.037064, -123.18513, 44.037561, -123.185018]},
+        {"osm_way": 417514366, "role": "East main-fab entry canopy / logistics roof", "footprint_sqft": 3029, "footprint_m2": 281.4, "obb_m": [8.2, 34.3], "bbox": [44.040452, -123.183959, 44.040526, -123.183531]},
+        {"osm_way": 1151607987, "role": "West chemical / waste-treatment pad outbuilding C", "footprint_sqft": 1219, "footprint_m2": 113.2, "obb_m": [12.0, 12.1], "bbox": [44.039145, -123.187669, 44.039254, -123.187518]},
+        {"osm_way": 1151607986, "role": "West chemical / waste-treatment pad outbuilding B", "footprint_sqft": 1179, "footprint_m2": 109.6, "obb_m": [8.4, 13.1], "bbox": [44.03928, -123.187628, 44.039398, -123.187521]},
+        {"osm_way": 1151607985, "role": "West chemical / waste-treatment pad outbuilding A", "footprint_sqft": 1162, "footprint_m2": 107.9, "obb_m": [11.7, 11.7], "bbox": [44.039426, -123.187667, 44.039532, -123.187519]},
+        {"osm_way": 417514362, "role": "Upper-level enclosed skybridge linking main fab block to north admin wing", "footprint_sqft": 905, "footprint_m2": 84.0, "obb_m": [4.9, 17.7], "bbox": [44.040637, -123.18508, 44.040797, -123.185019]}
+      ],
+      "osm_power": [
+        {"osm_way": 982440460, "role": "On-site EWEB Hyundai Substation (115 kV, 84 MW listed capacity)", "footprint_sqft": 36723, "footprint_m2": 3411.6, "obb_m": [41.1, 85.6], "voltage_kv": 115},
+        {"osm_way": 116419650, "role": "EWEB Willow Creek Substation (1.56 km east, tied to BPA 115 kV grid)", "footprint_sqft": 56602, "footprint_m2": 5258.5, "obb_m": [59.9, 88.0], "voltage_kv": 115},
+        {"osm_way": 982649028, "role": "Underground 115 kV cable 'Willow Creek - Hyundai 1' (~1.56 km)", "footprint_sqft": 0, "footprint_m2": 0.0, "obb_m": [283.1, 1564.7], "voltage_kv": 115},
+        {"osm_way": 982649029, "role": "Underground 115 kV cable 'Willow Creek - Hyundai 2' (~1.59 km)", "footprint_sqft": 0, "footprint_m2": 0.0, "obb_m": [282.1, 1586.1], "voltage_kv": 115}
+      ],
+      "sources": [
+        "https://evertiq.com/design/2026-10-14-former-sk-hynix-200mm-fab-in-oregon-up-for-sale",
+        "https://cleanroomtechnology.com/former-sk-hynix-semiconductor-fab-with-170-000-sqft",
+        "https://www.opb.org/article/2026/09/25/eugene-stratacache-hynix-building-sale/",
+        "https://www.klcc.org/politics-government/2026-09-09/eugene-says-zoning-doesnt-allow-data-centers-at-former-hyundai-hynix-campus",
+        "https://bendbulletin.com/2020/03/03/shuttered-hynix-factory-in-eugene-again-up-for-auction/",
+        "https://www.openstreetmap.org/way/417514357"
+      ]
+    }
+  },
+  "options": [
+    {
+      "id": "new_greenfield",
+      "label": "1. New right-sized building (55k sq ft)",
+      "short_label": "New right-sized (55k sq ft)",
+      "base_case": "new_site",
+      "tariff": "us_industrial_reference",
+      "total_sqft": 55000,
+      "acres": 8,
+      "active_cleanroom_sqft": 38000,
+      "active_support_sqft": 17000,
+      "idle_cleanroom_sqft": 0,
+      "excess_nonclean_sqft": 0,
+      "acquisition_usd": [0, 0],
+      "restart_breakdown_pre_contingency_usd": {
+        "upw_sanitization_or_rebuild": [0, 0],
+        "chillers_hvac_scrubbers_power": [0, 0],
+        "cleanroom_partitions_and_mothball_prep": [0, 0],
+        "environmental_aai_and_permitting": [0, 0]
+      },
+      "schedule_delay_years": [0.0, 0.0],
+      "annual_lease_usd": [0, 0],
+      "nonclean_mothball_rate_key": null,
+      "sublease_candidate_sqft": 0,
+      "sublease_net_recovery_usd_per_sqft_year": [0.0, 0.0],
+      "note": "Purpose-built 55,000 sq ft compact 12-bay plant from used_tool_fab.py ('new_site'): zero excess shell drag and brand-new utilities, at full greenfield capital and 4-6 yr build time (+$84-224M to open in Southeast Asia, +$102-247M in the US at 189 staff, or +$71-194M with 10x AI vs. an idealized existing cleanroom)."
+    },
+    {
+      "id": "leased_carveout",
+      "label": "2. Right-sized leased / carved-out shell (70k sq ft)",
+      "short_label": "Leased carve-out (70k sq ft)",
+      "base_case": "existing_cleanroom",
+      "tariff": "us_industrial_reference",
+      "total_sqft": 70000,
+      "acres": 5,
+      "active_cleanroom_sqft": 38000,
+      "active_support_sqft": 17000,
+      "idle_cleanroom_sqft": 5000,
+      "excess_nonclean_sqft": 10000,
+      "acquisition_usd": [0, 0],
+      "restart_breakdown_pre_contingency_usd": {
+        "upw_sanitization_or_rebuild": [0, 0],
+        "chillers_hvac_scrubbers_power": [1000000, 3000000],
+        "cleanroom_partitions_and_mothball_prep": [750000, 2000000],
+        "environmental_aai_and_permitting": [250000, 1000000]
+      },
+      "schedule_delay_years": [0.0, 0.0],
+      "annual_lease_usd": [1120000, 2100000],
+      "nonclean_mothball_rate_key": null,
+      "sublease_candidate_sqft": 0,
+      "sublease_net_recovery_usd_per_sqft_year": [0.0, 0.0],
+      "note": "Illustrative 70,000 sq ft (midpoint of 60,000-80,000 sq ft) semiconductor-ready bay leased at $16-30/sq ft/yr NNN ($1.12-2.10M/yr, including 15,000 sq ft buffer) inside a multi-tenant tech park or host IDM campus. Lowest cost if available, but standalone landlords rarely permit toxic hydrides, waffle sub-fabs, and AWN outside an existing fab host."
+    },
+    {
+      "id": "pocatello_id",
+      "label": "3. Pocatello, ID (554k sq ft, <1 yr cold)",
+      "short_label": "Pocatello, ID (554k sq ft)",
+      "campus_key": "pocatello_id",
+      "base_case": "existing_cleanroom",
+      "tariff": "idaho_power_schedule_19",
+      "total_sqft": 554000,
+      "acres": 31,
+      "active_cleanroom_sqft": 40500,
+      "active_support_sqft": 15000,
+      "idle_cleanroom_sqft": 23500,
+      "excess_nonclean_sqft": 475000,
+      "acquisition_usd": [8000000, 25000000],
+      "restart_breakdown_pre_contingency_usd": {
+        "upw_sanitization_or_rebuild": [1500000, 5000000],
+        "chillers_hvac_scrubbers_power": [2500000, 8000000],
+        "cleanroom_partitions_and_mothball_prep": [2000000, 5500000],
+        "environmental_aai_and_permitting": [1000000, 3500000]
+      },
+      "schedule_delay_years": [0.25, 0.5],
+      "annual_lease_usd": [0, 0],
+      "nonclean_mothball_rate_key": "nonclean_mothballed_pocatello",
+      "sublease_candidate_sqft": 200000,
+      "sublease_net_recovery_usd_per_sqft_year": [2.0, 3.5],
+      "note": "Uses ~37,900 sq ft of Fab 10's 40,000 sq ft two-level 200 mm cleanroom plus ~2,600 sq ft of Fab 9's 7,000 sq ft probe cleanroom (40,500 sq ft active cleanroom) and 15,000 sq ft of docks/assembly/vaults, turning down 23,500 sq ft of spare cleanroom and mothballing 475,000 sq ft of legacy wings. Idle <1 yr since spring 2026."
+    },
+    {
+      "id": "eugene_or",
+      "label": "4. Eugene, OR (1.19M sq ft, ~18 yrs cold)",
+      "short_label": "Eugene, OR (1.19M sq ft)",
+      "campus_key": "eugene_or",
+      "base_case": "existing_cleanroom",
+      "tariff": "eweb_schedule_g3_primary",
+      "total_sqft": 1190000,
+      "acres": 197,
+      "active_cleanroom_sqft": 40500,
+      "active_support_sqft": 15000,
+      "idle_cleanroom_sqft": 129500,
+      "excess_nonclean_sqft": 1005000,
+      "acquisition_usd": [6000000, 20000000],
+      "restart_breakdown_pre_contingency_usd": {
+        "upw_sanitization_or_rebuild": [8000000, 22000000],
+        "chillers_hvac_scrubbers_power": [12000000, 32000000],
+        "cleanroom_partitions_and_mothball_prep": [6000000, 16000000],
+        "environmental_aai_and_permitting": [1500000, 4500000]
+      },
+      "schedule_delay_years": [0.75, 1.5],
+      "annual_lease_usd": [0, 0],
+      "nonclean_mothball_rate_key": "nonclean_mothballed_eugene",
+      "sublease_candidate_sqft": 110000,
+      "sublease_net_recovery_usd_per_sqft_year": [2.5, 4.5],
+      "note": "Carves 40,500 sq ft out of a 120,000 sq ft, 21-ft-high DRAM ballroom (+50,000 sq ft secondary cleanroom), leaving 129,500 sq ft idle cleanroom and 1,005,000 sq ft of 3-story halls on 197 acres (~21.4x our needed building area). Idle 18 years since Sept 2008: requires replacement UPW/chiller skids and full-height ballroom plenum walls."
+    }
+  ]
+}

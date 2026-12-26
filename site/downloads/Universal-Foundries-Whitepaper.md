@@ -1,6 +1,6 @@
 # Universal Foundries — Technical & Economic Whitepaper (Markdown edition)
 
-> Generated 2026-12-25 from https://github.com/universalfoundries/universalfoundries (rev `88431d0`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
+> Generated 2026-12-25 from https://github.com/universalfoundries/universalfoundries (rev `e566c02`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
 
 > Reviewing this with an LLM? Start at the last chapter, "Reviewing This Whitepaper with an LLM".
 
@@ -36,18 +36,22 @@
 - 28. Fifty Chips in Thirty Days
 - 29. Does the 30-Day Plan Survive the Evidence?
 - 30. Trading Days for Chips
-- 31. How Many People the Fab Needs
-- 32. Our Process Flow: Second Draft
-- 33. Our First Process Experiment: Test Plan
-- 34. Walking Through the Concept Fab
-- 35. Open Fab Budget: What It Costs & What It Buys
-- 36. Who Could Fill the Fab
-- 37. Evidence of Public Value
-- 38. Which Process Node
-- 39. Which Fab Could We Actually Get
-- 40. Questions for a Fab Engineer
-- 41. What Public Sources Say About Those Questions
-- 42. Reviewing This Whitepaper with an LLM
+- 31. What the Spare Parts Would Cost
+- 32. Tools We May Have Missed, and Splitting Wet Benches Four Ways
+- 33. How Many People the Fab Needs
+- 34. Our Process Flow: Second Draft
+- 35. Our First Process Experiment: Test Plan
+- 36. Walking Through the Concept Fab
+- 37. Open Fab Budget: What It Costs & What It Buys
+- 38. Who Could Fill the Fab
+- 39. Evidence of Public Value
+- 40. Which Process Node
+- 41. Which Fab Could We Actually Get
+- 42. An Empty 180 nm Fab in Pocatello, Idaho
+- 43. Two Empty US Fabs, and What Oversized Buildings Cost to Keep
+- 44. Questions for a Fab Engineer
+- 45. What Public Sources Say About Those Questions
+- 46. Reviewing This Whitepaper with an LLM
 - Appendix: Live Python Model Outputs
 
 
@@ -3502,7 +3506,7 @@ At 52 runs a year, we assume three wafers in the line for each customer wafer.
 | Without them | 91 | 27 | 30 | $218–690M |
 
 - **The two extra tools** are a third tungsten deposition tool and a third overlay microscope. Other choices came close, so do not read much into which two.
-- **Neither price includes the spare parts.** We have no quote. Buying a second machine of a model just for its parts is one way.
+- **Neither price includes the spare parts.** We have no quote. Buying a second machine of a model just for its parts is one way ([first price and floor-space estimate](https://github.com/universalfoundries/universalfoundries/blob/main/docs/spare-parts.md)).
 - **Buy fewer models, and more of each.** Then one set of spares covers several tools.
 
 ## What it costs
@@ -3538,7 +3542,7 @@ One full-tile design, with 70% of slots sold, at today's staffing:
 | Canon FPA-3000 steppers | **Take care.** Canon says [parts and software support are ending](https://csmantech.org/wp-content/acfrcwduploads/field_5e8cddf5ddd10/post_1341/016.5_S16_P5_TAKESHITA.pdf) |
 | Older measurement tools | **Check the software first.** Berkeley scrapped a line-width microscope because its software was no longer supported |
 
-**Tools we may have missed:** a cleaner for wafer boxes, ultraviolet resist curing, and a solvent spray tool for use after metal etch. All three appear in an [Intel surplus list](https://www.intel.de/content/dam/doc/reference-guide/irc-fab-equipment-list.pdf). We should also confirm that we have a particle counter for bare wafers and a sheet-resistance mapper.
+**Tools we may have missed:** a cleaner for wafer boxes, ultraviolet resist curing, and a solvent spray tool for use after metal etch. All three appear in an [Intel surplus list](https://www.intel.de/content/dam/doc/reference-guide/irc-fab-equipment-list.pdf). We should also confirm that we have a particle counter for bare wafers and a sheet-resistance mapper. See [`equipment-gaps.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/equipment-gaps.md) for what adding them and splitting the wet benches four ways does to tool count, cost and turnaround.
 
 ## What it means for the process
 
@@ -3687,7 +3691,258 @@ python3 models/speed_curve.py
 
 ---
 
-<!-- Chapter 31. How Many People the Fab Needs — docs/fab-staffing.md -->
+<!-- Chapter 31. What the Spare Parts Would Cost — docs/spare-parts.md -->
+
+# What the Spare Parts Would Cost
+
+> **Status: Draft for critique (25 December 2026).** A first price and floor-space model for the donor machines and pre-tested spare modules that our [85-tool, 30-day plan](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md) assumes, from [`models/spare_parts.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/spare_parts.py) and [`models/spare_parts_assumptions.json`](https://github.com/universalfoundries/universalfoundries/blob/main/models/spare_parts_assumptions.json). Separates public secondary-market benchmarks from our own engineering guesses. No fab engineer has checked it, and we have no vendor quotes.
+
+**The question:** our 85-tool budget ([`used-tool-fab.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/used-tool-fab.md)) already allows **$5–15M** for start-up spare parts, but leaves out the donor machines and long-lead modules needed to cap multi-week breakdowns at one week. What would that extra stock cost, where would it sit, and is it cheaper than buying 91 working tools instead?
+
+## What we found
+
+1. **Standardizing the 85 live tools onto 15 chassis families lets 18 unhooked "as-is" donor machines back up the whole line.** Buying mixed brands lot-by-lot at auctions (~38 distinct models) would take about **36 donor machines** — doubling the donor bill, warehouse space, and open-control drivers.
+2. **The donor machines plus a pre-tested pool of critical modules add $2.45–6.89M in direct capital, or $3.07–9.65M with our 25–40% contingency.** That raises the money to open in an existing Southeast Asian cleanroom from **$213–671M** to **$216–681M** (or from **$170–519M** to **$173–529M** in our 10× AI case).
+3. **Deep spares beat buying 91 live tools (`$218–690M`, `+$5.6–18.4M` to open) on cost, space, speed, and obsolescence risk.** Six extra cleanroom tools cost **$250–500k each just to move and hook up**, add permanent cleanroom space and four staff, run three days slower at the 90th percentile on 10-wafer standard runs (36 days vs. 33), and still stall if an obsolete circuit board cannot be bought.
+4. **All 18 unhooked donor carcasses and the module test shop fit in about 4,510–5,885 sq ft of dry warehouse space — and zero ISO 5 cleanroom.** At an oversized brownfield campus like [Pocatello, Idaho](https://github.com/universalfoundries/universalfoundries/blob/main/docs/pocatello-site.md) (554,000+ sq ft of buildings), that is **about 1% of the roofed floor**, or roughly a third of its unused 16,000 sq ft expansion shell alone.
+5. **Spread over 10 years at 360 runs a year (70% fill, 15,120 paid full-tile designs a year), the extra stock adds $20–$64 in capital per design, or $52–$149 including yearly module rebuilds.** That is **$0.71–$2.05 a chip** on a 5-wafer express run (73 good chips) and **$0.35–$1.00 a chip** on a 10-wafer standard run (149 good chips).
+
+**Hold standardized donor carcasses in dry storage and pre-tested pumps, RF racks, quartz tubes, and laser modules on the shelf, rather than hooking up six more live tools.**
+
+## Three strategies compared
+
+Our main budget already includes **$5.1–15.3M** (`First spare parts`, scaled from $5–15M at 82 tools) for routine wear items — elastomer and Kalrez vacuum seals, valves, mass-flow controllers, halogen and mercury lamps, polishing heads, sputter targets, wet-bench plumbing, and 8-hour preventive-maintenance kits — plus **$2–5M a year** for tool replacement in running costs ([`used-tool-fab.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/used-tool-fab.md), [`public-fab-budget.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/public-fab-budget.md)).
+
+Below we compare leaving it at that (**A**), adding standardized donor carcasses and a pre-tested critical module pool so 3-week outages become 1-week swaps (**B**), or skipping deep spares and buying six more live, hooked-up cleanroom tools (**C**, the 91-tool `without spares` path in [`small-fab-evidence.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md)). Turnaround figures are simulated at 360 runs a year for 3.3 V chips (`average / nine in ten back by`):
+
+| Strategy | Tools | Donors | Extra to open | To open | Extra each year | 5-wafer runs | 10-wafer runs |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| A. Baseline shelf spares only | 85 | 0 | $0 | $213–671M | $0 | 29 / 34 d | 34 / 41 d |
+| **B. 85 tools + donor carcasses & module pool** | **85** | **18** | **+$3.1–9.6M** | **$216–681M** | **+$0.48–1.29M** | **26 / 29 d** | **30 / 33 d** |
+| C. 91 live tools, no deep spares | 91 | 0 | +$5.6–18.4M | $218–690M | +$0.72–1.27M | 27 / 31 d | 31 / 36 d |
+
+- **Why Strategy A misses the 30-day goal:** without long-lead spares on site, a single 3-week wait for a pump overhaul, custom quartz tube, or obsolete VME board pushes nine 5-wafer express runs in ten out to **34 days** on our second-draft flow (or **38 days** on the first-draft metrology schedule in [`safer_fab.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/safer_fab.py)), and 10-wafer standard runs out to **about 41 days** (38–46 across simulation repeats because long outages are rare; [`speed-curve.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/speed-curve.md)).
+- **Yearly rebuilds in Strategy B ($0.48–1.29M/yr):** covers sending ~42.5 swapped modules a year (`0.5` long-outage events per tool across 85 tools) out for third-party rebuild or replacement ($8–22k each), $120–300k/yr for KrF excimer-laser chamber and optics service across two scanners, and $4–10/sq ft/yr to keep the warehouse dry. In practice, part or all of this could draw from the **$2–5M/yr** tool-replacement allowance already inside the fab's $27–47M/yr running budget; we show it as an addition so Strategy B is not flattered.
+
+### What it adds to a design and a chip
+
+Full-tile 3.3 V designs at 70% paid fill (42 paid slots a run), spreading the contingency-loaded capital addition over 10 years:
+
+| Strategy & volume | Designs/yr | Cap/design | Rebuild/design | Total/design | 5w (73 chips) | 10w (149 chips) |
+|---|---:|---:|---:|---:|---:|---:|
+| **Strategy B, 360 runs/yr** | **15,120** | **$20–$64** | **$32–$86** | **$52–$149** | **$0.71–$2.05** | **$0.35–$1.00** |
+| Strategy B, 180 runs/yr | 7,560 | $41–$128 | $63–$171 | $104–$299 | $1.42–$4.09 | $0.70–$2.00 |
+| Strategy B, 52 runs/yr | 2,184 | $140–$442 | $219–$592 | $359–$1,034 | $4.92–$14.17 | $2.41–$6.94 |
+| Strategy C, 360 runs/yr | 15,120 | $37–$122 | $47–$84 | $84–$205 | $1.16–$2.81 | $0.57–$1.38 |
+| Strategy C, 180 runs/yr | 7,560 | $74–$243 | $95–$167 | $169–$411 | $2.31–$5.63 | $1.13–$2.76 |
+| Strategy C, 52 runs/yr | 2,184 | $256–$842 | $328–$579 | $584–$1,421 | $8.01–$19.47 | $3.92–$9.54 |
+
+At 360 runs a year, Strategy B adds **about 2–4%** to our $2,500–$3,900 operating cost for a full-tile design ([`speed-curve.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/speed-curve.md)) — or **under 2%** if yearly module rebuilds are funded out of the existing $2–5M/yr tool-replacement budget (`$20–$64` per design).
+
+## Which parts break for weeks
+
+Public reports from aging research fabs show that multi-week tool outages come from two different problems — **obsolete proprietary parts** and **long overhaul turnarounds on heavy wear modules**:
+
+- **Cited primary facts (precedents, not quotes for our site):**
+  - **Obsolescence risk on aging fabs:** Sandia National Laboratories' MESA complex scores its older tools explicitly on single-point obsolescence and the risk of month-long outages once vendor parts end ([Sandia OSTI 1838584, January 2022](https://www.osti.gov/servlets/purl/1838584)). UC Berkeley's Microlab lost a wafer stepper for two months and a line-width microscope for five weeks in 2008 ([2008 report](https://microlab.berkeley.edu/text/2K8YER/bob.html)), while keeping five standardized Lam Rainbow and TCP etchers running in-house ([2007 report](https://microlab.berkeley.edu/text/2K7YER/Bob.html)).
+  - **Vacuum pumps (3–6 week outside rebuilds):** Process powders and halides (`TEOS`, `WF₆`, `AlCl₃`) seize sub-fab dry pumps. Public US vacuum dealers list rebuilt Edwards `iH1000` and `iH1800` dry pumps at **$14,000–$22,500** ([Provac iH1000](https://www.provac.com/products/edwards-ih-1000-dry-pump), [Provac iH1800](https://www.provac.com/products/edwards-ih-1800-dry-pump-rebuilt), [VacuumLK](https://www.vacuumlk.com/product-page/edwards-ih1000-mk5-refurbished); accessed Dec 2026), rebuilt CTI/Brooks `Cryo-Torr 8` cryopumps at **$7,500–$8,500** ([Provac](https://www.provac.com/products/cti-cryo-torr-8-vpb-cryo-pump), [Austin Cryogenics](https://www.austincryogenics.com/products/cti-cryo-torr-8-high-vacuum-pump); accessed Dec 2026), and rebuilt mag-lev turbomolecular pumps at **$5,000–$18,000** depending on size and controller ([PTB Sales](https://www.ptbsales.com/rebuilt/high-vacuum/turbo.html), [EquipX](https://www.equipx.net/vacuum/turbomolecular-pumps-systems); accessed Dec 2026).
+  - **RF plasma chains, ion sources, quartz tubes, and KrF lasers:** Secondary dealers list refurbished Advanced Energy RF generators at **$6,000–$25,000** and motorized vacuum-capacitor matchboxes at **$3,500–$7,000** ([Machinio AE listings](https://www.machinio.com/brand/advanced-energy?search=rls); accessed Dec 2026). Vertical 200 mm LPCVD and oxidation quartz process tubes cost **$9,500–$25,000+** before low-alkali `GE224` glass premiums and silicon-carbide boats, with 4–8 week glassblowing lead times ([Caladan Semi 2026 guide](https://caladansemi.com/blog/used-lpcvd-furnace-tube-buying-guide-2026), [CGI Quartz](https://cgiquartztubes.com/product/vertical-furnace-quartz-tube/); accessed Dec 2026). Implanter Bernas ion sources last roughly **50–150+ arc hours** before rebuild ([Industrial Accelerators implant chapter](https://accel-link.ca/wp-content/uploads/2024/08/ImplantchapterIndustrialAccerators2012.pdf)), with third-party refractory parts sold by [Plansee](https://ionimplant.plansee.com/). ASML aims to keep `PAS 5500` scanners running until at least 2035 ([ASML 2025 Annual Report](https://ourbrand.asml.com/m/8ab959d4926657b/original/asml-2025-annual-report-strategic-report-section.pdf-1)), and independent houses such as [Epicrew](https://www.epicrew.com/en/e_laser/) refurbish older Cymer `ELS-6000/7000` KrF laser modules, though university labs still note heavy specialist dependence ([UCSB Nanofab](https://wiki.nanofab.ucsb.edu/wiki/Stepper_3_(ASML_DUV))).
+
+An unrefurbished donor carcass cannot supply a trustworthy dry pump, cryopump, excimer discharge chamber, or ultra-clean gate-oxide quartz tube on short notice — those parts on an "as-is" machine are worn, contaminated, or already removed. Strategy B pairs the donor carcasses with **62 pre-tested drop-in modules and an on-site test bench**:
+
+| Subassembly / test kit | Qty | Unit | Total | Basis |
+|---|---:|---:|---:|---|
+| Sub-fab dry roughing pumps | 10 | $14–26k | $140–260k | sourced |
+| Mag-lev turbomolecular pumps and controllers | 8 | $8–18k | $60–144k | sourced |
+| Cryopumps and helium compressors | 8 | $8–12k | $60–96k | sourced |
+| RF/DC generators and motorized matchboxes | 12 | $10–32k | $114–384k | sourced |
+| Wafer-handling robots and servo controllers | 8 | $10–22k | $80–176k | sourced |
+| KrF excimer laser chamber, LNM and scanner kit | 1 | $350–950k | $350–950k | assumption |
+| Implanter Bernas ion sources and HV supplies | 9 | $10–25k | $90–225k | sourced |
+| Cleanliness-dedicated furnace quartz tubes and heaters | 5 | $22–52k | $110–260k | sourced |
+| Board test rigs, leak detector and N2 dry cabinets | 1 | $150–355k | $150–355k | assumption |
+| **Subassembly pool subtotal** | **62** | | **$1.15–2.85M** | |
+
+- **Why six ion sources and five quartz tubes:** dopant cross-contamination (`B`, `P`, `As`) and furnace cleanliness rules mean a gate-oxide tube (`GE224` quartz) or boron ion source cannot swap into a polysilicon or arsenic slot. Each cleanliness group needs its own ready spare on the rack.
+- **Why a week, not a day:** swapping a pump, robot, quartz tube, or VME board takes hours, not weeks — but pumping down, baking out moisture, helium leak-checking, and running particle and film qualification wafers before trusting customer lots still turns a major chamber opening into a **3- to 7-day recovery**. That is why `SPARES = (0.5, 7)` caps long outages at seven days rather than eight hours.
+
+## Donor machines vs. more working tools
+
+Public liquidation sales show a wide gap between **refurbished, warrantied, hooked-up cleanroom tools** and **unrefurbished "as-is, where-is" carcasses** bought solely for proprietary boards, castings, linear motors, slit valves, and wiring harnesses:
+
+- **Public benchmarks:** [BelGaN's January 2025 bankruptcy auction](https://evertiq.com/news/57059) (`online-auctions.be`) liquidated an entire 5,000 m² 150/200 mm fab's movable machinery for roughly **€23M**. Korean press estimated [Samsung's autumn 2026 sale](https://www.thelec.net/news/articleView.html?idxno=15285) of ~300 closed-line 200 mm tools at **$20–60M (~$70,000–$200,000 per tool as they stood)** ([`fab-shortlist.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-shortlist.md)). At the scarce end, a used-equipment dealer's Q2 2026 price index listed `ASML PAS 5500` scanners at **$450,000 as-is** against **$750,000–$1.5M refurbished** ([Caladan Semi](https://caladansemi.com/blog/used-semiconductor-equipment-price-index-q2-2026), [`engineer-question-research.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/engineer-question-research.md)).
+- **Skipping cleanroom hookup is where the big saving comes from:** in [`used-tool-fab.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/used-tool-fab.md), refurbishing a working tool adds **50–100%** of its purchase price, and moving, rigging, and hooking it up to ISO 5 cleanroom air, sub-fab pumps, double-contained toxic gas sticks, ultra-pure water, and exhaust scrubbers costs **$250,000–$500,000 per tool**. An unhooked donor carcass needs only de-installation, nitrogen purge, crating, freight, and dry warehouse rigging — modeled at **$20,000–$45,000 per machine**.
+
+### Standardizing 85 tools into 15 chassis families
+
+Our 85 live tools sit in 35 separated process and measurement pools plus three support groups (23 tool rows in [`used_tool_fab_assumptions.json`](https://github.com/universalfoundries/universalfoundries/blob/main/models/used_tool_fab_assumptions.json)). Standardizing on shared mainframes — for example, putting general PECVD, HDP gap-fill, and tungsten CVD on one **Applied Materials Centura 5200** mainframe family instead of mixing in pump-heavy `P5000` tools, sharing the **ASML PAS 5500** stage and electronics across KrF and i-line scanners, and sharing the **Axcelis GSD 200** spinning-disk end-station across high-current and high-energy implanters — covers all 85 tools with **15 chassis families and 18 donor carcasses**:
+
+| Chassis family | Live | Donors | As-is | Landed |
+|---|---:|---:|---:|---:|
+| ASML PAS 5500 scanner platform | 4 | 2 | $195–600k | $235–690k |
+| TEL Clean Track ACT 8 | 2 | 1 | $40–150k | $60–195k |
+| Lam TCP / Rainbow 200 mm plasma etcher | 8 | 2 | $65–190k | $105–280k |
+| Gasonics L3510 microwave resist stripper | 4 | 1 | $15–50k | $35–95k |
+| Automated polypropylene / PTFE wet bench | 5 | 0 | $0 | $0 |
+| Varian E500 medium-current implanter | 2 | 1 | $60–220k | $80–265k |
+| Axcelis GSD 200 mm high-current / high-energy implanter | 4 | 2 | $210–740k | $250–830k |
+| TEL Alpha-8SE vertical furnace | 11 | 1 | $15–70k | $35–115k |
+| Steag / Mattson Heatpulse 8108 rapid heater | 4 | 1 | $30–95k | $50–140k |
+| Applied Materials Endura 5500 PVD mainframe | 4 | 1 | $65–210k | $85–255k |
+| Applied Materials Centura 5200 CVD mainframe | 11 | 2 | $95–270k | $135–360k |
+| Ebara F-REX200 rotary CMP polisher | 6 | 1 | $35–200k | $55–245k |
+| Hitachi S-9220 CD and defect-review SEM | 4 | 1 | $35–120k | $55–165k |
+| KLA / Soluris optical metrology and defect inspection | 7 | 1 | $65–240k | $85–285k |
+| 200 mm prober, scrubber and wafer-handling support | 9 | 1 | $15–75k | $35–120k |
+| **Total standardized fleet** | **85** | **18** | **$0.94–3.23M** | **$1.30–4.04M** |
+
+- **Why wet benches need zero carcasses:** a 5.5 m polypropylene wet deck uses standard PTFE pneumatic valves, heaters, megasonic transducers, and industrial PLCs that sit cheaply on a shelf without storing a whole plastic tank bench.
+- **What an unstandardized auction mix would cost:** buying 38 mixed models across opportunistic liquidation lots would require **36 donor carcasses ($2.60–8.08M landed)** — adding $1.3–4.0M before contingency, doubling warehouse space, and forcing technicians and open-control [`secsgem` gateways](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-walkthrough.md) to support twice as many legacy buses.
+
+### Floor space and simultaneous-outage risk
+
+- **4,510–5,885 sq ft of dry gray space, 0 sq ft of cleanroom:** Using the machine dimensions in [`models/tool_sizes.json`](https://github.com/universalfoundries/universalfoundries/blob/main/models/tool_sizes.json) (plus 2.5 m² for an unhooked KrF laser frame), the 18 donor carcasses have a raw footprint of **135.7 m² (1,460 sq ft)**. Allowing 2.2–2.8× for power racks, crates, and pull aisles (`3,210–4,085 sq ft`) plus `1,300–1,800 sq ft` for subassembly pallet racks, horizontal quartz-tube coffins, nitrogen-purged PCB cabinets, and a board-test and helium-leak-check bench brings total dry storage to **4,510–5,885 sq ft**. At [Pocatello](https://github.com/universalfoundries/universalfoundries/blob/main/docs/pocatello-site.md), that is **0.8%–1.1%** of the campus's 554,000+ sq ft of buildings (or **28%–37%** of its unused 16,000 sq ft expansion shell), whereas Strategy C's 91 live tools need **+900–1,257 sq ft** of active ISO 5 cleanroom.
+- **Why 91 live tools remain fragile:** even after adding six live tools, **27 of the 35 separated pools in Strategy C still have only two machines** (down from 31 of 35 in the 85-tool line). If one tool in a 2-tool pool waits three weeks for an obsolete board, any long or routine breakdown on its partner halts every run at that step. Cutting long outages from 21 days to 7 days reduces expected overlapping long-outage time in a 2-tool pool **ninefold** (`(21 / 7)² = 9`), while guaranteeing that the discontinued board or casting actually exists on site.
+
+## Limits
+
+- **"As-is" donors can arrive with the exact weak board already dead or stripped.** Buying blind auction carcasses without board inventories risks paying freight on empty shells. That is why Strategy B budgets **$150–355k** for test jigs, a helium leak detector, and nitrogen storage cabinets to test pulls on arrival, and why a technician should inspect high-value donors (`PAS 5500`, `GSD`, `Endura`) before purchase.
+- **KrF excimer laser prices are our widest single component guess.** Proprietary `Cymer ELS-6000/7000` discharge chambers, line-narrowing optics, and ASML stage alignment software have no public price list; our **$350–950k** capital reserve and **$120–300k/yr** laser overhaul allowance could easily vary by 2×.
+- **The in-house mask writer (`Bay 0`) is not covered here.** Our `$12–25M` mask shop has a single `Mycronic SLX` writer ([`mask-shop.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/mask-shop.md)); buying a second laser writer just for parts would cost millions, so `Bay 0` still depends on a vendor service contract or fast air-freight spares.
+- **Contaminated wet parts cannot cross clean/metal boundaries.** Electronics racks, motors, power supplies, robots, and external pumps swap freely across a chassis family, but chamber bodies, electrostatic chucks, and quartz hardware that have seen aluminum, cobalt, or heavy dopants cannot move onto pre-metal or gate-oxide tools without risking killer defects.
+- **Outage rates (`0.5/yr` per tool) and 7-day swap recovery remain assumptions,** not measurements from a 25-year-old 200 mm line ([`small-fab-evidence.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md)).
+
+## Run it
+
+```bash
+python3 models/spare_parts.py
+python3 models/spare_parts.py --json
+```
+
+
+---
+
+<!-- Chapter 32. Tools We May Have Missed, and Splitting Wet Benches Four Ways — docs/equipment-gaps.md -->
+
+# Tools We May Have Missed, and Splitting Wet Benches Four Ways
+
+> **Status: Draft for critique (25 December 2026).** Stress-testing two equipment gaps flagged in [`small-fab-evidence.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md) — four-way wet-bench contamination control and three auxiliary 200 mm tool types from Intel's surplus catalog — using [`models/equipment_gaps.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/equipment_gaps.py). Built from public sources and explicit assumptions by AI. No fab engineer has checked it.
+
+**The question:** our [85-tool plan](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md) splits its five wet benches only two ways — three before metal and two after — and leaves out three common 200 mm support tools: a solvent spray cleaner after metal etch, ultraviolet resist curing, and washers for wafer cassettes and boxes. What happens to turnaround, cost and floor space if we fix both?
+
+## What we found
+
+1. **Five wet benches cannot be split four ways.** Dividing the existing five benches across [Stanford's four cleanliness groups](https://web.stanford.edu/class/ee410/cleaning.pdf) breaks our "no single point of failure" rule. Putting two benches before furnaces (`2 + 1 + 1 + 1`) overloads the lone front-end stripping bench and pushes nine runs in ten from **day 29 to day 174**. Even the best five-bench split (`1 + 2 + 1 + 1`) slips to **day 44** when any of the three remaining single benches goes down for a week.
+2. **Keeping two benches in every class takes 8 wet benches (88 tools), and matching day 29 takes 9 (89 tools).** Eight wet benches (`2 + 2 + 2 + 2`) bring nine 5-wafer express runs in ten back by **day 29.5** — inside 30 days, half a day slower than before. Adding a ninth bench to the 15-visit front-end stripping group (`2 + 3 + 2 + 2`, not `3 + 2 + 2 + 2`) brings nine in ten back by **day 28.6**.
+3. **Adding the three extra tool types brings the fab to 94 or 95 tools and keeps 30-day turnaround.** With two post-metal solvent spray processors, two UV resist photostabilizers and two cassette/box washers, nine 5-wafer express runs in ten return by **day 29.7** on 94 tools (`8` wet benches + `6` auxiliary) and **day 29.0** on 95 tools (`9` wet benches + `6` auxiliary). Ten-wafer standard runs ([`speed-curve.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/speed-curve.md)) return by **day 33.1** and **day 32.6**.
+4. **All nine or ten extra machines raise the opening budget by about 4–5%.** In an existing cleanroom in Southeast Asia, opening rises from **$213–671M** (85 tools) to **$221–698M** (94 tools, **+$8.3–27.0M**) or **$222–702M** (95 tools, **+$9.3–30.5M**), and yearly running cost rises by **$1.1–2.1M**. A full-tile 3.3 V design rises by less than $150 (**+$1–2 a chip** on 5-wafer express runs, or **+$0.50–1 a chip** on 10-wafer standard runs).
+5. **The larger fleet still fits inside Pocatello's `Fab 10` cleanroom.** Both 94 and 95 tools fit inside `Fab 10`'s **40,000 sq ft** 200 mm cleanroom ([`pocatello-site.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/pocatello-site.md)) — using **37,870 sq ft** across its two 76 m aisles (`26,829–37,774 sq ft` in our scaled cleanroom budget) and leaving **over 19,000 sq ft** of built primary cleanroom spare across the **57,000+ sq ft** combined `Fab 10 + Fab 9` cleanroom.
+
+**So if a process engineer confirms we need all four wet-bench classes and all three auxiliary tool groups, we should plan on 94 to 95 tools, not 85 — and the building does not need to grow.**
+
+### Turnaround across the cases
+
+360 runs a year, 3.3 V chips, with spare parts on the shelf capping rare multi-week outages at one week (`SPARES` in [`models/safer_fab.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/safer_fab.py)):
+
+| Case | Wet-bench split (`pre-furnace + strip + salicide + after metal`) | Aux tools | Total tools | 5-wafer avg / 9 in 10 (days) | 10-wafer avg / 9 in 10 (days) |
+|---|---|---:|---:|---:|---:|
+| **Case 0:** Baseline 2-way wet split | `3 before metal + 2 after metal = 5` | 0 | **85** | **26.2 / 29.0** | **29.3 / 32.7** |
+| **Case 1a:** Same 5 benches split 4 ways | `2 + 1 + 1 + 1 = 5` | 0 | 85 | 123.7 / 174.2 | 124.6 / 171.1 |
+| **Case 1b:** Best 5-bench 4-way split | `1 + 2 + 1 + 1 = 5` | 0 | 85 | 33.8 / 43.7 | 39.0 / 53.7 |
+| **Case 2a:** 4-way wet, two per class | `2 + 2 + 2 + 2 = 8` | 0 | 88 | 26.6 / 29.5 | 29.5 / 32.9 |
+| **Case 2b:** 4-way wet, 3rd on pre-furnace | `3 + 2 + 2 + 2 = 9` | 0 | 89 | 26.3 / 29.1 | 29.5 / 33.0 |
+| **Case 2c:** 4-way wet, 3rd on front-end strip | `2 + 3 + 2 + 2 = 9` | 0 | **89** | **25.8 / 28.6** | **28.9 / 32.0** |
+| **Case 3a:** 4-way wet (`2+2+2+2`) + 3 aux groups | `2 + 2 + 2 + 2 = 8` | 6 | **94** | **26.7 / 29.7** | **29.9 / 33.1** |
+| **Case 3b:** 4-way wet (`2+3+2+2`) + 3 aux groups | `2 + 3 + 2 + 2 = 9` | 6 | **95** | **26.2 / 29.0** | **29.4 / 32.6** |
+
+### Cost and cleanroom space across the cases
+
+Existing cleanroom, Southeast Asia, 360 5-wafer express runs a year, 70% of slots sold, without the extra shelf-spares allowance ([as in our 85-tool budget](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md#what-it-costs); 10-wafer standard runs share the same opening, yearly and staff figures and add about $75 in silicon per design for 149 good chips instead of 73):
+
+| Plan | Tools | Staff | To open | To open, 10× AI | Each year | One full-tile design | Scaled cleanroom budget | Pocatello `Fab 10` fit (40,000 sq ft) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **Case 0:** Baseline (5 wet) | **85** | 189 | **$213–671M** | **$170–519M** | **$27–47M** | **$2,469–$3,810** | 25,457–35,640 sq ft | 37,870 sq ft (fits) |
+| **Case 2a:** 4-way wet (8 wet) | 88 | 191 | $216–682M | $173–527M | $27–48M | $2,493–$3,852 | 25,915–36,280 sq ft | 37,870 sq ft (fits) |
+| **Case 2c:** 4-way wet (9 wet) | **89** | 192 | **$217–685M** | **$173–530M** | **$27–48M** | **$2,501–$3,866** | 26,067–36,494 sq ft | 37,870 sq ft (fits) |
+| **Case 3a:** 8 wet + 6 aux | **94** | 195 | **$221–698M** | **$176–540M** | **$28–49M** | **$2,540–$3,936** | 26,829–37,561 sq ft | 37,870 sq ft (fits) |
+| **Case 3b:** 9 wet + 6 aux | **95** | 196 | **$222–702M** | **$177–542M** | **$28–49M** | **$2,548–$3,949** | 26,982–37,774 sq ft | 37,870 sq ft (fits) |
+
+## Why five wet benches cannot be split four ways
+
+In Prof. Krishna Saraswat's [Stanford EE410 cleaning and contamination guidelines](https://web.stanford.edu/class/ee410/cleaning.pdf) (Stanford Nanofabrication Facility lecture notes, accessed December 2026), shared CMOS wet benches are separated by irreversible contamination boundaries ("once contaminated, always contaminated"):
+
+1. **Pre-diffusion / pre-gate RCA clean (`wbdiff`):** `4:1 H₂SO₄:H₂O₂`, dilute `50:1 HF`, and `5:1:1 H₂O:H₂O₂:HCl` exclusively for pristine non-metal wafers immediately before quartz oxidation and diffusion furnaces. Trace alkali or transition metals here bake into gate oxide traps, ruin carrier lifetime, and contaminate quartz furnace tubes for every run that follows.
+2. **Front-end acid / resist / post-implant strip (`wbnonmetal`):** boiling piranha, dilute HF, hot phosphoric nitride strip (`NITSTRIP`), and post-etch / post-implant cleans on wafers that carry heavy organic resist or implant crust (`As`, `P`, `B`) — still strictly before any transition metal or silicide touches the wafer. (Notice [`fab_optimizer_assumptions.json`](https://github.com/universalfoundries/universalfoundries/blob/main/models/fab_optimizer_assumptions.json) already puts `SABE`, the silicide-block oxide etch right before metal sputter, on a before-metal dry etcher; our four-way wet split fixes its wet clean the same way so wafers do not visit a metal-tainted bath before cobalt pre-clean.)
+3. **Salicide clean (`wbsilicide`):** the dilute-HF native-oxide pre-clean immediately before cobalt or titanium sputter (`SALMET`) and the selective `H₂O:H₂O₂:HCl` / ammonia-peroxide wet strip that dissolves unreacted bulk Co or Ti off the spacers (`SALWET`). Because bulk transition metal dissolves directly into this bath, Stanford treats `wbsilicide` as a dedicated transition-metal station that must never share tanks with `wbdiff` or `wbnonmetal`.
+4. **Back-end post-metal / contact / via clean (`wbmetal`):** cleans after contact etch onto silicide (`CONTE`, `CONTB`), aluminum-copper wiring etches (`M1E`–`M5E`), tungsten-plug via etches (`V1E`–`V4E`), and pad opening (`PADE`), where piranha and HF would corrode exposed metal.
+
+How all wet-clean visits in [`process_flow_first_draft.json`](https://github.com/universalfoundries/universalfoundries/blob/main/models/process_flow_first_draft.json) and [`process_flow.json`](https://github.com/universalfoundries/universalfoundries/blob/main/models/process_flow.json) divide across the four classes:
+
+| Wet-clean pool | Stanford station | 3.3 V flow | All voltages (draft 1) | All voltages (draft 2) | Case 3 (3.3 V, with solvent spray) |
+|---|---|---:|---:|---:|---:|
+| `Wet bench: pre-furnace clean` | `wbdiff` | 6 | 8 | 8 | 6 |
+| `Wet bench: front-end strip` | `wbnonmetal` | 15 | 25 | 20 | 15 |
+| `Wet bench: salicide` | `wbsilicide` | 2 | 2 | 2 | 2 |
+| `Wet bench: after metal` | `wbmetal` | 12 | 12 | 12 | 7 |
+| `Solvent spray, after metal` | `PRX / EKC` | 0 | 0 | 0 | 5 |
+| **Total post-step wet/solvent cleans** | | **35** | **47** | **42** | **35** |
+
+*(Intel's [200 mm surplus equipment catalog](https://www.intel.de/content/dam/doc/reference-guide/irc-fab-equipment-list.pdf), accessed December 2026, reflects a similar production split across its automated SCP wet benches: `9400 AWB GATE PRE-CLEAN`, `9415 AWB SULFURIC CLEAN`, `9415 AWB BACK END`, and `9415 AWB LITHO/TF REGEN`.)*
+
+Simulating five wet benches across four pools fails for two distinct reasons:
+
+- **Steady-state overload (`2 + 1 + 1 + 1`, Case 1a):** At 360 runs a year plus 50% extra monitor/rework wafers (`540` effective starts a year, or `0.062` runs an hour), 15 one-hour visits on a single front-end strip bench demand `0.92` busy hours every wall-clock hour — **about 110% of one machine's 84% ready time**. The queue never clears, pushing nine runs in ten to **174.2 days**.
+- **Single-point-of-failure outages (`1 + 2 + 1 + 1`, Case 1b):** Moving the second bench onto front-end strip keeps every pool below 100% average load, **but leaves three pools with one machine**. Under our `SPARES` outage assumption (one week-long repair every two years per machine, on top of 8-hour routine repairs), those three singletons suffer a week-long stop in **about 78% of years** (`1 − e⁻¹·⁵`), halting every wafer in the line and pushing nine runs in ten to **43.7 days** (53.7 days for 10-wafer runs).
+- **Even the 2-visit salicide pool needs a twin:** Giving `2 + 3 + 1 + 2 = 8` benches leaves only `Wet bench: salicide` as a singleton (~15% average load). With shelf spares it slips to **29.2 days**; without shelf spares (`OUTAGES`, three-week part waits), that single two-visit bench alone drags nine runs in ten to **36.8 days**.
+- **Where the 9th bench belongs:** Putting two benches in every class (`2 + 2 + 2 + 2 = 8` benches, 88 tools) brings 5-wafer `p90` down to **29.5 days**. Adding a ninth bench to the 6-visit pre-furnace pool (`3 + 2 + 2 + 2`, Case 2b) barely moves `p90` (**29.1 days**), whereas putting it on the 15-visit front-end strip pool (`2 + 3 + 2 + 2`, Case 2c) cuts `p90` to **28.6 days** — beating our 29-day baseline.
+
+## The three extra tool types
+
+All three omitted tool types noted in [`small-fab-evidence.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md) appear by exact model name in the 200 mm section of the [Intel Resale Corporation Fab Equipment List](https://www.intel.de/content/dam/doc/reference-guide/irc-fab-equipment-list.pdf) (accessed December 2026). Secondary-market dealers list all three on a "Request quote" basis rather than with public price tags, so **we separate cited primary hardware facts from our illustrative purchase-price assumptions** per [`SCOPE.md`](https://github.com/universalfoundries/universalfoundries/blob/main/SCOPE.md) (historical surplus listings are precedents, not quotes for a specific site):
+
+| Auxiliary group (count) | Cited 200 mm precedent & public dimensions | Why a 180 nm aluminum-wiring fab needs it | Assumed unit price (before refurb & install) | Visits per wafer (3.3 V / all) |
+|---|---|---|---|---:|
+| **Post-metal solvent spray** (`×2`, inline, `Bay 5`) | Intel IRC 200 mm list: **`SEMITOOL WST 308 — SOLVENT SPRAY PROCESSOR`** (`SSPli`). A public [Wotol listing for the Semitool WST 306 MG](https://www.wotol.com/product/semitool-wst-306-mg/2631312) (same compact batch-spray family; remote drum cabinet excluded) measures `36 × 39 × 61 in` (**`0.91 × 0.99 × 1.55 m`**); [ClassOne](https://www.classoneequipment.com/Semitool-Scepter-Spray-Solvent-Tool-SST-421) and [Shellback](https://shellbacksemi.com/products-upgrades/wet-processing-systems/) document 200 mm SST/WST heated-solvent chambers | `Cl₂ / BCl₃` plasma etching of `AlCu` (`M1E`–`M5E`) leaves chlorinated sidewall polymers. Water hydrolyzes trapped chlorine into `HCl` that eats wormholes into aluminum tracks, while acid piranha dissolves aluminum ([Stanford `cleaning.pdf`](https://web.stanford.edu/class/ee410/cleaning.pdf), slides 21–22). Enclosed rotational spray with heated amine/solvent strippers (such as `PRX-127` or `EKC265`) removes sidewall polymer and passivates wiring safely | **$60,000–$180,000** *(assumption: between single-wafer strip and a full wet bench)* | **5 / 5** *(diverted from aqueous after-metal wet bench on `M1E`–`M5E`)* |
+| **UV resist cure / photostabilizer** (`×2`, inline, `Bay 2`) | Intel IRC 200 mm list: **`AXCELIS TECHNOLOGIES INC 200 PCU — DUV CURE`** (`DUVxx`). Documented at the [Chip History Center](https://www.chiphistory.org/343-fusion-200-pcu-photostabilizer) and listed on [Exapro](https://www.exapro.com/axcelis-fusion-200-pcu-p240707287/) as a 125–200 mm dual-unicassette microwave-UV photostabilizer. Floor drawings are not public; we assume **`1.10 × 1.60 × 1.75 m`** *(stand-in slightly larger than the `0.85 × 1.10 m` [Gasonics L3510](https://www.online-auctions.be/lot/588784) stripper)* | High-current source/drain and extension implants (`NLDD`, `PLDD`, `NSD`, `PSD`, plus `LVNX`, `LVPX` at 1.8 V) and high-power `Cl₂ / BCl₃` metal etches (`M1`–`M5`) heat thick photoresist past `120–140 °C`. Broadband deep-UV flood exposure on a ramped hot chuck cross-links the resist skin so it does not wrinkle (reticulate) or outgas `N₂` and "pop" inside implanters and etchers | **$50,000–$150,000** *(assumption: comparable to used 200 mm atmospheric asher/strip tools)* | **9 / 11** *(added inline after lithography, ~40 wafers/hr)* |
+| **Cassette & SMIF box washer** (`×2`, support, `Bay 5`) | Intel IRC 200 mm list: **`SEMITOOL STORM II — BOAT BOX CLEAN`** (`BBCxx`, `FAB SUPPORT`). A [TaraSemi listing for the Semitool Storm III](https://www.tarasemi.com/listings/7700345-used-semitool-storm-iii-wafer-cassette-box-clean-system) gives a `66 × 60 × 48 in` (**`1.68 × 1.52 m`**) envelope; [SITEK](https://sitekprocess.com/equipment-box-washers/) lists `40 × 40 × 20 in` chambers on Entegris / Fluoroware `HTC` box washers | Plastic and Teflon carriers adsorb acid vapors, outgas organics onto HF-passivated silicon, and transfer trace metals ([Stanford `cleaning.pdf`](https://web.stanford.edu/class/ee410/cleaning.pdf), slides 30 & 34). Four-way wet benches fail if dirty 25-slot cassettes carry Co or Al back to pre-furnace wafers. Buying **two** washers keeps front-end `Clean` carriers out of the back-end `Metal` washer | **$40,000–$120,000** *(assumption: centrifugal DI-water carrier washer)* | **Off-line** *(washes empty return carriers off the lot critical path)* |
+
+**What about the bare-wafer particle counter and sheet-resistance mapper?** Both also appear on Intel's 200 mm surplus list (`KLA TENCOR 6200 SURFSCAN BARE` and `KLA TENCOR RS55 OMNIMAP`). Our 85-tool budget ([`used_tool_fab_assumptions.json`](https://github.com/universalfoundries/universalfoundries/blob/main/models/used_tool_fab_assumptions.json)) already includes **2** units under `Defect review microscope and particle counter` and **4** units under `Resistance, stress and electrical test` (`$30,000–$400,000` each). We do not need to raise the tool count for them, only confirm during procurement that one of the two defect-review slots is an unpatterned laser surface scanner (such as a Surfscan 6200/6220) and one of the four electrical-test slots is a four-point sheet-resistance mapper (such as an OmniMap RS55/RS75) for implant and salicide dose checks.
+
+**Where the extra money goes:** Buying all six auxiliary machines adds **$0.30–0.90M** in used-tool purchase price, **$0.15–0.90M** in refurbishment (`50–100%`), and **$1.50–3.00M** in rigging, hookup and installation (`$250–500k` per tool, because heated solvent drains, exhaust scrubbers, DI water and 208 V three-phase power dominate small-tool costs) — **$1.95–4.80M** direct, or **$2.44–6.72M** with `25–40%` contingency. Adding three or four wet benches plus the `grows_with_tools = 0.5` share of cleanroom services, first spares, utilities and staffing brings the full opening-cost delta over our 85-tool baseline to **+$8.3–27.0M** (94 tools) or **+$9.3–30.5M** (95 tools).
+
+## Does it still fit in the building?
+
+Yes. Using the machine dimensions and `0.8 m` all-round service clearance in [`models/tool_sizes.json`](https://github.com/universalfoundries/universalfoundries/blob/main/models/tool_sizes.json) alongside the bay packing rules of [`site/js/fab-layout.js`](https://github.com/universalfoundries/universalfoundries/blob/main/site/js/fab-layout.js) (placing the two UV photostabilizers in `Bay 2` Lithography and the extra wet benches, solvent spray tools and carrier washers in `Bay 5` Wet Clean):
+
+| Space measure | 85 tools (baseline) | 89 tools (Case 2c) | 94 tools (Case 3a) | 95 tools (Case 3b) | Building limit at Pocatello ([`pocatello-site.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/pocatello-site.md)) |
+|---|---:|---:|---:|---:|---:|
+| Raw tool chassis area | 5,912 sq ft | 6,321 sq ft | 6,331 sq ft | 6,433 sq ft | — |
+| Tool + `0.8 m` clearance envelope | 10,498 sq ft | 11,184 sq ft | 11,408 sq ft | 11,580 sq ft | — |
+| Scaled cleanroom budget (`with_tools`) | 25,457–35,640 sq ft | 26,067–36,494 sq ft | 26,829–37,561 sq ft | 26,982–37,774 sq ft | **40,000 sq ft** (`Fab 10` alone) |
+| Single-aisle schematic strip (`Bay S` + `Bays 0–8`) | 34,961 sq ft | 36,100 sq ft | 36,317 sq ft | 39,014 sq ft | — |
+| **Pocatello `Fab 10` (`Bay 0` + `Bays 1–6`, two 76 m aisles)** | **37,870 sq ft** | **37,870 sq ft** | **37,870 sq ft** | **37,870 sq ft** | **40,000 sq ft** (`Fab 10` cleanroom) |
+| `Fab 10` `Bay 3 + Bay 5` packed row length | 54.0 m | 65.1 m | 65.7 m | 73.7 m | **76.0 m** (`Fab 10` south aisle) |
+| **Pocatello `Fab 10` + `Bay 7` probe cleanroom** | **40,473 sq ft** | **40,473 sq ft** | **40,473 sq ft** | **40,473 sq ft** | **57,000+ sq ft** (`Fab 10 + Fab 9` primary cleanroom, + 7,000 sq ft probe + 16,000 sq ft expansion) |
+
+Why does Pocatello `Fab 10`'s used area stay at **37,870 sq ft** all the way from 85 to 95 tools? Because `Fab 10`'s two 76 m aisles ([`fab-walkthrough.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-walkthrough.md)) already had empty spacing along `Bay 3 + Bay 5` (`54.0 m` packed out of `76.0 m` at 85 tools). Adding three wet benches, two solvent spray processors and two cassette washers into `Bay 5` fills that existing row to **`65.7 m`** (94 tools) or **`73.7 m`** (95 tools) — still inside `76.0 m` with more than `0.8 m` between neighbors, without touching `Fab 10`'s spare south-aisle bay, `Fab 9`'s ~17,000+ sq ft linked cleanroom, or the 16,000 sq ft expansion shell.
+
+## Limits
+
+- **Still not checked by a fab engineer.** A veteran 200 mm integration or wet-process engineer should check whether any front-end acid baths can safely share dual-hood wet benches, and whether contact/via polymer cleans (`CONTE`, `V1E`–`V4E`, `PADE`) should also run on the solvent spray processor rather than an aqueous back-end bench (moving them too would lighten `Wet bench: after metal` and change turnaround by less than 0.2 days).
+- **Backside film removal (`BFR`) is still modeled on a wet bench.** SKY130's step notes expect a single-wafer spin-etch tool (such as an SEZ spin processor, which appears in the 300 mm table of Intel's surplus list as `SEZ SP304`) so polysilicon/oxide can be etched off the wafer backside without wetting the front.
+- **Queue-time (`Q-time`) windows are not enforced in the simulator yet.** Stanford's rules require loading quartz furnaces within **1 hour** of a `wbdiff` clean (and [`small-fab-evidence.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md) notes a **2-hour** window between pre-clean and cobalt sputter). If a furnace or sputter tool is busy when a clean finishes, the lot must be re-cleaned. Our 5-wafer line keeps furnace and sputter utilization low so tools usually wait for wafers, which helps, but dispatch software still has to lock the clean-to-furnace handoff.
+- **Prices and one footprint are estimates.** Broker listings for used Semitool `WST/SST`, `Storm` and Axcelis `200PCU` machines do not publish prices, and `200PCU` listings omit exterior dimensions. Heated solvent tools also require flammable-solvent storage, fire suppression and organic-solvent waste collection that we assume fit inside our existing `$12–36M` gas/chemical and `$5–18M` waste-treatment allowances.
+
+## Run it
+
+```bash
+python3 models/equipment_gaps.py
+```
+
+
+---
+
+<!-- Chapter 33. How Many People the Fab Needs — docs/fab-staffing.md -->
 
 # How Many People the Fab Needs
 
@@ -3770,7 +4025,7 @@ python3 models/fab_staffing.py
 
 ---
 
-<!-- Chapter 32. Our Process Flow: Second Draft — docs/process-flow.md -->
+<!-- Chapter 34. Our Process Flow: Second Draft — docs/process-flow.md -->
 
 # Our Process Flow: Second Draft
 
@@ -4264,7 +4519,7 @@ python3 models/process_flow.py --write  # refresh the tables above
 
 ---
 
-<!-- Chapter 33. Our First Process Experiment: Test Plan — docs/first-experiment.md -->
+<!-- Chapter 35. Our First Process Experiment: Test Plan — docs/first-experiment.md -->
 
 # Our First Process Experiment: Test Plan
 
@@ -4413,7 +4668,7 @@ Before each stage runs, we would publish what our simulator expects, and invite 
 
 ---
 
-<!-- Chapter 34. Walking Through the Concept Fab — docs/fab-walkthrough.md -->
+<!-- Chapter 36. Walking Through the Concept Fab — docs/fab-walkthrough.md -->
 
 # Walking Through the Concept Fab
 
@@ -4726,7 +4981,7 @@ We also have four questions that no single bay answers:
 
 ---
 
-<!-- Chapter 35. Open Fab Budget: What It Costs & What It Buys — docs/public-fab-budget.md -->
+<!-- Chapter 37. Open Fab Budget: What It Costs & What It Buys — docs/public-fab-budget.md -->
 
 # Open Fab Budget: What It Costs and What It Buys
 
@@ -4835,7 +5090,7 @@ python3 models/public_fab_budget.py --buy-5000   # the earlier 5,000-wafer bough
 
 ---
 
-<!-- Chapter 36. Who Could Fill the Fab — docs/maker-demand.md -->
+<!-- Chapter 38. Who Could Fill the Fab — docs/maker-demand.md -->
 
 # Who Could Fill the Fab
 
@@ -4962,7 +5217,7 @@ python3 models/maker_demand.py
 
 ---
 
-<!-- Chapter 37. Evidence of Public Value — docs/public-value-evidence.md -->
+<!-- Chapter 39. Evidence of Public Value — docs/public-value-evidence.md -->
 
 # Public Value: What the Evidence Shows So Far
 
@@ -5043,7 +5298,7 @@ We count each paid design at $9,762, its cost on bought wafers ([`demand-test.md
 
 ---
 
-<!-- Chapter 38. Which Process Node — docs/node-tradeoff.md -->
+<!-- Chapter 40. Which Process Node — docs/node-tradeoff.md -->
 
 # Money Against Ambition: Which Process Node
 
@@ -5129,7 +5384,7 @@ python3 models/node_tradeoff.py
 
 ---
 
-<!-- Chapter 39. Which Fab Could We Actually Get — docs/fab-shortlist.md -->
+<!-- Chapter 41. Which Fab Could We Actually Get — docs/fab-shortlist.md -->
 
 # Which Fab Could We Actually Get?
 
@@ -5152,7 +5407,7 @@ python3 models/node_tradeoff.py
 | **SilTerra**, Kulim, Malaysia | [110 nm](https://www.silterra.com/technology) | About 46,000 | No. Owners [settled in October](https://theedgemalaysia.com/node/821148) and plan to expand | Partner lead, right location |
 | **Microchip Fab 2**, Tempe, US | 250 nm | Not found | Yes, but shut since May 2025 | Too coarse |
 | **LA Semiconductor**, Pocatello, US | 180 nm; [sellers say](https://www.semiconductor-digest.com/la-semiconductor-launches-sale-process-for-domestic-wafer-fabrication-facility/) its lithography can reach 130 nm | Not found | In receivership; closed in 2026 | Right process, but idle; tools and ownership unclear ([more](https://github.com/universalfoundries/universalfoundries/blob/main/docs/pocatello-site.md)) |
-| **Former SK hynix**, Eugene, US | None; no process tools confirmed | – | [Yes](https://evertiq.com/design/2026-10-14-former-sk-hynix-200mm-fab-in-oregon-up-for-sale) | A shell, for used tools |
+| **Former SK hynix**, Eugene, US | None; no process tools confirmed | – | [Yes](https://evertiq.com/design/2026-10-14-former-sk-hynix-200mm-fab-in-oregon-up-for-sale) | A shell, for used tools ([compared with Pocatello](https://github.com/universalfoundries/universalfoundries/blob/main/docs/eugene-and-brownfield-costs.md)) |
 
 **Size is the real problem.** LFoundry has about 1,300 employees. Our budget assumes about 189 operating staff (up to 275 during build-up), plus an open-data team. We could not afford to run a fab like that, even if someone gave it to us.
 
@@ -5210,7 +5465,193 @@ Korean press puts the Samsung sale at several tens of billions of won for about 
 
 ---
 
-<!-- Chapter 40. Questions for a Fab Engineer — docs/engineer-questions.md -->
+<!-- Chapter 42. An Empty 180 nm Fab in Pocatello, Idaho — docs/pocatello-site.md -->
+
+# An Empty 180 nm Fab in Pocatello, Idaho
+
+> **Status: Draft (25 December 2026).** From public sources only. No offer has been made. It expands one entry in [`fab-shortlist.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-shortlist.md) and grounds the `1:1` brownfield building view in [`fab-walkthrough.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-walkthrough.md) and the [3D fab tour](https://universalfoundries.org/fab-tour.html?site=pocatello).
+
+**This is the best match we have found for an existing cleanroom.** Located at **2300 W. Buckskin Road, Pocatello, Idaho**, it already made 180 nm chips on 200 mm wafers, and it is empty. We don't know whether its tools are still there, so we treat it as a building, not a working fab.
+
+## What is there
+
+From the [September 2025 sale notice](https://www.semiconductor-digest.com/la-semiconductor-launches-sale-process-for-domestic-wafer-fabrication-facility/), the [November 1997 AMI Fab 10 opening release](https://www.wirelessdesignonline.com/doc/ami-opens-8-inch-wafer-fab-facility-0001), historical AMI/onsemi SEC filings, and [OpenStreetMap building geometry](https://www.openstreetmap.org/way/610295141):
+
+| Feature | Public record | How it compares with our 85-tool plan |
+|---|---|---|
+| **Process heritage** | 200 mm (8-inch) wafers, 0.18–1.5 µm CMOS/BCD/analog/mixed-signal; sellers say lithography can reach **0.13 µm** | Exact match for our **180 nm → 130 nm** roadmap |
+| **`Fab 10` (200 mm core)** | Opened Nov 1997 ([`way/610295141`](https://www.openstreetmap.org/way/610295141), ~95 × 112 m, 93,700 sq ft ground footprint); ~175,000 sq ft across two levels (`L1` cleanroom + `B1` sub-fab) with a **40,000 sq ft** 200 mm cleanroom, **clean-linked** to `Fab 9` | Our 85 wafer tools + `Bay 0` mask shop draw **~35,000–38,000 sq ft** — fitting inside `Fab 10` alone |
+| **Combined wafer cleanroom** | **Over 57,000 sq ft** across `Fab 10` + clean-linked `Fab 9` ([`way/610295139`](https://www.openstreetmap.org/way/610295139), 144,900 sq ft ground footprint), plus **16,000 sq ft** for cleanroom expansion | Leaves ~19,000+ sq ft of built cleanroom (plus 16,000 sq ft expansion shell) in reserve for donor spare tools or expanding to 111 tools |
+| **Back-end test & packaging rooms** | A dedicated **7,000 sq ft probe and test lab cleanroom** plus an on-site **prototype assembly lab** | Direct physical match for `Bay 7` (shared-padring KGD probe + tartan saw) and `Bay 8` (0.1" castellated COB packaging) |
+| **Power & campus utilities** | Dedicated 46,400 sq ft **dual-line 138 kV electrical substation** ([`way/591053340`](https://www.openstreetmap.org/way/591053340)) 470 m WNW, plus ~35,600 sq ft of central utility and gas/chemical outbuildings (`way/610295142`–`45`) | Heavy semiconductor power feed and utility shells are already sited; working condition is unverified |
+| **Total buildings & land** | **Over 554,000 sq ft** of buildings on **31 acres** (AMI reported 443,000 sq ft on 33 acres in 2003 SEC filings; onsemi later reported ~575,000 gross sq ft) | **~11× larger** than the ~47,500 sq ft compact building our 12 bays need — creating real upkeep and mothballing overhead |
+
+*(In the [3D tour's Pocatello view](https://universalfoundries.org/fab-tour.html?site=pocatello), exterior building shells follow public OpenStreetMap polygons at 1:1 meter scale; internal bay partitions are an illustrative fit because interior blueprints are not public.)*
+
+## How it got here
+
+- **1970s–1997:** American Microsystems, Inc. (AMI) built the Buckskin Road campus (`Fab 9` and older lines) and in November 1997 opened **`Fab 10`**, a 175,000 sq ft 8-inch submicron building clean-linked to `Fab 9`. ON Semiconductor (onsemi) acquired AMI in 2008.
+- **October 2022:** onsemi sold the fab to LA Semiconductor [for $80M](https://www.idahostatejournal.com/freeaccess/after-months-of-uncertainty-la-semiconductors-april-10-layoff-date-arrives/article_192c8ba1-bf34-4c75-a9b0-6ae79891fd1d.html).
+- **December 2024:** onsemi sued, and a court put FTI Consulting in charge as receiver.
+- **September 2025:** the fab went up for sale through Macquarie.
+- **Spring 2026:** the staff, about 342 people, were laid off.
+- **September 2026:** there were [no qualified bids](https://www.idahostatejournal.com/news/local/nearly-a-year-into-receivership-la-semiconductors-pocatello-plant-sits-empty-as-sale-stalls-and/article_99afe0a5-ebbc-4d3a-84ef-505ba7c38417.html). The receiver was arranging to hand the property to the lender, Evergreen Advantage. We found no later news.
+
+The mayor calls reopening it the city's top economic development priority. Idaho State University's accelerator center and advanced technical education complex sit right next door on Alvin Ricken Drive.
+
+## Are the tools still there?
+
+The evidence points both ways:
+
+- **Gone:** in December 2024 [a federal court](https://www.courtlistener.com/opinion/10178220/macquarie-equipment-capital-inc-v-la-semiconductor-llc/) ordered LA Semiconductor to return leased equipment that Macquarie valued at about $118M.
+- **Still there, at least in part:** the 2025 sale notice offered "installed equipment", and in September 2026 a county commissioner said the "type of equipment" was making a buyer harder to find.
+
+If they are gone, the site still offers a two-level 200 mm cleanroom, sub-fab, test cleanroom, and prototype assembly lab that we could fit out with [85 used tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/used-tool-fab.md) — saving much of the $84–224M greenfield building premium.
+
+## What would worry us
+
+- **Decay.** Idle tools, ultra-pure water loops, chillers, scrubbers, and air systems get worse quickly once a plant is cold.
+- **Pollution.** Chips have been made there since 1970. We found no public record of Superfund or major off-site contamination at this address, but we have not seen a Phase I/II environmental survey.
+- **Size and carrying cost.** Over 554,000 sq ft of buildings is ~11× the ~47,500 sq ft floor area our lean 12-bay plant needs. Heating, roof and fire-system upkeep, security, and property taxes on ~450,000+ sq ft of unused halls could weigh heavily unless older wings can be cleanly mothballed or shared ([modeled alongside Eugene, Oregon](https://github.com/universalfoundries/universalfoundries/blob/main/docs/eugene-and-brownfield-costs.md)).
+- **US operating costs.** In [`used-tool-fab.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/used-tool-fab.md), running an 85-tool fab in the US costs **$54–74M a year** with a conventional 189-person crew ($24M a year more than Malaysia) — dropping to **$31–51M a year** only if 10× AI and open automation shrink the crew toward 19.
+- **It has failed once** as an independent commercial foundry. Multi-year operating support ([`public-fab-budget.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/public-fab-budget.md)) would have to be secured before taking title.
+- **Jobs.** The town lost about 342. Our plan relies on AI and automation, and would employ far fewer people on site (roughly 189 without 10× AI, or ~19 with it). Any honest pitch to local leaders has to say so upfront.
+- **Process rights.** The old recipes and PDKs may belong to onsemi or others. We plan to develop and publish our own open process.
+
+## What we need to find out
+
+1. Who owns the building and any remaining tools today?
+2. Is the campus still available, and on what terms?
+3. Were `Fab 10`'s air handlers, UPW loop, chillers, gas lines, and waste treatment laid up wet/purged or shut off cold?
+4. What do environmental surveys show, and who holds historical liability?
+5. Could unused office and warehouse buildings outside `Fab 10` and the `Fab 9` test/assembly wing be mothballed or leased to university/industrial tenants so they do not burden fab operating costs?
+
+If you worked there or know the site, please [open an issue](https://github.com/universalfoundries/universalfoundries/issues) (public knowledge only — please do not share NDA or confidential broker material, per [`SCOPE.md`](https://github.com/universalfoundries/universalfoundries/blob/main/SCOPE.md)).
+
+
+---
+
+<!-- Chapter 43. Two Empty US Fabs, and What Oversized Buildings Cost to Keep — docs/eugene-and-brownfield-costs.md -->
+
+# Two Empty US Fabs, and What Oversized Buildings Cost to Keep
+
+> **Status: Draft (25 December 2026).** From public sources only. We have contacted neither seller and hold no confidential broker materials ([`SCOPE.md`](https://github.com/universalfoundries/universalfoundries/blob/main/SCOPE.md)). Compares the two empty US 200 mm semiconductor shells on [`fab-shortlist.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-shortlist.md) — [Pocatello, Idaho](https://github.com/universalfoundries/universalfoundries/blob/main/docs/pocatello-site.md) and the former Hyundai / SK hynix plant in Eugene, Oregon — against a right-sized new building and a leased bay, using [`models/brownfield_sites.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/brownfield_sites.py).
+
+Our main budget ([`used-tool-fab.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/used-tool-fab.md)) saves **$84–224M** in Southeast Asia (**$102–247M** in the United States at today's 189 staff, or **$71–194M** with 10× AI) by fitting 85 used tools into an existing cleanroom instead of building a new one. That baseline assumes an idealized shell: free to acquire, warm enough to refit without replacing core utilities, and no bigger than the **~55,000 sq ft** plant our 12 bays need. Real empty 200 mm fabs on the US market break all three assumptions.
+
+## What we found
+
+1. **Both available US 200 mm shells are far larger than we need — Pocatello by 10×, Eugene by 21×.** Our 85 wafer tools, mask shop, probe/saw bay, COB packaging line, and vaults fit inside **55,000–55,500 sq ft** (**38,000–40,500 sq ft** of active cleanroom). Pocatello spans **554,000+ sq ft** on 31 acres; Eugene spans **~1.19–1.20M sq ft** across three floors on **197 acres**.
+2. **Pocatello still beats building new by $70–148M in 10-year NPV ($48–125M with 10× AI); Eugene is roughly a wash or worse.** Discounted at 5% real over ten operating years, Pocatello costs **$710–1,453M** at 189 US staff (**$431–985M** with 10× AI) against **$780–1,601M** (**$478–1,110M**) for a brand-new 55,000 sq ft building. Buying and mothballing Eugene costs **$768–1,626M** at 189 staff (**+$12M to −$25M** versus building new, and **$58–173M worse than Pocatello**).
+3. **Eighteen years cold costs more than three times as much to wake up as one year cold.** Pocatello stopped running wafers in spring 2026 (<1 year ago); sanitizing or rebuilding its water loop, recommissioning chillers and air handlers, and partitioning off unused halls adds an estimated **$9–31M** (with 25–40% contingency). Eugene closed in September 2008: replacing 18-year-dead DRAM utilities and walling off a slice of a 21-foot-high, 120,000 sq ft ballroom adds **$34–104M** and 9–18 months.
+4. **Cheap Pacific Northwest hydro power cannot pay for 1.1 million empty square feet when the fab only draws 2.2–3.5 MW.** Eugene's EWEB Schedule G-3 hydro rate (**7.7–8.0 ¢/kWh** all-in) saves **$0.15–1.06M a year** against an 8.5–11.5 ¢/kWh US industrial benchmark — covering less than a quarter of Eugene's **$2.28–5.08M a year** mothballed shell upkeep (**7.5–10.0%** of our lean AI-fab budget). Pocatello's Idaho Power Schedule 19 rate (**7.1–7.5 ¢/kWh**) is slightly cheaper still, saving **$0.27–1.23M a year**.
+5. **Even if Eugene were donated for $0, leaving its empty halls conditioned would cost $34–153M more than building a brand-new fab.** That carrying burden explains why a $1.5B 1998 DRAM complex traded down from **$21M** (2015) to **$13.39M** (2017) to **$6.3M** (2020) as three corporate owners walked away.
+
+## Two empty US 200 mm shells, side by side
+
+The table below records **cited primary facts** from public listings and news reports — [Evertiq](https://evertiq.com/design/2026-10-14-former-sk-hynix-200mm-fab-in-oregon-up-for-sale) and [Cleanroom Technology](https://cleanroomtechnology.com/former-sk-hynix-semiconductor-fab-with-170-000-sqft) (October 2026), [OPB](https://www.opb.org/article/2026/09/25/eugene-stratacache-hynix-building-sale/) and [KLCC](https://www.klcc.org/politics-government/2026-09-09/eugene-says-zoning-doesnt-allow-data-centers-at-former-hyundai-hynix-campus) (September 2026), the [Bend Bulletin](https://bendbulletin.com/2020/03/03/shuttered-hynix-factory-in-eugene-again-up-for-auction/), the [September 2025 Pocatello sale notice](https://www.semiconductor-digest.com/la-semiconductor-launches-sale-process-for-domestic-wafer-fabrication-facility/), the [November 1997 AMI Fab 10 release](https://www.wirelessdesignonline.com/doc/ami-opens-8-inch-wafer-fab-facility-0001), the [Idaho State Journal](https://www.idahostatejournal.com/news/local/nearly-a-year-into-receivership-la-semiconductors-pocatello-plant-sits-empty-as-sale-stalls-and/article_99afe0a5-ebbc-4d3a-84ef-505ba7c38417.html), published [Idaho Power Schedule 19](https://www.idahopower.com/accounts-service/understand-your-bill/pricing/idaho-pricing/business/schedule-19/) and [EWEB Schedule G-3](https://www.eweb.org/documents/board-meetings/2025/12-02-25/m12c_no_2522_2026_electric_prices.pdf) tariffs, and public OpenStreetMap building polygons:
+
+| Feature | Pocatello, ID (`2300 W. Buckskin Rd`) | Eugene, OR (`1830 Willow Creek Circle`) | Our 85-tool plan ([`fab-walkthrough.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-walkthrough.md)) |
+|---|---|---|---|
+| **Original builder & era** | AMI campus (1970s); **`Fab 10` opened Nov 1997**; later onsemi → LA Semiconductor | Hyundai Electronics (**built 1995–1998** for ~$1.5B; opened 1998); later Hynix / SK hynix | Built for 200 mm tools of the late 1990s–2000s |
+| **When wafer fab went cold** | **Spring 2026** (~342 staff laid off in receivership; **<1 year cold**) | **September 2008** (~1,400 laid off; **~18 years cold** for wafer making) | Cold duration sets utility replacement risk |
+| **Process heritage & tools** | 200 mm, 180 nm–1.5 µm CMOS/BCD/analog (litho reaches **130 nm**); tool status uncertain, modeled as shell | 200 mm high-volume DRAM; **stripped shell** with zero wafer tools confirmed | 85 used 200 mm tools for 180 nm → 130 nm |
+| **Gross building floor & land** | **554,000+ sq ft** on **31 acres** (onsemi filings cited ~575,000 gross sq ft) | **~1.19–1.20M sq ft** across **3 floors** on **197 acres** (~200 acres) | **~55,000 sq ft** compact building (**10×** smaller than Pocatello; **21×** smaller than Eugene) |
+| **OSM mapped building ground footprint** | **385,588 sq ft** (`35,822 m²` across 9 building ways; ~1.4 effective floors — sprawling 1–2 story campus) | **345,150 sq ft** (`32,065 m²` across 9 building/connector ways; ~3.5 effective floors — vertically stacked) | ~47,500–55,000 sq ft ground slab + `B1` sub-fab |
+| **OSM core fab polygon** | [`way/610295141`](https://www.openstreetmap.org/way/610295141) (`Fab 10`: **93,704 sq ft** footprint, `95.5 × 112.0 m`, ~175,000 gross sq ft across `L1 + B1`) + [`way/610295139`](https://www.openstreetmap.org/way/610295139) (`Fab 9`: **144,979 sq ft**, `97.9 × 206.4 m`) | [`way/417514357`](https://www.openstreetmap.org/way/417514357) (3-story ballroom fab block: **243,887 sq ft** footprint, `98.3 × 254.6 m`, ~730,000+ gross sq ft across sub-fab, ballroom & interstitial fan deck) | `Fab 10` alone matches our wafer bays; Eugene's main block has 2.6× `Fab 10`'s ground area |
+| **OSM CUP, offices & outbuildings** | CUP [`way/610295144`](https://www.openstreetmap.org/way/610295144) (`10,539 sq ft`), gas/chem [`way/610295142`](https://www.openstreetmap.org/way/610295142)–[`43`](https://www.openstreetmap.org/way/610295143) (`11,109 sq ft`), annexes [`way/610295140`](https://www.openstreetmap.org/way/610295140)/[`45`](https://www.openstreetmap.org/way/610295145) (`25,245 sq ft`), standalone SE warehouses [`way/610295153`](https://www.openstreetmap.org/way/610295153) (`42,101 sq ft`) & [`way/610295149`](https://www.openstreetmap.org/way/610295149) (`57,911 sq ft`) | South CUP [`way/417514355`](https://www.openstreetmap.org/way/417514355) (`51,237 sq ft`, `46.3 × 103.3 m`), north admin wing [`way/417514360`](https://www.openstreetmap.org/way/417514360) (`37,387 sq ft`, `37.6 × 102.3 m`) + skybridge [`way/417514362`](https://www.openstreetmap.org/way/417514362) (`905 sq ft`) & canopy [`way/417514366`](https://www.openstreetmap.org/way/417514366) (`3,029 sq ft`), gas yard [`way/417514369`](https://www.openstreetmap.org/way/417514369) (`5,145 sq ft`), west waste pads [`way/1151607985`](https://www.openstreetmap.org/way/1151607985)–[`87`](https://www.openstreetmap.org/way/1151607987) (`3,560 sq ft`) | Pocatello's 100,000 sq ft SE warehouses sit detached; Eugene's ~1.2M sq ft is one coupled 3-story complex |
+| **Cleanroom area & layout** | **64,000 sq ft built** (**40,000 sq ft** in `Fab 10` + **17,000+ sq ft** clean-linked `Fab 9` + **7,000 sq ft** probe cleanroom) + **16,000 sq ft** expansion shell | **~170,000 sq ft potential** (**120,000 sq ft** single ballroom with ~21-ft waffle-to-interstitial height + **50,000 sq ft** secondary space) | **38,000–40,500 sq ft** active cleanroom (`Fab 10` fits naturally; Eugene's ballroom must be walled up 21 ft) |
+| **Substation & grid geometry** | Dual-line **138 kV** yard [`way/591053340`](https://www.openstreetmap.org/way/591053340) (`46,449 sq ft`, 470 m WNW) on Idaho Power | On-site **115 kV, 84 MW** EWEB `Hyundai Substation` [`way/982440460`](https://www.openstreetmap.org/way/982440460) (`36,723 sq ft`), fed by dual underground 115 kV cables ([`way/982649028`](https://www.openstreetmap.org/way/982649028), [`way/982649029`](https://www.openstreetmap.org/way/982649029)) from `Willow Creek Substation` [`way/116419650`](https://www.openstreetmap.org/way/116419650) (`56,602 sq ft`, BPA 115 kV tie) | Our 85-tool fab averages **2.2–3.5 MW** (2.6–4.1 MW peak) — under **5%** of Eugene's 84 MW yard |
+| **Public industrial electric rate** | Idaho Power Schedule 19 Primary TOU: **7.1–7.5 ¢/kWh** all-in (**$1.37–2.29M/yr** for 19.3–30.7 GWh/yr) | EWEB Schedule G-3 Primary (hydro-heavy): **7.7–8.0 ¢/kWh** all-in (**$1.49–2.46M/yr** for 19.3–30.7 GWh/yr) | Both beat an 8.5–11.5 ¢/kWh US industrial baseline ($1.64–3.53M/yr) |
+| **Public sale trail & zoning** | Sold operating for **$80M** (Oct 2022); **no qualified bids** in Sept 2026 receivership ($37.5M lender claim) | Sold empty for **$21M** (Avago/Broadcom, 2015) → **$13.39M** (Corning, 2017) → **$6.3M** (Stratacache, 2020); **Sept 2026 E-1 zoning ruling bars data centers**; listed Oct 2026 via ATREG (no price stated) | Precedents are not cost estimates or asking prices for either site ([`SCOPE.md`](https://github.com/universalfoundries/universalfoundries/blob/main/SCOPE.md)) |
+
+## What empty halls cost each year
+
+Everything below separates **public site and tariff facts** from **illustrative engineering cost ranges** modeled in [`models/brownfield_sites_assumptions.json`](https://github.com/universalfoundries/universalfoundries/blob/main/models/brownfield_sites_assumptions.json).
+
+Fitting our 12 bays into either campus uses **40,500 sq ft** of active cleanroom (`Bay 0` mask shop + `Bays 1–6` wafer tools + `Bay 7` probe/saw) and **15,000 sq ft** of active docks, `N₂`/cold vaults, donor-spares storage, and `Bay 8` COB assembly — **55,500 sq ft** in all:
+
+- **At Pocatello (`554,000 sq ft`):** `55,500 sq ft` is active (**10.0%** of the campus), leaving **23,500 sq ft** of built cleanroom in `Fab 9` and spare `Fab 10` bays plus **475,000 sq ft** of legacy offices, sub-fab/support halls, and detached southeast warehouses.
+- **At Eugene (`1,190,000 sq ft`):** `55,500 sq ft` is active (**4.7%** of the campus), leaving **129,500 sq ft** of unused cleanroom shell (`79,500 sq ft` inside the same 120,000 sq ft ballroom plus `50,000 sq ft` secondary space) and **1,005,000 sq ft** of three-story sub-fab, CUP, interstitial, and administrative halls across **197 acres**.
+
+An unused building never costs zero. Standard commercial policies strip vandalism and water-damage cover after 30–60 days of vacancy, property taxes continue until assessments are appealed, flat industrial roofs leak if ignored, and pipes burst without winter freeze protection. Worse, an unpartitioned cleanroom left on 24/7 recirculation and humidity control draws **150–450 kWh/sq ft/yr** in fan and chiller power alone ([LBNL cleanroom benchmark](https://eta-publications.lbl.gov/sites/default/files/lbnl-50219.pdf)), costing an illustrative **$18–38/sq ft/yr** even with zero wafer tools inside. Turning FFUs down behind modular bulkheads to a 5–10% positive-pressure trickle cuts idle cleanroom upkeep to an illustrative **$4–9/sq ft/yr**, while draining and winterizing non-clean halls drops upkeep to **$1.50–3.40/sq ft/yr** in Pocatello and **$1.75–3.90/sq ft/yr** on Eugene's three-story, 197-acre parcel:
+
+| Campus & unused floor area | Disciplined mothball | Conditioned (un-mothballed) | Mothball + partial sublease | Active-fab hydro/grid power saving vs. US ref |
+|---|---:|---:|---:|---:|
+| **Pocatello, ID** (`23.5k` clean + `475k` non-clean = **498,500 sq ft** excess) | **$0.81–1.83M/yr**<br>*(1.5–2.5% of 189-staff US budget;<br>2.6–3.6% with 10× AI)* | **$3.04–5.88M/yr**<br>*(5.7–8.0% today;<br>9.9–11.6% with 10× AI)* | **$0.41–1.13M/yr**<br>*(leasing 200k sq ft of detached SE warehouses & offices)* | **−$0.27 to −$1.23M/yr**<br>*(Idaho Power Sch. 19: 7.1–7.5 ¢/kWh)* |
+| **Eugene, OR** (`129.5k` clean + `1,005k` non-clean = **1,134,500 sq ft** excess) | **$2.28–5.08M/yr**<br>*(4.3–6.9% of 189-staff US budget;<br>**7.5–10.0% with 10× AI**)* | **$7.86–15.47M/yr**<br>*(14.7–21.0% today;<br>**25.7–30.5% with 10× AI**)* | **$2.00–4.59M/yr**<br>*(110k admin wing only; **data centers barred by E-1 zoning**)* | **−$0.15 to −$1.06M/yr**<br>*(EWEB Sch. G-3: 7.7–8.0 ¢/kWh)* |
+
+Two structural differences stand out:
+
+1. **Pocatello's power rate nearly pays for its mothballed halls; Eugene's does not.** At `2.2–3.5 MW` average demand (`19.3–30.7 GWh/yr`), Idaho Power Schedule 19 saves **$0.27–1.23M/yr** versus an 8.5–11.5 ¢/kWh US industrial site, offsetting roughly a third to two-thirds of Pocatello's **$0.81–1.83M/yr** mothballed shell drag (leaving just **+$0.54–0.59M/yr** net site penalty before any warehouse sublease). Eugene's EWEB hydro savings (**$0.15–1.06M/yr**) cover less than a quarter of its **$2.28–5.08M/yr** mothballed carry.
+2. **Eugene's September 2026 zoning ruling blocks the obvious co-tenant for its 84 MW substation.** Sharing Eugene with an AI data center could otherwise absorb 50–80 MW of idle 115 kV capacity and most of the property tax. The City of Eugene's formal determination that **E-1 Campus Employment zoning prohibits data centers** closes that path unless the city rezones the parcel.
+
+## Restarting a fab after one year cold vs. eighteen
+
+A closed semiconductor plant decays nonlinearly with time. Below one year cold — particularly if maintenance crews drained or circulated water loops during receivership — most distribution piping and rotating machinery can be sanitized, resealed, and recertified. After eighteen years cold (2008–2026), mechanical obsolescence and stagnant-fluid damage turn "recommissioning" into selective greenfield replacement inside an old hull:
+
+| Recommissioning & partitioning line (illustrative, pre-contingency) | Pocatello, ID (<1 yr cold) | Eugene, OR (~18 yrs cold) | Why 18 years cold is qualitatively different |
+|---|---:|---:|---|
+| **Ultra-pure water (UPW) loop & PVDF piping** | $1.5–5.0M | $8.0–22.0M | At <1 yr, HP-PVDF piping usually survives aggressive ozone/peroxide biofilm sanitization plus new RO/EDI resins, sensors, and point-of-use filters. After 18 yrs, dry-cracked gaskets, dead-leg diaphragm valves, and obsolete skids force a new right-sized UPW plant and active-zone PVDF loop. |
+| **Chillers, boilers, air handlers, scrubbers & switchgear** | $2.5–8.0M | $12.0–32.0M | 1998 centrifugal chillers sized for a 120k–170k sq ft DRAM plant use phased-out refrigerants, suffer 18-yr seal/tube/control obsolescence, and surge at 15% part-load — requiring new modular chillers/MAUs and fresh EC-FFU/ULPA grids. |
+| **Cleanroom partitions & unused-wing mothballing** | $2.0–5.5M | $6.0–16.0M | Pocatello's `Fab 10` is already a 40,000 sq ft room. Carving 40,500 sq ft out of Eugene's 120,000 sq ft ballroom requires full-height walls from the waffle slab across a **21-foot plenum** plus sub-fab air isolation and roof/system winterization across 1.13M sq ft. |
+| **Environmental baseline (AAI / PFAS) & permits** | $1.0–3.5M | $1.5–4.5M | Both need ASTM E1527-21 Phase I/II surveys and PFAS/AWN ring-fencing; Eugene must also re-establish air and wastewater permits after an 18-year operating gap. |
+| **Pre-contingency total** | **$7.0–22.0M** | **$27.5–74.5M** | — |
+| **With 25–40% contingency** (matching [`used_tool_fab.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/used_tool_fab.py)) | **$8.8–30.8M** | **$34.4–104.3M** | Matches the repository's **$30–100M** cold-fab restart precedent ([`fab-deals-and-targets.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-deals-and-targets.md)) |
+| **Extra physical restart schedule** | **3–6 months** *(1.5–3 mo w/ AI)* | **9–18 months** *(4.5–9 mo w/ AI)* | Chiller lead times, ballroom construction, and permit sign-offs cannot shrink tenfold with software |
+
+## When an oversized shell still beats a new building
+
+Putting acquisition, cold-restart capital, build-phase carrying costs, electricity tariffs, and ten years of operating costs (discounted at **5% real**, annuity factor `7.72`) onto the same footing compares all four US facility choices for our 85-tool fab:
+
+### A. United States, Today's Staffing (189 operating staff; base US running cost $53.5–73.8M/yr)
+
+| Facility option | Upfront to open, $M | Annual US cost, $M/yr | Excess-shell drag, $M/yr | 10-yr total cost NPV, $M | 10-yr NPV saving vs. new | Max break-even buy price vs. new, $M |
+|---|---:|---:|---:|---:|---:|---:|
+| **1. New right-sized building (`55k sq ft`)** | 367–1,031 | 53.5–73.8 | 0.00 | 780–1,601 | Baseline | — |
+| **2. Right-sized leased bay (`70k sq ft`, $16–30/sq ft NNN)** | **271–804** | 54.6–75.9 | 1.12–2.10 | **693–1,389** | **+$87 to +$211M** | +$87 to +$211M *(lease cap)* |
+| **3. Pocatello, ID (`554k sq ft`, <1 yr cold, mothballed)** | **292–878** | **54.0–74.4** | 0.81–1.83 | **710–1,453** | **+$70 to +$148M** | **+$78 to +$173M** |
+| **4. Eugene, OR (`1.19M sq ft`, ~18 yrs cold, mothballed)** | 338–1,025 | 55.6–77.8 | 2.28–5.08 | 768–1,626 | **+$12 to −$25M** | **+$18 to −$5M** |
+| *4b. Eugene donated FREE ($0), mothballed* | *332–1,005* | *55.6–77.8* | *2.28–5.08* | *762–1,606* | *+$18 to −$5M* | *+$18 to −$5M* |
+| *4c. Eugene donated FREE ($0), un-mothballed* | *353–1,073* | *61.2–88.2* | *7.86–15.47* | *826–1,754* | **−$46 to −$153M** | **−$46 to −$153M** *(dowry needed)* |
+
+### B. United States, With 10× AI (19 operating staff; base US running cost $30.5–50.8M/yr)
+
+| Facility option | Upfront to open, $M | Annual US cost, $M/yr | Excess-shell drag, $M/yr | 10-yr total cost NPV, $M | 10-yr NPV saving vs. new | Max break-even buy price vs. new, $M |
+|---|---:|---:|---:|---:|---:|---:|
+| **1. New right-sized building (`55k sq ft`)** | 242–717 | 30.5–50.8 | 0.00 | 478–1,110 | Baseline | — |
+| **2. Right-sized leased bay (`70k sq ft`, $16–30/sq ft NNN)** | **175–532** | 31.7–52.9 | 1.12–2.10 | **419–941** | **+$59 to +$169M** | +$59 to +$169M *(lease cap)* |
+| **3. Pocatello, ID (`554k sq ft`, <1 yr cold, mothballed)** | **191–588** | **31.1–51.4** | 0.81–1.83 | **431–985** | **+$48 to +$125M** | **+$56 to +$150M** |
+| **4. Eugene, OR (`1.19M sq ft`, ~18 yrs cold, mothballed)** | 219–677 | 32.7–54.8 | 2.28–5.08 | 472–1,101 | **+$7 to +$9M** | **+$13 to +$29M** |
+| *4b. Eugene donated FREE ($0), mothballed* | *213–657* | *32.7–54.8* | *2.28–5.08* | *466–1,081* | *+$13 to +$29M* | *+$13 to +$29M* |
+| *4c. Eugene donated FREE ($0), un-mothballed* | *217–670* | *38.2–65.2* | *7.86–15.47* | *512–1,174* | **−$34 to −$64M** | **−$34 to −$64M** *(dowry needed)* |
+
+*(Illustrative purchase assumptions included in rows 3 and 4: $8–25M for Pocatello and $6–20M for Eugene. "Max break-even buy price" is the purchase price at which 10-year NPV equals a brand-new 55,000 sq ft building; negative numbers mean the buyer would need an upfront cash grant/dowry on top of a free deed just to break even against building new.)*
+
+**What this means for site selection:**
+
+- **Carved-out leased bay (`70,000 sq ft`):** Best on cost if an operating semiconductor campus will lease a 60,000–80,000 sq ft cleanroom bay with sub-fab exhaust, acid-waste treatment, and toxic-gas permits while letting us publish every process recipe openly. Standalone commercial industrial parks rarely have H-occupancy silane/chlorine bunkers or waffle sub-fabs.
+- **Pocatello (`554,000 sq ft`, <1 yr cold):** Strongest standalone US brownfield fit. Even with 498,500 sq ft of unused space, `Fab 10` is already sized to our cleanroom need, the plant has been cold less than a year, and Idaho Power's tariff offsets much of the mothballed shell upkeep — preserving **$70–148M** (**$48–125M** with 10× AI) of greenfield savings over ten years. Every extra year Pocatello sits cold without wet/inerted layup erodes that lead toward Eugene's curve.
+- **Eugene (`1.19M sq ft`, ~18 yrs cold):** Built for a 30,000–50,000 wafer-a-month memory manufacturer or multi-company consortium that fills 120,000–170,000 sq ft of ballroom and draws 30–80 MW. For an 85-tool, 2.2–3.5 MW open prototype foundry, 18-year utility replacement and 1.13M sq ft of carrying costs consume virtually the entire greenfield building saving — trailing Pocatello by **$58–173M** (**$41–116M** with 10× AI).
+
+## Limits
+
+- **No physical inspection or private data.** We have not walked either site, contacted ATREG or the Pocatello receiver, or seen mechanical logs, roof surveys, or Phase I/II environmental reports.
+- **Layup and renovation history are unverified.** We do not know whether Pocatello's UPW loop and chillers were drained and purged during the spring 2026 shutdown, nor how much mechanical or cleanroom work Stratacache completed in Eugene between 2020 and 2025.
+- **Tax and insurance figures are generic industrial ranges.** Actual Bannock County, Idaho and Lane County, Oregon industrial tax bills depend on post-sale assessed-value appeals and enterprise-zone exemptions.
+- **No demolition credit modeled.** Tearing down detached older wings can cut long-term tax and insurance drag, at an upfront demolition and asbestos/chemical-decommissioning cost we have not priced.
+
+## Run it
+
+```bash
+python3 models/brownfield_sites.py          # human-readable comparison & 10-year NPV tables
+python3 models/brownfield_sites.py --json   # structured JSON output (OSM geometry, tariffs, scenarios)
+```
+
+
+---
+
+<!-- Chapter 44. Questions for a Fab Engineer — docs/engineer-questions.md -->
 
 # Questions for a Fab Engineer
 
@@ -5277,7 +5718,7 @@ We will change the assumptions, rerun the [simulation](https://github.com/univer
 
 ---
 
-<!-- Chapter 41. What Public Sources Say About Those Questions — docs/engineer-question-research.md -->
+<!-- Chapter 45. What Public Sources Say About Those Questions — docs/engineer-question-research.md -->
 
 # What Public Sources Say About Our Engineer Questions
 
@@ -5386,7 +5827,7 @@ Patents may still be in force or may limit what we can use. We cite them as publ
 
 ---
 
-<!-- Chapter 42. Reviewing This Whitepaper with an LLM — docs/review-guide.md -->
+<!-- Chapter 46. Reviewing This Whitepaper with an LLM — docs/review-guide.md -->
 
 # Reviewing the Whitepaper with an LLM
 
@@ -6554,6 +6995,112 @@ To open, $M: 218-690
 goal 26.5/30.0; 52 runs 23.9/26.4; every voltage 43.5/69.6; redraft, 1.8 V only 28.5/33.5; redraft, 3.3 V only 27.0/30.7; redraft, 1.8 and 3.3 V 30.7/37.1; redraft, 3.3 to 10 V 29.7/34.7; redraft, Everything 36.5/52.2; with fallbacks, 3.3 to 10 V 33.7/42.0; with fallbacks, Everything 45.7/78.4
 ```
 
+## E9d7. Spare Parts, Donor Carcasses & Pre-Tested Module Pool
+
+```text
+=== 1. Standardized Chassis Families: 85 Live Tools -> 15 Families & 18 Donor Carcasses ===
+Chassis family                                        Live  Donors         As-is        Landed
+ASML PAS 5500 scanner platform                           4       2     $195–600k     $235–690k
+TEL Clean Track ACT 8                                    2       1      $40–150k      $60–195k
+Lam TCP / Rainbow 200 mm plasma etcher                   8       2      $65–190k     $105–280k
+Gasonics L3510 microwave resist stripper                 4       1       $15–50k       $35–95k
+Automated polypropylene / PTFE wet bench                 5       0            $0            $0
+Varian E500 medium-current implanter                     2       1      $60–220k      $80–265k
+Axcelis GSD 200 mm high-current / high-energy implanter     4       2     $210–740k     $250–830k
+TEL Alpha-8SE vertical furnace                          11       1       $15–70k      $35–115k
+Steag / Mattson Heatpulse 8108 rapid heater              4       1       $30–95k      $50–140k
+Applied Materials Endura 5500 PVD mainframe              4       1      $65–210k      $85–255k
+Applied Materials Centura 5200 CVD mainframe            11       2      $95–270k     $135–360k
+Ebara F-REX200 rotary CMP polisher                       6       1      $35–200k      $55–245k
+Hitachi S-9220 CD and defect-review SEM                  4       1      $35–120k      $55–165k
+KLA / Soluris optical metrology and defect inspection     7       1      $65–240k      $85–285k
+200 mm prober, scrubber and wafer-handling support       9       1       $15–75k      $35–120k
+Total standardized fleet                                85      18   $0.94–3.23M   $1.30–4.04M
+Unstandardized auction mix (38 models): 36 donors needed ($2.60–8.08M landed) -> standardization avoids 18 carcasses.
+
+=== 2. Strategy B Pre-Tested Critical Subassembly Pool (Above $5.1–15.3M First Spares) ===
+Subassembly / test kit                                  Qty            Unit           Total       Basis
+Sub-fab dry roughing pumps                               10         $14–26k       $140–260k     sourced
+Mag-lev turbomolecular pumps and controllers              8          $8–18k        $60–144k     sourced
+Cryopumps and helium compressors                          8          $8–12k         $60–96k     sourced
+RF/DC generators and motorized matchboxes                12         $10–32k       $114–384k     sourced
+Wafer-handling robots and servo controllers               8         $10–22k        $80–176k     sourced
+KrF excimer laser chamber, LNM and scanner kit            1       $350–950k       $350–950k  assumption
+Implanter Bernas ion sources and HV supplies              9         $10–25k        $90–225k     sourced
+Cleanliness-dedicated furnace quartz tubes and heaters    5         $22–52k       $110–260k     sourced
+Board test rigs, leak detector and N2 dry cabinets        1       $150–355k       $150–355k  assumption
+Subassembly pool subtotal                                62                     $1.15–2.85M
+Donor carcasses landed (18 units)                        18                     $1.30–4.04M
+Strategy B extra capital (direct)                                               $2.45–6.89M
+Strategy B extra capital (with 25–40% contingency)                              $3.07–9.65M
+Annual rebuild & KrF laser replenishment (42.5 swaps/yr): $0.48–1.29M/yr (existing budget already carries $2–5M/yr tool replacement).
+Dry gray-space storage: 4,510–5,885 sq ft (0.8%–1.1% of Pocatello's 554,000 sq ft buildings, 0 sq ft of ISO 5 cleanroom).
+
+=== 3. Three Spare-Parts Strategies Compared (360 Runs/Yr, 3.3 V, Existing Cleanroom, SE Asia) ===
+Strategy                                    Tools Donors    Extra open     To open     Extra/yr  5w avg/p90  10w avg/p90
+A. Baseline shelf spares only                  85      0            $0   $213–671M           $0   29 / 34 d    34 / 41 d
+B. 85 tools + donor carcasses & module pool    85     18    +$3.1–9.6M   $216–681M +$0.48–1.29M   26 / 29 d    30 / 33 d
+C. 91 live tools, no deep spares               91      0   +$5.6–18.4M   $218–690M +$0.72–1.27M   27 / 31 d    31 / 36 d
+
+=== 4. Cost Added per Full-Tile Design over 10 Years (42 Paid Slots/Run at 70% Fill) ===
+Strategy & volume                  Designs/yr   Cap/design  Rebuild/design   Total/design   5w (73 chips)  10w (149 chips)
+Strategy B, 360 runs/yr                15,120      $20–$64         $32–$86       $52–$149     $0.71–$2.05      $0.35–$1.00
+Strategy B, 180 runs/yr                 7,560     $41–$128        $63–$171      $104–$299     $1.42–$4.09      $0.70–$2.00
+Strategy B, 52 runs/yr                  2,184    $140–$442       $219–$592    $359–$1,034    $4.92–$14.17      $2.41–$6.94
+Strategy C, 360 runs/yr                15,120     $37–$122         $47–$84       $84–$205     $1.16–$2.81      $0.57–$1.38
+Strategy C, 180 runs/yr                 7,560     $74–$243        $95–$167      $169–$411     $2.31–$5.63      $1.13–$2.76
+Strategy C, 52 runs/yr                  2,184    $256–$842       $328–$579    $584–$1,421    $8.01–$19.47      $3.92–$9.54
+```
+
+## E9d8. Four-Way Wet Benches & Three Omitted Auxiliary Tool Groups
+
+```text
+=== 4-Way Wet-Bench Partition (Stanford SNF / EE410 Classes) ===
+Pool                              SNF           3.3 V  All (draft 1)  All (draft 2)  Case 3 (3.3 V)
+Wet bench: pre-furnace clean      wbdiff            6              8              8               6
+Wet bench: front-end strip        wbnonmetal       15             25             20              15
+Wet bench: salicide               wbsilicide        2              2              2               2
+Wet bench: after metal            wbmetal          12             12             12               7
+Solvent spray, after metal        PRX/EKC           0              0              0               5
+Total post-step wet/solvent cleans                 35             47             42              35
+Inline UV resist cure visits per wafer: 9 (3.3 V), 11 (all voltages)
+
+=== Turnaround at 360 Runs a Year, 3.3 V, With Spare Parts (goal: 9 in 10 <= 30 days) ===
+Scenario                                         Tools  5w avg  5w p90  10w avg  10w p90
+Case 0: 85 tools, 2-way wet (3+2 = 5)               85    26.2    29.0     29.3     32.7
+Case 1a: 85 tools, 4-way wet (2+1+1+1 = 5)          85   123.7   174.2    124.6    171.1
+Case 1b: 85 tools, 4-way wet (1+2+1+1 = 5)          85    33.8    43.7     39.0     53.7
+Case 2a: 88 tools, 4-way wet (2+2+2+2 = 8)          88    26.6    29.5     29.5     32.9
+Case 2b: 89 tools, 4-way wet (3+2+2+2 = 9)          89    26.3    29.1     29.5     33.0
+Case 2c: 89 tools, 4-way wet (2+3+2+2 = 9)          89    25.8    28.6     28.9     32.0
+Case 3a: 94 tools, 4-way wet (2+2+2+2) + 6 aux      94    26.7    29.7     29.9     33.1
+Case 3b: 95 tools, 4-way wet (2+3+2+2) + 6 aux      95    26.2    29.0     29.4     32.6
+  Lone salicide (2+3+1+2), with spares              88    26.4    29.2        –        –
+  Lone salicide (2+3+1+2), without spares           88    30.6    36.8        –        –
+
+=== Three Omitted Auxiliary Tool Groups (Intel 200 mm Surplus List) ===
+  Solvent spray, after metal (x2, inline): SEMITOOL WST 308 — SOLVENT SPRAY PROCESSOR (SSPli, 200mm) | $60-180k each | 0.91 x 0.99 m (similar)
+  UV resist cure (x2, inline): AXCELIS TECHNOLOGIES INC 200 PCU — DUV CURE (DUVxx, 200mm) | $50-150k each | 1.10 x 1.60 m (similar)
+  Cassette and box washer (x2, support): SEMITOOL STORM II — BOAT BOX CLEAN (BBCxx, 200mm, FAB SUPPORT) | $40-120k each | 1.68 x 1.52 m (similar)
+    Used tools (6 aux)             $0.30-0.90M
+    Refurbish (50-100%)            $0.15-0.90M
+    Move and install (6 aux)       $1.50-3.00M
+    Direct tool subtotal           $1.95-4.80M
+    With 25-40% contingency        $2.44-6.72M
+
+=== Cost & Cleanroom Space (Existing Cleanroom, Southeast Asia, 360 Runs of 5 Wafers) ===
+Plan                               Tools  Staff    To open     10x AI   Each yr       Design    Budget sq ft  Fab 10 sq ft
+Case 0: Baseline (5 wet)              85    189  $213-671M  $170-519M   $27-47M $2,469-3,810   25,457-35,640 37,870 (fits)
+Case 2a: 4-way wet (8 wet)            88    191  $216-682M  $173-527M   $27-48M $2,493-3,852   25,915-36,280 37,870 (fits)
+    Delta vs. 85-tool baseline: +3.1 to +10.4 $M to open | schematic strip 36,029 sq ft | Fab 10 Bay 3+5 packed width 64.9 m / 76 m aisle
+Case 2c: 4-way wet (9 wet)            89    192  $217-685M  $173-530M   $27-48M $2,501-3,866   26,067-36,494 37,870 (fits)
+    Delta vs. 85-tool baseline: +4.2 to +13.9 $M to open | schematic strip 36,100 sq ft | Fab 10 Bay 3+5 packed width 65.1 m / 76 m aisle
+Case 3a: 8 wet + 6 aux                94    195  $221-698M  $176-540M   $28-49M $2,540-3,936   26,829-37,561 37,870 (fits)
+    Delta vs. 85-tool baseline: +8.3 to +27.0 $M to open | schematic strip 36,317 sq ft | Fab 10 Bay 3+5 packed width 65.7 m / 76 m aisle
+Case 3b: 9 wet + 6 aux                95    196  $222-702M  $177-542M   $28-49M $2,548-3,949   26,982-37,774 37,870 (fits)
+    Delta vs. 85-tool baseline: +9.3 to +30.5 $M to open | schematic strip 39,014 sq ft | Fab 10 Bay 3+5 packed width 73.7 m / 76 m aisle
+```
+
 ## E9e. Staff by Role
 
 ```text
@@ -6840,6 +7387,49 @@ New 300 mm fab at the same size, large-fab cost and with a small-fab penalty ($M
 65 nm: 327-623
 40 nm: 384-731
 28 nm: 489-930
+```
+
+## E15. Two Empty US 200 mm Shells & Excess-Building Costs
+
+```text
+=== US 200 mm Brownfield Shells, Excess-Hall Mothballing & Cold-Restart Cost Model ===
+Public sources only (OpenStreetMap polygons, ATREG/Evertiq/ISJ/OPB notices, Idaho Power & EWEB tariffs).
+
+--- 1. Real US 200 mm Shells: Public Specs & OpenStreetMap Building Footprints ---
+  Former AMI / onsemi / LA Semiconductor 200 mm Campus (2300 W. Buckskin Road, Pocatello, ID 83201)
+    Gross buildings: 554,000 sq ft on 31 acres | Cleanroom: 64,000 sq ft | Idle: 0.7 yrs
+    OSM ground footprint (9 ways): 385,588 sq ft (35,822 m^2 -> ~1.4 effective floors) | Core way/610295141 (93,704 sq ft) | Substation way/591053340 (138 kV, 46,449 sq ft)
+  Former Hyundai / Hynix / SK hynix 200 mm DRAM Campus (1830 Willow Creek Circle, Eugene, OR 97402)
+    Gross buildings: 1,190,000 sq ft on 197 acres | Cleanroom: 170,000 sq ft | Idle: 18.2 yrs
+    OSM ground footprint (9 ways): 345,150 sq ft (32,065 m^2 -> ~3.5 effective floors) | Core way/417514357 (243,887 sq ft) | Substation way/982440460 (115 kV, 36,723 sq ft)
+
+--- 2. Active Foundry Electricity (2.2-3.5 MW avg, 19.3-30.7 GWh/yr, 85% load factor) ---
+  US industrial average / multi-tenant park reference                  $1.64-3.53M/yr (8.5-11.5 c/kWh; vs. US ref: +0.00 to +0.00M)
+  Idaho Power Schedule 19 (Large Power Service, Primary TOU >= 1 MW)   $1.37-2.29M/yr (7.1-7.5 c/kWh; vs. US ref: -0.27 to -1.23M)
+  Eugene Water & Electric Board (EWEB) Schedule G-3 Primary (501-10,000 kW) $1.49-2.46M/yr (7.7-8.0 c/kWh; vs. US ref: -0.15 to -1.06M)
+
+--- 3. Annual Excess-Shell Carrying Cost by Operating Posture ($M/yr) ---
+  Site                        Disciplined mothball   Conditioned (un-mothballed)   Mothball + partial sublease
+  Pocatello (498.5k excess)            $0.81-1.83M                   $3.04-5.88M                   $0.41-1.13M
+  Eugene (1,134.5k excess)             $2.28-5.08M                  $7.86-15.47M                   $2.00-4.59M
+
+--- 4A. United States, Today's Staffing (189 operating staff) | 10-Year NPV at 5% real (annuity factor 7.72) ---
+  Option                                                  To open   Annual US   Shell drag   10-yr NPV     NPV vs New     Max Buy $M
+  1. New right-sized building (55k sq ft)               367-1,031   53.5-73.8    0.00-0.00   780-1,601       +0 to +0       +0 to +0
+  2. Right-sized leased / carved-out shell (70k sq ft)    271-804   54.6-75.9    1.12-2.10   693-1,389    +87 to +211    +87 to +211
+  3. Pocatello, ID (554k sq ft, <1 yr cold)               292-878   54.0-74.4    0.81-1.83   710-1,453    +70 to +148    +78 to +173
+  4. Eugene, OR (1.19M sq ft, ~18 yrs cold)             338-1,025   55.6-77.8    2.28-5.08   768-1,626     +12 to -25      +18 to -5
+  4b. Eugene donated FREE ($0), mothballed              332-1,005   55.6-77.8    2.28-5.08   762-1,606      +18 to -5      +18 to -5
+  4c. Eugene donated FREE ($0), un-mothballed           353-1,073   61.2-88.2   7.86-15.47   826-1,754    -46 to -153    -46 to -153
+
+--- 4B. United States, With 10x AI (19 operating staff) | 10-Year NPV at 5% real (annuity factor 7.72) ---
+  Option                                                  To open   Annual US   Shell drag   10-yr NPV     NPV vs New     Max Buy $M
+  1. New right-sized building (55k sq ft)                 242-717   30.5-50.8    0.00-0.00   478-1,110       +0 to +0       +0 to +0
+  2. Right-sized leased / carved-out shell (70k sq ft)    175-532   31.7-52.9    1.12-2.10     419-941    +59 to +169    +59 to +169
+  3. Pocatello, ID (554k sq ft, <1 yr cold)               191-588   31.1-51.4    0.81-1.83     431-985    +48 to +125    +56 to +150
+  4. Eugene, OR (1.19M sq ft, ~18 yrs cold)               219-677   32.7-54.8    2.28-5.08   472-1,101       +7 to +9     +13 to +29
+  4b. Eugene donated FREE ($0), mothballed                213-657   32.7-54.8    2.28-5.08   466-1,081     +13 to +29     +13 to +29
+  4c. Eugene donated FREE ($0), un-mothballed             217-670   38.2-65.2   7.86-15.47   512-1,174     -34 to -64     -34 to -64
 ```
 
 ## F. 200 mm Fab Archetype Comparison & Sensitivity Sweeps

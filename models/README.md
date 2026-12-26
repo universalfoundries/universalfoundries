@@ -79,6 +79,15 @@ Simulates runs of 5 to 50 wafers in the 85-tool plan, and 5- and 10-wafer runs m
 ### 22. First Process Experiment (`first_experiment.py`)
 Works out what one shared well does to turn-on voltage under three gate oxides, how many repeat wafers we need, and a rough cost from published lab rates. See [`docs/first-experiment.md`](../docs/first-experiment.md).
 
+### 23. Spare Parts & Donor Carcasses (`spare_parts.py` + `spare_parts_assumptions.json`)
+Maps the 85 live tools into 15 standardized chassis families backed by 18 unhooked as-is donor carcasses in dry warehouse storage and a 62-unit pre-tested subassembly pool, and compares cost, cleanroom floor space, and 5-/10-wafer turnaround against shelf wear-spares only or buying 91 live tools. See [`docs/spare-parts.md`](../docs/spare-parts.md).
+
+### 24. Four-Way Wet Benches & Omitted Auxiliary Tools (`equipment_gaps.py`)
+Partitions all wet-clean visits across Stanford EE410's four contamination classes (`wbdiff`, `wbnonmetal`, `wbsilicide`, `wbmetal`), adds three 200 mm auxiliary tool groups from Intel's surplus catalog (post-AlCu solvent spray, DUV resist photostabilizer, and clean/metal cassette washers), and checks turnaround, capex/opex, and Pocatello `Fab 10` floor fit up to 95 tools. See [`docs/equipment-gaps.md`](../docs/equipment-gaps.md).
+
+### 25. Brownfield Shells, Cold Restart & Excess-Building Carry (`brownfield_sites.py` + `brownfield_sites_assumptions.json`)
+Compares Pocatello, ID (<1 yr cold, 554k sq ft) and Eugene, OR (~18 yrs cold, 1.19M sq ft) against a right-sized new building and leased carve-out across OpenStreetMap footprints, published Idaho Power Schedule 19 and EWEB Schedule G-3 tariffs, mothballed vs. conditioned excess-shell carry, and 10-year NPV. See [`docs/eugene-and-brownfield-costs.md`](../docs/eugene-and-brownfield-costs.md).
+
 ## Running the Models
 
 ```bash

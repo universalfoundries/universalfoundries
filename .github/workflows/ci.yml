@@ -38,6 +38,8 @@ jobs:
           python3 models/used_tool_fab.py
           python3 models/process_flow.py
           python3 models/fab_optimizer.py
+          python3 models/brownfield_sites.py
+          python3 models/spare_parts.py --reps 4
       - name: Verify website & whitepaper artifacts
         run: |
           python3 -m py_compile whitepaper/build_pdf.py

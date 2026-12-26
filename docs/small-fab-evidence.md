@@ -66,7 +66,7 @@ At 52 runs a year, we assume three wafers in the line for each customer wafer.
 | Without them | 91 | 27 | 30 | $218–690M |
 
 - **The two extra tools** are a third tungsten deposition tool and a third overlay microscope. Other choices came close, so do not read much into which two.
-- **Neither price includes the spare parts.** We have no quote. Buying a second machine of a model just for its parts is one way.
+- **Neither price includes the spare parts.** We have no quote. Buying a second machine of a model just for its parts is one way ([first price and floor-space estimate](spare-parts.md)).
 - **Buy fewer models, and more of each.** Then one set of spares covers several tools.
 
 ## What it costs
@@ -102,7 +102,7 @@ One full-tile design, with 70% of slots sold, at today's staffing:
 | Canon FPA-3000 steppers | **Take care.** Canon says [parts and software support are ending](https://csmantech.org/wp-content/acfrcwduploads/field_5e8cddf5ddd10/post_1341/016.5_S16_P5_TAKESHITA.pdf) |
 | Older measurement tools | **Check the software first.** Berkeley scrapped a line-width microscope because its software was no longer supported |
 
-**Tools we may have missed:** a cleaner for wafer boxes, ultraviolet resist curing, and a solvent spray tool for use after metal etch. All three appear in an [Intel surplus list](https://www.intel.de/content/dam/doc/reference-guide/irc-fab-equipment-list.pdf). We should also confirm that we have a particle counter for bare wafers and a sheet-resistance mapper.
+**Tools we may have missed:** a cleaner for wafer boxes, ultraviolet resist curing, and a solvent spray tool for use after metal etch. All three appear in an [Intel surplus list](https://www.intel.de/content/dam/doc/reference-guide/irc-fab-equipment-list.pdf). We should also confirm that we have a particle counter for bare wafers and a sheet-resistance mapper. See [`equipment-gaps.md`](equipment-gaps.md) for what adding them and splitting the wet benches four ways does to tool count, cost and turnaround.
 
 ## What it means for the process
 

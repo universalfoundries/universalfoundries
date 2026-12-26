@@ -1,0 +1,291 @@
+{
+  "_meta": {
+    "status": "DRAFT - On-site donor-carcass and critical-subassembly pricing model for the 85-tool, 180 nm used-tool fab (25 December 2026). Separates cited public precedents from illustrative engineering assumptions per SCOPE.md.",
+    "currency": "USD",
+    "note": "models/used_tool_fab_assumptions.json already budgets $5.09M-$15.27M (scaled from $5M-$15M at 82 tools) for 'First spare parts' and $2M-$5M/yr for 'tool_replacement_usd' in public_fab_assumptions.json. This file prices the extra donor carcasses and pre-tested long-lead modules needed to cap rare 3-week outages (OUTAGES = [0.5, 21]) at 1-week swaps (SPARES = [0.5, 7]) across all 85 tools."
+  },
+  "precedents": [
+    {
+      "id": "sandia_mesa_2022",
+      "fact": "Sandia's MESA microfabrication complex scores aging semiconductor tools on single-point obsolescence risk and multi-week or month-long downtime when OEM parts and service end.",
+      "source": "Nitin Shah, 'Evolution of Programmatic Asset Lifecycle Planning at MESA', Sandia National Laboratories, OSTI 1838584",
+      "url": "https://www.osti.gov/servlets/purl/1838584",
+      "date": "2022-01",
+      "note": "Public lifecycle-risk precedent; does not publish dollar prices for commercial 200 mm donor tools."
+    },
+    {
+      "id": "berkeley_microlab_2007_2008",
+      "fact": "UC Berkeley's Microlab lost a wafer stepper for two months and a line-width microscope for five weeks in 2008, self-maintained five Lam Rainbow/TCP etchers in-house, and warned against pump-heavy Applied Materials P5000 TEOS chambers.",
+      "source": "UC Berkeley Microlab Year-End Operational Reports (Bob Hamilton)",
+      "url": "https://microlab.berkeley.edu/text/2K8YER/bob.html",
+      "also": "https://microlab.berkeley.edu/text/2K7YER/Bob.html",
+      "date": "2007-2008",
+      "note": "University lab precedent showing multi-week outages on aging tools and why fleet standardization enables in-house upkeep."
+    },
+    {
+      "id": "asml_pas5500_ucsb",
+      "fact": "ASML aims to extend PAS 5500 scanner life to at least 2035, while university nanofabs running PAS 5500 DUV steppers still keep specialized vendor or third-party excimer-laser support involved.",
+      "source": "ASML 2025 Annual Report and UC Santa Barbara Nanofab Stepper 3 documentation",
+      "url": "https://ourbrand.asml.com/m/8ab959d4926657b/original/asml-2025-annual-report-strategic-report-section.pdf-1",
+      "also": "https://wiki.nanofab.ucsb.edu/wiki/Stepper_3_(ASML_DUV)",
+      "date": "2026-02 / accessed 2026-12",
+      "note": "Public lifecycle statement and academic operating log, not a parts quote."
+    },
+    {
+      "id": "belgan_liquidation_2025",
+      "fact": "The bankruptcy auction of BelGaN's 5,000 m2 150/200 mm fab equipment in Oudenaarde (online-auctions.be) grossed roughly EUR 23M across the plant's movable machinery.",
+      "source": "Evertiq report on BelGaN equipment auction",
+      "url": "https://evertiq.com/news/57059",
+      "also": "https://www.online-auctions.be/auction/3696",
+      "date": "2025-01",
+      "note": "Distressed 'as-is, where-is' liquidation precedent; buyer pays de-installation, crating, freight, and missing subassemblies."
+    },
+    {
+      "id": "samsung_s7_and_caladan_2026",
+      "fact": "Korean press estimated Samsung's autumn 2026 sale of ~300 used 200 mm tools from its closed S7 line at ~$20M-$60M (~$70k-$200k per tool as they stood); a used-tool dealer's Q2 2026 index listed ASML PAS 5500 scanners at $450k as-is versus $750k-$1.5M refurbished.",
+      "source": "The Elec (Samsung 200 mm exit) and Caladan Semiconductor Q2 2026 Used Equipment Price Index",
+      "url": "https://www.thelec.net/news/articleView.html?idxno=15285",
+      "also": "https://caladansemi.com/blog/used-semiconductor-equipment-price-index-q2-2026",
+      "date": "2026",
+      "note": "Press estimate and dealer blog listing, not audited transaction prices for a specific site."
+    },
+    {
+      "id": "vacuum_pump_rebuilds_2026",
+      "fact": "Public US vacuum-dealer listings price rebuilt semiconductor sub-fab dry pumps at $14k-$22.5k (Edwards iH1000/iH1800), rebuilt Cryo-Torr 8 cryopumps at $7.5k-$8.5k, and rebuilt mag-lev turbomolecular pumps at $5k-$18k.",
+      "source": "Provac Sales, VacuumLK, Austin Cryogenics, PTB Sales, and EquipX public listings",
+      "url": "https://www.provac.com/products/edwards-ih-1000-dry-pump",
+      "also": "https://www.provac.com/products/edwards-ih-1800-dry-pump-rebuilt",
+      "date": "accessed 2026-12",
+      "note": "Retail rebuilt unit prices; high-corrosion etch/CVD variants and bundled controllers sit toward the upper end."
+    },
+    {
+      "id": "rf_laser_implant_quartz_2026",
+      "fact": "Secondary-market listings put refurbished Advanced Energy RF generators at $6k-$25k and motorized matchboxes at $3.5k-$7k; 200 mm LPCVD/vertical furnace quartz tubes run $9.5k-$25k+ before high-purity GE224 glass or boats; Bernas implanter ion sources run 50-150+ arc hours before rebuild, with third-party refractory parts and excimer-laser chamber refurbishment available outside OEM contracts.",
+      "source": "Machinio AE listings, Caladan Semi 2026 LPCVD tube guide, CGI Quartz, Industrial Accelerators implant chapter, Plansee, and Epicrew",
+      "url": "https://caladansemi.com/blog/used-lpcvd-furnace-tube-buying-guide-2026",
+      "also": "https://www.epicrew.com/en/e_laser/",
+      "date": "accessed 2026-12",
+      "note": "Public component benchmarks; proprietary Cymer KrF chamber exchange prices remain RFQ-only and are modeled below as a wide engineering estimate."
+    }
+  ],
+  "baseline_first_spares_note": "In Strategy A, the existing $5.09M-$15.27M 'First spare parts' capital line covers Day-1 cleanroom consumables, elastomer/Kalrez vacuum seals, MFCs, valves, halogen and mercury lamps, CMP heads/pads, sputter targets, wet-bench plumbing/PLC cards, and routine 8-hour PM kits across 85 wafer tools plus mask, test, and facility rooms — leaving obsolete VME/stage boards, chamber castings, excimer laser modules, and custom quartz exposed to 3-week outages.",
+  "unstandardized_mixed_fleet": {
+    "distinct_models": 38,
+    "donors_needed": 36,
+    "note": "Illustrative ad-hoc auction outcome if the 35 separated process/metrology pools plus 3 multi-tool support rows are bought opportunistically across mixed brands and vintages (requiring ~2x as many donor machines, warehouse space, and secsgem control drivers)."
+  },
+  "deinstall_crate_freight_per_donor_usd": [20000, 45000],
+  "warehouse_packing_factor": [2.2, 2.8],
+  "subassembly_shop_and_racks_sqft": [1300, 1800],
+  "pocatello_reference_sqft": {
+    "total_buildings": 554000,
+    "expansion_shell": 16000,
+    "fab9_linked_cleanroom": 17000
+  },
+  "strategy_c_91_pool_adjustments": {
+    "Coat and develop track": 1,
+    "Etch: silicon": 1,
+    "Resist strip, after metal": 1,
+    "Wet bench, before metal": 1,
+    "Rapid heating, silicide": 1,
+    "Tungsten deposition": -1,
+    "Line-width microscope": 1,
+    "Overlay metrology": 1
+  },
+  "chassis_families": [
+    {
+      "family": "ASML PAS 5500 scanner platform",
+      "tools": ["KrF scanner", "i-line scanner, full field"],
+      "shared_hardware": "Wafer stage, linear motors, interferometer electronics, wafer handler, and environmental cabinet across all 4 scanners",
+      "donors": [
+        {"label": "PAS 5500 KrF scanner carcass (with laser frame)", "size_tool": "KrF scanner", "extra_m2": 2.5, "as_is_usd": [120000, 380000]},
+        {"label": "PAS 5500 i-line scanner carcass", "size_tool": "i-line scanner, full field", "extra_m2": 0.0, "as_is_usd": [75000, 220000]}
+      ]
+    },
+    {
+      "family": "TEL Clean Track ACT 8",
+      "tools": ["Coat and develop track"],
+      "shared_hardware": "Spin-cup motors, hot/chill bake plates, resist dispense pumps, arm drives, and rack PCBs",
+      "donors": [
+        {"label": "TEL ACT 8 track carcass", "size_tool": "Coat and develop track", "extra_m2": 0.0, "as_is_usd": [40000, 150000]}
+      ]
+    },
+    {
+      "family": "Lam TCP / Rainbow 200 mm plasma etcher",
+      "tools": ["Dry etcher"],
+      "shared_hardware": "Atmospheric wafer handler, load locks, gas-box MFC manifold, and VME control rack across 8 silicon, oxide, and metal etchers",
+      "donors": [
+        {"label": "Lam TCP 9400/9600 conductor-etch carcass", "size_tool": "Dry etcher", "extra_m2": 0.0, "as_is_usd": [35000, 100000]},
+        {"label": "Lam Rainbow 4520 dielectric-etch carcass", "size_tool": "Dry etcher", "extra_m2": 0.0, "as_is_usd": [30000, 90000]}
+      ]
+    },
+    {
+      "family": "Gasonics L3510 microwave resist stripper",
+      "tools": ["Resist strip"],
+      "shared_hardware": "Downstream microwave magnetron head, quartz chamber housing, elevator, and controller across pre- and post-metal pools",
+      "donors": [
+        {"label": "Gasonics L3510 stripper carcass", "size_tool": "Resist strip", "extra_m2": 0.0, "as_is_usd": [15000, 50000]}
+      ]
+    },
+    {
+      "family": "Automated polypropylene / PTFE wet bench",
+      "tools": ["Wet bench"],
+      "shared_hardware": "Standard PTFE pneumatic valves, quartz heaters, megasonic generators, and off-the-shelf industrial PLCs (stocked on shelf; no 5.5 m plastic carcass needed)",
+      "donors": []
+    },
+    {
+      "family": "Varian E500 medium-current implanter",
+      "tools": ["Medium-current implanter"],
+      "shared_hardware": "90-degree analyzer magnet supply, electrostatic beam scanner, end-station handler, and legacy control crate",
+      "donors": [
+        {"label": "Varian E500 implanter carcass", "size_tool": "Medium-current implanter", "extra_m2": 0.0, "as_is_usd": [60000, 220000]}
+      ]
+    },
+    {
+      "family": "Axcelis GSD 200 mm high-current / high-energy implanter",
+      "tools": ["High-current implanter", "High-energy implanter"],
+      "shared_hardware": "Axcelis GSD 200 spinning-disk end-station, Faraday dosimetry, load locks, and wafer handler across 4 implanters, plus RF linac/beamline parts",
+      "donors": [
+        {"label": "Axcelis GSD-200E2 high-current carcass", "size_tool": "High-current implanter", "extra_m2": 0.0, "as_is_usd": [90000, 320000]},
+        {"label": "Axcelis GSD-HE high-energy carcass", "size_tool": "High-energy implanter", "extra_m2": 0.0, "as_is_usd": [120000, 420000]}
+      ]
+    },
+    {
+      "family": "TEL Alpha-8SE vertical furnace",
+      "tools": ["Furnace tube"],
+      "shared_hardware": "Boat elevator, cassette loader, 3-zone SCR power rack, and gas-panel electronics across all 11 tubes (cleanliness-dedicated quartz tubes stocked separately)",
+      "donors": [
+        {"label": "TEL Alpha-8SE vertical furnace carcass", "size_tool": "Furnace tube", "extra_m2": 0.0, "as_is_usd": [15000, 70000]}
+      ]
+    },
+    {
+      "family": "Steag / Mattson Heatpulse 8108 rapid heater",
+      "tools": ["Rapid heating"],
+      "shared_hardware": "Multi-zone pyrometer board, SCR halogen-lamp driver bank, and water-cooled chamber body across anneal and silicide units",
+      "donors": [
+        {"label": "Steag Heatpulse 8108 RTP carcass", "size_tool": "Rapid heating", "extra_m2": 0.0, "as_is_usd": [30000, 95000]}
+      ]
+    },
+    {
+      "family": "Applied Materials Endura 5500 PVD mainframe",
+      "tools": ["Metal deposition"],
+      "shared_hardware": "Dual-buffer high-vacuum transfer mainframe, slit valves, DC magnetron power racks, and degas/cool chambers across silicide and wiring tools",
+      "donors": [
+        {"label": "AMAT Endura 5500 PVD carcass", "size_tool": "Metal deposition", "extra_m2": 0.0, "as_is_usd": [65000, 210000]}
+      ]
+    },
+    {
+      "family": "Applied Materials Centura 5200 CVD mainframe",
+      "tools": ["General insulator deposition", "Gap-fill oxide deposition", "Tungsten deposition"],
+      "shared_hardware": "Central vacuum transfer hub, Brooks frog-leg robot housing, dual load locks, slit valves, and VME system computer across 11 dielectric and tungsten CVD tools (avoiding P5000 TEOS)",
+      "donors": [
+        {"label": "AMAT Centura 5200 HDP/DxZ dielectric carcass", "size_tool": "Gap-fill oxide deposition", "extra_m2": 0.0, "as_is_usd": [50000, 145000]},
+        {"label": "AMAT Centura 5200 W-CVD carcass", "size_tool": "Tungsten deposition", "extra_m2": 0.0, "as_is_usd": [45000, 125000]}
+      ]
+    },
+    {
+      "family": "Ebara F-REX200 rotary CMP polisher",
+      "tools": ["Polisher"],
+      "shared_hardware": "Platen spindle drives, gimbal carrier heads, dresser arm, and inline brush cleaner across all 6 oxide and tungsten polishers",
+      "donors": [
+        {"label": "Ebara F-REX200 polisher carcass", "size_tool": "Polisher", "extra_m2": 0.0, "as_is_usd": [35000, 200000]}
+      ]
+    },
+    {
+      "family": "Hitachi S-9220 CD and defect-review SEM",
+      "tools": ["Line-width microscope", "Defect review microscope and particle counter"],
+      "shared_hardware": "Field-emission electron column boards, high-voltage rack, and precision vacuum stage across CD and review SEMs",
+      "donors": [
+        {"label": "Hitachi S-9220 SEM carcass", "size_tool": "Line-width microscope", "extra_m2": 0.0, "as_is_usd": [35000, 120000]}
+      ]
+    },
+    {
+      "family": "KLA / Soluris optical metrology and defect inspection",
+      "tools": ["Overlay metrology", "Film thickness metrology", "Defect inspection"],
+      "shared_hardware": "Patterned-wafer darkfield/brightfield inspection stage, image-processing crate, and optical illumination assemblies",
+      "donors": [
+        {"label": "KLA patterned-wafer inspector carcass", "size_tool": "Defect inspection", "extra_m2": 0.0, "as_is_usd": [65000, 240000]}
+      ]
+    },
+    {
+      "family": "200 mm prober, scrubber and wafer-handling support",
+      "tools": ["Wafer sorters, laser marker and scrubbers", "Resistance, stress and electrical test"],
+      "shared_hardware": "TSK UF200 precision prober chuck/stage drives and standard 200 mm atmospheric cassette-handling mechanics",
+      "donors": [
+        {"label": "TSK UF200 prober and handling carcass", "size_tool": "Resistance, stress and electrical test", "extra_m2": 0.0, "as_is_usd": [15000, 75000]}
+      ]
+    }
+  ],
+  "critical_subassembly_pool": [
+    {
+      "item": "Sub-fab dry roughing pumps",
+      "qty": 10,
+      "unit_usd": [14000, 26000],
+      "basis": "sourced",
+      "covers": "Rebuilt Edwards iH1000/iH1800 and Ebara A/ESA pumps for ~50 vacuum chambers and load locks; out-of-plant overhaul takes 3-6 weeks"
+    },
+    {
+      "item": "Mag-lev turbomolecular pumps and controllers",
+      "qty": 8,
+      "unit_usd": [7500, 18000],
+      "basis": "sourced",
+      "covers": "Rebuilt Pfeiffer/Leybold/Shimadzu high-vacuum pumps with matching controllers for dry etchers, HDP-CVD, SEMs, and implanters"
+    },
+    {
+      "item": "Cryopumps and helium compressors",
+      "qty": 8,
+      "unit_usd": [7500, 12000],
+      "basis": "sourced",
+      "covers": "6 rebuilt CTI/Brooks Cryo-Torr 8 cold heads plus 2 helium compressors for Endura PVD sputterers and implanter end-stations"
+    },
+    {
+      "item": "RF/DC generators and motorized matchboxes",
+      "qty": 12,
+      "unit_usd": [9500, 32000],
+      "basis": "sourced",
+      "covers": "Refurbished OEM-firmware Advanced Energy RF/DC generator and vacuum-capacitor matchbox pairs across 27 plasma tools"
+    },
+    {
+      "item": "Wafer-handling robots and servo controllers",
+      "qty": 8,
+      "unit_usd": [10000, 22000],
+      "basis": "sourced",
+      "covers": "Rebuilt Brooks MagnaTran 7/8 frog-leg vacuum robots (Centura/Endura) and atmospheric cassette/track robot arms"
+    },
+    {
+      "item": "KrF excimer laser chamber, LNM and scanner kit",
+      "qty": 1,
+      "unit_usd": [350000, 950000],
+      "basis": "assumption",
+      "covers": "Refurbished Cymer ELS-6000/7000 discharge chamber, line-narrowing module, solid-state pulse power, and PAS 5500 stage interferometer spares"
+    },
+    {
+      "item": "Implanter Bernas ion sources and HV supplies",
+      "qty": 9,
+      "unit_usd": [10000, 25000],
+      "basis": "sourced",
+      "covers": "6 species-dedicated Bernas ion sources (2 each for B, P, As) plus 3 high-voltage extraction/acceleration power supplies"
+    },
+    {
+      "item": "Cleanliness-dedicated furnace quartz tubes and heaters",
+      "qty": 5,
+      "unit_usd": [22000, 52000],
+      "basis": "sourced",
+      "covers": "5 high-purity vertical quartz tubes + SiC boats (gate oxide GE224, other oxide, nitride, polysilicon, anneal; 4-8 week glassblowing lead time) + 2 heater packs"
+    },
+    {
+      "item": "Board test rigs, leak detector and N2 dry cabinets",
+      "qty": 1,
+      "unit_usd": [150000, 355000],
+      "basis": "assumption",
+      "covers": "Helium leak detector, ultrasonic parts wash, board test jigs, and N2-purged cabinets so donor pulls are verified before cleanroom entry"
+    }
+  ],
+  "annual_replenishment": {
+    "outage_rate_per_tool_per_year": 0.5,
+    "rebuild_or_replace_per_swap_usd": [8000, 22000],
+    "krf_laser_annual_service_usd": [120000, 300000],
+    "dry_warehouse_upkeep_per_sqft_usd": [4, 10],
+    "note": "Gross annual cost to send swapped pumps, RF boxes, ion sources, and chambers out for third-party rebuild/replenishment after 1-week swaps, service 2 KrF excimer lasers, and maintain dry gray-space storage. May overlap in part with the $2M-$5M/yr tool_replacement_usd line already in public_fab_assumptions.json; shown incrementally in Strategy B for conservative comparison."
+  }
+}

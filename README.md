@@ -41,6 +41,7 @@
 | [`docs/node-tradeoff.md`](docs/node-tradeoff.md) | **Money against ambition:** what each process node from 180 to 28 nm costs to open and run, and what it buys |
 | [`docs/fab-shortlist.md`](docs/fab-shortlist.md) | **Which fab could we get:** what each candidate can make, whether it is available, and three ways forward |
 | [`docs/pocatello-site.md`](docs/pocatello-site.md) | **An empty 180 nm fab in Idaho:** what is there, what we don't know, and what would worry us |
+| [`docs/eugene-and-brownfield-costs.md`](docs/eugene-and-brownfield-costs.md) | **Two empty US fabs, and what oversized buildings cost to keep:** Pocatello (<1 yr cold, 554k sq ft) vs. Eugene, Oregon (~18 yrs cold, 1.19M sq ft), OSM footprints, hydro power tariffs, mothballing drag, and 10-year NPV against building new |
 | [`docs/used-tool-fab.md`](docs/used-tool-fab.md) | **Building from used tools:** what our 85-tool, 10-wafer fab needs and costs in an existing or new cleanroom, and how it compares with real projects |
 | [`docs/optimized-plan.md`](docs/optimized-plan.md) | **The optimized fab plan:** the cheapest tool set that brings nine runs in ten back within 60 days, simulated run by run, and what might be donated |
 | [`docs/turnaround-levers.md`](docs/turnaround-levers.md) | **What would shorten turnaround most:** levers simulated one by one and together, and whether we can beat 60 days at real fabs' pace |
@@ -49,6 +50,8 @@
 | [`docs/fifty-chips-thirty-days.md`](docs/fifty-chips-thirty-days.md) | **Fifty chips in thirty days:** the tools, staff and money for 5-wafer runs of 3.3 V chips, and a plan for the days outside the line |
 | [`docs/small-fab-evidence.md`](docs/small-fab-evidence.md) | **Does the 30-day plan survive the evidence?** What public sources say about small fast lots and old tools, and the 85 tools and spares it now needs |
 | [`docs/speed-curve.md`](docs/speed-curve.md) | **Trading days for chips:** why 10 wafers is our standard run and 5 the express option, with days and cost per chip for each |
+| [`docs/spare-parts.md`](docs/spare-parts.md) | **What the spare parts would cost:** standardizing 85 tools onto 15 chassis families, 18 unhooked donor carcasses in dry storage plus a 62-unit pre-tested module pool, and why deep spares beat buying 91 live tools |
+| [`docs/equipment-gaps.md`](docs/equipment-gaps.md) | **Tools we may have missed, and splitting wet benches four ways:** Stanford four-class wet-bench separation (8–9 benches) plus post-metal solvent spray, UV resist cure, and cassette washers (94–95 tools, still fitting inside Pocatello `Fab 10`) |
 | [`docs/fab-staffing.md`](docs/fab-staffing.md) | **How many people the fab needs:** staff by role, checked against real fabs |
 | [`docs/wiring-only-tile.md`](docs/wiring-only-tile.md) | **Postponed study: the wiring-only tile.** Ready-made transistors with custom wiring. Buildable on paper, but not in our plan |
 | [`docs/process-flow.md`](docs/process-flow.md) | **Our process flow, second draft:** 130 steps and 24 mask plates for transistors from 1.8 to 10 V, what public sources say about each choice, and how we would turn it into our own process |
@@ -114,6 +117,15 @@ python3 models/demand_test.py
 
 # Open fab budget by location, and what the support buys
 python3 models/public_fab_budget.py
+
+# Price standardized donor carcasses & critical spare modules vs. buying 91 live tools
+python3 models/spare_parts.py
+
+# Stress-test 4-way wet-bench separation & 3 omitted Intel-surplus auxiliary tool groups
+python3 models/equipment_gaps.py
+
+# Compare Pocatello, ID vs. Eugene, OR brownfield shells, mothballing & cold-restart NPV
+python3 models/brownfield_sites.py
 
 # Output machine-readable JSON
 python3 models/foundry_model.py --json
