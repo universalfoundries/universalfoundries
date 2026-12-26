@@ -76,6 +76,9 @@ Finds the cheapest set of used tools that meets a turnaround goal, and estimates
 ### 21. Days Against Cost per Chip (`speed_curve.py`)
 Simulates runs of 5 to 50 wafers in the 85-tool plan, and 5- and 10-wafer runs mixed in one line, then prices each. See [`docs/speed-curve.md`](../docs/speed-curve.md).
 
+### 22. First Process Experiment (`first_experiment.py`)
+Works out what one shared well does to turn-on voltage under three gate oxides, how many repeat wafers we need, and a rough cost from published lab rates. See [`docs/first-experiment.md`](../docs/first-experiment.md).
+
 ## Running the Models
 
 ```bash
@@ -140,4 +143,3 @@ python3 models/foundry_model.py --assumptions models/my-scenario.local.json --se
 3. **Sustaining capex & environmental liabilities:** Legacy 200 mm tools (steppers/scanners, implanters, wet benches) face obsolescence and spare-parts cliffs. What sustaining capex reserve is realistic over a 10-year horizon?
 4. **Regional opex differences:** For overseas / government-backed scenarios (e.g., Europe, Japan, Taiwan, Southeast Asia, Middle East), how do loaded fab-staff salaries, electricity/UPW rates, and public grant structures shift the breakeven curve?
 5. **Mask-set accounting:** In `hosted_shuttle`, each run includes an explicit mask-set budget (`mask_set_cost_per_run_usd`). In the two 200 mm fab archetypes, `Allocated full cost / open lot` reflects pro-rata fab fixed opex plus wafer variable cost, excluding custom photomasks (which range from $0 on mask-free process splits to $10k–$100k+ depending on custom layer count).
-

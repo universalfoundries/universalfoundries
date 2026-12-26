@@ -24,7 +24,7 @@ At 18 new plates a run for 3.3 V chips, **one mask writer can supply up to 416 r
 
 It is also where AI could help most: planning experiments, reading measurements and tuning recipes. Publishing as we go lets others help too.
 
-**We learn from many sources and follow no single one.** Public design kits, papers, patents and theses tell us what has worked elsewhere. Where they disagree, we test. [How this becomes our own process](process-flow.md#how-this-becomes-our-own-process) sets out the steps, and the [first experiment](experiments.md#first-step-toward-our-own-process-which-masks-can-transistors-share) could run at a university lab before we own a fab.
+**We learn from many sources and follow no single one.** Public design kits, papers, patents and theses tell us what has worked elsewhere. Where they disagree, we test. [How this becomes our own process](process-flow.md#how-this-becomes-our-own-process) sets out the steps, and the [first experiment](first-experiment.md) could run at a university lab before we own a fab.
 
 The first draft of the process flow lists 146 steps and 27 mask plates, for transistors from 1.8 to 10 V. A [second draft](process-flow.md) needs 130 steps and 24 plates, and 3.3 V-only runs need 114 steps and 19 plates (18 new). Our earlier 82-tool reference list was sized for 50-wafer runs by cost alone, taking [90 to 111 tools](optimized-plan.md) to bring nine runs in ten back within 60 days. Moving to **5-wafer runs on [85 tools with spare parts](small-fab-evidence.md)** brings nine 3.3 V runs in ten back in 29 days in our simulation, and runs with every voltage in 38 to 44.
 

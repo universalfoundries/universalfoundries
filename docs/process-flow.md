@@ -54,12 +54,14 @@ On the [85 tools with spare parts](small-fab-evidence.md), in runs of 5 wafers. 
 
 - **Separate control.** Changing a shared implant moves several transistors at once.
 - **Perhaps the 5 V PMOS target.** A rough hand estimate from the thesis's long transistors puts 5 to 10 V PMOS near −1.1 V. That suits our 10 V target of −1.02 V, but not −0.83 V for 5 V. NMOS comes out near 0.6 V, against 0.70 to 0.84 V. The same estimate misses the thesis's own 1.8 V transistors by 0.1 to 0.2 V.
+- **One turn-on voltage for 5, 6 and 10 V.** They share a well and an oxide, so our separate targets below nearly contradict each other. [We now suggest](first-experiment.md#what-we-learned-before-spending-anything) about 0.77 V for NMOS and −0.92 V for PMOS.
+- **Perhaps long 1.8 V gates.** The same reasoning puts them near 0.15 to 0.19 V, which would leak.
 - **Perhaps breakdown voltage.** Pocket implants strengthen the field at the drain, which could hurt 5 to 10 V PMOS.
 
 ## How this becomes our own process
 
 1. **Compare many sources** and write down where they disagree, as above.
-2. **Test the disagreements first,** on small splits that change one thing at a time. Our [first process experiment](experiments.md#first-step-toward-our-own-process-which-masks-can-transistors-share) needs no fab of our own.
+2. **Test the disagreements first,** on small splits that change one thing at a time. Our [first process experiment](first-experiment.md) needs no fab of our own.
 3. **Set our own doses, heat and gate lengths** from those wafers, not from any one source.
 4. **Publish all of it,** including what failed, and put only measured values in the [UF180 design kit](https://github.com/universalfoundries/uf180) as final.
 
@@ -197,7 +199,7 @@ SKY130 shows that a 130 nm-class process can use aluminum wiring, KrF scanners a
 2. **Have a process engineer** mark what is missing or out of order.
 3. **Fix the simulator.** It came close on Berkeley's 0.35 µm process and failed on a 0.18 µm one. Until it passes both, and more processes if we can find them, use it only to compare small changes.
 4. **Check patents** before we settle any step, including the ones we learned from published work.
-5. **Turn unknown steps into experiments.** The 5 to 10 V transistors in shared wells, silicide and thick gate oxide come first, then the third gate oxide for 1.8 V. See [`experiments.md`](experiments.md).
+5. **Turn unknown steps into experiments.** The 5 to 10 V transistors in shared wells, silicide and thick gate oxide come first, then the third gate oxide for 1.8 V. The [test plan](first-experiment.md) covers all of these except silicide.
 
 ## The full flow
 

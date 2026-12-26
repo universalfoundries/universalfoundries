@@ -20,15 +20,11 @@ One contest is not proof. It would show whether open data attracts useful work, 
 
 ## First Step Toward Our Own Process: Which Masks Can Transistors Share?
 
-Our [process draft](process-flow.md) shares wells and PMOS implants across every voltage. Published processes support that up to 3.3 V. Above it, we are guessing, and a wrong guess costs up to three more masks and about five days on a run with every voltage.
+Our [process draft](process-flow.md) shares wells and PMOS implants across every voltage. Published processes support that up to 3.3 V. Above it, we are guessing, and a wrong guess costs up to three more masks and about six days on a run with every voltage.
 
-- **Why it can start early:** our 5 to 10 V transistors have gates of 0.5 µm or longer. A university line that already makes 0.35 µm transistors, such as [Berkeley's](https://nanolab.berkeley.edu/public/process/baseline/baseline.shtml), may be able to make them.
-- **What to split:** PMOS with and without the pocket implant, at three well doses, with a gate oxide of about 15 nm. Repeat each on a second wafer.
-- **What to measure:** turn-on voltage, leakage and breakdown, at several gate lengths.
-- **What decides it:** we keep sharing if turn-on voltage is within 0.1 V of [our targets](process-flow.md#targets) and breakdown is above 8.5 V for 5 and 6 V, and 13.2 V for 10 V. Otherwise we add the fallback mask that fixes the failure.
-- **Second step, on a finer line:** the 1.8 V and 3.3 V transistors, with 3.3 V gates from 0.28 to 0.40 µm.
+**[The full test plan](first-experiment.md) has two stages:** simple capacitors to choose the wells, then real 3.3 to 10 V transistors, whose gates are long enough for a 0.35 µm research line. It gives the splits, the pass and fail limits, four labs to ask and a rough cost.
 
-We would publish every result, including failures. They would also give our transistor simulator a third process to be tested on. We have no partner or quote yet, and the 0.1 V limit is our choice.
+We would publish every result, including failures. They would also give our transistor simulator a third process to be tested on. We have no partner or quote yet.
 
 ## 1. Closing an Open-PDK Transistor Model Gap (Characterization & Replication)
 

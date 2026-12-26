@@ -52,6 +52,7 @@
 | [`docs/fab-staffing.md`](docs/fab-staffing.md) | **How many people the fab needs:** staff by role, checked against real fabs |
 | [`docs/wiring-only-tile.md`](docs/wiring-only-tile.md) | **Postponed study: the wiring-only tile.** Ready-made transistors with custom wiring. Buildable on paper, but not in our plan |
 | [`docs/process-flow.md`](docs/process-flow.md) | **Our process flow, second draft:** 130 steps and 24 mask plates for transistors from 1.8 to 10 V, what public sources say about each choice, and how we would turn it into our own process |
+| [`docs/first-experiment.md`](docs/first-experiment.md) | **Our first process experiment:** a two-stage test plan for a research lab, to find out whether 1.8 to 10 V transistors can share the same wells |
 | [`docs/engineer-questions.md`](docs/engineer-questions.md) | **Questions for a fab engineer:** the answers that would change our plan most, starting with uptime and repair times for used tools |
 | [`docs/engineer-question-research.md`](docs/engineer-question-research.md) | **What public sources say about those questions:** uptime, repairs, staffing and process choices, with links |
 | [`docs/fab-walkthrough.md`](docs/fab-walkthrough.md) | **Walking through the concept fab:** dock-to-dock 12-bay `L1` plant and `B1` sub-fab walkthrough covering receiving, N₂ reticle vaults, the $12–25M in-house mask shop, the 85 used 200 mm tools of our main plan, tartan full/half/quad straight-scribe dicing, 0.1" COB castellated packaging, and outbound shipping |
