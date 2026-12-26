@@ -42,6 +42,7 @@
 | [`docs/fab-shortlist.md`](docs/fab-shortlist.md) | **Which fab could we get:** what each candidate can make, whether it is available, and three ways forward |
 | [`docs/pocatello-site.md`](docs/pocatello-site.md) | **An empty 180 nm fab in Idaho:** what is there, what we don't know, and what would worry us |
 | [`docs/eugene-and-brownfield-costs.md`](docs/eugene-and-brownfield-costs.md) | **Two empty US fabs, and what oversized buildings cost to keep:** Pocatello (<1 yr cold, 554k sq ft) vs. Eugene, Oregon (~18 yrs cold, 1.19M sq ft), OSM footprints, hydro power tariffs, mothballing drag, and 10-year NPV against building new |
+| [`docs/north-america-sites.md`](docs/north-america-sites.md) | **Could we build in Canada or Mexico?** What is there, rough costs, AI access, tariffs, and what cleanroom might cost to rent |
 | [`docs/used-tool-fab.md`](docs/used-tool-fab.md) | **Building from used tools:** what our 85-tool, 10-wafer fab needs and costs in an existing or new cleanroom, and how it compares with real projects |
 | [`docs/optimized-plan.md`](docs/optimized-plan.md) | **The optimized fab plan:** the cheapest tool set that brings nine runs in ten back within 60 days, simulated run by run, and what might be donated |
 | [`docs/turnaround-levers.md`](docs/turnaround-levers.md) | **What would shorten turnaround most:** levers simulated one by one and together, and whether we can beat 60 days at real fabs' pace |

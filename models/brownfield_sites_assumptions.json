@@ -229,7 +229,7 @@
       "nonclean_mothball_rate_key": null,
       "sublease_candidate_sqft": 0,
       "sublease_net_recovery_usd_per_sqft_year": [0.0, 0.0],
-      "note": "Illustrative 70,000 sq ft (midpoint of 60,000-80,000 sq ft) semiconductor-ready bay leased at $16-30/sq ft/yr NNN ($1.12-2.10M/yr, including 15,000 sq ft buffer) inside a multi-tenant tech park or host IDM campus. Lowest cost if available, but standalone landlords rarely permit toxic hydrides, waffle sub-fabs, and AWN outside an existing fab host."
+      "note": "Illustrative 70,000 sq ft (midpoint of 60,000-80,000 sq ft) semiconductor-ready bay leased at $16-30/sq ft/yr NNN ($1.12-2.10M/yr, including 15,000 sq ft buffer) inside a multi-tenant tech park or host IDM campus. The rent is a guess at ordinary industrial rent, not a cleanroom quote: Micron's December 2026 sublease at Wolfspeed suggests fitted cleanroom can cost far more. Lowest cost only if rent stays low, and standalone landlords rarely permit toxic hydrides, waffle sub-fabs, and AWN outside an existing fab host."
     },
     {
       "id": "pocatello_id",

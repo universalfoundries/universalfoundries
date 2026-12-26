@@ -264,6 +264,19 @@ def evaluate_option(
     )
 
 
+def breakeven_rent(cfg: dict[str, Any], used_cfg: dict[str, Any], budget_cfg: dict[str, Any], against: str, speedup: float = 1.0) -> Range:
+    """Rent per sq ft a year at which the leased bay costs the same over ten years as another option."""
+    lease = next(o for o in cfg["options"] if o["id"] == "leased_carveout")
+    leased, other = (evaluate_option(cfg, used_cfg, budget_cfg, x, speedup=speedup) for x in ("leased_carveout", against))
+    b = plan_85(used_cfg, budget_cfg, case=lease["base_case"], speedup=speedup)
+    out = []
+    for i, end in enumerate(ENDS):
+        years = b["build_phase"]["years"][end] + pv_annuity_factor(cfg["horizon"]["operating_years"], cfg["horizon"]["real_discount_rate"])
+        rent = lease["annual_lease_usd"][i] + (other.npv_10yr_usd[i] - leased.npv_10yr_usd[i]) / years
+        out.append(rent / lease["total_sqft"])
+    return (out[0], out[1])
+
+
 def evaluate_all(
     cfg: dict[str, Any] | None = None,
     used_cfg: dict[str, Any] | None = None,
@@ -339,6 +352,11 @@ def evaluate_all(
         "tariffs": tariffs,
         "excess_shell_postures_usd_per_year": postures_matrix,
         "scenarios": scenarios,
+        "breakeven_rent_usd_per_sqft_year": {
+            f"{x}, {name}": breakeven_rent(cfg, used_cfg, budget_cfg, x, speedup)
+            for name, speedup in (("today's staffing", 1.0), ("10x AI", ai_speedup))
+            for x in ("pocatello_id", "new_greenfield")
+        },
     }
 
 
@@ -408,6 +426,11 @@ def print_report(report: dict[str, Any]) -> None:
                 f"{_fmt_signed_m(*row['npv_savings_vs_new_usd']):>15}"
                 f"{_fmt_signed_m(*row['breakeven_acquisition_vs_new_usd']):>15}"
             )
+
+    print("\n--- 5. Highest Rent at Which a Leased Bay Still Wins ($ per sq ft a year) ---")
+    print("The $16-30 rent above is a guess at ordinary industrial rent. Real cleanroom may cost far more.")
+    for name, (lo, hi) in report["breakeven_rent_usd_per_sqft_year"].items():
+        print(f"  against {name:<36}{lo:,.0f}-{hi:,.0f}")
 
 
 def main() -> int:

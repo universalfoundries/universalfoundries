@@ -1,6 +1,6 @@
 # Universal Foundries — Technical & Economic Whitepaper (Markdown edition)
 
-> Generated 2026-12-25 from https://github.com/universalfoundries/universalfoundries (rev `e566c02`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
+> Generated 2026-12-25 from https://github.com/universalfoundries/universalfoundries (rev `4e781b9`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
 
 > Reviewing this with an LLM? Start at the last chapter, "Reviewing This Whitepaper with an LLM".
 
@@ -49,9 +49,10 @@
 - 41. Which Fab Could We Actually Get
 - 42. An Empty 180 nm Fab in Pocatello, Idaho
 - 43. Two Empty US Fabs, and What Oversized Buildings Cost to Keep
-- 44. Questions for a Fab Engineer
-- 45. What Public Sources Say About Those Questions
-- 46. Reviewing This Whitepaper with an LLM
+- 44. Could We Build in Canada or Mexico
+- 45. Questions for a Fab Engineer
+- 46. What Public Sources Say About Those Questions
+- 47. Reviewing This Whitepaper with an LLM
 - Appendix: Live Python Model Outputs
 
 
@@ -5409,6 +5410,8 @@ python3 models/node_tradeoff.py
 | **LA Semiconductor**, Pocatello, US | 180 nm; [sellers say](https://www.semiconductor-digest.com/la-semiconductor-launches-sale-process-for-domestic-wafer-fabrication-facility/) its lithography can reach 130 nm | Not found | In receivership; closed in 2026 | Right process, but idle; tools and ownership unclear ([more](https://github.com/universalfoundries/universalfoundries/blob/main/docs/pocatello-site.md)) |
 | **Former SK hynix**, Eugene, US | None; no process tools confirmed | – | [Yes](https://evertiq.com/design/2026-10-14-former-sk-hynix-200mm-fab-in-oregon-up-for-sale) | A shell, for used tools ([compared with Pocatello](https://github.com/universalfoundries/universalfoundries/blob/main/docs/eugene-and-brownfield-costs.md)) |
 
+**Canada and Mexico:** we found no empty 200 mm cleanroom in either ([comparison](https://github.com/universalfoundries/universalfoundries/blob/main/docs/north-america-sites.md)).
+
 **Size is the real problem.** LFoundry has about 1,300 employees. Our budget assumes about 189 operating staff (up to 275 during build-up), plus an open-data team. We could not afford to run a fab like that, even if someone gave it to us.
 
 ## The market has moved
@@ -5609,18 +5612,20 @@ Putting acquisition, cold-restart capital, build-phase carrying costs, electrici
 | Facility option | Upfront to open, $M | Annual US cost, $M/yr | Excess-shell drag, $M/yr | 10-yr total cost NPV, $M | 10-yr NPV saving vs. new | Max break-even buy price vs. new, $M |
 |---|---:|---:|---:|---:|---:|---:|
 | **1. New right-sized building (`55k sq ft`)** | 367–1,031 | 53.5–73.8 | 0.00 | 780–1,601 | Baseline | — |
-| **2. Right-sized leased bay (`70k sq ft`, $16–30/sq ft NNN)** | **271–804** | 54.6–75.9 | 1.12–2.10 | **693–1,389** | **+$87 to +$211M** | +$87 to +$211M *(lease cap)* |
+| **2. Right-sized leased bay (`70k sq ft`, if rent is only $16–30/sq ft NNN)** | **271–804** | 54.6–75.9 | 1.12–2.10 | **693–1,389** | **+$87 to +$211M** | +$87 to +$211M *(lease cap)* |
 | **3. Pocatello, ID (`554k sq ft`, <1 yr cold, mothballed)** | **292–878** | **54.0–74.4** | 0.81–1.83 | **710–1,453** | **+$70 to +$148M** | **+$78 to +$173M** |
 | **4. Eugene, OR (`1.19M sq ft`, ~18 yrs cold, mothballed)** | 338–1,025 | 55.6–77.8 | 2.28–5.08 | 768–1,626 | **+$12 to −$25M** | **+$18 to −$5M** |
 | *4b. Eugene donated FREE ($0), mothballed* | *332–1,005* | *55.6–77.8* | *2.28–5.08* | *762–1,606* | *+$18 to −$5M* | *+$18 to −$5M* |
 | *4c. Eugene donated FREE ($0), un-mothballed* | *353–1,073* | *61.2–88.2* | *7.86–15.47* | *826–1,754* | **−$46 to −$153M** | **−$46 to −$153M** *(dowry needed)* |
+
+*(**The leased-bay rent is a guess at ordinary industrial rent, not a cleanroom quote.** Real fitted cleanroom may cost far more. Leasing beats Pocatello only below about $39–101 per sq ft a year, and a new building below about $132–267. See [what we know about cleanroom rent](https://github.com/universalfoundries/universalfoundries/blob/main/docs/north-america-sites.md#what-does-it-cost-to-rent-cleanroom).)*
 
 ### B. United States, With 10× AI (19 operating staff; base US running cost $30.5–50.8M/yr)
 
 | Facility option | Upfront to open, $M | Annual US cost, $M/yr | Excess-shell drag, $M/yr | 10-yr total cost NPV, $M | 10-yr NPV saving vs. new | Max break-even buy price vs. new, $M |
 |---|---:|---:|---:|---:|---:|---:|
 | **1. New right-sized building (`55k sq ft`)** | 242–717 | 30.5–50.8 | 0.00 | 478–1,110 | Baseline | — |
-| **2. Right-sized leased bay (`70k sq ft`, $16–30/sq ft NNN)** | **175–532** | 31.7–52.9 | 1.12–2.10 | **419–941** | **+$59 to +$169M** | +$59 to +$169M *(lease cap)* |
+| **2. Right-sized leased bay (`70k sq ft`, if rent is only $16–30/sq ft NNN)** | **175–532** | 31.7–52.9 | 1.12–2.10 | **419–941** | **+$59 to +$169M** | +$59 to +$169M *(lease cap)* |
 | **3. Pocatello, ID (`554k sq ft`, <1 yr cold, mothballed)** | **191–588** | **31.1–51.4** | 0.81–1.83 | **431–985** | **+$48 to +$125M** | **+$56 to +$150M** |
 | **4. Eugene, OR (`1.19M sq ft`, ~18 yrs cold, mothballed)** | 219–677 | 32.7–54.8 | 2.28–5.08 | 472–1,101 | **+$7 to +$9M** | **+$13 to +$29M** |
 | *4b. Eugene donated FREE ($0), mothballed* | *213–657* | *32.7–54.8* | *2.28–5.08* | *466–1,081* | *+$13 to +$29M* | *+$13 to +$29M* |
@@ -5630,7 +5635,7 @@ Putting acquisition, cold-restart capital, build-phase carrying costs, electrici
 
 **What this means for site selection:**
 
-- **Carved-out leased bay (`70,000 sq ft`):** Best on cost if an operating semiconductor campus will lease a 60,000–80,000 sq ft cleanroom bay with sub-fab exhaust, acid-waste treatment, and toxic-gas permits while letting us publish every process recipe openly. Standalone commercial industrial parks rarely have H-occupancy silane/chlorine bunkers or waffle sub-fabs.
+- **Carved-out leased bay (`70,000 sq ft`):** Cheapest only if rent stays near ordinary industrial levels, [which two real deals make doubtful](https://github.com/universalfoundries/universalfoundries/blob/main/docs/north-america-sites.md#what-does-it-cost-to-rent-cleanroom), and if an operating semiconductor campus will lease a 60,000–80,000 sq ft cleanroom bay with sub-fab exhaust, acid-waste treatment, and toxic-gas permits while letting us publish every process recipe openly. Standalone commercial industrial parks rarely have H-occupancy silane/chlorine bunkers or waffle sub-fabs.
 - **Pocatello (`554,000 sq ft`, <1 yr cold):** Strongest standalone US brownfield fit. Even with 498,500 sq ft of unused space, `Fab 10` is already sized to our cleanroom need, the plant has been cold less than a year, and Idaho Power's tariff offsets much of the mothballed shell upkeep — preserving **$70–148M** (**$48–125M** with 10× AI) of greenfield savings over ten years. Every extra year Pocatello sits cold without wet/inerted layup erodes that lead toward Eugene's curve.
 - **Eugene (`1.19M sq ft`, ~18 yrs cold):** Built for a 30,000–50,000 wafer-a-month memory manufacturer or multi-company consortium that fills 120,000–170,000 sq ft of ballroom and draws 30–80 MW. For an 85-tool, 2.2–3.5 MW open prototype foundry, 18-year utility replacement and 1.13M sq ft of carrying costs consume virtually the entire greenfield building saving — trailing Pocatello by **$58–173M** (**$41–116M** with 10× AI).
 
@@ -5651,7 +5656,109 @@ python3 models/brownfield_sites.py --json   # structured JSON output (OSM geomet
 
 ---
 
-<!-- Chapter 44. Questions for a Fab Engineer — docs/engineer-questions.md -->
+<!-- Chapter 44. Could We Build in Canada or Mexico — docs/north-america-sites.md -->
+
+# Could We Build in Canada or Mexico?
+
+> **Status: Draft for critique (25 December 2026).** Web research and rough costs from [`models/north_america_sites.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/north_america_sites.py), done by AI. We have contacted nobody, and no fab engineer, trade lawyer or local expert has checked it.
+
+**The question:** we have studied [two empty fabs in the US](https://github.com/universalfoundries/universalfoundries/blob/main/docs/eugene-and-brownfield-costs.md). Is there a better place outside the US, but close by, where we can use AI freely and ship chips without heavy tariffs?
+
+## What we found
+
+1. **Pocatello is still the site to beat.** We found no empty 200 mm cleanroom in Canada or Mexico, so either would probably need a new building. That wipes out most of what lower pay saves.
+2. **Bromont, Quebec has the best neighbors.** It has a shared 200 mm center and a working chip foundry. But a new fab there costs about the same as Pocatello, and the center's published terms do not fit an open process.
+3. **Mexico is cheapest on paper at today's staffing,** but no company makes wafers there now. If AI cuts staff tenfold, most of the saving goes.
+4. **AI services work in both.** Neither country is named in the new US rule on advanced AI chips.
+5. **Tariffs look manageable for 180 nm chips today,** but they changed many times in 2026.
+6. **Leasing space in a working fab may not be cheap.** We had assumed ordinary industrial rent.
+
+## The places compared
+
+| | Bromont, Quebec | Mexico | Pocatello, Idaho |
+|---|---|---|---|
+| **What is there** | [C2MI](https://www.c2mi.ca/en/), a shared center with [MEMS and packaging lines on 200 mm wafers](https://www.c2mi.ca/wp-content/uploads/2018/05/Discover-C2MI.pdf). Teledyne's foundry nearby offers [MEMS, high-voltage CMOS and CCDs](https://www.c2mi.ca/en/partenaire/teledyne-dalsa/) | Chip design, packaging and testing. [No company makes wafers](https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/02/promoting-the-development-of-the-semiconductor-ecosystem-in-mexico_ab1c92e8/02c81dec-en.pdf) (OECD, 2026) | [An idle 180 nm fab](https://github.com/universalfoundries/universalfoundries/blob/main/docs/pocatello-site.md), probably without its tools |
+| **Empty 200 mm cleanroom** | None found | None found | Yes |
+| **People who know wafer fabs** | Some | Few. Motorola moved its wafer work to Asia in 1999 | Some, laid off in 2026 |
+| **Power, all in** | About 5 US cents a kWh | About 11 to 12 (Monterrey) | About 7 |
+| **Water** | Not checked | Scarce in the north and center (OECD) | Not checked |
+| **Possible public partner** | Canada and Quebec fund C2MI | The government [hopes for a fab by 2030](https://www.gob.mx/presidencia/prensa/presidenta-claudia-sheinbaum-anuncia-creacion-del-centro-nacional-de-diseno-de-semiconductores-kutsari), owner undecided | Not checked |
+
+Power prices are our sums from [published rates](https://calderandvale.com/en/insights/manufacturing-mexico-vs-canada-cost-2026) and assume a steady load.
+
+**C2MI's rules clash with ours.** [It says](https://www.c2mi.ca/en/services/intellectual-property/) that it "owns all intellectual property relating to the manufacturing processes developed or operated at C2MI." We want to publish our process. We would need different terms before doing process work there. It does not say whether outsiders may install their own tools or rent space.
+
+## What it might cost
+
+$M, for 85 tools. "Ten years" adds the cost to open and ten years of running, at a 5% discount rate:
+
+| | To open | Each year | Ten years | Ten years, 10× AI |
+|---|---:|---:|---:|---:|
+| **Pocatello, existing cleanroom** | 292–878 | 54–74 | 710–1,453 | 431–985 |
+| New building in the US | 367–1,031 | 54–74 | 780–1,601 | 478–1,110 |
+| New building in Quebec | 334–999 | 42–66 | 655–1,510 | 464–1,090 |
+| New building in Mexico | 289–901 | 25–48 | 479–1,272 | 397–1,025 |
+| *Existing cleanroom in Quebec, if one appears* | 240–758 | 42–66 | 561–1,269 | 394–896 |
+| *Existing cleanroom in Mexico, if one appears* | 207–676 | 25–48 | 396–1,047 | 327–831 |
+
+- **Quebec and Pocatello are too close to call.**
+- **Mexico's lead is less solid than it looks.** Part of it is our budget's older assumption that a US fab costs about $9M a year more to run, apart from pay. We gave Quebec the US figure and Mexico our overseas one. That gap is a benchmark, not a quote.
+- **Training is missing.** We did not price training a wafer workforce from scratch, which would raise Mexico's cost.
+- **Buildings, tools and permits cost the same everywhere here.** That is a guess.
+- **"10× AI" is our belief.** No fab has shown it.
+
+Pay is $75,000–105,000 a person in Quebec and $25,000–45,000 in Mexico, with benefits. These are our guesses from [Canadian manufacturing pay](https://calderandvale.com/en/insights/manufacturing-mexico-vs-canada-cost-2026) and [Mexican engineers' salaries](https://www.salary.com/research/mx-salary/benchmark/electronics-engineer-ii-salary/mx/guadalajara), raised for experienced staff.
+
+## Using AI there
+
+- **Cloud AI is available.** [Anthropic](https://www.anthropic.com/supported-countries), [OpenAI](https://developers.openai.com/api/docs/supported-countries) and [Google](https://aistudio.google.com/docs/available-regions) all list Canada and Mexico. They also list Malaysia, Singapore, Thailand, Taiwan, South Korea and Japan.
+- **Buying AI servers is harder in parts of Southeast Asia.** Since 19 November 2026, [a US rule](https://www.gtlaw.com/en/insights/2026/11/bis-interim-final-rule-targets-remote-access-to-advanced-semiconductors-rescinds-ai-diffusion-rule) requires a license to send advanced AI chips to Indonesia, Malaysia, Singapore, Thailand or Brazil. There is an exception for users with a US headquarters or parent, which might cover a US nonprofit. The list can grow.
+- **Our main budget assumes Southeast Asia,** so this matters for the main plan too.
+
+## Tariffs into the US
+
+| | Canada | Mexico |
+|---|---|---|
+| **The 50% tariff on listed Canadian goods** | Applies [even to goods that qualify under the USMCA trade deal](https://www.everycrsreport.com/reports/R49349.html). Chips (8541, 8542) and chipmaking tools (8486) are **not** on the [official August list](https://content.govdelivery.com/attachments/USDHSCBP/2026/08/21/file_attachments/3754630/Section%20338%20Canada%20HTS%20LIST%20Final.pdf). It has changed since, and we have not checked every change | Does not apply |
+| **The 25% chip tariff** | [Covers certain advanced chips](https://globaltaxnews.ey.com/news/2026-0209-us-section-232-proclamation-imposes-25-percent-tariff-on-certain-semiconductors), not chips like ours as we read it. It could widen | The same |
+| **USMCA trade deal** | In force, but the US [declined to extend it](https://micromex.com/usmca-joint-review-2026/) in July 2026, so it is reviewed every year | The same. Goods that qualify enter free |
+
+A US fab avoids these tariffs on chips for US customers. It would still pay any tariffs on imported tools, and foreign customers could face their own. We have not checked either.
+
+## What does it cost to rent cleanroom?
+
+Our [earlier study](https://github.com/universalfoundries/universalfoundries/blob/main/docs/eugene-and-brownfield-costs.md) said a leased bay would be cheapest, at $16–30 per square foot a year. That is a guess at ordinary industrial rent. Two real deals suggest that fitted cleanroom costs more:
+
+- **Micron at Wolfspeed, New York, December 2026.** [Micron paid $275M up front](https://www.sec.gov/Archives/edgar/data/0000895419/000119312526500457/d77365d8k.htm) for about 40,000 square feet of cleanroom for five years, plus about 23 acres of land for far longer. It covers ground rent and shared running costs. If it were all for the cleanroom, that is $1,375 per square foot a year. It was part of a $600M partnership, so treat it as a ceiling, not a price.
+- **A customer at SkyWater, Minnesota, 2020.** It leased part of the fab for its own equipment for [about $21M over 4.5 years](https://www.sec.gov/Archives/edgar/data/0001819974/000181997426000014/skyt-20260329.htm). The filing gives no area that we found.
+
+**At today's staffing, a leased bay beats Pocatello only below about $39–101 per square foot a year.** It beats a new US building below about $132–267. So we should not call leasing the cheapest choice until someone quotes a rent.
+
+## What we suggest
+
+1. **Keep Pocatello as the lead site.** The first question there is still who owns it and what is left inside.
+2. **Treat C2MI as a possible partner, not a home.** It could package chips or make MEMS parts for us, under terms that leave our process open.
+3. **Watch Mexico's plan for a public fab.** If the government wants a partner for an open 180 nm fab, that would change the picture. Without one, we would not go first.
+4. **Ask any working fab three things before leasing:** the rent with gas, water and waste included, whether we can run our own tools, and whether we can publish everything.
+
+## Limits
+
+- **"None found" is not proof.** Fab sales and spare cleanroom are often private.
+- **We did not study specific plots, taxes, grants, permits or building costs.**
+- **C2MI's brochure is from about 2018.** Its equipment and rules may have changed.
+- **Trade rules change quickly.** Check them again, with a trade lawyer, before any decision.
+
+## Run it
+
+```bash
+python3 models/north_america_sites.py
+python3 models/brownfield_sites.py     # section 5 has the break-even rents
+```
+
+
+---
+
+<!-- Chapter 45. Questions for a Fab Engineer — docs/engineer-questions.md -->
 
 # Questions for a Fab Engineer
 
@@ -5718,7 +5825,7 @@ We will change the assumptions, rerun the [simulation](https://github.com/univer
 
 ---
 
-<!-- Chapter 45. What Public Sources Say About Those Questions — docs/engineer-question-research.md -->
+<!-- Chapter 46. What Public Sources Say About Those Questions — docs/engineer-question-research.md -->
 
 # What Public Sources Say About Our Engineer Questions
 
@@ -5827,7 +5934,7 @@ Patents may still be in force or may limit what we can use. We cite them as publ
 
 ---
 
-<!-- Chapter 46. Reviewing This Whitepaper with an LLM — docs/review-guide.md -->
+<!-- Chapter 47. Reviewing This Whitepaper with an LLM — docs/review-guide.md -->
 
 # Reviewing the Whitepaper with an LLM
 
@@ -7430,6 +7537,43 @@ Public sources only (OpenStreetMap polygons, ATREG/Evertiq/ISJ/OPB notices, Idah
   4. Eugene, OR (1.19M sq ft, ~18 yrs cold)               219-677   32.7-54.8    2.28-5.08   472-1,101       +7 to +9     +13 to +29
   4b. Eugene donated FREE ($0), mothballed                213-657   32.7-54.8    2.28-5.08   466-1,081     +13 to +29     +13 to +29
   4c. Eugene donated FREE ($0), un-mothballed             217-670   38.2-65.2   7.86-15.47   512-1,174     -34 to -64     -34 to -64
+
+--- 5. Highest Rent at Which a Leased Bay Still Wins ($ per sq ft a year) ---
+The $16-30 rent above is a guess at ordinary industrial rent. Real cleanroom may cost far more.
+  against pocatello_id, today's staffing      39-101
+  against new_greenfield, today's staffing    132-267
+  against pocatello_id, 10x AI                37-106
+  against new_greenfield, 10x AI              121-323
+```
+
+## E16. The Fab in Canada or Mexico
+
+```text
+=== 85-Tool Fab by Place, Today's Staffing ($M) ===
+                                           To open   Each year     Ten years
+Pocatello, Idaho                           292-878       54-74     710-1,453
+Quebec, new building                       334-999       42-66     655-1,510
+Quebec, existing cleanroom                 240-758       42-66     561-1,269
+Mexico, new building                       289-901       25-48     479-1,272
+Mexico, existing cleanroom                 207-676       25-48     396-1,047
+Southeast Asia, new building               297-895       27-47     504-1,259
+Southeast Asia, existing cleanroom         213-671       27-47     420-1,035
+United States, new building              367-1,031       54-74     780-1,601
+United States, existing cleanroom          265-785       54-74     678-1,354
+
+=== 85-Tool Fab by Place, Tenfold AI Gain ($M) ===
+                                           To open   Each year     Ten years
+Pocatello, Idaho                           191-588       31-51       431-985
+Quebec, new building                       242-717       29-48     464-1,090
+Quebec, existing cleanroom                 172-523       29-48       394-896
+Mexico, new building                       240-713       20-40     397-1,025
+Mexico, existing cleanroom                 170-519       20-40       327-831
+Southeast Asia, new building               240-713       20-40     395-1,024
+Southeast Asia, existing cleanroom         170-519       20-40       325-830
+United States, new building                242-717       31-51     478-1,110
+United States, existing cleanroom          172-523       31-51       408-915
+
+Power, US cents a kWh: Quebec 5.3, Monterrey 11.5
 ```
 
 ## F. 200 mm Fab Archetype Comparison & Sensitivity Sweeps

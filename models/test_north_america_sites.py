@@ -1,0 +1,63 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Checks for the Quebec and Mexico comparison and its document."""
+
+from __future__ import annotations
+
+import unittest
+from pathlib import Path
+
+from brownfield_sites import USED_TOOL_PATH, breakeven_rent, evaluate_option, load_assumptions
+from north_america_sites import cents_per_kwh, site, table
+from public_fab_budget import US, base_plan, main_plan, opening_cost, running_cost
+
+DOC = (Path(__file__).resolve().parent.parent / "docs" / "north-america-sites.md").read_text(encoding="utf-8")
+
+
+def span(x: tuple[float, float]) -> str:
+    return f"{x[0] / 1e6:,.0f}–{x[1] / 1e6:,.0f}"
+
+
+class NorthAmericaTests(unittest.TestCase):
+    def test_matches_the_main_budget(self) -> None:
+        for place in ("Southeast Asia", US):
+            got, plan = site(place, "Existing cleanroom"), main_plan()
+            for i, end in enumerate(("low", "high")):
+                self.assertAlmostEqual(got["open"][i], opening_cost(plan, place, end))
+                self.assertAlmostEqual(got["yearly"][i], running_cost(plan, place, end))
+
+    def test_doc_table(self) -> None:
+        now, ai = table(1), table(10)
+        for label, key in {
+            "**Pocatello, existing cleanroom**": "Pocatello, Idaho",
+            "New building in the US": f"{US}, new building",
+            "New building in Quebec": "Quebec, new building",
+            "New building in Mexico": "Mexico, new building",
+            "*Existing cleanroom in Quebec, if one appears*": "Quebec, existing cleanroom",
+            "*Existing cleanroom in Mexico, if one appears*": "Mexico, existing cleanroom",
+        }.items():
+            x = now[key]
+            row = f"| {label} | {span(x['open'])} | {span(x['yearly'])} | {span(x['ten_years'])} | {span(ai[key]['ten_years'])} |"
+            self.assertIn(row, DOC)
+
+    def test_power_by_hand(self) -> None:
+        self.assertAlmostEqual(cents_per_kwh("Quebec"), (18.242 / 620.5 + 0.04666) / 1.4222 * 100, places=6)
+        self.assertTrue(11 < cents_per_kwh("Mexico") < 12)
+
+    def test_break_even_rent(self) -> None:
+        import json
+
+        cfg, used, budget = load_assumptions(), json.loads(USED_TOOL_PATH.read_text(encoding="utf-8")), base_plan()
+        for against, text in (("pocatello_id", "$39–101 per square foot"), ("new_greenfield", "$132–267")):
+            rent = breakeven_rent(cfg, used, budget, against)
+            self.assertIn(f"${rent[0]:,.0f}–{rent[1]:,.0f}", text)
+            self.assertIn(text, DOC)
+            lease = next(o for o in cfg["options"] if o["id"] == "leased_carveout")
+            old, lease["annual_lease_usd"] = lease["annual_lease_usd"], [r * lease["total_sqft"] for r in rent]
+            same = evaluate_option(cfg, used, budget, "leased_carveout"), evaluate_option(cfg, used, budget, against)
+            lease["annual_lease_usd"] = old
+            for a, b in zip(same[0].npv_10yr_usd, same[1].npv_10yr_usd):
+                self.assertAlmostEqual(a, b, delta=1)
+
+
+if __name__ == "__main__":
+    unittest.main()
