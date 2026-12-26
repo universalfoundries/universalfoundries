@@ -36,6 +36,7 @@ def snapshot(repo: Path, ref: str) -> dict[str, bytes]:
                        .replace(b"../LICENSE", b"./license.txt").replace(b"../NOTICE", b"./notice.txt"))
         if path.endswith(".html"):
             content = content.replace(b"../demo/", b"../")
+            content = content.replace(b"../LICENSE", b"../license.txt").replace(b"../NOTICE", b"../notice.txt")
         data[path] = content
     data["source.txt"] = f"https://github.com/universalfoundries/uf-xray/tree/{rev}\n".encode()
     return data

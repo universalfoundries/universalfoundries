@@ -60,11 +60,13 @@
     }
     #introModal.hidden { display: none; }
     #introModal .card {
-      max-width: 580px; background: #10141e; border: 1px solid #2c3444; border-radius: 12px;
+      width: min(642px, 100%); min-width: 0; max-height: calc(100% - 4px); overflow: auto; box-sizing: border-box;
+      background: #10141e; border: 1px solid #2c3444; border-radius: 12px;
       padding: 26px 30px; font-size: 15px; line-height: 1.65; box-shadow: 0 12px 48px rgba(0,0,0,0.6);
     }
     #introModal h2 { margin: 0 0 4px; font-size: 20px; letter-spacing: 0.4px; }
-    #introModal h2 small { display: block; font-size: 12px; font-weight: 400; opacity: 0.55; margin-top: 3px; letter-spacing: 0; }
+    #introModal a { color: #82e3ff; text-underline-offset: 3px; }
+    #introModal .credit { font-size: 14px; margin: 4px 0 14px; }
     #introModal p { margin: 14px 0; opacity: 0.9; }
     #introModal .hint { font-size: 13px; opacity: 0.65; }
     #introModal .machineRow { display: flex; align-items: center; gap: 10px; margin: 14px 0 6px; font-size: 13px; color: #aab3c5; }
@@ -77,6 +79,11 @@
     #introModal .go:hover { background: #24405f; }
     @media (max-width: 700px) {
       header { gap: 8px; }
+      #introModal { padding: 12px; }
+      #introModal .card { padding: 18px; }
+      #introModal .machineRow { display: block; }
+      #introModal .machineSeg { margin-top: 6px; white-space: normal; }
+      #introModal .machineSeg button { min-width: 0; padding: 8px 3px; font-size: 12px; }
       header .brand small { display: none; }
       #controls { gap: 12px; padding: 8px 10px; align-items: flex-start; max-height: 132px; overflow: auto; }
       #controls label { flex-direction: column; align-items: flex-start; gap: 4px; }
@@ -105,7 +112,8 @@
 
 <div id="introModal" class="hidden">
   <div class="card">
-    <h2>X-ray FEL beamline for lithography<small>xraylitho · x-ray litho physics, for mere mortals</small></h2>
+    <h2>X-ray FEL beamline for lithography</h2>
+    <p class="credit">Adapted from <a href="https://amirhirsch.com/xraylitho/">Amir Hirsch’s xraylitho</a> · <a href="../license.txt">Apache 2.0</a> · <a href="../notice.txt">Credits</a></p>
     <p id="introText">Follow an electron bunch from the injector through the magnets that produce light. Compare plasma wakefield stages with an energy-recovery linac (<b>#erl</b>) and a storage ring (<b>#ring</b>). You can switch machines at any step.</p>
     <p>The plots estimate wavelength and, for single-pass beams with small enough energy spread, amplification. The purple cone shows the proposed path to the mask. Delivering enough light to print a wafer remains an open question.</p>
     <div class="machineRow">
@@ -117,7 +125,7 @@
       </div>
     </div>
     <p class="hint">Each tour step plays out, then waits for you — hit "continue" when you've read it (or scrub the timeline / jump between stops anytime; "scroll mode" steps with the mouse wheel instead). Drag to rotate, shift-drag to pan, scroll to zoom. Hover the graphs to highlight that spot in the scene, and reopen this intro anytime with the [?] up top.</p>
-    <button class="go" id="introGo">start the tour →</button>
+    <button class="go" id="introGo">Start the tour</button>
   </div>
 </div>
 
