@@ -109,6 +109,7 @@ MODEL_RUNS: list[tuple[str, list[str]]] = [
     ("E9d8. Four-Way Wet Benches & Three Omitted Auxiliary Tool Groups", ["models/equipment_gaps.py"]),
     ("E9d9. Four-Rung 5-Wafer / 20-COB Product Ladder & Fab Profitability", ["models/product_ladder.py"]),
     ("E9e. Staff by Role", ["models/fab_staffing.py"]),
+    ("E9e2. How Many Repair People", ["models/repair_crew.py"]),
     ("E9f. Robots in the Fab", ["models/robot_ready.py"]),
     ("E10. Open Fab Budget at Today's Pace", ["models/public_fab_budget.py"]),
     ("E11. Open Fab Budget with AI, 61 to 91 Staff", ["models/public_fab_budget.py", "--ai"]),

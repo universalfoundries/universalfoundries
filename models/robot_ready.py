@@ -22,7 +22,7 @@ HANDS_ON = ("Operators", "Maintenance technicians", "Facilities: power, gas, wat
 
 REPAIR, SAFETY = "Maintenance technicians", "Facilities and safety"
 DESK = 0.1  # share of desk jobs kept: people who sign for safety, permits, money and customers; our guess
-REPAIRS_KEPT = (0.5, 1)  # tools that fail less often, with better diagnosis, or no gain at all; our guess
+REPAIRS_KEPT = (0.5, 1)  # half, because our tools are lightly used, or no saving at all; repair_crew.py checks both ends
 OTHER_HANDS_KEPT = (0.5, 0.5)  # facilities plant, mask shop, test and packaging; our guess
 
 

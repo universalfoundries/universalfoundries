@@ -4,6 +4,7 @@ from pathlib import Path
 
 from fab_optimizer import load
 from public_fab_budget import main_plan, opening_cost, running_cost
+import repair_crew
 from robot_ready import DESK, HANDS_ON, PRICE, REPAIR, SAFETY, ai_crew, fleet, roles, robots, visits_a_day, yearly_cost
 from used_tool_fab import ai_speedup
 
@@ -37,6 +38,17 @@ class RobotReadyTest(unittest.TestCase):
         for row in (f"| Repairing tools | {now[REPAIR]:.0f} | {small[REPAIR]:.0f} | {large[REPAIR]:.0f} |", f"| Safety | {now[SAFETY]:.0f} | 9 | 9 |",
                     f"shift leaders | {desk:.0f} | {desk * DESK:.0f} | {desk * DESK:.0f} |"):
             self.assertIn(row, staffing)
+
+    def test_repair_crew_table(self) -> None:
+        staffing = (DOC_DIR / "fab-staffing.md").read_text(encoding="utf-8")
+        for n in repair_crew.estimates().values():
+            cells = f"{n:.0f} | {n / repair_crew.cover():.0f} | {repair_crew.total_staff(n):.0f}"
+            self.assertTrue(f"| {cells} |" in staffing or "| " + " | ".join(f"**{c}**" for c in cells.split(" | ")) + " |" in staffing, cells)
+        self.assertEqual(set(repair_crew.PER_TOOL), {g["tool"] for g in repair_crew.saved()["groups"]})
+        self.assertIn(f"{repair_crew.hours_per_tool():.0f} hours of hands-on repair a week", staffing)
+        top = sorted(repair_crew.busy().values(), reverse=True)
+        self.assertEqual(round(top[0], 2), 0.16)
+        self.assertLess(top[1], 0.1)
 
     def test_ai_case_pairs_the_small_crew_with_low_costs(self) -> None:
         plan = main_plan(ai=True)

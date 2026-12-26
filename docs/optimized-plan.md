@@ -46,7 +46,7 @@ So the first months of running decide how many tools we need. All 90 are also in
 
 The first row includes two extra tools the load requires. **Starting with 90 instead of 111 defers about $22–70M.** Leaving room for the rest would use up part of that, and we have not priced it. The larger set also adds about $5–7M a year in running costs, against $1–2M for the smaller one.
 
-**Repairs decide the AI column.** Either case means about 28 to 43 new breakdowns a day. So the AI case [keeps the repair crew](fab-staffing.md#with-ai), and its low end also needs tools that break half as often.
+**Repairs decide the AI column.** Either case means about 28 to 43 new breakdowns a day. So the AI case [keeps the repair crew](fab-staffing.md#with-ai), and its low end counts on [lightly used tools needing less repair](fab-staffing.md#how-many-repair-people).
 
 ## The tool list
 

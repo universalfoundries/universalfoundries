@@ -8,6 +8,7 @@
 2. **Maintenance technicians are the biggest group and the biggest unknown.** They range from about 26 to 197.
 3. **Reliable tools save people too.** Going from 80% to 90% ready saves about 31 technicians.
 4. **With AI, we plan on 61 to 91 people.** AI takes most desk work, and robots load the tools. Repair and safety people stay. A flat tenfold cut is not practical.
+5. **About 60 to 80 looks most likely.** Our tools would be [lightly used](#how-many-repair-people), so they should need less repair. AI alone has not been shown to halve repairs.
 
 ## Staff by role
 
@@ -72,10 +73,53 @@ This is the staffing behind every "with AI" figure in our budgets, for 85 tools 
 | **Total** | **182** | **61** | **91** |
 | *Repair people on every shift* | *12* | *6* | *12* |
 
-- **Repair decides the total.** The smaller crew needs tools that fail half as often, or repairs that take half the time.
+- **Repair decides the total.** The smaller crew counts on our tools being lightly used, not on AI halving repairs. See [how many repair people](#how-many-repair-people).
 - **A few people still sign their names** for safety, permits, money and customers. The seven desk jobs are for them.
 - **These shares are our guesses.** No fab has shown them. The total matches the leanest fabs we found for sale, at about [one person per tool](engineer-question-research.md).
 - **19 staff is only a later goal,** once robots can repair tools. We do not budget for it.
+
+## How many repair people?
+
+**We now think about 60 to 80 staff is a fair range, so nearer 61 than 91.** The evidence is indirect, because we found no fab that publishes repair hours per tool. So we compared several rough routes, from [`repair_crew.py`](../models/repair_crew.py):
+
+| Route | Repair people | On each shift | All staff, with AI |
+|---|---:|---:|---:|
+| Our staffing model, which assumes a busy fab's downtime | 59 | 12 | 91 |
+| [Berkeley's 200 mm cost model](https://microlab.berkeley.edu/csm/wafercost20.xls), average per tool | 52 | 11 | 84 |
+| Our staffing model, with the best AI result we found (20%) | 48 | 10 | 79 |
+| Berkeley's model by tool type, plus a share of its fixed crew | 47 | 10 | 79 |
+| Ten tools per technician per shift, as in [one lightly loaded foundry](https://www.semiconductorpackagingnews.com/uploads/1/MAX_MPM_2013.pdf) | 41 | 8 | 72 |
+| **One technician in each of six areas, on every shift** | **29** | **6** | **60** |
+| Berkeley's model, only the part tied to tools | 18 | 4 | 49 |
+| [NIST's research lab](https://doi.org/10.6028/jres.125.009), logged maintenance hours | 11 | 2 | 43 |
+
+**The last two are too low to plan on.** They leave too few people on a shift to cover every kind of tool, or to answer a gas release.
+
+### Why we lean toward the smaller crew
+
+- **Our tools would sit idle most of the time.** At 300 customer wafers a month, nearly every kind of tool is busy for less than 10% of the week. The line-width microscopes reach 16%. This leaves out test wafers and warming up.
+- **Yet our model gives each tool 15 hours of hands-on repair a week.** That comes from a busy fab's downtime.
+- **Night cover sets the floor.** Even if tools needed little work, we want someone for each area on every shift. That takes about 29 people.
+
+### Why we do not go lower
+
+- **Idle tools still break.** At NIST, the more-used half of the tools ran nearly seven times as long, but needed only about 1.6 times the maintenance. We read that off its charts. Pumps run all the time, and seals and electronics age.
+- **AI has not halved repairs anywhere we could find.** The best result was [about 20% shorter repairs](https://repositum.tuwien.at/bitstream/20.500.12708/215707/1/Kohl%20Linus%20-%202025%20-%20Knowledge-based%20maintenance%20framework%20for%20smart...pdf) in one case, whose author says other changes may explain some of it.
+- **Maintenance robots are early.** Lam's [Dextro](https://venturebeat.com/ai/lam-research-launches-collaborative-robots-to-optimize-critical-maintenance-in-chip-factories/) does planned jobs on some of its newer etchers. We found no labor saving published, and nothing on 200 mm tools.
+
+### What would help most
+
+1. **Finding the fault and getting the part.** On ASML scanners, [50–60% of downtime](https://pure.tue.nl/ws/files/46920607/750547-1.pdf) went on contact, diagnosis and waiting, not on fixing. AI help and [spares on the shelf](spare-parts.md) both aim at this. They shorten outages more than they cut staff.
+2. **Few kinds of tool.** Technicians who know several areas could cover a night with fewer people.
+3. **Grouping runs, and slowing pumps instead of stopping them.** Stopped pumps may not restart. We found no trial that measured the saving.
+
+**We keep 61 to 91 in the budget.** The larger crew stays as the cautious case until someone shows us a real repair log.
+
+### Limits of these figures
+
+- **The Berkeley figures are from a 2001 cost model** of a fab making 25,000 wafers a month. Matching its tools to ours was our choice.
+- **The foundry figure is for photolithography only,** and its technicians averaged over 12 years of experience.
+- **Research labs have many small, simple tools.** Ours are harder to keep running.
 
 ## People and turnaround
 
@@ -85,10 +129,11 @@ Running five small lots instead of two saves about five days, but needs about 45
 
 ## What to find out next
 
-1. **How many hours technicians really spend on an old tool each week.** This matters more than every other number here.
+1. **How many hours technicians really spend on an old tool each week.** This matters more than every other number here. A year of repair logs from a university lab would be the best evidence.
 2. **How many people cover a night shift** at a fab with about 100 tools.
 3. **What local rules require** for gas emergencies where we build.
 
 ```bash
 python3 models/fab_staffing.py
+python3 models/repair_crew.py
 ```
