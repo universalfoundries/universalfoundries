@@ -65,7 +65,7 @@ On standard 10-wafer runs of 3.3 V chips (18 new plates a run, [`chip_offers.py`
 | Quarter tile | $500 | 100 tested bare chips of their own (221 if all good chips ship) | about $365 |
 | Full tile | $2,500 | About 149 tested bare chips early on, 203 at 80% yield | about $768 |
 
-Direct costs cover wafers, masks, probing, dicing and delivery at 70% slot fill, before the cost of running the fab ([`small-fab-evidence.md`](small-fab-evidence.md); underlying die and board math in [`cost-per-die.md`](cost-per-die.md)). For what happens when prototype slots ship **20 tested `0.1"` castellated COB modules on 5-wafer priority runs** and successful designs graduate into daily shuttle infill and background 25-wafer production cassettes — adding $3.3–6.5M/yr in net contribution toward operating break-even — see [`product-ladder.md`](product-ladder.md).
+Direct costs cover wafers, masks, probing, dicing and delivery at 70% slot fill, before the cost of running the fab ([`small-fab-evidence.md`](small-fab-evidence.md); underlying die and board math in [`cost-per-die.md`](cost-per-die.md)). For an option under study, where prototype slots ship **20 tested `0.1"` castellated COB modules on 5-wafer priority runs** and successful designs graduate into daily shuttle infill and background 25-wafer production cassettes and might add $3.3–6.5M a year, see [`product-ladder.md`](product-ladder.md).
 
 **The biggest untested guess here is the price.** The same $2,500 used to buy about 760 chips from a 50-wafer run. It now buys about 149, or roughly $17 a chip instead of $3. We assume people will pay that for speed, and we use the same demand as before. If they do not, income falls and the support figures above are too low.
 

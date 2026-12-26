@@ -74,7 +74,7 @@ We mixed 5- and 10-wafer runs in one line, still at 360 runs a year. Each cell s
 
 ## What we need to learn
 
-- **Which would makers choose for the same price: 73 chips in 29 days, or 149 in 33?** Our first poll had only five answers. Three chose 149, and two said $2,500 is too much. Note that those counts are unpackaged bare dies: if prototypes ship as **20 ready-to-plug `0.1"` castellated COB modules** instead, 5-wafer priority runs already provide 3.7× yield headroom, cut wafer-probe time sevenfold, and pair cleanly with daily shuttle infill and background 25-wafer production cassettes ([`product-ladder.md`](product-ladder.md)).
+- **Which would makers choose for the same price: 73 chips in 29 days, or 149 in 33?** Our first poll had only five answers. Three chose 149, and two said $2,500 is too much. Those counts are bare chips. An option under study asks what changes if prototypes ship as **20 ready-to-plug `0.1"` castellated COB modules** instead: 5-wafer runs would yield 3.7 times the chips needed, cut wafer-probe time sevenfold, and could sit beside daily shuttle infill and background 25-wafer production cassettes ([`product-ladder.md`](product-ladder.md)).
 - **Do our inputs hold?** Setup time, breakdowns, spare parts and a process that works are all assumptions. Trust the shape of the curve more than the exact days.
 - **How many test wafers do larger runs need?** We assume half as many extra wafers as customer wafers at every size. Larger runs may need fewer, which would make them a little faster.
 

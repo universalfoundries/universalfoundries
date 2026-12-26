@@ -1,6 +1,6 @@
 # Sub-Tiles on a Carrier Module: Proposal and Planning Impact
 
-> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. The `3.48 × 3.48 mm` / `1.70 mm` tartan sub-tiles and 40-pin `0.1"` castellated COB carrier carry directly into our current 85-tool plan: see [`product-ladder.md`](product-ladder.md) (5-wafer / 20-COB priority prototypes → daily shuttle infill → background 25-wafer production cassettes) and [`speed-curve.md`](speed-curve.md).
+> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. The `3.48 × 3.48 mm` / `1.70 mm` tartan sub-tiles and 40-pin `0.1"` castellated COB carrier still stand. See [`speed-curve.md`](speed-curve.md) for the current plan, and [`product-ladder.md`](product-ladder.md) for an option under study that uses this carrier.
 
 > **Status: Proposal for discussion (December 2026).** A response to the second review round ([`v2-disagreement-map.md`](v2-disagreement-map.md), rows 1, 2, 5 and 6). Geometry comes from [`models/die_size_trade.py`](../models/die_size_trade.py), unit costs from [`models/cost_per_die.py`](../models/cost_per_die.py), and the planning results from [`models/subtile_plan.py`](../models/subtile_plan.py). Prices, the project mix and the carrier cost are assumptions. Nothing here replaces the v1 baseline yet.
 

@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 
 from brownfield_sites import USED_TOOL_PATH, breakeven_rent, evaluate_option, load_assumptions
-from north_america_sites import cents_per_kwh, gap, site, table
+from north_america_sites import ROBOT_YEARS, cents_per_kwh, gap, robots_after, site, table
 from public_fab_budget import US, base_plan, main_plan, opening_cost, running_cost
 
 DOC = (Path(__file__).resolve().parent.parent / "docs" / "north-america-sites.md").read_text(encoding="utf-8")
@@ -51,7 +51,7 @@ class NorthAmericaTests(unittest.TestCase):
             "*Existing cleanroom in India, if one appears*": "India, existing cleanroom",
         }.items():
             x = now[key]
-            self.assertIn(f"| {label} | {span(x['open'])} | {span(x['yearly'])} | {span(x['ten_years'])} | {span(ai[key]['ten_years'])} |", CHOICE)
+            self.assertIn(f"| {label} | {span(ai[key]['ten_years'])} | {span(x['ten_years'])} | {span(x['open'])} | {span(x['yearly'])} |", CHOICE)
 
         def words(x: tuple[float, float]) -> str:
             a, b = sorted(round(v / 1e6) for v in x)
@@ -59,6 +59,10 @@ class NorthAmericaTests(unittest.TestCase):
 
         for speedup in (1, 2, 3, 5, 10):
             self.assertIn(f"| {words(gap('Southeast Asia', speedup))} | {words(gap('India', speedup))} |", CHOICE)
+        late = ("On opening day", "2 years after opening", "5 years after opening", "Not within ten years")
+        for label, years in zip(late, ROBOT_YEARS):
+            more = sorted(round((a - b) / 1e6) for a, b in zip(robots_after(None, years), robots_after("Southeast Asia", years)))
+            self.assertIn(f"| {label} | ${more[0]}–{more[1]}M |", CHOICE)
         self.assertIn("$92–121M", CHOICE)
         self.assertEqual(words(gap("Southeast Asia", 1, True)), "$92–121M cheaper")
 

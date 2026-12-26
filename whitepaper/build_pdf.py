@@ -16,6 +16,7 @@ import html
 import re
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -70,9 +71,10 @@ CHAPTERS: list[tuple[str, str]] = [
     ("44. Two Empty US Fabs, and What Oversized Buildings Cost to Keep", "eugene-and-brownfield-costs.md"),
     ("45. Could We Build in Canada or Mexico", "north-america-sites.md"),
     ("46. Idaho, Southeast Asia or India", "where-to-build.md"),
-    ("47. Questions for a Fab Engineer", "engineer-questions.md"),
-    ("48. What Public Sources Say About Those Questions", "engineer-question-research.md"),
-    ("49. Reviewing This Whitepaper with an LLM", "review-guide.md"),
+    ("47. A Fab Ready for Robots", "robot-ready-fab.md"),
+    ("48. Questions for a Fab Engineer", "engineer-questions.md"),
+    ("49. What Public Sources Say About Those Questions", "engineer-question-research.md"),
+    ("50. Reviewing This Whitepaper with an LLM", "review-guide.md"),
 ]
 
 OUT_MD = ROOT / "site" / "downloads" / "Universal-Foundries-Whitepaper.md"
@@ -104,6 +106,7 @@ MODEL_RUNS: list[tuple[str, list[str]]] = [
     ("E9d8. Four-Way Wet Benches & Three Omitted Auxiliary Tool Groups", ["models/equipment_gaps.py"]),
     ("E9d9. Four-Rung 5-Wafer / 20-COB Product Ladder & Fab Profitability", ["models/product_ladder.py"]),
     ("E9e. Staff by Role", ["models/fab_staffing.py"]),
+    ("E9f. Robots in the Fab", ["models/robot_ready.py"]),
     ("E10. Open Fab Budget at Today's Pace", ["models/public_fab_budget.py"]),
     ("E11. Open Fab Budget with a Tenfold AI Gain", ["models/public_fab_budget.py", "--speedup", "10"]),
     ("E12. Demand from the Top Down", ["models/maker_demand.py"]),
@@ -156,7 +159,10 @@ def git_short_rev() -> str:
 
 
 def run_models() -> list[tuple[str, str]]:
-    return [(title, run_capture([sys.executable, *cmd])) for title, cmd in MODEL_RUNS]
+    # Three at a time: some models already use every core. map() keeps the order.
+    with ThreadPoolExecutor(3) as pool:
+        outputs = pool.map(lambda run: run_capture([sys.executable, *run[1]]), MODEL_RUNS)
+        return [(title, out) for (title, _), out in zip(MODEL_RUNS, outputs)]
 
 
 def build_markdown(model_outputs: list[tuple[str, str]]) -> str:

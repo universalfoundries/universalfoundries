@@ -2,6 +2,8 @@
 
 > **Status: Draft for critique (25 December 2026).** Models costs, mixed-queue turnaround, mask-writer limits, and annual fab profitability when we optimize daily shuttles for **20 ready-to-plug castellated COB modules on 5-wafer priority runs** and graduate successful chips through daily shuttle infill and background 25-wafer production cassettes, from [`models/product_ladder.py`](../models/product_ladder.py). Prices, carrier costs, and customer mixes are explicit assumptions, not quotes.
 
+**This is an option under study, not our current plan.** Our standard run is [10 wafers](speed-curve.md), about 149 chips, with 5 wafers as the faster express option. This chapter asks what would change if 5-wafer runs with 20 mounted chips became the main service instead. We will look at it again when the wafer.space poll closes. Its break-even results are for the low end of our costs, a full schedule of sales, and prices nobody has tested.
+
 **The question:** if most prototype customers cannot wire-bond bare dies at home and only need **about 20 working, breadboard- and PCB-ready castellated modules** to prove a new chip, why run 10 wafers on every shuttle? And if daily prototype shuttles run **5 wafers** instead, how do graduating customers bridge from **20 modules to 1,000, 10,000, or 30,000+ chips** — and what does that ladder do to the 85-tool fab's operating deficit or profitability?
 
 ## What we found

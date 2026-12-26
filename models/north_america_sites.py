@@ -27,6 +27,7 @@ PAY = {  # loaded cost per person a year, low and high; our guesses from public 
 MWH_HOURS, LOAD_FACTOR = 8760, 0.85
 US_COSTS = ("Quebec",)  # places given the US figure for costs other than pay; the rest get our overseas figure, about $9M a year lower
 SPEEDUPS = (1, 2, 3, 5, 10)
+ROBOT_YEARS = (0, 2, 5, 10)
 CASES = {"New building": "new_site", "Existing cleanroom": "existing_cleanroom"}
 
 
@@ -78,6 +79,12 @@ def gap(place: str, speedup: float = 1, us_costs: bool = False) -> tuple[float, 
     return (there[0] - here[0], there[1] - here[1])
 
 
+def robots_after(place: str | None, years: int) -> tuple[float, float]:
+    """Ten-year cost if building goes at today's pace, and the tenfold gain comes only after this many years of running. No place means Pocatello."""
+    now, ai = (site(place, "New building", s) if place else pocatello(s) for s in (1, 10))
+    return tuple(now["open"][i] + sum((now if t <= years else ai)["yearly"][i] / 1.05**t for t in range(1, 11)) for i in (0, 1))
+
+
 def table(speedup: float = 1) -> dict[str, dict[str, tuple[float, float]]]:
     out = {"Pocatello, Idaho": pocatello(speedup)}
     out |= {f"{place}, {case.lower()}": site(place, case, speedup) for place in PAY for case in CASES}
@@ -96,6 +103,10 @@ def main() -> int:
     for speedup in SPEEDUPS:
         gaps = [f"{lo / 1e6:+,.0f} to {hi / 1e6:+,.0f}" for lo, hi in (gap("Southeast Asia", speedup), gap("India", speedup), gap("Southeast Asia", speedup, True))]
         print(f"{189 / speedup:>6.0f}{gaps[0]:>18}{gaps[1]:>14}{gaps[2]:>32}")
+    print("\n=== Pocatello's Extra Ten-Year Cost Over a New Building in Southeast Asia, by Years of Running Before the Tenfold Gain ($M) ===")
+    for years in ROBOT_YEARS:
+        here, there = robots_after(None, years), robots_after("Southeast Asia", years)
+        print(f"{years:>4} years: " + " to ".join(f"{(a - b) / 1e6:.0f}" for a, b in zip(here, there)))
     print(f"\nPower, US cents a kWh: Quebec {cents_per_kwh('Quebec'):.1f}, Monterrey {cents_per_kwh('Mexico'):.1f}")
     return 0
 

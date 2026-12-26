@@ -4,14 +4,17 @@
 
 **The question:** our [main budget](public-fab-budget.md) assumes Southeast Asia, but our [best building lead](pocatello-site.md) is in Pocatello, Idaho. India is another serious option. What does each choice really trade?
 
+**Our planning case is that AI and robots cut staff about tenfold,** with humanoid robots at work within about five years. That comes first here. Today's staffing is shown as the fallback.
+
 ## What we found
 
-1. **Asia is cheaper to run today.** Over ten years, a new building in Southeast Asia or India costs about $200M less than Pocatello at today's staffing.
-2. **That gap mostly closes if AI works.** With 20 to 40 staff instead of 189, the ranges overlap and we cannot say which is cheaper.
-3. **Only Idaho has a building we can point to.** We found no empty 200 mm cleanroom in Southeast Asia or India. If one appeared, Asia would win on cost.
-4. **India's largest chip grant is not open to a fab like ours.** It asks for 300 mm wafers and at least 40,000 wafers a month. We plan about 300 a month on 200 mm wafers.
-5. **India already runs a public 180 nm line.** It could be a rival or our best partner.
-6. **The big US tax credit is about to close.** It needs construction to begin by 31 December 2026, and we cannot do that.
+1. **If the tenfold gain covers building and running, Idaho and Asia cost about the same.** The ranges overlap, from $39M cheaper to $39M dearer over ten years.
+2. **If it covers only the running, Idaho costs about $70–80M more.** Building at today's pace takes many people, and they cost more in the US.
+3. **If the robots never come, Idaho costs about $200M more.**
+4. **Only Idaho has a building we can point to.** We found no empty 200 mm cleanroom in Southeast Asia or India. If one appeared, Asia would win on cost.
+5. **India's largest chip grant is not open to a fab like ours.** It asks for 300 mm wafers and at least 40,000 wafers a month. We plan about 300 a month on 200 mm wafers.
+6. **India already runs a public 180 nm line.** It could be a rival or our best partner.
+7. **The big US tax credit is about to close.** It needs construction to begin by 31 December 2026, and we cannot do that.
 
 ## Side by side
 
@@ -29,33 +32,48 @@
 
 $M, for 85 tools. "Ten years" adds the cost to open and ten years of running, at a 5% discount rate:
 
-| | To open | Each year | Ten years | Ten years, 10× AI |
+| | **Ten years, 10× AI** | Ten years, today | To open, today | Each year, today |
 |---|---:|---:|---:|---:|
-| **Pocatello, existing cleanroom** | 292–878 | 54–74 | 710–1,453 | 431–985 |
-| New building in Southeast Asia | 297–895 | 27–47 | 504–1,259 | 395–1,024 |
-| New building in India | 286–895 | 23–47 | 464–1,259 | 392–1,024 |
-| *Existing cleanroom in Southeast Asia, if one appears* | 213–671 | 27–47 | 420–1,035 | 325–830 |
-| *Existing cleanroom in India, if one appears* | 204–671 | 23–47 | 382–1,035 | 322–830 |
+| **Pocatello, existing cleanroom** | 431–985 | 710–1,453 | 292–878 | 54–74 |
+| New building in Southeast Asia | 395–1,024 | 504–1,259 | 297–895 | 27–47 |
+| New building in India | 392–1,024 | 464–1,259 | 286–895 | 23–47 |
+| *Existing cleanroom in Southeast Asia, if one appears* | 325–830 | 420–1,035 | 213–671 | 27–47 |
+| *Existing cleanroom in India, if one appears* | 322–830 | 382–1,035 | 204–671 | 23–47 |
 
-**The money to open is about the same** for Pocatello and a new building in Asia. The difference is in running costs, so it depends on staff:
+**At today's staffing, the money to open is about the same** for Pocatello and a new building in Asia. The difference is in running costs, so it depends on staff:
 
 | Staff running the fab | Southeast Asia, compared with Pocatello | India, compared with Pocatello |
 |---:|---:|---:|
-| 189 (today) | $193–205M cheaper | $193–246M cheaper |
-| 94 | $43–103M cheaper | $43–120M cheaper |
-| 63 | $6–74M cheaper | $6–85M cheaper |
+| **19 (ten times fewer)** | $36M cheaper to $39M dearer | $39M cheaper to $39M dearer |
 | 38 | $52M cheaper to $21M dearer | $58M cheaper to $21M dearer |
-| 19 (ten times fewer) | $36M cheaper to $39M dearer | $39M cheaper to $39M dearer |
+| 63 | $6–74M cheaper | $6–85M cheaper |
+| 94 | $43–103M cheaper | $43–120M cheaper |
+| 189 (today) | $193–205M cheaper | $193–246M cheaper |
+
+That table assumes the gain covers the building work too.
+
+### If the robots come late
+
+Here the fab is built at today's pace, and the tenfold gain starts later. Ten-year cost of Pocatello, compared with a new building in Southeast Asia:
+
+| Tenfold gain starts | Pocatello costs more by |
+|---|---:|
+| On opening day | $68–81M |
+| 2 years after opening | $99–111M |
+| 5 years after opening | $138–151M |
+| Not within ten years | $193–205M |
+
+Opening takes three to five years, so robots within five years would arrive around opening day. To be ready for them, we wrote [design rules for a robot-ready fab](robot-ready-fab.md).
 
 - **These gaps are smaller than our uncertainty.** Each total could be off by hundreds of millions of dollars.
 - **Part of the gap is an old benchmark.** Our budget assumes a US fab costs about $9M a year more, apart from pay. Without that, Asia's lead at today's staffing falls to about $92–121M.
 - **Buildings, tools and permits cost the same everywhere here.** New buildings in Asia are probably cheaper, which would help Asia.
 - **Pocatello's figures include a guessed purchase price and restart cost.** Nobody has inspected it.
-- **No fab has shown the AI savings.** Choosing Idaho for its cost means betting on them.
+- **No fab has shown the AI savings.** Robot prices are not included. At [about $4M at most](robot-ready-fab.md) for loading, they are small beside these totals, but repair robots would add more.
 
 ## The best case for each
 
-**Idaho.** There is a real 180 nm building, already sized for us, in a town that wants it reopened. AI servers need no export license, and chips for US customers pay no import tariff. If AI cuts staff as we hope, it costs about the same as Asia.
+**Idaho.** There is a real 180 nm building, already sized for us, in a town that wants it reopened. AI servers need no export license, and chips for US customers pay no import tariff. If AI cuts staff as we plan, in building as well as running, it costs about the same as Asia.
 
 **Southeast Asia.** It has people who run 200 mm fabs today, along with suppliers and repair shops. That is the scarcest thing for a new team with old tools. It also stays affordable if the AI savings never come, which makes it the safer bet on cost.
 

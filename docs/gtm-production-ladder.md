@@ -1,6 +1,6 @@
 # Go-To-Market Production Ladder: From $25 Prototype to $3–$4 Small-Volume Silicon
 
-> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. For the current 85-tool plan — optimizing daily shuttles for **20 castellated COB prototype modules on 5-wafer priority runs** and graduating into daily shuttle infill and background 25-wafer production cassettes — see [`product-ladder.md`](product-ladder.md) and [`speed-curve.md`](speed-curve.md).
+> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. For the current plan, with 10-wafer standard runs and 5-wafer express runs, see [`speed-curve.md`](speed-curve.md). For an option under study that ships 20 mounted chips from 5-wafer runs and leads on to production orders, see [`product-ladder.md`](product-ladder.md).
 
 > **Status: Business Model & Customer GTM Analysis (December 2026).** Grounded in [`models/gtm_ladder.py`](../models/gtm_ladder.py), [`docs/cost-per-die.md`](cost-per-die.md), and the standardized `3.48 × 3.48 mm` QFN-48 tile ([`docs/die-size-trade-study.md`](die-size-trade-study.md)).
 

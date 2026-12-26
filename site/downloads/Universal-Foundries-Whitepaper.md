@@ -1,6 +1,6 @@
 # Universal Foundries — Technical & Economic Whitepaper (Markdown edition)
 
-> Generated 2026-12-25 from https://github.com/universalfoundries/universalfoundries (rev `34a327e`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
+> Generated 2026-12-25 from https://github.com/universalfoundries/universalfoundries (rev `1eb13e4`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
 
 > Reviewing this with an LLM? Start at the last chapter, "Reviewing This Whitepaper with an LLM".
 
@@ -52,9 +52,10 @@
 - 44. Two Empty US Fabs, and What Oversized Buildings Cost to Keep
 - 45. Could We Build in Canada or Mexico
 - 46. Idaho, Southeast Asia or India
-- 47. Questions for a Fab Engineer
-- 48. What Public Sources Say About Those Questions
-- 49. Reviewing This Whitepaper with an LLM
+- 47. A Fab Ready for Robots
+- 48. Questions for a Fab Engineer
+- 49. What Public Sources Say About Those Questions
+- 50. Reviewing This Whitepaper with an LLM
 - Appendix: Live Python Model Outputs
 
 
@@ -593,7 +594,7 @@ python3 models/cost_per_die.py    # section 5 of the report
 
 # Go-To-Market Production Ladder: From $25 Prototype to $3–$4 Small-Volume Silicon
 
-> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. For the current 85-tool plan — optimizing daily shuttles for **20 castellated COB prototype modules on 5-wafer priority runs** and graduating into daily shuttle infill and background 25-wafer production cassettes — see [`product-ladder.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/product-ladder.md) and [`speed-curve.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/speed-curve.md).
+> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. For the current plan, with 10-wafer standard runs and 5-wafer express runs, see [`speed-curve.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/speed-curve.md). For an option under study that ships 20 mounted chips from 5-wafer runs and leads on to production orders, see [`product-ladder.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/product-ladder.md).
 
 > **Status: Business Model & Customer GTM Analysis (December 2026).** Grounded in [`models/gtm_ladder.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/gtm_ladder.py), [`docs/cost-per-die.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/cost-per-die.md), and the standardized `3.48 × 3.48 mm` QFN-48 tile ([`docs/die-size-trade-study.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/die-size-trade-study.md)).
 
@@ -1686,7 +1687,7 @@ The reviewer did not take a position on the four ownership structures, on member
 
 # Sub-Tiles on a Carrier Module: Proposal and Planning Impact
 
-> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. The `3.48 × 3.48 mm` / `1.70 mm` tartan sub-tiles and 40-pin `0.1"` castellated COB carrier carry directly into our current 85-tool plan: see [`product-ladder.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/product-ladder.md) (5-wafer / 20-COB priority prototypes → daily shuttle infill → background 25-wafer production cassettes) and [`speed-curve.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/speed-curve.md).
+> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. The `3.48 × 3.48 mm` / `1.70 mm` tartan sub-tiles and 40-pin `0.1"` castellated COB carrier still stand. See [`speed-curve.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/speed-curve.md) for the current plan, and [`product-ladder.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/product-ladder.md) for an option under study that uses this carrier.
 
 > **Status: Proposal for discussion (December 2026).** A response to the second review round ([`v2-disagreement-map.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/v2-disagreement-map.md), rows 1, 2, 5 and 6). Geometry comes from [`models/die_size_trade.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/die_size_trade.py), unit costs from [`models/cost_per_die.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/cost_per_die.py), and the planning results from [`models/subtile_plan.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/subtile_plan.py). Prices, the project mix and the carrier cost are assumptions. Nothing here replaces the v1 baseline yet.
 
@@ -3681,7 +3682,7 @@ We mixed 5- and 10-wafer runs in one line, still at 360 runs a year. Each cell s
 
 ## What we need to learn
 
-- **Which would makers choose for the same price: 73 chips in 29 days, or 149 in 33?** Our first poll had only five answers. Three chose 149, and two said $2,500 is too much. Note that those counts are unpackaged bare dies: if prototypes ship as **20 ready-to-plug `0.1"` castellated COB modules** instead, 5-wafer priority runs already provide 3.7× yield headroom, cut wafer-probe time sevenfold, and pair cleanly with daily shuttle infill and background 25-wafer production cassettes ([`product-ladder.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/product-ladder.md)).
+- **Which would makers choose for the same price: 73 chips in 29 days, or 149 in 33?** Our first poll had only five answers. Three chose 149, and two said $2,500 is too much. Those counts are bare chips. An option under study asks what changes if prototypes ship as **20 ready-to-plug `0.1"` castellated COB modules** instead: 5-wafer runs would yield 3.7 times the chips needed, cut wafer-probe time sevenfold, and could sit beside daily shuttle infill and background 25-wafer production cassettes ([`product-ladder.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/product-ladder.md)).
 - **Do our inputs hold?** Setup time, breakdowns, spare parts and a process that works are all assumptions. Trust the shape of the curve more than the exact days.
 - **How many test wafers do larger runs need?** We assume half as many extra wafers as customer wafers at every size. Larger runs may need fewer, which would make them a little faster.
 
@@ -3699,6 +3700,8 @@ python3 models/speed_curve.py
 # From Twenty Prototype Modules to Production: A Four-Rung Product Ladder
 
 > **Status: Draft for critique (25 December 2026).** Models costs, mixed-queue turnaround, mask-writer limits, and annual fab profitability when we optimize daily shuttles for **20 ready-to-plug castellated COB modules on 5-wafer priority runs** and graduate successful chips through daily shuttle infill and background 25-wafer production cassettes, from [`models/product_ladder.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/product_ladder.py). Prices, carrier costs, and customer mixes are explicit assumptions, not quotes.
+
+**This is an option under study, not our current plan.** Our standard run is [10 wafers](https://github.com/universalfoundries/universalfoundries/blob/main/docs/speed-curve.md), about 149 chips, with 5 wafers as the faster express option. This chapter asks what would change if 5-wafer runs with 20 mounted chips became the main service instead. We will look at it again when the wafer.space poll closes. Its break-even results are for the low end of our costs, a full schedule of sales, and prices nobody has tested.
 
 **The question:** if most prototype customers cannot wire-bond bare dies at home and only need **about 20 working, breadboard- and PCB-ready castellated modules** to prove a new chip, why run 10 wafers on every shuttle? And if daily prototype shuttles run **5 wafers** instead, how do graduating customers bridge from **20 modules to 1,000, 10,000, or 30,000+ chips** — and what does that ladder do to the 85-tool fab's operating deficit or profitability?
 
@@ -5308,7 +5311,7 @@ On standard 10-wafer runs of 3.3 V chips (18 new plates a run, [`chip_offers.py`
 | Quarter tile | $500 | 100 tested bare chips of their own (221 if all good chips ship) | about $365 |
 | Full tile | $2,500 | About 149 tested bare chips early on, 203 at 80% yield | about $768 |
 
-Direct costs cover wafers, masks, probing, dicing and delivery at 70% slot fill, before the cost of running the fab ([`small-fab-evidence.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md); underlying die and board math in [`cost-per-die.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/cost-per-die.md)). For what happens when prototype slots ship **20 tested `0.1"` castellated COB modules on 5-wafer priority runs** and successful designs graduate into daily shuttle infill and background 25-wafer production cassettes — adding $3.3–6.5M/yr in net contribution toward operating break-even — see [`product-ladder.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/product-ladder.md).
+Direct costs cover wafers, masks, probing, dicing and delivery at 70% slot fill, before the cost of running the fab ([`small-fab-evidence.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md); underlying die and board math in [`cost-per-die.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/cost-per-die.md)). For an option under study, where prototype slots ship **20 tested `0.1"` castellated COB modules on 5-wafer priority runs** and successful designs graduate into daily shuttle infill and background 25-wafer production cassettes and might add $3.3–6.5M a year, see [`product-ladder.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/product-ladder.md).
 
 **The biggest untested guess here is the price.** The same $2,500 used to buy about 760 chips from a 50-wafer run. It now buys about 149, or roughly $17 a chip instead of $3. We assume people will pay that for speed, and we use the same demand as before. If they do not, income falls and the support figures above are too low.
 
@@ -6043,7 +6046,113 @@ python3 models/north_america_sites.py
 
 ---
 
-<!-- Chapter 47. Questions for a Fab Engineer — docs/engineer-questions.md -->
+<!-- Chapter 47. A Fab Ready for Robots — docs/robot-ready-fab.md -->
+
+# A Fab Ready for Robots
+
+> **Status: Draft for critique (25 December 2026).** Our plan assumes AI and robots cut staff about tenfold, with humanoid robots at work in the fab within about five years. This page lists what to build in from the start, so that they can. Web research and rough numbers from [`models/robot_ready.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/robot_ready.py), done by AI. We have contacted no robot maker.
+
+**The question:** opening the fab takes three to five years, so the robots may arrive around opening day. What must the building, the tools and the software have ready for them?
+
+## What we found
+
+1. **Robots that only carry wafers save few people.** Loading takes about 11 of 182 staff. Repairs take about 59, and desk work about 80.
+2. **So tenfold needs three things at once:** AI doing most of the desk work, robots that can repair old machines, and robots loading the tools. Repair is the hardest.
+3. **Loading needs few robots:** about 3 to 13, including a spare. They might cost $0.1–3.9M to buy and up to $2.3M a year.
+4. **Start with wheeled robots.** They already load 200 mm wafers. Humanoids should take the jobs that wheels cannot do.
+5. **Most of the preparation is cheap if done early:** clear aisles, one kind of cassette, and tools that software can start and stop.
+
+## Where the people are
+
+Our middle estimate for 85 tools and today's way of working:
+
+| Work | People | What could replace most of it |
+|---|---:|---|
+| Loading and moving wafers | 11 | Wheeled robots, available now |
+| Repairing tools | 59 | Fewer failures first, then humanoids guided by AI |
+| Power, gas and water; mask shop; test and packaging | 31 | A mix of robots and ordinary automation |
+| Engineers, planning, safety, management, shift leaders | 80 | AI, with people deciding |
+| **Total** | **182** | |
+
+Rows may not add up exactly because of rounding. The [staffing study](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-staffing.md) explains the method. The budget uses 189.
+
+**Even with every hands-on job done by robots, about 80 people would remain** unless AI also does most of the desk work.
+
+## What exists today
+
+| Robot | What is known | What is not |
+|---|---|---|
+| [Fabmatics HERO Fab](https://www.fabmatics.com/products/transport/automated-guided-vehicle-agv/hap-hero-fab/), wheeled with an arm | Loads open cassettes from 200 to 1,500 mm high, places them within 1 mm, and is sold for very clean rooms | Price, aisle width |
+| [Fabmatics HERO Scout](https://www.fabmatics.com/news-2/future-of-lithography-logistics-hero-scout-proven-in-real-world-cleanroom-operations/), smaller | Tried in Infineon's 200 mm fab in Dresden with dummy wafers. About 66 × 56 cm, lifts up to 20 kg, charges without a plug | The maker gave no failure rates |
+| [Fortrend mobile robot](https://www.fortrend.com/1/200mm-300mm-xx-amr.html) | Needs a passage of at least 1 m, runs 6–8 hours, talks to tools and fab software | Cleanroom class |
+| [Boston Dynamics Atlas](https://www.techtimes.com/articles/331062/20261119/globalfoundries-test-boston-dynamics-atlas-humanoid-robot-chip-fabs-no-task-named.htm), humanoid | GlobalFoundries plans trials in its fabs from early 2027 | Which jobs, how many robots |
+| [Samsung's humanoids](https://en.sedaily.com/finance/2026/11/08/robots-take-over-photoresist-swaps-wafer-tests-at-korean) | Reported to be in testing for swapping photoresist containers | When they would do it for real |
+
+These are mostly makers' claims or press reports. We found no public example of a humanoid repairing a chip tool.
+
+**Two gaps matter for humanoids.** The [safety standard for robots that balance](https://www.iso.org/standard/91469.html) is still a draft. And a German institute found that one small humanoid had only [potential suitability](https://www.computer-automation.de/robotics-en/humanoid-robots-in-the-test--6-criteria-for-an-objective-comparison-of-humanoid-robots-in-industry.htm) for an ISO Class 5 cleanroom, the class we plan.
+
+## Design rules
+
+"Published" means a robot maker gives the number. "Ours" is a starting guess.
+
+| | Rule | Basis |
+|---:|---|---|
+| 1 | **Keep at least 1.5 m clear in every aisle robots use,** with room to pass and no dead ends | One maker needs 1 m plus 0.2 m of margin. The rest is ours |
+| 2 | **Put every loading point between 200 and 1,500 mm high,** with nothing in front of it | Published |
+| 3 | **Use one kind of open 200 mm cassette everywhere,** each with a tag robots can read | Ours |
+| 4 | **Let software do the talking.** Tools report "ready", "done" and "fault", and start on command. A robot should never need to read a screen or press a button | Ours; follows our [plan for controlling tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/agent-architecture.md) |
+| 5 | **Keep floors level and bare:** no hoses, cables or raised sills. Get the robot's weight limit checked | Ours |
+| 6 | **Use doors and airlocks that open by software** and are big enough for a robot carrying a load | Ours |
+| 7 | **Leave space and power for charging in every bay** | Ours |
+| 8 | **Leave room behind each tool** for a person or a robot to remove a pump, with lifting points | Ours |
+| 9 | **Buy parts that swap quickly:** quick connectors, captive screws, labels a camera can read | Ours |
+| 10 | **Test each robot for particles** before it goes near open wafers | Ours |
+| 11 | **Keep safety hardwired.** Gas shut-offs and emergency stops never depend on a robot, a network or AI | Ours; standard practice |
+| 12 | **Record the work from day one:** each repair and each load, with video where staff agree. That is how robots will learn it | Ours |
+
+**When we choose tools, rules 2, 4 and 8 should count in the score.** A cheap tool that a robot cannot load or service may cost more later.
+
+## Emergencies
+
+With 19 staff, only about four would be on site at once. A toxic gas release takes about five trained people under [US rules](https://www.law.cornell.edu/cfr/text/29/1910.120). Robots could shut valves, look and measure, but we should not count them as rescuers. We would need one of these:
+
+- A fire service or neighboring plant that agrees to respond and trains with us.
+- More trained people on site than the tenfold plan has.
+- A layout that makes the gas safe without anyone going in, accepted by the local authority.
+
+**This may set the real minimum number of staff.** Ask about it early at any site, including Pocatello.
+
+## Order of work
+
+| When | What |
+|---|---|
+| **Now** | Put these rules into the tool list and the layout. No spending |
+| **Before opening** | Build a practice bay: one old tool, dummy wafers, no cleanroom. Try a wheeled robot, then a humanoid |
+| **Opening** | People run the fab. Wheeled robots move cassettes at night |
+| **Once proven** | Robots load every tool. Humanoids take simple repairs: pumps, filters, wipe-downs, chemical swaps |
+| **Later** | Harder repairs, as the robots earn it |
+
+## If the robots are late
+
+The fab still works, with more people. That costs more, and matters most in a country with high pay: see [where to build](https://github.com/universalfoundries/universalfoundries/blob/main/docs/where-to-build.md). None of these rules is wasted, because they also make the work easier for people.
+
+## Limits
+
+- **Robot numbers are averages.** Busy hours would need more, and we have not simulated them.
+- **We guessed** at robot prices, speed, reliability and life.
+- **Tenfold is our planning assumption,** not a result. No fab has shown it.
+
+## Run it
+
+```bash
+python3 models/robot_ready.py
+```
+
+
+---
+
+<!-- Chapter 48. Questions for a Fab Engineer — docs/engineer-questions.md -->
 
 # Questions for a Fab Engineer
 
@@ -6110,7 +6219,7 @@ We will change the assumptions, rerun the [simulation](https://github.com/univer
 
 ---
 
-<!-- Chapter 48. What Public Sources Say About Those Questions — docs/engineer-question-research.md -->
+<!-- Chapter 49. What Public Sources Say About Those Questions — docs/engineer-question-research.md -->
 
 # What Public Sources Say About Our Engineer Questions
 
@@ -6219,7 +6328,7 @@ Patents may still be in force or may limit what we can use. We cite them as publ
 
 ---
 
-<!-- Chapter 49. Reviewing This Whitepaper with an LLM — docs/review-guide.md -->
+<!-- Chapter 50. Reviewing This Whitepaper with an LLM — docs/review-guide.md -->
 
 # Reviewing the Whitepaper with an LLM
 
@@ -7593,6 +7702,15 @@ Middle case, change in staff from one change at a time:
   Tools ready 75%                                    +16
   Tools ready 90%                                    -31
   Five lots a run, not two                           +45
+```
+
+## E9f. Robots in the Fab
+
+```text
+Lots loaded a day: 224
+Robots busy or charging, average: 1.6-11.2
+Fleet with a spare: 3-13, $0.1-3.9M to buy, $0.0-2.3M a year
+Staff, middle case: 182; loading 11; repairs 59; all hands-on work 102; the rest 80
 ```
 
 ## E10. Open Fab Budget at Today's Pace
