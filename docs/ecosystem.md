@@ -52,7 +52,7 @@ It [expects about 4,000 next year](https://tinytapeout.com/news/orconf-2026/). T
 |---|---:|---|
 | Tiny Tapeout | [€70 a tile](https://tinytapeout.com/specs/analog/) | A small digital design; board extra |
 | wafer.space | [$3,000](https://wafer.space/) | 4.9 mm², 1,000 bare dies |
-| **Our plan** | **$2,500** | **12.1 mm², about 73 tested bare chips (5-wafer run; 100 at mature yield)** |
+| **Our plan** | **$2,500** | **12.1 mm², about 149 tested bare chips (10-wafer run; 203 at mature yield)** |
 | IHP open runs | [€1,000–1,500 per mm²](https://wiki.f-si.org/images/archive/a/a7/20260705212128!IHP_openPDK_and_open-silicon_MPW-_Pushing_Open-Source_EDA_tools_to_productive_chip_design.pdf) at the low end | Typically 40 bare dies |
 
 At €1,000 per mm², a die our size would cost about €12,000 at IHP. Our price would be far lower, but **ours is a model and theirs is a price list.** The gap is a reason to check our costs, not a proven advantage.

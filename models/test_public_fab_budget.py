@@ -69,7 +69,7 @@ class PublicFabBudgetTests(unittest.TestCase):
 
     def test_main_plan_never_makes_more_than_its_wafers_allow(self) -> None:
         small = support(main_plan(), self.mpw, "Southeast Asia", 1.0, "low")
-        self.assertEqual(small.designs[-1], 360 * 42)  # 85-tool wafer line is sized for 360 five-wafer runs a year
+        self.assertEqual(small.designs[-1], 360 * 42)  # 85-tool wafer line is sized for 360 runs a year
         large = support(self.cfg, self.mpw, "Southeast Asia", 1.0, "low")
         self.assertEqual(large.designs[-1], 500 * 42)
         self.assertEqual(small.designs[:4], large.designs[:4])

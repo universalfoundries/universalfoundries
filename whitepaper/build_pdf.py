@@ -217,11 +217,11 @@ def build_html(model_outputs: list[tuple[str, str]]) -> str:
         </div>
         <div class="cover-metric">
           <span class="val">85 tools</span>
-          <span class="lbl">Used 200 mm tools with spare parts, running 5-wafer lots at 180 nm</span>
+          <span class="lbl">Used 200 mm tools with spare parts, making standard runs of 10 wafers at 180 nm</span>
         </div>
         <div class="cover-metric">
-          <span class="val">$2,500–$3,800</span>
-          <span class="lbl">What a full-tile design costs us (about 73 good chips at 360 runs a year, before opening cost)</span>
+          <span class="val">$2,500–$3,900</span>
+          <span class="lbl">What a full-tile design costs us (about 149 good chips at 360 runs a year, before opening cost)</span>
         </div>
         <div class="cover-metric">
           <span class="val">100% Open</span>
@@ -232,7 +232,7 @@ def build_html(model_outputs: list[tuple[str, str]]) -> str:
       <div class="cover-pillars">
         <h3>Inside This Document</h3>
         <ul>
-          <li><strong>The current plan (chapters 23–36):</strong> an 85-tool, 180 nm fab in an existing cleanroom ($213–671M to open, or $170–519M with a tenfold AI gain), running 5-wafer shared runs with our own open process. Earlier chapters describe larger, acquired fabs and 25- or 50-wafer runs.</li>
+          <li><strong>The current plan (chapters 23–36):</strong> an 85-tool, 180 nm fab in an existing cleanroom ($213–671M to open, or $170–519M with a tenfold AI gain), making shared runs of 10 wafers, or 5 for express, with our own open process. Earlier chapters describe larger, acquired fabs and 25- or 50-wafer runs.</li>
           <li><strong>The "JLCPCB of Semiconductors" model:</strong> standardized-tile MPW, zero-idle-silicon experiment flywheel, and small-batch graduation ladder.</li>
           <li><strong>Lean heterogeneous fab operations:</strong> 501(c)(3) donated vintage 200 mm tools, low cassette automation, KGD probe sorting, and Year 3–5 cleanroom humanoids.</li>
           <li><strong>Captive 180/130 nm photomask shop:</strong> real physics of template masks vs. frozen reusable layers + Mycronic SLX shift-math TCO crossover.</li>

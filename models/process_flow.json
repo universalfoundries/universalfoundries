@@ -215,12 +215,12 @@
   "targets": [
     {"device": "3.3 V NMOS", "gate_length_um": 0.28, "threshold_v": 0.63, "drive_ua_per_um": 510, "breakdown_v_min": 7},
     {"device": "3.3 V PMOS", "gate_length_um": 0.28, "threshold_v": -0.73, "drive_ua_per_um": -250, "breakdown_v_min": -6.5},
-    {"device": "5 V NMOS", "gate_length_um": 0.6, "threshold_v": 0.7, "drive_ua_per_um": 500, "breakdown_v_min": 8.5},
-    {"device": "5 V PMOS", "gate_length_um": 0.5, "threshold_v": -0.83, "drive_ua_per_um": -240, "breakdown_v_min": -8.5},
-    {"device": "6 V NMOS", "gate_length_um": 0.7, "threshold_v": 0.73, "drive_ua_per_um": 570, "breakdown_v_min": 8.5},
-    {"device": "6 V PMOS", "gate_length_um": 0.55, "threshold_v": -0.85, "drive_ua_per_um": -290, "breakdown_v_min": -8.5},
-    {"device": "10 V NMOS", "gate_length_um": 0.6, "threshold_v": 0.84, "drive_ua_per_um": 535, "breakdown_v_min": 13.2},
-    {"device": "10 V PMOS", "gate_length_um": 0.6, "threshold_v": -1.02, "drive_ua_per_um": -260, "breakdown_v_min": -13.2}
+    {"device": "5 V NMOS", "gate_length_um": 0.6, "threshold_v": 0.77, "gf180_threshold_v": 0.7, "drive_ua_per_um": 500, "breakdown_v_min": 8.5},
+    {"device": "5 V PMOS", "gate_length_um": 0.5, "threshold_v": -0.92, "gf180_threshold_v": -0.83, "drive_ua_per_um": -240, "breakdown_v_min": -8.5},
+    {"device": "6 V NMOS", "gate_length_um": 0.7, "threshold_v": 0.77, "gf180_threshold_v": 0.73, "drive_ua_per_um": 570, "breakdown_v_min": 8.5},
+    {"device": "6 V PMOS", "gate_length_um": 0.55, "threshold_v": -0.92, "gf180_threshold_v": -0.85, "drive_ua_per_um": -290, "breakdown_v_min": -8.5},
+    {"device": "10 V NMOS", "gate_length_um": 0.6, "threshold_v": 0.77, "gf180_threshold_v": 0.84, "drive_ua_per_um": 535, "breakdown_v_min": 13.2},
+    {"device": "10 V PMOS", "gate_length_um": 0.6, "threshold_v": -0.92, "gf180_threshold_v": -1.02, "drive_ua_per_um": -260, "breakdown_v_min": -13.2}
   ],
   "gf180_masks": {
     "10": "COMP",

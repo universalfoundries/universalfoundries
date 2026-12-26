@@ -4,7 +4,7 @@
 
 **The goal:** at least 50 working chips, 30 days after a run closes, for nine runs in ten. We start with chips that use only 3.3 V, in runs of 5 wafers.
 
-> **Newer: these are our best-case numbers.** With [safer inputs from public sources](small-fab-evidence.md), 83 tools take 35 days for nine runs in ten. About 85 tools with a good stock of spare parts take 29. We now plan on those.
+> **Newer: these are our best-case numbers.** With [safer inputs from public sources](small-fab-evidence.md), 83 tools take 35 days for nine runs in ten. About 85 tools with a good stock of spare parts take 29. We now plan on those tools, with 5-wafer runs as the express option and [10 wafers as the standard run](speed-curve.md).
 
 ## What we found
 

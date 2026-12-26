@@ -12,7 +12,7 @@
 4. **One fab can sell both speeds.** 5-wafer express runs that go first come back sooner than in a fab that makes only 5-wafer runs. The 10-wafer runs beside them lose less than two days.
 5. **Selling the slots matters more than run size.** At half as many runs, each design costs 70–80% more.
 
-**We suggest 10 wafers as the standard run and 5 as the express option.** The rest of our plan still shows 5-wafer runs only.
+**So our plan now uses 10 wafers as the standard run and 5 as the express option.** A [first, tiny poll](maker-demand.md#a-first-very-small-poll) of chip designers pointed the same way.
 
 ## The curve
 
@@ -55,13 +55,26 @@ We mixed 5- and 10-wafer runs in one line, still at 360 runs a year. Each cell s
 - **Two kinds of run close less often than one.** With a quarter express, an express run closes about every four days, not every day.
 - **An express run costs us about as much as a standard one,** and gives half the chips. A higher price for it would have to rest on speed.
 
+## Other cases at 10 wafers
+
+| Standard 10-wafer runs | Average days | Nine in ten back by |
+|---|---:|---:|
+| 3.3 V only | 30 | 33 |
+| 3.3 to 10 V | 33 | 36 |
+| Every voltage | 38 | 43 |
+| Every voltage, if we need [all the fallback masks](process-flow.md#what-it-does-to-turnaround) | 43 | 48 |
+| 3.3 V only, without the extra spare parts | 34 | About 41 |
+| 3.3 V only, one run a week | 25 | 28 |
+
+**Without the extra spare parts, nine in ten standard runs take about 41 days, not 33.** That figure is rough: repeats gave 38 to 46, because long outages are rare. The runs that make every voltage moved by a day or two between repeats, and our main 33 and 28 days by less than half a day.
+
 ## What about $2.50 a chip?
 
 **It is not on this curve once we count the cost of running the fab.** At 25 wafers, wafers, masks and testing alone come to about $2.60 a chip. We could sell near $2.50 only if support covers the running cost. Large orders could also go to a partner fab.
 
 ## What we need to learn
 
-- **Which would makers choose for the same price: 73 chips in 29 days, or 149 in 33?** We have not asked. This is the first thing to test.
+- **Which would makers choose for the same price: 73 chips in 29 days, or 149 in 33?** Our first poll had only five answers. Three chose 149, and two said $2,500 is too much.
 - **Do our inputs hold?** Setup time, breakdowns, spare parts and a process that works are all assumptions. Trust the shape of the curve more than the exact days.
 - **How many test wafers do larger runs need?** We assume half as many extra wafers as customer wafers at every size. Larger runs may need fewer, which would make them a little faster.
 

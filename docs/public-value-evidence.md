@@ -1,6 +1,6 @@
 # Public Value: What the Evidence Shows So Far
 
-> **Status: Draft (updated 25 December 2026).** What open chip design kits have produced, how other fields value open data, and how many people would need to use ours. The calculation is in [`models/public_fab_budget.py`](../models/public_fab_budget.py), section 8, for the 85-tool, 5-wafer plan. Literature counts were taken on 22 December 2026.
+> **Status: Draft (updated 25 December 2026).** What open chip design kits have produced, how other fields value open data, and how many people would need to use ours. The calculation is in [`models/public_fab_budget.py`](../models/public_fab_budget.py), section 8, for the 85-tool plan with 10-wafer runs. Literature counts were taken on 22 December 2026.
 
 ## What we found
 
@@ -46,10 +46,10 @@ We count each paid design at $9,762, its cost on bought wafers ([`demand-test.md
 
 | Demand | Designs a year | Data users needed to cover yearly support | With opening cost spread over 20 years |
 |---|---:|---:|---:|
-| Full | 6,785 | 0 | 0–2,100 |
-| Half | 3,980 | 0–1,600 | 0–14,600 |
-| A quarter | 1,990 | 1,500–10,500 | 3,800–23,500 |
-| A tenth | 794 | 4,500–15,800 | 6,900–28,800 |
+| Full | 6,785 | 0 | 0–2,300 |
+| Half | 3,980 | 0–1,700 | 0–14,800 |
+| A quarter | 1,990 | 1,500–10,500 | 3,900–23,600 |
+| A tenth | 794 | 4,500–15,800 | 6,900–28,900 |
 
 **Read the zeros with care.** $9,762 is what the design would cost elsewhere, not what a designer would pay. Many designs would not happen at that price, so this probably overstates the value of access.
 

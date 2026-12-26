@@ -4,9 +4,9 @@
 
 **Universal Foundries** is an open exploration of what an **agent-native, open-access semiconductor foundry** could look like — technically, operationally, economically, and legally.
 
-**Why now:** AI is democratizing silicon engineering. As AI tools collapse the cost and team size required to design real chips, a massive **long tail of hardware creativity** is emerging — from indie builders and domain scientists to specialized startups. To potentiate that creativity, physical fabrication has to evolve from slow, high-volume commercial queues into fast, affordable runs of about five wafers, shared by many customers — built on an open PDK, forkable process recipes, and a self-improving AI-instrumented fab.
+**Why now:** AI is democratizing silicon engineering. As AI tools collapse the cost and team size required to design real chips, a massive **long tail of hardware creativity** is emerging — from indie builders and domain scientists to specialized startups. To potentiate that creativity, physical fabrication has to evolve from slow, high-volume commercial queues into fast, affordable runs of about ten wafers, shared by many customers — built on an open PDK, forkable process recipes, and a self-improving AI-instrumented fab.
 
-**The current goal:** [50 working chips, 30 days after a run closes](docs/fifty-chips-thirty-days.md), starting with 3.3 V chips.
+**The current goal:** about 150 working chips, a month after a run closes, from [standard runs of 10 wafers](docs/speed-curve.md). [Express runs of 5](docs/fifty-chips-thirty-days.md) would give at least 50 chips within 30 days. We start with 3.3 V chips.
 
 **Our design kit** is in its own repository: [UF180](https://github.com/universalfoundries/uf180), an early preview.
 
@@ -41,14 +41,14 @@
 | [`docs/node-tradeoff.md`](docs/node-tradeoff.md) | **Money against ambition:** what each process node from 180 to 28 nm costs to open and run, and what it buys |
 | [`docs/fab-shortlist.md`](docs/fab-shortlist.md) | **Which fab could we get:** what each candidate can make, whether it is available, and three ways forward |
 | [`docs/pocatello-site.md`](docs/pocatello-site.md) | **An empty 180 nm fab in Idaho:** what is there, what we don't know, and what would worry us |
-| [`docs/used-tool-fab.md`](docs/used-tool-fab.md) | **Building from used tools:** what our 85-tool, 5-wafer fab needs and costs in an existing or new cleanroom, and how it compares with real projects |
+| [`docs/used-tool-fab.md`](docs/used-tool-fab.md) | **Building from used tools:** what our 85-tool, 10-wafer fab needs and costs in an existing or new cleanroom, and how it compares with real projects |
 | [`docs/optimized-plan.md`](docs/optimized-plan.md) | **The optimized fab plan:** the cheapest tool set that brings nine runs in ten back within 60 days, simulated run by run, and what might be donated |
 | [`docs/turnaround-levers.md`](docs/turnaround-levers.md) | **What would shorten turnaround most:** levers simulated one by one and together, and whether we can beat 60 days at real fabs' pace |
 | [`docs/voltage-menu.md`](docs/voltage-menu.md) | **A menu by voltage:** which steps 1.8 V-only, 3.3 V-only and mixed chips can skip, and how many days that saves |
 | [`docs/run-size.md`](docs/run-size.md) | **How small should a run be?** Turnaround, chips and cost for runs of 5 to 50 wafers |
 | [`docs/fifty-chips-thirty-days.md`](docs/fifty-chips-thirty-days.md) | **Fifty chips in thirty days:** the tools, staff and money for 5-wafer runs of 3.3 V chips, and a plan for the days outside the line |
 | [`docs/small-fab-evidence.md`](docs/small-fab-evidence.md) | **Does the 30-day plan survive the evidence?** What public sources say about small fast lots and old tools, and the 85 tools and spares it now needs |
-| [`docs/speed-curve.md`](docs/speed-curve.md) | **Trading days for chips:** cost per chip against turnaround, and how one fab can sell fast and standard runs together |
+| [`docs/speed-curve.md`](docs/speed-curve.md) | **Trading days for chips:** why 10 wafers is our standard run and 5 the express option, with days and cost per chip for each |
 | [`docs/fab-staffing.md`](docs/fab-staffing.md) | **How many people the fab needs:** staff by role, checked against real fabs |
 | [`docs/wiring-only-tile.md`](docs/wiring-only-tile.md) | **Postponed study: the wiring-only tile.** Ready-made transistors with custom wiring. Buildable on paper, but not in our plan |
 | [`docs/process-flow.md`](docs/process-flow.md) | **Our process flow, second draft:** 130 steps and 24 mask plates for transistors from 1.8 to 10 V, what public sources say about each choice, and how we would turn it into our own process |

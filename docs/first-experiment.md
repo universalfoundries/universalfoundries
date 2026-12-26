@@ -1,8 +1,8 @@
 # Our First Process Experiment: Test Plan
 
-> **Status: Draft for critique (26 December 2026).** Written by AI from public sources. No process engineer has checked it, no lab has agreed to it, and no price here is a quote. The numbers come from [`first_experiment.py`](../models/first_experiment.py).
+> **Status: Draft for critique (26 December 2026).** Written by AI from public sources. No process engineer has checked it, no lab has been asked, and no price here is a quote. **We are not paying for this work now.** The plan is ready for when we have a partner or funding. The numbers come from [`first_experiment.py`](../models/first_experiment.py).
 
-Our [process](process-flow.md) exists only on paper. Its biggest bet is that transistors from 1.8 to 10 V can share the same wells, which saves up to three masks and about six days on a run with every voltage. This plan tests that bet at someone else's lab, before we own a fab.
+Our [process](process-flow.md) exists only on paper. Its biggest bet is that transistors from 1.8 to 10 V can share the same wells, which saves up to three masks and about five days on a run with every voltage. This plan tests that bet at someone else's lab, before we own a fab.
 
 ## The plan in short
 
@@ -10,13 +10,13 @@ Our [process](process-flow.md) exists only on paper. Its biggest bet is that tra
 2. **Stage 2: real transistors, 24 PMOS wafers and then 24 NMOS wafers, five masks.** This shows whether the 5 to 10 V transistors survive the shared implants.
 3. **Rough cost: $120,000 to $720,000 for everything.** Stage 1 alone is $45,000 to $265,000. We can stop after any stage.
 4. **Best lab we found: Fraunhofer EMFT in Munich.** Its public tool list covers almost every step, on the 200 mm wafers we plan to use.
-5. **Two of our own targets need to change first,** as explained next.
+5. **It has already changed our targets,** as explained next.
 
 ## What we learned before spending anything
 
-**Our 5 V and 10 V PMOS targets nearly contradict each other.** Both transistors sit in the same well under the same oxide, so with long gates they turn on at the same voltage. But we copied targets of −0.83 V and −1.02 V, and asked for a match within 0.1 V. Only −0.92 to −0.93 V satisfies both. For NMOS, 0.74 to 0.80 V works.
+**Our first 5 V and 10 V PMOS targets nearly contradicted each other.** Both transistors sit in the same well under the same oxide, so with long gates they turn on at the same voltage. But we had copied GF180MCU's −0.83 V and −1.02 V, and asked for a match within 0.1 V. Only −0.92 to −0.93 V satisfies both. For NMOS, 0.74 to 0.80 V works.
 
-**We should aim for one value for all of 5, 6 and 10 V: about 0.77 V for NMOS and −0.92 V for PMOS.** UF180 promises a match with GF180MCU only at 3.3 V, so we are free to choose. Gate length and drain design can still move each one a little.
+**So we now aim for one value for all of 5, 6 and 10 V: 0.77 V for NMOS and −0.92 V for PMOS.** UF180 promises a match with GF180MCU only at 3.3 V, so we are free to choose. Gate length and drain design can still move each one a little.
 
 **The oxide thickness then fixes the other voltages.** Under one shared well, turn-on voltage rises in a straight line with oxide thickness. If the 5 to 10 V transistors hit those values, long gates at the other voltages should land here:
 

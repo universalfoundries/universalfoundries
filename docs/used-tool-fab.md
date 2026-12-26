@@ -1,6 +1,6 @@
 # Building the Fab from Used Tools
 
-> **Status: Draft (updated 25 December 2026).** The cost of our 85-tool, 180 nm fab built from used 200 mm tools in an existing cleanroom, from [`models/used_tool_fab.py`](../models/used_tool_fab.py), with a new cleanroom compared alongside. Runs are 5 wafers, up to 360 a year ([`small-fab-evidence.md`](small-fab-evidence.md)). This is our main plan, used in [`public-fab-budget.md`](public-fab-budget.md) and walked bay by bay in [`fab-walkthrough.md`](fab-walkthrough.md). Two AI reviews found our first estimate, $139–393M for a new building, much too low. No fab engineer has checked it, and we have no quotes.
+> **Status: Draft (updated 25 December 2026).** The cost of our 85-tool, 180 nm fab built from used 200 mm tools in an existing cleanroom, from [`models/used_tool_fab.py`](../models/used_tool_fab.py), with a new cleanroom compared alongside. Standard runs are 10 wafers, and express runs 5, up to 360 a year in all ([`speed-curve.md`](speed-curve.md)). This is our main plan, used in [`public-fab-budget.md`](public-fab-budget.md) and walked bay by bay in [`fab-walkthrough.md`](fab-walkthrough.md). Two AI reviews found our first estimate, $139–393M for a new building, much too low. No fab engineer has checked it, and we have no quotes.
 
 ## What we found
 
@@ -12,7 +12,7 @@
 
 ## Why this size
 
-We found [no suitable running fab for sale](fab-shortlist.md) at our size. Small 5-wafer runs use only 150 customer wafers a month at 360 runs a year — a tenth of the 1,500 wafers a month our earlier 50-wafer plan needed — **but we still buy 85 tools** because keeping at least two tools in every separated group, plus a third in the tightest queues, is what prevents breakdowns from stalling a 30-day run ([`fifty-chips-thirty-days.md`](fifty-chips-thirty-days.md), [`small-fab-evidence.md`](small-fab-evidence.md)).
+We found [no suitable running fab for sale](fab-shortlist.md) at our size. Our 10-wafer runs use only 300 customer wafers a month at 360 runs a year — a fifth of the 1,500 wafers a month our earlier 50-wafer plan needed — **but we still buy 85 tools** because keeping at least two tools in every separated group, plus a third in the tightest queues, is what prevents breakdowns from stalling a 30-day run ([`fifty-chips-thirty-days.md`](fifty-chips-thirty-days.md), [`small-fab-evidence.md`](small-fab-evidence.md)).
 
 At 18 new plates a run for 3.3 V chips, **one mask writer can supply up to 416 runs a year** (or 326 runs if every run uses all 23 new plates of our [all-voltage flow](process-flow.md)), so the 85-tool wafer line sets the 360-run limit.
 
@@ -26,7 +26,7 @@ It is also where AI could help most: planning experiments, reading measurements 
 
 **We learn from many sources and follow no single one.** Public design kits, papers, patents and theses tell us what has worked elsewhere. Where they disagree, we test. [How this becomes our own process](process-flow.md#how-this-becomes-our-own-process) sets out the steps, and the [first experiment](first-experiment.md) could run at a university lab before we own a fab.
 
-The first draft of the process flow lists 146 steps and 27 mask plates, for transistors from 1.8 to 10 V. A [second draft](process-flow.md) needs 130 steps and 24 plates, and 3.3 V-only runs need 114 steps and 19 plates (18 new). Our earlier 82-tool reference list was sized for 50-wafer runs by cost alone, taking [90 to 111 tools](optimized-plan.md) to bring nine runs in ten back within 60 days. Moving to **5-wafer runs on [85 tools with spare parts](small-fab-evidence.md)** brings nine 3.3 V runs in ten back in 29 days in our simulation, and runs with every voltage in 38 to 44.
+The first draft of the process flow lists 146 steps and 27 mask plates, for transistors from 1.8 to 10 V. A [second draft](process-flow.md) needs 130 steps and 24 plates, and 3.3 V-only runs need 114 steps and 19 plates (18 new). Our earlier 82-tool reference list was sized for 50-wafer runs by cost alone, taking [90 to 111 tools](optimized-plan.md) to bring nine runs in ten back within 60 days. Moving to **[85 tools with spare parts](small-fab-evidence.md)** brings nine 3.3 V runs in ten back in 33 days in our simulation with [10-wafer runs](speed-curve.md), or 28 with 5-wafer express runs. Standard runs with every voltage take 43 to 48.
 
 ## What a tenfold gain from AI would change
 
@@ -51,7 +51,7 @@ We plan around a tenfold gain in headcount and build time. No fab has shown that
 | **United States, existing cleanroom, today** | 189 | 265–785 | 54–74 |
 | **With 10×** | 19 | **172–523** | 31–51 |
 
-Operating staff are the middle estimate from our [staffing model](fab-staffing.md) for 85 tools running 360 five-wafer runs a year; the build-phase running allowance in "To open" keeps our larger 270-staff budget scaled by tools, and the open-data team ($2–4M a year) stays funded in every row. "Labor-heavy" means refurbishing and installing tools, design and permits, and proving the process. It is an upper bound, because those lines include parts, freight, fees and test wafers.
+Operating staff are the middle estimate from our [staffing model](fab-staffing.md) for 85 tools running 360 ten-wafer runs a year (five-wafer runs need the same number); the build-phase running allowance in "To open" keeps our larger 270-staff budget scaled by tools, and the open-data team ($2–4M a year) stays funded in every row. "Labor-heavy" means refurbishing and installing tools, design and permits, and proving the process. It is an upper bound, because those lines include parts, freight, fees and test wafers.
 
 **Some limits are physical, not human:**
 
@@ -119,7 +119,7 @@ None is a close match. Conversions are approximate.
 - **90 nm:** we removed two scanners bought for later. That step also needs a separate copper line and finer masks. 130 nm is the realistic next step.
 - **Mask shop:** the budgeted $12–25M shop uses one writer capable of about 7,500 plates a year around the clock — enough for 416 runs of 3.3 V chips (18 new plates) or 326 runs with every voltage (23 new plates).
 - **Build time:** three to five years in an existing cleanroom (four to six for a new building), because we are developing our own process.
-- **Turnaround:** on 5-wafer runs of 3.3 V chips, our [evidence-checked simulation](small-fab-evidence.md) averages 26 days from run close, with nine runs in ten back by day 29 (and 38 to 44 days with every voltage). Because no 200 mm fab like ours has published sub-day-per-layer averages for every lot, we promise 60 days first and work toward 30.
+- **Turnaround:** on standard 10-wafer runs of 3.3 V chips, our [evidence-checked simulation](speed-curve.md) averages 30 days from run close, with nine runs in ten back by day 33 (and 43 to 48 days with every voltage). Express runs of 5 wafers average 25, with nine in ten back by day 28. Because no 200 mm fab like ours has published sub-day-per-layer averages for every lot, we promise 60 days first and work toward 30.
 
 We used lower figures than the cost review in places. For our earlier 82-tool plan in a new building, its own range was $305–958M to open and $30–55M a year, against our $294–884M and $30–50M.
 

@@ -85,9 +85,9 @@ The slower columns simply stretch the time in the line. They are a stress test, 
 | Service | Aim, once proven | Good for |
 |---|---|---|
 | Express full process, one run in ten | About 4–6 weeks | Teams on a second or third try |
-| Standard, 5 or 10 wafers | Promise 60 days, aim for 45 | Everyone else |
+| Standard, 10 wafers | Promise 60 days, aim for 45 | Everyone else |
 
-2. **Make 5 wafers the normal run,** with 10 as an option, then let customers order more from the same masks. See [fifty chips in thirty days](fifty-chips-thirty-days.md). Promise 60 days, aim for 45, and shorten the promise only when our own records support it.
+2. **Make 10 wafers the normal run,** with 5 as the express option, then let customers order more from the same masks. See [trading days for chips](speed-curve.md). Promise 60 days, aim for 45, and shorten the promise only when our own records support it.
 3. **Pay for people before tools.** Two more operators on every shift is about 10 staff. That costs about $0.4M a year in Southeast Asia. If it brings moves down to 15 minutes, it saves about four days, far more per dollar than extra tools. We should test this as soon as tools are running.
 4. **Offer a quick option for chips that need only 3.3 V.** It could average about 31 days in 10-wafer runs, or about 21 with [5 wafers and better habits](fifty-chips-thirty-days.md). See [a menu by voltage](voltage-menu.md).
 5. **Start wafers before all the masks are done.** The first steps need only the first few plates.

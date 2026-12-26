@@ -1,6 +1,6 @@
 # Mask Shop First: Own the Masks, Rent the Wafer Line
 
-> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [5-wafer runs on about 85 tools](small-fab-evidence.md).
+> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [10-wafer runs on about 85 tools](speed-curve.md).
 
 > **Status: Option under study (December 2026).** Early planning, not a decision. Costs come from [`models/mask_shop_model.py`](../models/mask_shop_model.py) and the estimates in [`mask-shop.md`](mask-shop.md). Foundries have accepted outside masks under contract, but none has agreed to use ours, and nobody has quoted for a tool.
 

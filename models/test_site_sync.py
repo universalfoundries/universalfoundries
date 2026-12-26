@@ -37,15 +37,18 @@ class SiteTests(unittest.TestCase):
         self.assertTrue(any(all(v in row for v in values) for row in doc), values)
 
     def test_run_sizes(self) -> None:
-        doc = doc_rows("run-size.md")
-        self.assertEqual(len(site_table("size")), 4)
-        for wafers, quick, everything, chips, cost in site_table("size"):
-            self.in_doc([wafers, quick, everything], doc)
-            self.in_doc([wafers, chips, cost], doc)
+        doc = doc_rows("speed-curve.md")
+        rows_out = site_table("size")
+        self.assertEqual(len(rows_out), 6)
+        for wafers_lbl, days, chips, _direct, total, per_chip in rows_out[:-1]:
+            wafers = wafers_lbl.split()[0]
+            avg, p90 = [x.strip() for x in days.split("/")]
+            self.in_doc([wafers, avg, p90, chips, total, per_chip], doc)
+        self.in_doc(["50", "Overloads the line"], doc)
 
     def test_cost_of_a_design_and_the_fab(self) -> None:
         doc = doc_rows("small-fab-evidence.md") + doc_rows("fifty-chips-thirty-days.md")
-        self.assertEqual(len(site_table("design")) + len(site_table("fab")), 6)
+        self.assertEqual(len(site_table("design")) + len(site_table("fab")), 7)
         for row in site_table("design") + site_table("fab"):
             self.in_doc(row[1:], doc)
 
@@ -54,7 +57,7 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(len(site_table("risk")), 6)
         for _, average, late in site_table("risk"):
             self.in_doc([average, late], doc)
-        self.assertIn("back in 29 days", HOME)
+        self.assertIn("back in 33 days, and express runs in 28", HOME)
 
     def test_headline_costs(self) -> None:
         text = re.sub(r"\s", "", HOME)
@@ -65,7 +68,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn("about 85 tools", HOME)
         for table in ("design", "fab"):
             first = site_table(table)[0]
-            self.in_doc(["85 tools, 360 runs of 5", *first[1:]], doc_rows("small-fab-evidence.md"))
+            self.in_doc(["85 tools, 360 runs of 10", *first[1:]], doc_rows("small-fab-evidence.md"))
         text = re.sub(r"<[^>]+>", "", HOME)
         self.assertEqual([m.strip() for m in re.findall(r".{0,30}\b83 tools", text)], ["All of these and more, with 83 tools"])
 
@@ -81,9 +84,9 @@ class SiteTests(unittest.TestCase):
 
     def test_days_by_voltage(self) -> None:
         doc = doc_rows("process-flow.md")
-        self.in_doc(["3.3 V only", "Day 29"], doc)
-        self.in_doc(["Everything", "Day 38", "Day 44"], doc)
-        self.assertIn("3.3 V runs take 29 days. Runs with every voltage take 38 to 44", HOME)
+        self.in_doc(["3.3 V only", "Day 33"], doc)
+        self.in_doc(["Everything", "Day 43", "Day 48"], doc)
+        self.assertIn("standard 3.3 V runs take 33 days. Runs with every voltage take 43 to 48", HOME)
 
     def test_nothing_from_the_old_plan(self) -> None:
         for old in ("25-wafer", "82-tool", "KGD", "Trickle", "explainer.js"):

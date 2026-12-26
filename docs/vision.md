@@ -2,7 +2,7 @@
 
 > **Status: Draft / Exploratory (rewritten 22 December 2026).** The thesis below is a belief to test, not a result.
 
-> **Current plan:** a nonprofit, 200 mm, 180 nm fab [built from about 85 used tools in an existing cleanroom](small-fab-evidence.md), running 5-wafer shared runs with an open process we develop ourselves.
+> **Current plan:** a nonprofit, 200 mm, 180 nm fab [built from about 85 used tools in an existing cleanroom](small-fab-evidence.md), running shared runs of 10 wafers, with [5-wafer express runs](speed-curve.md), on an open process we develop ourselves.
 
 ## The thesis
 

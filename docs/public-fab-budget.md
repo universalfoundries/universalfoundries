@@ -1,6 +1,6 @@
 # Open Fab Budget: What It Costs and What It Buys
 
-> **Status: Draft (updated 25 December 2026).** One budget for the open fab, from [`models/public_fab_budget.py`](../models/public_fab_budget.py). **The plan is now an 85-tool, 180 nm fab in an existing cleanroom,** running up to 360 five-wafer runs a year ([`small-fab-evidence.md`](small-fab-evidence.md), [`used-tool-fab.md`](used-tool-fab.md)), not a 5,000-wafer fab we buy. These are planning ranges, not quotes. Over 80% of the capital is our own estimate, with no quotes behind it. Starting runs are 5 wafers of 3.3 V chips (about 73 good full-tile chips per slot), and customers get every good chip.
+> **Status: Draft (updated 25 December 2026).** One budget for the open fab, from [`models/public_fab_budget.py`](../models/public_fab_budget.py). **The plan is now an 85-tool, 180 nm fab in an existing cleanroom,** running up to 360 ten-wafer runs a year ([`speed-curve.md`](speed-curve.md), [`small-fab-evidence.md`](small-fab-evidence.md), [`used-tool-fab.md`](used-tool-fab.md)), not a 5,000-wafer fab we buy. These are planning ranges, not quotes. Over 80% of the capital is our own estimate, with no quotes behind it. Starting runs are 10 wafers of 3.3 V chips (about 149 good full-tile chips per slot), and customers get every good chip.
 
 ## What we found
 
@@ -9,7 +9,7 @@ Universal Foundries is a nonprofit. We treat yearly support as funding for a pub
 1. **Opening the fab in an existing cleanroom takes about $213–671M in Southeast Asia** at today's staffing and speed, including part of the running costs during a three- to five-year refit. If AI cuts staff and build time tenfold, that falls to [about $170–519M](used-tool-fab.md). Building a new cleanroom instead would cost **$297–895M** ($240–713M with 10× AI).
 2. **Running the fab takes about $27–47M a year in Southeast Asia** (about $29–49M of net support in year 1 while early weekly runs fly partly empty), or **$20–40M** with the tenfold AI gain. That includes replacing old tools and the people who publish data and support contributors.
 3. **Location matters.** The base running cost is at least $23M a year in Southeast Asia, $31M in Japan, $38M in Western Europe and $50M in the United States, before those extras.
-4. **Demand sets the value for money.** Yearly support per design ranges from about **$2,600 to $61,000** ($8,900 to $230,000 including opening cost over five years).
+4. **Demand sets the value for money.** Yearly support per design ranges from about **$2,700 to $61,000** ($9,000 to $230,000 including opening cost over five years).
 
 ## Money to open
 
@@ -26,7 +26,7 @@ Universal Foundries is a nonprofit. We treat yearly support as funding for a pub
 | **Capital** | **167** | **507** | |
 | **With running costs before opening, Southeast Asia** | **213** | **671** | |
 
-**This budget is for 85 tools and one mask writer in an existing cleanroom.** In our [evidence-checked simulation](small-fab-evidence.md), those 85 tools bring nine 3.3 V runs in ten back within 29 days — provided we hold extra spare parts or donor machines on site so long outages last a week instead of three. Those extra spares are not priced yet; without them, meeting the 30-day goal takes 91 tools ($218–690M to open).
+**This budget is for 85 tools and one mask writer in an existing cleanroom.** In our [evidence-checked simulation](small-fab-evidence.md), those 85 tools bring nine 5-wafer express runs in ten back within 30 days, and [standard 10-wafer runs](speed-curve.md) by day 33 — provided we hold extra spare parts or donor machines on site so long outages last a week instead of three. Those extra spares are not priced yet; without them, meeting the 30-day goal takes 91 tools ($218–690M to open).
 
 **Building a new cleanroom instead would raise this to $297–895M** ($237–698M of capital), so finding an existing cleanroom saves about $84–224M.
 
@@ -42,21 +42,21 @@ The earlier plan was to buy a running 5,000-wafer fab for $70–100M, which we p
 | Western Europe | 38 | 42–62 |
 | United States | 50 | 54–74 |
 
-The base is the low end. It assumes **189 operating staff** from our [role-by-role count](fab-staffing.md) for 85 tools running 360 five-wafer runs a year, plus the open-data team ($2–4M) and tool replacement ($2–5M), and the same non-staff cost everywhere outside the US. Energy prices and local rules would change that.
+The base is the low end. It assumes **189 operating staff** from our [role-by-role count](fab-staffing.md) for 85 tools running 360 ten-wafer runs a year, plus the open-data team ($2–4M) and tool replacement ($2–5M), and the same non-staff cost everywhere outside the US. Energy prices and local rules would change that.
 
 ## The whole ask
 
-Opening plus five operating years, $M, after income from chips. "Full demand" is the shuttle ramp in [`ownership-and-early-loading.md`](ownership-and-early-loading.md), capped at **360 five-wafer runs a year** (the 30-day limit of our 85-tool wafer line; one mask writer can supply up to 416 runs of 3.3 V chips at 18 new plates a run, or 326 runs with every voltage).
+Opening plus five operating years, $M, after income from chips. "Full demand" is the shuttle ramp in [`ownership-and-early-loading.md`](ownership-and-early-loading.md), capped at **360 runs a year** (what our 85-tool wafer line is sized for; one mask writer can supply up to 416 runs of 3.3 V chips at 18 new plates a run, or 326 runs with every voltage).
 
 | Location | Full demand | Half | A quarter | A tenth |
 |---|---:|---:|---:|---:|
-| Southeast Asia | 302–862 | 326–886 | 343–903 | 353–913 |
-| Taiwan | 340–913 | 364–938 | 381–955 | 391–965 |
-| Japan | 363–944 | 387–969 | 404–986 | 414–996 |
-| Western Europe | 410–1,009 | 435–1,033 | 452–1,050 | 462–1,061 |
-| United States | 487–1,108 | 512–1,133 | 529–1,150 | 539–1,160 |
+| Southeast Asia | 304–864 | 328–888 | 344–904 | 354–914 |
+| Taiwan | 342–916 | 366–939 | 382–956 | 392–965 |
+| Japan | 365–947 | 389–970 | 405–987 | 415–996 |
+| Western Europe | 413–1,011 | 436–1,035 | 453–1,051 | 462–1,061 |
+| United States | 490–1,111 | 513–1,134 | 530–1,151 | 539–1,160 |
 
-With a tenfold AI gain in staff and build time, the five-year ask in Southeast Asia falls to **$229–675M** at full demand and **$277–727M** at a tenth ($279–732M and $331–783M in the US).
+With a tenfold AI gain in staff and build time, the five-year ask in Southeast Asia falls to **$230–678M** at full demand and **$277–727M** at a tenth ($282–734M and $331–784M in the US).
 
 **The total moves little with demand,** because most of the cost is having a fab at all. What changes is how many people it serves.
 
@@ -66,10 +66,10 @@ Southeast Asia, existing cleanroom, first five operating years:
 
 | Demand | Paid designs | Open tiles | Yearly support per design | With opening cost |
 |---|---:|---:|---:|---:|
-| Full | 33,924 | 15,516 | $2,600–5,600 | $8,900–25,400 |
-| Half | 19,902 | 9,018 | $5,700–10,800 | $16,400–44,500 |
-| A quarter | 9,951 | 4,509 | $13,100–23,300 | $34,500–90,800 |
-| A tenth | 3,969 | 1,791 | $35,400–61,000 | $89,000–230,100 |
+| Full | 33,924 | 15,516 | $2,700–5,700 | $9,000–25,500 |
+| Half | 19,902 | 9,018 | $5,800–10,900 | $16,500–44,600 |
+| A quarter | 9,951 | 4,509 | $13,200–23,400 | $34,600–90,900 |
+| A tenth | 3,969 | 1,791 | $35,500–61,000 | $89,100–230,200 |
 
 Open tiles are slots left for experiments and circuit blocks. They exclude the three process monitors on each run.
 
@@ -79,7 +79,7 @@ Open tiles are slots left for experiments and circuit blocks. They exclude the t
 
 **No income from production orders is counted.** Shared runs keep the 85-tool line busy enough that we plan for larger production orders to go to a partner fab.
 
-**These figures assume 5-wafer runs sell at the old prices.** A $2,500 design now gets about 73 chips instead of about 760 ([`maker-demand.md`](maker-demand.md)). If fewer people buy at that price, we need more support.
+**These figures assume 10-wafer runs sell at the old prices.** A $2,500 design now gets about 149 chips instead of about 760 ([`maker-demand.md`](maker-demand.md)). If fewer people buy at that price, we need more support.
 
 **Full demand is optimistic.** It averages about 6,800 full-size designs a year. Our fastest growth case in [`maker-demand.md`](maker-demand.md) averages about 4,600.
 
@@ -97,7 +97,7 @@ We have no measured value for what open recipes and data save other people, how 
 4. **A survey of open design kit users:** what they used, and what it saved them. The [first look](public-value-evidence.md) found many designs but few published measurements.
 
 ```bash
-python3 models/public_fab_budget.py              # the plan: 85 used tools, up to 360 five-wafer runs a year
+python3 models/public_fab_budget.py              # the plan: 85 used tools, up to 360 ten-wafer runs a year
 python3 models/public_fab_budget.py --speedup 10 # AI cuts staff and build time tenfold
 python3 models/public_fab_budget.py --buy-5000   # the earlier 5,000-wafer bought-fab plan
 ```

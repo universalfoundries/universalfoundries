@@ -1,6 +1,6 @@
 # Who Could Fill the Fab
 
-> **Status: Draft (updated 25 December 2026 for the 85-tool, 5-wafer plan).** Demand for the open fab in the years it would operate, from [`models/maker_demand.py`](../models/maker_demand.py). This is a projection from a short record, not a forecast. Several inputs are guesses and are marked below.
+> **Status: Draft (updated 25 December 2026 for the 85-tool plan with 10-wafer runs).** Demand for the open fab in the years it would operate, from [`models/maker_demand.py`](../models/maker_demand.py). This is a projection from a short record, not a forecast. Several inputs are guesses and are marked below.
 
 ## Why we changed the question
 
@@ -12,9 +12,9 @@ AI is lowering the skill barrier. As design gets easier, making the chip becomes
 
 1. **It takes very few people.** Our plan averages about 6,800 full-size designs a year over five years (capped at 360 runs in year 5). One person in a million worldwide, making one design a year, would more than cover it. **The plan is above all four growth cases below,** whose averages run from about 400 to 4,600.
 2. **Growth matters more than anything else.** If small designs keep growing at their three-year average, we need about 355 runs in 2034, just within the 360 our 85-tool line is sized to make. At the slowest rate seen, we need 29.
-3. **A busy fab still needs support, though 5-wafer runs cut the shortfall.** Most new makers want small, cheap chips, which we would sell close to cost, while full-tile designs on 5-wafer runs cost us much less in wafers and masks than 50-wafer runs did. Low-end yearly support in Southeast Asia falls from $27M in 2030 to $10M a year in 2034 on the three-year average, not to zero.
-4. **The value for money becomes very good.** On that path, support per design of any size falls from about $780 in 2030 to about $37 in 2034.
-5. **The fab could fill by 2033.** Our 85-tool wafer line is sized for 360 five-wafer runs a year (and one mask writer can supply up to 416 runs of 3.3 V chips at 18 new plates a run). If growth continues at the latest rate, we pass 360 runs in 2033.
+3. **A busy fab still needs support, though small runs cut the shortfall.** Most new makers want small, cheap chips, which we would sell close to cost, while full-tile designs on 10-wafer runs cost us much less in wafers and masks than 50-wafer runs did. Low-end yearly support in Southeast Asia falls from $27M in 2030 to $11M a year in 2034 on the three-year average, not to zero.
+4. **The value for money becomes very good.** On that path, support per design of any size falls from about $780 in 2030 to about $41 in 2034.
+5. **The fab could fill by 2033.** Our 85-tool wafer line is sized for 360 runs a year (and one mask writer can supply up to 416 runs of 3.3 V chips at 18 new plates a run). If growth continues at the latest rate, we pass 360 runs in 2033.
 
 ## How few people it takes
 
@@ -50,24 +50,40 @@ What that means for the fab:
 |---|---:|---:|---:|---:|
 | Slowest year seen | 11 | 29 | 600 | $28M |
 | Its own 2027 forecast | 20 | 88 | 1,800 | $25M |
-| Three-year average | 45 | 355 | 7,300 | $10M |
-| Latest year | 81 | 643, over the 360 limit | 13,200 wanted, about 7,400 made | $10M |
+| Three-year average | 45 | 355 | 7,300 | $11M |
+| Latest year | 81 | 643, over the 360 limit | 13,200 wanted, about 7,400 made | $11M |
 
 Support is the low end for Southeast Asia ($27M base running cost before income) and leaves out income from production orders. We assume weekly runs even when they are not full, to protect turnaround.
 
 ## What each group would buy
 
-On 5-wafer runs of 3.3 V chips (18 new plates a run, [`chip_offers.py`](../models/chip_offers.py)):
+On standard 10-wafer runs of 3.3 V chips (18 new plates a run, [`chip_offers.py`](../models/chip_offers.py)):
 
 | Offer | Price | What they get | Our direct cost |
 |---|---:|---|---:|
-| Small design | $100 | One shared chip on a board, with a demo board | about $86 |
-| Quarter tile | $500 | 100 tested bare chips of their own (109 if all good chips ship) | about $350 |
-| Full tile | $2,500 | About 73 tested bare chips early on, 100 at 80% yield | about $694 |
+| Small design | $100 | One shared chip on a board, with a demo board | about $87 |
+| Quarter tile | $500 | 100 tested bare chips of their own (221 if all good chips ship) | about $365 |
+| Full tile | $2,500 | About 149 tested bare chips early on, 203 at 80% yield | about $768 |
 
 Direct costs cover wafers, masks, probing, dicing and delivery at 70% slot fill, before the cost of running the fab ([`small-fab-evidence.md`](small-fab-evidence.md); underlying die and board math in [`cost-per-die.md`](cost-per-die.md)).
 
-**The biggest untested guess here is the price.** The same $2,500 used to buy about 760 chips from a 50-wafer run. It now buys about 73, or roughly $34 a chip instead of $3. We assume people will pay that for speed, and we use the same demand as before. If they do not, income falls and the support figures above are too low. [Runs of 10 wafers](speed-curve.md) would give about 149 chips for nearly the same cost, about three days later.
+**The biggest untested guess here is the price.** The same $2,500 used to buy about 760 chips from a 50-wafer run. It now buys about 149, or roughly $17 a chip instead of $3. We assume people will pay that for speed, and we use the same demand as before. If they do not, income falls and the support figures above are too low.
+
+### A first, very small poll
+
+On 25 December 2026 we asked wafer.space's community: "You have a finished 180nm design. Which would you buy?" With two days still to run, and leaving out our own vote, five people had answered:
+
+| Choice | Votes |
+|---|---:|
+| $2,500: about 73 chips in 30 days | 0 |
+| **$2,500: about 150 chips in 33 days** | **3** |
+| $2,500: about 380 chips in 50 days | 0 |
+| None: too expensive | 2 |
+| None: I'd need more chips than this | 0 |
+
+- **It fits our choice of 10-wafer standard runs,** but five answers from one friendly group prove nothing. Our own vote was visible first, which may have swayed others.
+- **Two of the five would not pay $2,500.** That is as important as the winner. Smaller designs at $100 and $500 were not on the poll.
+- **Nobody was asked to pay.** Saying yes in a poll is easier than ordering.
 
 ## The guesses that matter
 
@@ -86,7 +102,7 @@ Only the last has evidence behind it: wafer.space's second run had 54 whole-die 
 ## What this changes
 
 - **Lead with small and quarter-size chips.** They bring in people. Full-size designs bring in most of the income.
-- **Leave room to grow.** One mask writer covers all 360 five-wafer runs of 3.3 V chips (up to 416 runs a year, or 326 runs if every run uses all 23 new plates of the all-voltage flow). Going past 360 runs needs more wafer tools, and going past 416 also needs a second mask writer ($3–9M). The ramp in [`ownership-and-early-loading.md`](ownership-and-early-loading.md) reaches 500 runs in year 5; the budget caps our 85-tool line at 360.
+- **Leave room to grow.** One mask writer covers all 360 runs of 3.3 V chips (up to 416 runs a year, or 326 runs if every run uses all 23 new plates of the all-voltage flow). Going past 360 runs needs more wafer tools, and going past 416 also needs a second mask writer ($3–9M). The ramp in [`ownership-and-early-loading.md`](ownership-and-early-loading.md) reaches 500 runs in year 5; the budget caps our 85-tool line at 360.
 - **Keep asking for lasting support.** AI-driven demand would make the fab far more useful and cut net support substantially, without making a 30-day open research line pay for its own opening cost at these prices.
 
 ## Limits

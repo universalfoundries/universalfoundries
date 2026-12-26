@@ -43,12 +43,12 @@
     "Bring up and qualify the open process": [20000000, 50000000]
   },
   "mask_writers": 1,
-  "mask_note": "One writer makes up to 7,500 plates a year around the clock: 416 runs a year at 18 new plates (3.3 V chips), or 326 at 23 new plates (all voltages, second-draft flow). Our 85-tool wafer line is sized for 360 five-wafer runs a year",
+  "mask_note": "One writer makes up to 7,500 plates a year around the clock: 416 runs a year at 18 new plates (3.3 V chips), or 326 at 23 new plates (all voltages, second-draft flow). Our 85-tool wafer line is sized for 360 runs a year",
   "plan_85": {
-    "note": "Current plan from docs/small-fab-evidence.md and models/safer_fab.py: 85 tools with spare parts in an existing cleanroom, sized for 360 five-wafer runs a year (starting with 3.3 V chips at 18 new plates a run). Operating staff come from models/fab_staffing.py's middle estimate (189); build-phase running costs keep the larger 270-staff budget scaled by tools.",
+    "note": "Current plan from docs/small-fab-evidence.md and models/safer_fab.py: 85 tools with spare parts in an existing cleanroom, sized for 360 runs a year: 10 wafers as standard, 5 for express (starting with 3.3 V chips at 18 new plates a run). Operating staff come from models/fab_staffing.py's middle estimate (189); build-phase running costs keep the larger 270-staff budget scaled by tools.",
     "case": "existing_cleanroom",
     "runs_per_year": 360,
-    "wafers_per_run": 5,
+    "wafers_per_run": 10,
     "new_plates_per_run": 18,
     "grows_with_tools": 0.5,
     "operating_staff": 189.05479452054792,

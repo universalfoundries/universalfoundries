@@ -14,6 +14,8 @@
 
 **So 30 days is a goal to work toward, and 60 is still what we should promise first.**
 
+> **Newer:** this chapter tests 5-wafer runs, which set our tool list and are now the express option. [Standard runs are 10 wafers](speed-curve.md) on the same 85 tools: nine in ten back by day 33, with twice the chips. Staff and fab costs stay the same.
+
 ## Has anyone been this fast?
 
 Our goal allows about 1.25 days per exposure, once we take off 5 days outside the line. Our new simulation averages about 1.1.
@@ -73,14 +75,17 @@ Existing cleanroom, Southeast Asia, without the spare parts:
 
 | | Tools | Staff | To open | Each year | To open, 10× AI | Each year, 10× AI |
 |---|---:|---:|---:|---:|---:|---:|
-| **85 tools, 360 runs of 5** | **85** | **189** | **$213–671M** | **$27–47M** | **$170–519M** | **$20–40M** |
+| **85 tools, 360 runs of 10** | **85** | **189** | **$213–671M** | **$27–47M** | **$170–519M** | **$20–40M** |
+| 85 tools, 360 runs of 5 | 85 | 189 | $213–671M | $27–47M | $170–519M | $20–40M |
 | 85 tools, 52 runs of 5 | 85 | 173 | $213–671M | $26–46M | $170–519M | $20–40M |
 
 One full-tile design, with 70% of slots sold, at today's staffing:
 
 | | Good chips | Direct cost | Share of running the fab | Total | Each chip |
 |---|---:|---:|---:|---:|---:|
-| **85 tools, 360 runs of 5** | **73** | **$694** | **$1,800–3,100** | **$2,500–3,800** | **$34–52** |
+| **85 tools, 360 runs of 10** | **149** | **$768** | **$1,800–3,100** | **$2,500–3,900** | **$17–26** |
+| 85 tools, 52 runs of 10 | 149 | $768 | $12,000–21,300 | $12,800–22,000 | $86–148 |
+| 85 tools, 360 runs of 5 | 73 | $694 | $1,800–3,100 | $2,500–3,800 | $34–52 |
 | 85 tools, 52 runs of 5 | 73 | $694 | $12,000–21,300 | $12,700–22,000 | $174–301 |
 
 - **Opening the fab is extra.** Spread over ten years, it adds about $1,400–4,400 to a design at 360 runs, and $9,700–30,700 at 52.

@@ -1,6 +1,6 @@
 # Go-To-Market Production Ladder: From $25 Prototype to $3–$4 Small-Volume Silicon
 
-> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [5-wafer runs on about 85 tools](small-fab-evidence.md).
+> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [10-wafer runs on about 85 tools](speed-curve.md).
 
 > **Status: Business Model & Customer GTM Analysis (December 2026).** Grounded in [`models/gtm_ladder.py`](../models/gtm_ladder.py), [`docs/cost-per-die.md`](cost-per-die.md), and the standardized `3.48 × 3.48 mm` QFN-48 tile ([`docs/die-size-trade-study.md`](die-size-trade-study.md)).
 

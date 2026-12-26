@@ -83,7 +83,7 @@
       <div class="container">
         <div class="section-head">
           <div class="eyebrow">The Plan</div>
-          <h2>50 working chips in 30 days</h2>
+          <h2>About 150 working chips in about a month</h2>
           <p>
             A nonprofit 200 mm fab built from used tools, making 180 nm chips. We develop our own process and publish it: recipes, yield data, failures, software, the design kit and tested circuit blocks. Customers' designs stay private.
           </p>
@@ -95,37 +95,39 @@
             <div class="roadmap-amount">60, then 30 days</div>
             <h3>From a run closing to chips in your hand</h3>
             <p>
-              On paper, nine runs in ten could be back in 29 days, for chips that use only 3.3 V. That takes about 85 tools and a good stock of spare parts. No fab like ours has shown it, so we would promise 60 days at first. This leaves out the wait for a run to close.
+              On paper, nine standard runs in ten could be back in 33 days, and express runs in 28, for chips that use only 3.3 V. That takes about 85 tools and a good stock of spare parts. No fab like ours has shown it, so we would promise 60 days at first. This leaves out the wait for a run to close.
             </p>
           </div>
 
           <div class="roadmap-card">
             <div class="pillar-num">Small runs</div>
-            <div class="roadmap-amount">5 wafers</div>
-            <h3>About 73 good chips for each design</h3>
+            <div class="roadmap-amount">10 wafers</div>
+            <h3>About 149 good chips for each design</h3>
             <p>
-              Small runs move through a fab much faster than big ones. If a chip works, you can order more wafers from the same masks. We would also offer 10-wafer runs, for about 150 chips.
+              Small runs move through a fab much faster than big ones. If a chip works, you can order more wafers from the same masks. For speed, we would also offer 5-wafer express runs: about 73 chips, five days sooner.
             </p>
           </div>
 
           <div class="roadmap-card">
             <div class="pillar-num">What a design costs us</div>
-            <div class="roadmap-amount">$2,500 – $3,800</div>
-            <h3>For about 73 full-size chips</h3>
+            <div class="roadmap-amount">$2,500 – $3,900</div>
+            <h3>For about 149 full-size chips</h3>
             <p>
-              That is with 360 runs a year and 70% of slots sold, and it leaves out the money to open the fab. With only one run a week it is $12,700 to $22,000, so filling runs matters most.
+              That is with 360 runs a year and 70% of slots sold ($17–26 a chip, or $34–52 on express runs), leaving out opening the fab. With only one run a week it is $12,800 to $22,000, so filling runs matters most.
             </p>
           </div>
         </div>
 
         <div class="hero-actions" style="margin-top:22px;">
           <a class="btn btn-primary" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/fifty-chips-thirty-days.md" target="_blank" rel="noopener">How 30 days could work</a>
+          <a class="btn btn-outline" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/speed-curve.md" target="_blank" rel="noopener">Days vs. cost per chip</a>
+          <a class="btn btn-outline" href="./fab-tour.html">Walk the 3D concept fab</a>
+          <a class="btn btn-outline" href="./fab-tour.html?site=pocatello">1:1 Pocatello building fit</a>
           <a class="btn btn-outline" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/maker-demand.md" target="_blank" rel="noopener">Who could fill the fab</a>
           <a class="btn btn-outline" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/node-tradeoff.md" target="_blank" rel="noopener">Why 180 nm</a>
-          <a class="btn btn-outline" href="./fab-tour.html">Walk the 3D concept fab</a>
         </div>
         <p class="table-note" style="margin-top:16px;">
-          <em>These are simulations and planning estimates. AI wrote most of them, and no fab engineer has checked them yet. Source: <code>python3 models/safer_fab.py</code>.</em>
+          <em>These are simulations and planning estimates. AI wrote most of them, and no fab engineer has checked them yet. Source: <code>python3 models/safer_fab.py</code> and <code>python3 models/speed_curve.py</code>.</em>
         </p>
       </div>
     </section>
@@ -176,7 +178,7 @@
               <div class="pillar-num">03 · A Menu by Voltage</div>
               <h3>Skip the steps you do not need</h3>
               <p>
-                A chip that needs only 3.3 V skips 16 of the 130 steps. We would start with two choices: 3.3 V only, or everything from 1.8 to 10 V. On paper, nine in ten 3.3 V runs take 29 days. Runs with every voltage take 38 to 44.
+                A chip that needs only 3.3 V skips 16 of the 130 steps. We would start with two choices: 3.3 V only, or everything from 1.8 to 10 V. On paper, nine in ten standard 3.3 V runs take 33 days. Runs with every voltage take 43 to 48.
               </p>
             </div>
             <div style="display:flex; gap:14px; flex-wrap:wrap;">
@@ -250,17 +252,19 @@
           <div class="table-scroll">
           <table class="data-table">
             <thead>
-              <tr><th>Wafers in a run</th><th class="num">Days, 3.3 V only</th><th class="num">Days, every voltage</th><th class="num">Good full-size chips</th><th class="num">Our direct cost</th></tr>
+              <tr><th>Wafers</th><th class="num">Average / 9-in-10 days</th><th class="num">Good full-size chips</th><th class="num">Direct cost</th><th class="num">Total cost (70% fill)</th><th class="num">Cost per chip</th></tr>
             </thead>
             <tbody>
-              <tr><td>50</td><td class="num">57 / 63</td><td class="num">107 / 119</td><td class="num">757</td><td class="num">$1,447</td></tr>
-              <tr><td>25</td><td class="num">38 / 42</td><td class="num">52 / 56</td><td class="num">377</td><td class="num">$1,078</td></tr>
-              <tr><td>10</td><td class="num">31 / 33</td><td class="num">37 / 41</td><td class="num">149</td><td class="num">$856</td></tr>
-              <tr class="highlight"><td><strong>5</strong></td><td class="num"><strong>28 / 31</strong></td><td class="num"><strong>34 / 38</strong></td><td class="num"><strong>73</strong></td><td class="num"><strong>$782</strong></td></tr>
+              <tr><td>5 (express)</td><td class="num">26 / 29</td><td class="num">73</td><td class="num">$694</td><td class="num">$2,500–3,800</td><td class="num">$34–52</td></tr>
+              <tr class="highlight"><td><strong>10 (standard)</strong></td><td class="num"><strong>30 / 33</strong></td><td class="num"><strong>149</strong></td><td class="num"><strong>$768</strong></td><td class="num"><strong>$2,500–3,900</strong></td><td class="num"><strong>$17–26</strong></td></tr>
+              <tr><td>15</td><td class="num">33 / 37</td><td class="num">225</td><td class="num">$842</td><td class="num">$2,600–4,000</td><td class="num">$12–18</td></tr>
+              <tr><td>20</td><td class="num">38 / 43</td><td class="num">301</td><td class="num">$916</td><td class="num">$2,700–4,000</td><td class="num">$9–13</td></tr>
+              <tr><td>25</td><td class="num">45 / 51</td><td class="num">377</td><td class="num">$990</td><td class="num">$2,800–4,100</td><td class="num">$7–11</td></tr>
+              <tr><td>50</td><td class="num">Overloads the line</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td></tr>
             </tbody>
           </table>
           </div>
-          <p class="table-note">Average days, then the day by which nine runs in ten are back. This table uses our 90-tool plan, ordinary habits and the first draft of our process. Our newer and more cautious estimate is under “What Could Go Wrong”. Chips and costs are for every voltage, and leave out running the fab. Source: <code>python3 models/run_size.py</code>.</p>
+          <p class="table-note">3.3 V chips in our 85-tool fab with spare parts, at 360 runs a year and 70% of slots sold (opening the fab and spare-parts stock are extra). Each row is a fab that makes only that size. Our plan mixes two: if a quarter of runs are express and go first, they take <strong>25 / 28 days</strong>, and standard runs still take <strong>30 / 33 days</strong>. Read <a href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/speed-curve.md" target="_blank" rel="noopener">trading days for chips</a>. Source: <code>python3 models/speed_curve.py</code>.</p>
         </div>
 
         <div class="tab-panel" id="tab-design">
@@ -270,13 +274,14 @@
               <tr><th>One full-size design</th><th class="num">Good chips</th><th class="num">Direct cost</th><th class="num">Share of running the fab</th><th class="num">Total</th><th class="num">Each chip</th></tr>
             </thead>
             <tbody>
-              <tr class="highlight"><td><strong>5 wafers, 360 runs a year</strong></td><td class="num"><strong>73</strong></td><td class="num"><strong>$694</strong></td><td class="num"><strong>$1,800–3,100</strong></td><td class="num"><strong>$2,500–3,800</strong></td><td class="num"><strong>$34–52</strong></td></tr>
-              <tr><td>5 wafers, 52 runs a year</td><td class="num">73</td><td class="num">$694</td><td class="num">$12,000–21,300</td><td class="num">$12,700–22,000</td><td class="num">$174–301</td></tr>
+              <tr class="highlight"><td><strong>10 wafers, 360 runs a year</strong></td><td class="num"><strong>149</strong></td><td class="num"><strong>$768</strong></td><td class="num"><strong>$1,800–3,100</strong></td><td class="num"><strong>$2,500–3,900</strong></td><td class="num"><strong>$17–26</strong></td></tr>
+              <tr><td>5 wafers (express), 360 runs a year</td><td class="num">73</td><td class="num">$694</td><td class="num">$1,800–3,100</td><td class="num">$2,500–3,800</td><td class="num">$34–52</td></tr>
+              <tr><td>10 wafers, 52 runs a year</td><td class="num">149</td><td class="num">$768</td><td class="num">$12,000–21,300</td><td class="num">$12,800–22,000</td><td class="num">$86–148</td></tr>
               <tr><td>50 wafers, 360 runs a year, every voltage</td><td class="num">757</td><td class="num">$1,447</td><td class="num">$1,900–3,200</td><td class="num">$3,300–4,700</td><td class="num">$4–6</td></tr>
             </tbody>
           </table>
           </div>
-          <p class="table-note">With 70% of slots sold, in Southeast Asia at today's staffing. The 5-wafer rows use our 85-tool plan and 3.3 V chips; the 50-wafer row uses the 90-tool plan. Opening the fab is not included: over ten years it would add $1,400–4,400 to a 5-wafer design at 360 runs a year. Source: <code>python3 models/safer_fab.py</code> and <code>fast_fab.py</code>.</p>
+          <p class="table-note">With 70% of slots sold, in Southeast Asia at today's staffing. The 5- and 10-wafer rows use our 85-tool plan and 3.3 V chips; the 50-wafer row uses the 90-tool plan. Opening the fab is not included: over ten years it would add $1,400–4,400 to a 5- or 10-wafer design at 360 runs a year. Source: <code>python3 models/speed_curve.py</code>, <code>safer_fab.py</code> and <code>fast_fab.py</code>.</p>
         </div>
 
         <div class="tab-panel" id="tab-fab">
@@ -286,7 +291,7 @@
               <tr><th>Existing cleanroom, Southeast Asia</th><th class="num">Tools</th><th class="num">Staff</th><th class="num">To open</th><th class="num">To open, 10× AI</th><th class="num">Each year</th><th class="num">Each year, 10× AI</th></tr>
             </thead>
             <tbody>
-              <tr class="highlight"><td><strong>85 tools, 360 runs of 5 wafers</strong></td><td class="num"><strong>85</strong></td><td class="num"><strong>189</strong></td><td class="num"><strong>$213–671M</strong></td><td class="num"><strong>$170–519M</strong></td><td class="num"><strong>$27–47M</strong></td><td class="num"><strong>$20–40M</strong></td></tr>
+              <tr class="highlight"><td><strong>85 tools, 360 runs of 10 wafers</strong></td><td class="num"><strong>85</strong></td><td class="num"><strong>189</strong></td><td class="num"><strong>$213–671M</strong></td><td class="num"><strong>$170–519M</strong></td><td class="num"><strong>$27–47M</strong></td><td class="num"><strong>$20–40M</strong></td></tr>
               <tr><td>90 tools, 360 runs of 50 wafers</td><td class="num">90</td><td class="num">207</td><td class="num">$218–689M</td><td class="num">$174–533M</td><td class="num">$28–49M</td><td class="num">$21–41M</td></tr>
               <tr><td>56 tools, 52 runs of 5 wafers</td><td class="num">56</td><td class="num">153</td><td class="num">$184–572M</td><td class="num">$147–442M</td><td class="num">$23–40M</td><td class="num">$17–35M</td></tr>
             </tbody>
@@ -299,7 +304,7 @@
           <div class="table-scroll">
           <table class="data-table">
             <thead>
-              <tr><th>5-wafer runs of 3.3 V chips, 360 runs a year</th><th class="num">Average days</th><th class="num">Nine in ten back by</th></tr>
+              <tr><th>5-wafer express runs of 3.3 V chips, 360 runs a year</th><th class="num">Average days</th><th class="num">Nine in ten back by</th></tr>
             </thead>
             <tbody>
               <tr><td>Our first plan</td><td class="num">21</td><td class="num">24</td></tr>
@@ -311,7 +316,7 @@
             </tbody>
           </table>
           </div>
-          <p class="table-note">The goal allows about 1.25 days for each mask exposure. The fab most like ours, <a href="https://www.ihp-microelectronics.com/research/technologies-for-smart-systems/clean-room" target="_blank" rel="noopener">IHP in Germany</a>, says it takes two or three. Read <a href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md" target="_blank" rel="noopener">the evidence</a>. Source: <code>python3 models/safer_fab.py</code>.</p>
+          <p class="table-note">Standard 10-wafer runs take 33 days for nine in ten, or about 41 without the extra spare parts. The goal allows about 1.25 days for each mask exposure. The fab most like ours, <a href="https://www.ihp-microelectronics.com/research/technologies-for-smart-systems/clean-room" target="_blank" rel="noopener">IHP in Germany</a>, says it takes two or three. Read <a href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md" target="_blank" rel="noopener">the evidence</a>. Source: <code>python3 models/safer_fab.py</code>.</p>
         </div>
 
       </div>
@@ -411,7 +416,7 @@
             <div class="roadmap-amount">18 questions</div>
             <h3>How would a small, fast line really run?</h3>
             <p>
-              How long repairs take on used tools, how long setup takes for a 5-wafer lot, and how many test wafers a quiet fab needs. We are guessing at all three.
+              How long repairs take on used tools, how long setup takes for a 5- or 10-wafer lot, and how many test wafers a quiet fab needs. We are guessing at all three.
             </p>
           </div>
 
@@ -429,13 +434,21 @@
             <div class="roadmap-amount">An existing cleanroom</div>
             <h3>Where should it be?</h3>
             <p>
-              Using an existing cleanroom saves roughly $84–224M over building one. We are looking for idle 200 mm fabs, and for people retiring old tools.
+              Using an existing cleanroom saves roughly $84–224M over building one. Our 1:1 public OpenStreetMap check of the empty 200 mm, 180 nm campus in <a href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/pocatello-site.md" target="_blank" rel="noopener">Pocatello, Idaho</a> fits all 85 tools inside 57,000+ sq ft of cleanroom plus a 7,000 sq ft probe room and assembly lab, within 554,000+ sq ft of buildings.
             </p>
+            <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:12px;">
+              <a class="pillar-link" href="./fab-tour.html?site=pocatello">1:1 Pocatello building fit →</a>
+              <a class="pillar-link" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/pocatello-site.md" target="_blank" rel="noopener">Pocatello site check →</a>
+              <a class="pillar-link" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-shortlist.md" target="_blank" rel="noopener">Fab shortlist →</a>
+            </div>
           </div>
         </div>
 
         <div class="hero-actions" style="margin-top:22px;">
           <a class="btn btn-primary" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/engineer-questions.md" target="_blank" rel="noopener">Questions for fab engineers</a>
+          <a class="btn btn-outline" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/pocatello-site.md" target="_blank" rel="noopener">Empty 180 nm fab in Pocatello</a>
+          <a class="btn btn-outline" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-shortlist.md" target="_blank" rel="noopener">Shortlist of 200 mm sites</a>
+          <a class="btn btn-outline" href="./fab-tour.html?site=pocatello">1:1 Pocatello 3D tour</a>
           <a class="btn btn-gold" href="./downloads/Universal-Foundries-Whitepaper.md" target="_blank" rel="noopener">Whitepaper as one Markdown file</a>
           <a class="btn btn-outline" href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/review-guide.md" target="_blank" rel="noopener">How to review it with an LLM</a>
           <a class="btn btn-outline" href="./review.html">Guided review interview (invite code)</a>

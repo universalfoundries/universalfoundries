@@ -62,8 +62,8 @@ def turn_on(volts: float, at_nm: float, to_nm: float) -> float:
 
 
 def window(kind: str) -> tuple[float, float]:
-    """Turn-on voltages within the limit of all the 5, 6 and 10 V targets at once."""
-    goals = [abs(t["threshold_v"]) for t in FLOW["targets"] if t["device"].endswith(kind) and not t["device"].startswith("3.3")]
+    """Turn-on voltages within the limit of all of GF180MCU's 5, 6 and 10 V values at once, which were our targets at first."""
+    goals = [abs(t["gf180_threshold_v"]) for t in FLOW["targets"] if t["device"].endswith(kind) and "gf180_threshold_v" in t]
     return max(goals) - LIMIT_V, min(goals) + LIMIT_V
 
 

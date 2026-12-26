@@ -56,7 +56,7 @@ def base_plan(path: Path = DEFAULT_PATH) -> dict[str, Any]:
 
 
 def main_plan(path: Path = DEFAULT_PATH, speedup: float = 1, case: str | None = None) -> dict[str, Any]:
-    """The current plan: 85 used tools in an existing cleanroom, running up to 360 five-wafer runs a year."""
+    """The current plan: 85 used tools in an existing cleanroom, running up to 360 ten-wafer runs a year."""
     import used_tool_fab  # imported here because it builds on this module
 
     tools = json.loads(used_tool_fab.DEFAULT_PATH.read_text(encoding="utf-8"))

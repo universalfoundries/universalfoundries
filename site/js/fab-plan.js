@@ -678,12 +678,12 @@ export const FAB_PLAN = {
     }
   ],
   "run": {
-    "wafers": 5,
+    "wafers": 10,
     "cassettes": 1,
     "a_year": 360,
-    "shots": 130,
+    "shots": 260,
     "voltages": "3.3 V",
-    "good_chips": 73
+    "good_chips": 149
   },
   "flow": {
     "steps": 114,
@@ -693,11 +693,11 @@ export const FAB_PLAN = {
   },
   "writer_runs_a_year": 417,
   "days": {
-    "average": 26,
-    "nine_in_ten": 29,
+    "average": 30,
+    "nine_in_ten": 33,
     "wafers_start": 1.5,
-    "line_out": 23,
-    "tested": 25,
+    "line_out": 26,
+    "tested": 28,
     "stops": {
       "wells": {
         "day": 8,
@@ -710,12 +710,12 @@ export const FAB_PLAN = {
         "exposures": 4
       },
       "transistors": {
-        "day": 15,
+        "day": 16,
         "from": 5,
         "exposures": 10
       },
       "wiring": {
-        "day": 23,
+        "day": 26,
         "from": 11,
         "exposures": 20
       }
@@ -787,31 +787,31 @@ export const FAB_PLAN = {
   ],
   "words": {
     "tools": "85",
-    "wafers": "5",
+    "wafers": "10",
     "runs": "360",
-    "shots": "130",
+    "shots": "260",
     "volts": "3.3 V",
-    "good_chips": "73",
+    "good_chips": "149",
     "steps": "114",
     "exposures": "20",
     "plates": "19",
     "new_plates": "18",
     "writer_runs": "417",
-    "avg_days": "26",
-    "p90_days": "29",
-    "line_out": "23",
-    "tested": "25",
+    "avg_days": "30",
+    "p90_days": "33",
+    "line_out": "26",
+    "tested": "28",
     "staff": "189",
     "staff_ai": "19",
     "staff_on_site": "4",
     "ai": "10",
     "tool_groups": "23",
-    "wafers_a_year": "1,800",
+    "wafers_a_year": "3,600",
     "clean_sqft": "25,500–35,600",
     "day_wells": "8",
     "day_gate": "9",
-    "day_transistors": "15",
-    "day_wiring": "23",
+    "day_transistors": "16",
+    "day_wiring": "26",
     "exp_wells": "3",
     "exp_gate": "4",
     "exp_transistors": "10",

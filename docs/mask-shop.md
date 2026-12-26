@@ -1,6 +1,6 @@
 # Captive Automated 180 nm / 130 nm Photomask Shop: Physics, Automation & TCO
 
-> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [5-wafer runs on about 85 tools](small-fab-evidence.md).
+> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [10-wafer runs on about 85 tools](speed-curve.md).
 
 > **Status: Technical Research Memo (December 2026).** Grounded in OEM specifications (Mycronic, Applied Materials/Etec, Heidelberg Instruments, KLA, SÜSS), ITRS optical lithography specs, secondary equipment benchmarks, and SPIE Photomask / BACUS literature.
 

@@ -2,7 +2,7 @@
 
 > **Status: Draft (25 December 2026).** The answers that would change [our plan](small-fab-evidence.md) most, for anyone who has run or maintained a 200 mm line. Rough numbers from memory are welcome. Please share only public or general experience: nothing confidential, under NDA or export-controlled ([`SCOPE.md`](../SCOPE.md)).
 
-**The plan in brief:** a nonprofit, open 180 nm fab built from about 85 used 200 mm tools in an existing cleanroom ([`small-fab-evidence.md`](small-fab-evidence.md), [`used-tool-fab.md`](used-tool-fab.md)). It would run up to 360 shared runs of 5 wafers a year — starting with 3.3 V chips, promising 60 days first and aiming for 30. The [second-draft flow](process-flow.md) has 130 steps, 25 exposures and five aluminum metal layers (114 steps and 20 exposures for 3.3 V only). Questions Q1 to Q8 also cite our earlier [90- to 111-tool, 50-wafer study](optimized-plan.md), which tests the same tool groups under heavier load.
+**The plan in brief:** a nonprofit, open 180 nm fab built from about 85 used 200 mm tools in an existing cleanroom ([`small-fab-evidence.md`](small-fab-evidence.md), [`used-tool-fab.md`](used-tool-fab.md)). It would run up to 360 shared runs a year, of 10 wafers or 5 for express, — starting with 3.3 V chips, promising 60 days first and aiming for 30. The [second-draft flow](process-flow.md) has 130 steps, 25 exposures and five aluminum metal layers (114 steps and 20 exposures for 3.3 V only). Questions Q1 to Q8 also cite our earlier [90- to 111-tool, 50-wafer study](optimized-plan.md), which tests the same tool groups under heavier load.
 
 **The question we most want answered:** how often is an old tool down for more than a week, and which part usually causes it? Our [latest evidence](small-fab-evidence.md) says this could decide the plan.
 
@@ -40,7 +40,7 @@
 
 ## Small, fast runs
 
-These are for our newer goal: [50 chips in 30 days](fifty-chips-thirty-days.md), in runs of 5 wafers.
+These are for our newer goal: [50 chips in 30 days](fifty-chips-thirty-days.md), in runs of 5 wafers, which are now our express option. Standard runs are [10 wafers](speed-curve.md).
 
 **Q13. How long does a 5-wafer lot tie up each kind of tool before and after its wafers run?** Count loading, pumping down, recipe changes and first-wafer checks. We assume 15 minutes everywhere. At 30, our nine-in-ten time grows from 24 days to 28.
 

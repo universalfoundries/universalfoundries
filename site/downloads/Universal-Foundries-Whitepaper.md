@@ -1,6 +1,6 @@
 # Universal Foundries — Technical & Economic Whitepaper (Markdown edition)
 
-> Generated 2026-12-25 from https://github.com/universalfoundries/universalfoundries (rev `cd60748`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
+> Generated 2026-12-25 from https://github.com/universalfoundries/universalfoundries (rev `88431d0`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
 
 > Reviewing this with an LLM? Start at the last chapter, "Reviewing This Whitepaper with an LLM".
 
@@ -59,7 +59,7 @@
 
 > **Status: Draft / Exploratory (rewritten 22 December 2026).** The thesis below is a belief to test, not a result.
 
-> **Current plan:** a nonprofit, 200 mm, 180 nm fab [built from about 85 used tools in an existing cleanroom](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md), running 5-wafer shared runs with an open process we develop ourselves.
+> **Current plan:** a nonprofit, 200 mm, 180 nm fab [built from about 85 used tools in an existing cleanroom](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md), running shared runs of 10 wafers, with [5-wafer express runs](https://github.com/universalfoundries/universalfoundries/blob/main/docs/speed-curve.md), on an open process we develop ourselves.
 
 ## The thesis
 
@@ -146,7 +146,7 @@ See [`models/README.md`](https://github.com/universalfoundries/universalfoundrie
 
 # The "JLCPCB of Semiconductors": Standardized-Tile MPW & Self-Improving Foundry Model
 
-> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [5-wafer runs on about 85 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md).
+> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [10-wafer runs on about 85 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/speed-curve.md).
 
 > **Status: Draft / Core Business Model Hypothesis**
 
@@ -293,7 +293,7 @@ See [`models/mpw_assumptions.json`](https://github.com/universalfoundries/univer
 
 # Standardized MPW Die-Size & Packaging Trade Study
 
-> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [5-wafer runs on about 85 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md).
+> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [10-wafer runs on about 85 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/speed-curve.md).
 
 > **Status: Engineering Trade Study (December 2026).** Grounded in vintage 200 mm lithography field specs (ASML, Nikon, Canon), JEDEC MO-220/MS-026 package outlines, mechanical diamond-blade dicing constraints, open-PDK cell/SRAM densities (GF180MCU, SKY130, IHP SG13G2), and Stapper Negative Binomial yield modeling.
 
@@ -428,7 +428,7 @@ A reviewer who runs a merchant-foundry shuttle disputed three of this study's co
 
 # Complete End-to-End Cost per Delivered QFN-48 Die (<30-Day Turn)
 
-> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [5-wafer runs on about 85 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md).
+> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [10-wafer runs on about 85 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/speed-curve.md).
 
 > **Status: Quantitative Unit-Economics Analysis (December 2026).** Computed from [`models/cost_per_die.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/cost_per_die.py), grounded in our standardized `3.48 × 3.48 mm` QFN-48 trade study ([`docs/die-size-trade-study.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/die-size-trade-study.md)), captive Mycronic SLX mask-shop model ([`docs/mask-shop.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/mask-shop.md)), and SEC-benchmarked 200 mm fab opex ([`docs/economics-benchmarks.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/economics-benchmarks.md)).
 
@@ -586,7 +586,7 @@ python3 models/cost_per_die.py    # section 5 of the report
 
 # Go-To-Market Production Ladder: From $25 Prototype to $3–$4 Small-Volume Silicon
 
-> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [5-wafer runs on about 85 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md).
+> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [10-wafer runs on about 85 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/speed-curve.md).
 
 > **Status: Business Model & Customer GTM Analysis (December 2026).** Grounded in [`models/gtm_ladder.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/gtm_ladder.py), [`docs/cost-per-die.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/cost-per-die.md), and the standardized `3.48 × 3.48 mm` QFN-48 tile ([`docs/die-size-trade-study.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/die-size-trade-study.md)).
 
@@ -649,7 +649,7 @@ Run `python3 models/gtm_ladder.py --chips 10000 --yield 0.50 --bom 100` to explo
 
 # Lean Heterogeneous Fab Strategy: Donated Tools, KGD-Tolerant MPW & Future Humanoid Tending
 
-> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [5-wafer runs on about 85 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md).
+> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [10-wafer runs on about 85 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/speed-curve.md).
 
 > **Status: Draft / Strategic Architecture Memo**
 
@@ -752,7 +752,7 @@ Keeping the fab **human-ergonomic** rather than pouring CapEx into rigid 1990s-s
 
 # Captive Automated 180 nm / 130 nm Photomask Shop: Physics, Automation & TCO
 
-> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [5-wafer runs on about 85 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md).
+> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [10-wafer runs on about 85 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/speed-curve.md).
 
 > **Status: Technical Research Memo (December 2026).** Grounded in OEM specifications (Mycronic, Applied Materials/Etec, Heidelberg Instruments, KLA, SÜSS), ITRS optical lithography specs, secondary equipment benchmarks, and SPIE Photomask / BACUS literature.
 
@@ -1139,7 +1139,7 @@ Remaining governance design questions:
 
 # Ownership Structure & Early Loading: Two Open Decisions for v2
 
-> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [5-wafer runs on about 85 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md).
+> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [10-wafer runs on about 85 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/speed-curve.md).
 
 > **Status: Draft for discussion (December 2026).** Written in response to the first round of reviewer feedback on the v1 whitepaper. Entity and tax notes are working hypotheses, not legal or tax advice. Commitment figures come from [`models/loading_model.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/loading_model.py) and are illustrative assumptions, not offers.
 
@@ -1329,7 +1329,7 @@ One contest is not proof. It would show whether open data attracts useful work, 
 
 ## First Step Toward Our Own Process: Which Masks Can Transistors Share?
 
-Our [process draft](https://github.com/universalfoundries/universalfoundries/blob/main/docs/process-flow.md) shares wells and PMOS implants across every voltage. Published processes support that up to 3.3 V. Above it, we are guessing, and a wrong guess costs up to three more masks and about six days on a run with every voltage.
+Our [process draft](https://github.com/universalfoundries/universalfoundries/blob/main/docs/process-flow.md) shares wells and PMOS implants across every voltage. Published processes support that up to 3.3 V. Above it, we are guessing, and a wrong guess costs up to three more masks and about five days on a run with every voltage.
 
 **[The full test plan](https://github.com/universalfoundries/universalfoundries/blob/main/docs/first-experiment.md) has two stages:** simple capacitors to choose the wells, then real 3.3 to 10 V transistors, whose gates are long enough for a 0.35 µm research line. It gives the splits, the pass and fail limits, four labs to ask and a rough cost.
 
@@ -1679,7 +1679,7 @@ The reviewer did not take a position on the four ownership structures, on member
 
 # Sub-Tiles on a Carrier Module: Proposal and Planning Impact
 
-> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [5-wafer runs on about 85 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md).
+> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [10-wafer runs on about 85 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/speed-curve.md).
 
 > **Status: Proposal for discussion (December 2026).** A response to the second review round ([`v2-disagreement-map.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/v2-disagreement-map.md), rows 1, 2, 5 and 6). Geometry comes from [`models/die_size_trade.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/die_size_trade.py), unit costs from [`models/cost_per_die.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/cost_per_die.py), and the planning results from [`models/subtile_plan.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/subtile_plan.py). Prices, the project mix and the carrier cost are assumptions. Nothing here replaces the v1 baseline yet.
 
@@ -1968,7 +1968,7 @@ python3 models/bom_compare.py
 
 # Filling a Fab: How Many Design Starts Does It Take?
 
-> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [5-wafer runs on about 85 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md).
+> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [10-wafer runs on about 85 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/speed-curve.md).
 
 > **Status: Working note (December 2026).** Reconstructs a public spreadsheet by Tim 'mithro' Ansell, [GF Wafer Amounts & Potential Revenue Calculations](https://docs.google.com/spreadsheets/d/1eLbDCT1iBurjGtY66-iVoDc52vsslEMquDiXNEqv-rk/), read on 21 December 2026, and compares it with our own plan. The sheet's figures are rough estimates, several marked with question marks, and are not GlobalFoundries data. Any errors in the reconstruction are ours.
 
@@ -2238,7 +2238,7 @@ Five-year gap for the overseas fab, with the year it first breaks even:
 
 # Demand Test: Run Shuttles on Bought Wafers First
 
-> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [5-wafer runs on about 85 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md).
+> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [10-wafer runs on about 85 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/speed-curve.md).
 
 > **Status: Proposal (December 2026).** A first phase that tests demand before anyone commits to a fab. It answers row 9 of the [`v2-disagreement-map.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/v2-disagreement-map.md) and the main risk in [`market-evidence.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/market-evidence.md). Costs come from [`models/demand_test.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/demand_test.py). The pass marks are our proposals, not industry standards, and no foundry has quoted these terms.
 
@@ -2380,7 +2380,7 @@ python3 models/demand_test.py
 
 # Mask Shop First: Own the Masks, Rent the Wafer Line
 
-> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [5-wafer runs on about 85 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md).
+> **Older chapter.** It uses our earlier plan of 25- or 50-wafer runs, so its prices, days and tool counts are out of date. We now suggest [10-wafer runs on about 85 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/speed-curve.md).
 
 > **Status: Option under study (December 2026).** Early planning, not a decision. Costs come from [`models/mask_shop_model.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/mask_shop_model.py) and the estimates in [`mask-shop.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/mask-shop.md). Foundries have accepted outside masks under contract, but none has agreed to use ours, and nobody has quoted for a tool.
 
@@ -2567,7 +2567,7 @@ It [expects about 4,000 next year](https://tinytapeout.com/news/orconf-2026/). T
 |---|---:|---|
 | Tiny Tapeout | [€70 a tile](https://tinytapeout.com/specs/analog/) | A small digital design; board extra |
 | wafer.space | [$3,000](https://wafer.space/) | 4.9 mm², 1,000 bare dies |
-| **Our plan** | **$2,500** | **12.1 mm², about 73 tested bare chips (5-wafer run; 100 at mature yield)** |
+| **Our plan** | **$2,500** | **12.1 mm², about 149 tested bare chips (10-wafer run; 203 at mature yield)** |
 | IHP open runs | [€1,000–1,500 per mm²](https://wiki.f-si.org/images/archive/a/a7/20260705212128!IHP_openPDK_and_open-silicon_MPW-_Pushing_Open-Source_EDA_tools_to_productive_chip_design.pdf) at the low end | Typically 40 bare dies |
 
 At €1,000 per mm², a die our size would cost about €12,000 at IHP. Our price would be far lower, but **ours is a model and theirs is a price list.** The gap is a reason to check our costs, not a proven advantage.
@@ -2666,7 +2666,7 @@ Taiwan's, Japan's, Korea's and Canada's public chip-access programs, imec, CEA-L
 
 # Building the Fab from Used Tools
 
-> **Status: Draft (updated 25 December 2026).** The cost of our 85-tool, 180 nm fab built from used 200 mm tools in an existing cleanroom, from [`models/used_tool_fab.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/used_tool_fab.py), with a new cleanroom compared alongside. Runs are 5 wafers, up to 360 a year ([`small-fab-evidence.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md)). This is our main plan, used in [`public-fab-budget.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/public-fab-budget.md) and walked bay by bay in [`fab-walkthrough.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-walkthrough.md). Two AI reviews found our first estimate, $139–393M for a new building, much too low. No fab engineer has checked it, and we have no quotes.
+> **Status: Draft (updated 25 December 2026).** The cost of our 85-tool, 180 nm fab built from used 200 mm tools in an existing cleanroom, from [`models/used_tool_fab.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/used_tool_fab.py), with a new cleanroom compared alongside. Standard runs are 10 wafers, and express runs 5, up to 360 a year in all ([`speed-curve.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/speed-curve.md)). This is our main plan, used in [`public-fab-budget.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/public-fab-budget.md) and walked bay by bay in [`fab-walkthrough.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-walkthrough.md). Two AI reviews found our first estimate, $139–393M for a new building, much too low. No fab engineer has checked it, and we have no quotes.
 
 ## What we found
 
@@ -2678,7 +2678,7 @@ Taiwan's, Japan's, Korea's and Canada's public chip-access programs, imec, CEA-L
 
 ## Why this size
 
-We found [no suitable running fab for sale](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-shortlist.md) at our size. Small 5-wafer runs use only 150 customer wafers a month at 360 runs a year — a tenth of the 1,500 wafers a month our earlier 50-wafer plan needed — **but we still buy 85 tools** because keeping at least two tools in every separated group, plus a third in the tightest queues, is what prevents breakdowns from stalling a 30-day run ([`fifty-chips-thirty-days.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fifty-chips-thirty-days.md), [`small-fab-evidence.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md)).
+We found [no suitable running fab for sale](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-shortlist.md) at our size. Our 10-wafer runs use only 300 customer wafers a month at 360 runs a year — a fifth of the 1,500 wafers a month our earlier 50-wafer plan needed — **but we still buy 85 tools** because keeping at least two tools in every separated group, plus a third in the tightest queues, is what prevents breakdowns from stalling a 30-day run ([`fifty-chips-thirty-days.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fifty-chips-thirty-days.md), [`small-fab-evidence.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md)).
 
 At 18 new plates a run for 3.3 V chips, **one mask writer can supply up to 416 runs a year** (or 326 runs if every run uses all 23 new plates of our [all-voltage flow](https://github.com/universalfoundries/universalfoundries/blob/main/docs/process-flow.md)), so the 85-tool wafer line sets the 360-run limit.
 
@@ -2692,7 +2692,7 @@ It is also where AI could help most: planning experiments, reading measurements 
 
 **We learn from many sources and follow no single one.** Public design kits, papers, patents and theses tell us what has worked elsewhere. Where they disagree, we test. [How this becomes our own process](https://github.com/universalfoundries/universalfoundries/blob/main/docs/process-flow.md#how-this-becomes-our-own-process) sets out the steps, and the [first experiment](https://github.com/universalfoundries/universalfoundries/blob/main/docs/first-experiment.md) could run at a university lab before we own a fab.
 
-The first draft of the process flow lists 146 steps and 27 mask plates, for transistors from 1.8 to 10 V. A [second draft](https://github.com/universalfoundries/universalfoundries/blob/main/docs/process-flow.md) needs 130 steps and 24 plates, and 3.3 V-only runs need 114 steps and 19 plates (18 new). Our earlier 82-tool reference list was sized for 50-wafer runs by cost alone, taking [90 to 111 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/optimized-plan.md) to bring nine runs in ten back within 60 days. Moving to **5-wafer runs on [85 tools with spare parts](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md)** brings nine 3.3 V runs in ten back in 29 days in our simulation, and runs with every voltage in 38 to 44.
+The first draft of the process flow lists 146 steps and 27 mask plates, for transistors from 1.8 to 10 V. A [second draft](https://github.com/universalfoundries/universalfoundries/blob/main/docs/process-flow.md) needs 130 steps and 24 plates, and 3.3 V-only runs need 114 steps and 19 plates (18 new). Our earlier 82-tool reference list was sized for 50-wafer runs by cost alone, taking [90 to 111 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/optimized-plan.md) to bring nine runs in ten back within 60 days. Moving to **[85 tools with spare parts](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md)** brings nine 3.3 V runs in ten back in 33 days in our simulation with [10-wafer runs](https://github.com/universalfoundries/universalfoundries/blob/main/docs/speed-curve.md), or 28 with 5-wafer express runs. Standard runs with every voltage take 43 to 48.
 
 ## What a tenfold gain from AI would change
 
@@ -2717,7 +2717,7 @@ We plan around a tenfold gain in headcount and build time. No fab has shown that
 | **United States, existing cleanroom, today** | 189 | 265–785 | 54–74 |
 | **With 10×** | 19 | **172–523** | 31–51 |
 
-Operating staff are the middle estimate from our [staffing model](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-staffing.md) for 85 tools running 360 five-wafer runs a year; the build-phase running allowance in "To open" keeps our larger 270-staff budget scaled by tools, and the open-data team ($2–4M a year) stays funded in every row. "Labor-heavy" means refurbishing and installing tools, design and permits, and proving the process. It is an upper bound, because those lines include parts, freight, fees and test wafers.
+Operating staff are the middle estimate from our [staffing model](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-staffing.md) for 85 tools running 360 ten-wafer runs a year (five-wafer runs need the same number); the build-phase running allowance in "To open" keeps our larger 270-staff budget scaled by tools, and the open-data team ($2–4M a year) stays funded in every row. "Labor-heavy" means refurbishing and installing tools, design and permits, and proving the process. It is an upper bound, because those lines include parts, freight, fees and test wafers.
 
 **Some limits are physical, not human:**
 
@@ -2785,7 +2785,7 @@ None is a close match. Conversions are approximate.
 - **90 nm:** we removed two scanners bought for later. That step also needs a separate copper line and finer masks. 130 nm is the realistic next step.
 - **Mask shop:** the budgeted $12–25M shop uses one writer capable of about 7,500 plates a year around the clock — enough for 416 runs of 3.3 V chips (18 new plates) or 326 runs with every voltage (23 new plates).
 - **Build time:** three to five years in an existing cleanroom (four to six for a new building), because we are developing our own process.
-- **Turnaround:** on 5-wafer runs of 3.3 V chips, our [evidence-checked simulation](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md) averages 26 days from run close, with nine runs in ten back by day 29 (and 38 to 44 days with every voltage). Because no 200 mm fab like ours has published sub-day-per-layer averages for every lot, we promise 60 days first and work toward 30.
+- **Turnaround:** on standard 10-wafer runs of 3.3 V chips, our [evidence-checked simulation](https://github.com/universalfoundries/universalfoundries/blob/main/docs/speed-curve.md) averages 30 days from run close, with nine runs in ten back by day 33 (and 43 to 48 days with every voltage). Express runs of 5 wafers average 25, with nine in ten back by day 28. Because no 200 mm fab like ours has published sub-day-per-layer averages for every lot, we promise 60 days first and work toward 30.
 
 We used lower figures than the cost review in places. For our earlier 82-tool plan in a new building, its own range was $305–958M to open and $30–55M a year, against our $294–884M and $30–50M.
 
@@ -2819,7 +2819,7 @@ python3 models/used_tool_fab.py --82-tool   # earlier 82-tool, 1,500 wafer-a-mon
 
 **The change in this version:** we now plan around two cases, because [public sources](https://github.com/universalfoundries/universalfoundries/blob/main/docs/engineer-question-research.md) suggest our repair guesses were cautious. We also gave the higher-voltage PMOS their own mask plate and count the time implanters take to change over.
 
-**A weakness we found later:** the days below leave out setup time for each lot at each tool. With 15 minutes of it, these 90 tools average 107 days on 50-wafer runs, but 37 days on [10-wafer runs](https://github.com/universalfoundries/universalfoundries/blob/main/docs/run-size.md). We now suggest 5 wafers as the normal run: [83 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fifty-chips-thirty-days.md) could bring 3.3 V chips back in 30 days on optimistic inputs, and [85 tools with spare parts](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md) are our current plan.
+**A weakness we found later:** the days below leave out setup time for each lot at each tool. With 15 minutes of it, these 90 tools average 107 days on 50-wafer runs, but 37 days on [10-wafer runs](https://github.com/universalfoundries/universalfoundries/blob/main/docs/run-size.md). We now plan on [10 wafers as the normal run, and 5 for express](https://github.com/universalfoundries/universalfoundries/blob/main/docs/speed-curve.md). For 5-wafer runs, [83 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fifty-chips-thirty-days.md) could bring 3.3 V chips back in 30 days on optimistic inputs, and [85 tools with spare parts](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md) are our current plan.
 
 ## The plan
 
@@ -2985,7 +2985,7 @@ These are mostly guesses:
 
 ## How this fits our current plan
 
-This chapter studies 50-wafer runs against our earlier 82-tool reference list. The [used-tool cost breakdown](https://github.com/universalfoundries/universalfoundries/blob/main/docs/used-tool-fab.md), the [main budget](https://github.com/universalfoundries/universalfoundries/blob/main/docs/public-fab-budget.md), the [demand study](https://github.com/universalfoundries/universalfoundries/blob/main/docs/maker-demand.md) and the [fab tour](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-walkthrough.md) have all since moved to our [85-tool, 5-wafer plan](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md) (starting with 3.3 V chips at 18 new plates a run, where one mask writer covers all 360 runs a year). Some earlier 25- and 50-wafer studies, marked at the top of their chapters, still use 20 or 26 new plates.
+This chapter studies 50-wafer runs against our earlier 82-tool reference list. The [used-tool cost breakdown](https://github.com/universalfoundries/universalfoundries/blob/main/docs/used-tool-fab.md), the [main budget](https://github.com/universalfoundries/universalfoundries/blob/main/docs/public-fab-budget.md), the [demand study](https://github.com/universalfoundries/universalfoundries/blob/main/docs/maker-demand.md) and the [fab tour](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-walkthrough.md) have all since moved to our [85-tool plan](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md) with [10-wafer runs](https://github.com/universalfoundries/universalfoundries/blob/main/docs/speed-curve.md) (starting with 3.3 V chips at 18 new plates a run, where one mask writer covers all 360 runs a year). Some earlier 25- and 50-wafer studies, marked at the top of their chapters, still use 20 or 26 new plates.
 
 ## What to do next
 
@@ -3091,9 +3091,9 @@ The slower columns simply stretch the time in the line. They are a stress test, 
 | Service | Aim, once proven | Good for |
 |---|---|---|
 | Express full process, one run in ten | About 4–6 weeks | Teams on a second or third try |
-| Standard, 5 or 10 wafers | Promise 60 days, aim for 45 | Everyone else |
+| Standard, 10 wafers | Promise 60 days, aim for 45 | Everyone else |
 
-2. **Make 5 wafers the normal run,** with 10 as an option, then let customers order more from the same masks. See [fifty chips in thirty days](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fifty-chips-thirty-days.md). Promise 60 days, aim for 45, and shorten the promise only when our own records support it.
+2. **Make 10 wafers the normal run,** with 5 as the express option, then let customers order more from the same masks. See [trading days for chips](https://github.com/universalfoundries/universalfoundries/blob/main/docs/speed-curve.md). Promise 60 days, aim for 45, and shorten the promise only when our own records support it.
 3. **Pay for people before tools.** Two more operators on every shift is about 10 staff. That costs about $0.4M a year in Southeast Asia. If it brings moves down to 15 minutes, it saves about four days, far more per dollar than extra tools. We should test this as soon as tools are running.
 4. **Offer a quick option for chips that need only 3.3 V.** It could average about 31 days in 10-wafer runs, or about 21 with [5 wafers and better habits](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fifty-chips-thirty-days.md). See [a menu by voltage](https://github.com/universalfoundries/universalfoundries/blob/main/docs/voltage-menu.md).
 5. **Start wafers before all the masks are done.** The first steps need only the first few plates.
@@ -3121,7 +3121,7 @@ python3 models/turnaround_outlook.py   # can we beat 60 days?
 
 > **Status: Draft for critique (25 December 2026).** Simulated with [`models/voltage_menu.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/voltage_menu.py) on the 90-tool plan with good upkeep. It was written by AI. Which steps each option can drop is our judgment, and no process engineer has checked it.
 
-**Newer:** these figures leave out setup time for each lot. With setup included, [runs of 10 wafers](https://github.com/universalfoundries/universalfoundries/blob/main/docs/run-size.md) average 31 days for 3.3 V only and 37 for everything. We now suggest [runs of 5, starting with 3.3 V](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fifty-chips-thirty-days.md). They also use the first draft of our process. The [second draft](https://github.com/universalfoundries/universalfoundries/blob/main/docs/process-flow.md) needs 22 exposures for 1.8 and 3.3 V, 23 for 3.3 to 10 V and 25 for everything.
+**Newer:** these figures leave out setup time for each lot. With setup included, [runs of 10 wafers](https://github.com/universalfoundries/universalfoundries/blob/main/docs/run-size.md) average 31 days for 3.3 V only and 37 for everything. We now plan on [standard runs of 10 and express runs of 5](https://github.com/universalfoundries/universalfoundries/blob/main/docs/speed-curve.md), starting with 3.3 V. They also use the first draft of our process. The [second draft](https://github.com/universalfoundries/universalfoundries/blob/main/docs/process-flow.md) needs 22 exposures for 1.8 and 3.3 V, 23 for 3.3 to 10 V and 25 for everything.
 
 **The idea:** a chip that needs only one voltage should not wait for steps that make the others.
 
@@ -3191,7 +3191,7 @@ python3 models/voltage_menu.py   # about 20 seconds on a fast desktop
 
 > **Status: Draft for critique (25 December 2026).** Simulated with [`models/run_size.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/run_size.py) on the 90-tool plan with good upkeep. It was written by AI, and no fab engineer has checked it.
 
-**Newer:** our goal is now 50 working chips in 30 days, and 5 wafers are enough for that. We suggest [5 as the normal run](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fifty-chips-thirty-days.md), and 10 for customers who need about 150 chips. Both are much faster than 50 and cost us less per design. **Newest:** on the 85-tool plan, one line can [run both sizes together](https://github.com/universalfoundries/universalfoundries/blob/main/docs/speed-curve.md), with 5-wafer runs going first. A customer who likes the chips can then order more wafers from the same masks.
+**Newer:** our goal is now 50 working chips in 30 days, and 5 wafers are enough for that. **Newest:** we now plan on [10 wafers as the standard run and 5 as the express option](https://github.com/universalfoundries/universalfoundries/blob/main/docs/speed-curve.md), both in one line on 85 tools. Both are much faster than 50 and cost us less per design. A customer who likes the chips can then order more wafers from the same masks.
 
 ## What we found
 
@@ -3260,7 +3260,7 @@ python3 models/run_size.py   # a few seconds on a fast desktop
 
 **The goal:** at least 50 working chips, 30 days after a run closes, for nine runs in ten. We start with chips that use only 3.3 V, in runs of 5 wafers.
 
-> **Newer: these are our best-case numbers.** With [safer inputs from public sources](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md), 83 tools take 35 days for nine runs in ten. About 85 tools with a good stock of spare parts take 29. We now plan on those.
+> **Newer: these are our best-case numbers.** With [safer inputs from public sources](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md), 83 tools take 35 days for nine runs in ten. About 85 tools with a good stock of spare parts take 29. We now plan on those tools, with 5-wafer runs as the express option and [10 wafers as the standard run](https://github.com/universalfoundries/universalfoundries/blob/main/docs/speed-curve.md).
 
 ## What we found
 
@@ -3450,6 +3450,8 @@ python3 models/fast_fab.py   # about a minute on a fast desktop
 
 **So 30 days is a goal to work toward, and 60 is still what we should promise first.**
 
+> **Newer:** this chapter tests 5-wafer runs, which set our tool list and are now the express option. [Standard runs are 10 wafers](https://github.com/universalfoundries/universalfoundries/blob/main/docs/speed-curve.md) on the same 85 tools: nine in ten back by day 33, with twice the chips. Staff and fab costs stay the same.
+
 ## Has anyone been this fast?
 
 Our goal allows about 1.25 days per exposure, once we take off 5 days outside the line. Our new simulation averages about 1.1.
@@ -3509,14 +3511,17 @@ Existing cleanroom, Southeast Asia, without the spare parts:
 
 | | Tools | Staff | To open | Each year | To open, 10× AI | Each year, 10× AI |
 |---|---:|---:|---:|---:|---:|---:|
-| **85 tools, 360 runs of 5** | **85** | **189** | **$213–671M** | **$27–47M** | **$170–519M** | **$20–40M** |
+| **85 tools, 360 runs of 10** | **85** | **189** | **$213–671M** | **$27–47M** | **$170–519M** | **$20–40M** |
+| 85 tools, 360 runs of 5 | 85 | 189 | $213–671M | $27–47M | $170–519M | $20–40M |
 | 85 tools, 52 runs of 5 | 85 | 173 | $213–671M | $26–46M | $170–519M | $20–40M |
 
 One full-tile design, with 70% of slots sold, at today's staffing:
 
 | | Good chips | Direct cost | Share of running the fab | Total | Each chip |
 |---|---:|---:|---:|---:|---:|
-| **85 tools, 360 runs of 5** | **73** | **$694** | **$1,800–3,100** | **$2,500–3,800** | **$34–52** |
+| **85 tools, 360 runs of 10** | **149** | **$768** | **$1,800–3,100** | **$2,500–3,900** | **$17–26** |
+| 85 tools, 52 runs of 10 | 149 | $768 | $12,000–21,300 | $12,800–22,000 | $86–148 |
+| 85 tools, 360 runs of 5 | 73 | $694 | $1,800–3,100 | $2,500–3,800 | $34–52 |
 | 85 tools, 52 runs of 5 | 73 | $694 | $12,000–21,300 | $12,700–22,000 | $174–301 |
 
 - **Opening the fab is extra.** Spread over ten years, it adds about $1,400–4,400 to a design at 360 runs, and $9,700–30,700 at 52.
@@ -3607,7 +3612,7 @@ The tests also showed that our first PMOS recipe would have shorted out. [UF180]
 4. **One fab can sell both speeds.** 5-wafer express runs that go first come back sooner than in a fab that makes only 5-wafer runs. The 10-wafer runs beside them lose less than two days.
 5. **Selling the slots matters more than run size.** At half as many runs, each design costs 70–80% more.
 
-**We suggest 10 wafers as the standard run and 5 as the express option.** The rest of our plan still shows 5-wafer runs only.
+**So our plan now uses 10 wafers as the standard run and 5 as the express option.** A [first, tiny poll](https://github.com/universalfoundries/universalfoundries/blob/main/docs/maker-demand.md#a-first-very-small-poll) of chip designers pointed the same way.
 
 ## The curve
 
@@ -3650,13 +3655,26 @@ We mixed 5- and 10-wafer runs in one line, still at 360 runs a year. Each cell s
 - **Two kinds of run close less often than one.** With a quarter express, an express run closes about every four days, not every day.
 - **An express run costs us about as much as a standard one,** and gives half the chips. A higher price for it would have to rest on speed.
 
+## Other cases at 10 wafers
+
+| Standard 10-wafer runs | Average days | Nine in ten back by |
+|---|---:|---:|
+| 3.3 V only | 30 | 33 |
+| 3.3 to 10 V | 33 | 36 |
+| Every voltage | 38 | 43 |
+| Every voltage, if we need [all the fallback masks](https://github.com/universalfoundries/universalfoundries/blob/main/docs/process-flow.md#what-it-does-to-turnaround) | 43 | 48 |
+| 3.3 V only, without the extra spare parts | 34 | About 41 |
+| 3.3 V only, one run a week | 25 | 28 |
+
+**Without the extra spare parts, nine in ten standard runs take about 41 days, not 33.** That figure is rough: repeats gave 38 to 46, because long outages are rare. The runs that make every voltage moved by a day or two between repeats, and our main 33 and 28 days by less than half a day.
+
 ## What about $2.50 a chip?
 
 **It is not on this curve once we count the cost of running the fab.** At 25 wafers, wafers, masks and testing alone come to about $2.60 a chip. We could sell near $2.50 only if support covers the running cost. Large orders could also go to a partner fab.
 
 ## What we need to learn
 
-- **Which would makers choose for the same price: 73 chips in 29 days, or 149 in 33?** We have not asked. This is the first thing to test.
+- **Which would makers choose for the same price: 73 chips in 29 days, or 149 in 33?** Our first poll had only five answers. Three chose 149, and two said $2,500 is too much.
 - **Do our inputs hold?** Setup time, breakdowns, spare parts and a process that works are all assumptions. Trust the shape of the curve more than the exact days.
 - **How many test wafers do larger runs need?** We assume half as many extra wafers as customer wafers at every size. Larger runs may need fewer, which would make them a little faster.
 
@@ -3764,8 +3782,8 @@ We plan to develop our own process in the 130–180 nm class and publish all of 
 
 1. **One process for 1.8, 3.3, 5, 6 and 10 V.** It serves dense logic, sensors, power and analog on the same wafer.
 2. **The new draft has 130 steps, 25 exposures and 24 mask plates,** with five layers of aluminum wiring. The first draft had 146, 30 and 27.
-3. **Sharing masks between 1.8 V and 3.3 V looks sound.** Two published processes, from different groups, do it. It saves about 3 days.
-4. **Sharing them with 5 to 10 V is our bet.** If it works, runs with every voltage are back by day 38, not day 47. If it fails, day 44.
+3. **Sharing masks between 1.8 V and 3.3 V looks sound.** Two published processes, from different groups, do it. It saves about 4 days.
+4. **Sharing them with 5 to 10 V is our bet.** If it works, runs with every voltage are back by day 43, not day 54. If it fails, day 48.
 5. **This is our own process.** We compare public sources and follow no single one. Only our own wafers can settle the details.
 
 **Tool plans and budgets still use the [first draft](https://github.com/universalfoundries/universalfoundries/blob/main/models/process_flow_first_draft.json).** They stay there until our own tests show how much we can share.
@@ -3794,23 +3812,22 @@ The Motorola process saved three masks this way: two for thresholds and one for 
 
 ## What it does to turnaround
 
-On the [85 tools with spare parts](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md), in runs of 5 wafers. "Back by" means nine runs in ten:
+On the [85 tools with spare parts](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md), in [standard runs of 10 wafers](https://github.com/universalfoundries/universalfoundries/blob/main/docs/speed-curve.md). "Back by" means nine runs in ten:
 
 | Voltages | Exposures, first draft | Now | With all fallback masks | Back by, first draft | Now | With all fallback masks |
 |---|---:|---:|---:|---:|---:|---:|
-| 1.8 V only | 20 | 20 | – | Day 30 | Day 29 | – |
-| 3.3 V only | 20 | 20 | – | Day 29 | Day 29 | – |
-| 1.8 and 3.3 V | 25 | 22 | – | Day 35 | **Day 32** | – |
-| 3.3 to 10 V | 25 | 23 | 26 | Day 34 | **Day 33** | Day 36 |
-| Everything | 30 | 25 | 28 | Day 47 | **Day 38** | Day 44 |
+| 1.8 V only | 20 | 20 | – | Day 34 | Day 33 | – |
+| 3.3 V only | 20 | 20 | – | Day 33 | Day 33 | – |
+| 1.8 and 3.3 V | 25 | 22 | – | Day 41 | **Day 36** | – |
+| 3.3 to 10 V | 25 | 23 | 26 | Day 39 | **Day 36** | Day 41 |
+| Everything | 30 | 25 | 28 | Day 54 | **Day 43** | Day 48 |
 
 **If we need every fallback mask, 3.3 to 10 V runs get slower than in the first draft,** and a run with every voltage needs 28 plates, one more than before.
 
 **What sharing costs us:**
 
 - **Separate control.** Changing a shared implant moves several transistors at once.
-- **Perhaps the 5 V PMOS target.** A rough hand estimate from the thesis's long transistors puts 5 to 10 V PMOS near −1.1 V. That suits our 10 V target of −1.02 V, but not −0.83 V for 5 V. NMOS comes out near 0.6 V, against 0.70 to 0.84 V. The same estimate misses the thesis's own 1.8 V transistors by 0.1 to 0.2 V.
-- **One turn-on voltage for 5, 6 and 10 V.** They share a well and an oxide, so our separate targets below nearly contradict each other. [We now suggest](https://github.com/universalfoundries/universalfoundries/blob/main/docs/first-experiment.md#what-we-learned-before-spending-anything) about 0.77 V for NMOS and −0.92 V for PMOS.
+- **Separate targets for 5, 6 and 10 V.** They share a well and an oxide, so GF180MCU's separate values nearly contradict each other. [We now use one target](https://github.com/universalfoundries/universalfoundries/blob/main/docs/first-experiment.md#what-we-learned-before-spending-anything) for all three: 0.77 V for NMOS and −0.92 V for PMOS. An earlier hand estimate from the thesis's long transistors puts 5 to 10 V PMOS near −1.1 V. NMOS comes out near 0.6 V. So our wells will need different doses from the thesis's. The same estimate misses the thesis's own 1.8 V transistors by 0.1 to 0.2 V.
 - **Perhaps long 1.8 V gates.** The same reasoning puts them near 0.15 to 0.19 V, which would leak.
 - **Perhaps breakdown voltage.** Pocket implants strengthen the field at the drain, which could hurt 5 to 10 V PMOS.
 
@@ -3836,18 +3853,18 @@ On the [85 tools with spare parts](https://github.com/universalfoundries/univers
 
 ## Targets
 
-These are GlobalFoundries' [published typical values](https://gf180mcu-pdk.readthedocs.io/en/latest/analog/spice/elec_specs/elec_specs.html). We aim for transistors close enough that designs could move between fabs. That still has to be proven, and even a close match would need designs to be checked again.
+Except for the 5 to 10 V thresholds, these are GlobalFoundries' [published typical values](https://gf180mcu-pdk.readthedocs.io/en/latest/analog/spice/elec_specs/elec_specs.html). At 3.3 V we aim for transistors close enough that designs could move between fabs. That still has to be proven, and even a close match would need designs to be checked again.
 
 | Transistor | Gate length, µm | Threshold, V | Drive current, µA per µm | Minimum breakdown, V |
 |---|---:|---:|---:|---:|
 | 3.3 V NMOS | 0.28 | 0.63 | 510 | 7 |
 | 3.3 V PMOS | 0.28 | −0.73 | 250 | 6.5 |
-| 5 V NMOS | 0.60 | 0.70 | 500 | 8.5 |
-| 5 V PMOS | 0.50 | −0.83 | 240 | 8.5 |
-| 6 V NMOS | 0.70 | 0.73 | 570 | 8.5 |
-| 6 V PMOS | 0.55 | −0.85 | 290 | 8.5 |
-| 10 V NMOS | 0.60 | 0.84 | 535 | 13.2 |
-| 10 V PMOS | 0.60 | −1.02 | 260 | 13.2 |
+| 5 V NMOS | 0.60 | 0.77 (GF 0.70) | 500 | 8.5 |
+| 5 V PMOS | 0.50 | −0.92 (GF −0.83) | 240 | 8.5 |
+| 6 V NMOS | 0.70 | 0.77 (GF 0.73) | 570 | 8.5 |
+| 6 V PMOS | 0.55 | −0.92 (GF −0.85) | 290 | 8.5 |
+| 10 V NMOS | 0.60 | 0.77 (GF 0.84) | 535 | 13.2 |
+| 10 V PMOS | 0.60 | −0.92 (GF −1.02) | 260 | 13.2 |
 
 **We have no 1.8 V targets yet.** SKY130 publishes some, but for a different kind of PMOS gate.
 
@@ -4251,9 +4268,9 @@ python3 models/process_flow.py --write  # refresh the tables above
 
 # Our First Process Experiment: Test Plan
 
-> **Status: Draft for critique (26 December 2026).** Written by AI from public sources. No process engineer has checked it, no lab has agreed to it, and no price here is a quote. The numbers come from [`first_experiment.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/first_experiment.py).
+> **Status: Draft for critique (26 December 2026).** Written by AI from public sources. No process engineer has checked it, no lab has been asked, and no price here is a quote. **We are not paying for this work now.** The plan is ready for when we have a partner or funding. The numbers come from [`first_experiment.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/first_experiment.py).
 
-Our [process](https://github.com/universalfoundries/universalfoundries/blob/main/docs/process-flow.md) exists only on paper. Its biggest bet is that transistors from 1.8 to 10 V can share the same wells, which saves up to three masks and about six days on a run with every voltage. This plan tests that bet at someone else's lab, before we own a fab.
+Our [process](https://github.com/universalfoundries/universalfoundries/blob/main/docs/process-flow.md) exists only on paper. Its biggest bet is that transistors from 1.8 to 10 V can share the same wells, which saves up to three masks and about five days on a run with every voltage. This plan tests that bet at someone else's lab, before we own a fab.
 
 ## The plan in short
 
@@ -4261,13 +4278,13 @@ Our [process](https://github.com/universalfoundries/universalfoundries/blob/main
 2. **Stage 2: real transistors, 24 PMOS wafers and then 24 NMOS wafers, five masks.** This shows whether the 5 to 10 V transistors survive the shared implants.
 3. **Rough cost: $120,000 to $720,000 for everything.** Stage 1 alone is $45,000 to $265,000. We can stop after any stage.
 4. **Best lab we found: Fraunhofer EMFT in Munich.** Its public tool list covers almost every step, on the 200 mm wafers we plan to use.
-5. **Two of our own targets need to change first,** as explained next.
+5. **It has already changed our targets,** as explained next.
 
 ## What we learned before spending anything
 
-**Our 5 V and 10 V PMOS targets nearly contradict each other.** Both transistors sit in the same well under the same oxide, so with long gates they turn on at the same voltage. But we copied targets of −0.83 V and −1.02 V, and asked for a match within 0.1 V. Only −0.92 to −0.93 V satisfies both. For NMOS, 0.74 to 0.80 V works.
+**Our first 5 V and 10 V PMOS targets nearly contradicted each other.** Both transistors sit in the same well under the same oxide, so with long gates they turn on at the same voltage. But we had copied GF180MCU's −0.83 V and −1.02 V, and asked for a match within 0.1 V. Only −0.92 to −0.93 V satisfies both. For NMOS, 0.74 to 0.80 V works.
 
-**We should aim for one value for all of 5, 6 and 10 V: about 0.77 V for NMOS and −0.92 V for PMOS.** UF180 promises a match with GF180MCU only at 3.3 V, so we are free to choose. Gate length and drain design can still move each one a little.
+**So we now aim for one value for all of 5, 6 and 10 V: 0.77 V for NMOS and −0.92 V for PMOS.** UF180 promises a match with GF180MCU only at 3.3 V, so we are free to choose. Gate length and drain design can still move each one a little.
 
 **The oxide thickness then fixes the other voltages.** Under one shared well, turn-on voltage rises in a straight line with oxide thickness. If the 5 to 10 V transistors hit those values, long gates at the other voltages should land here:
 
@@ -4400,11 +4417,11 @@ Before each stage runs, we would publish what our simulator expects, and invite 
 
 # Walking Through the Concept Fab
 
-> **Status: draft (25 December 2026).** A walk through the fab in our main plan: <!--n tools-->85<!--/n--> used 200 mm wafer tools, <!--n runs-->360<!--/n--> runs a year of <!--n wafers-->5<!--/n--> wafers, an in-house mask shop, and a test and packaging line. It goes with the [3D tour](https://universalfoundries.org/fab-tour.html) (including a switchable [1:1 Pocatello, Idaho building shell](https://universalfoundries.org/fab-tour.html?site=pocatello)). The counts, days and prices come from [the small-fab plan](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md). [`fab_tour_plan.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/fab_tour_plan.py) writes them into this chapter and the tour, and the tour works out its own room sizes from the tool counts. No fab engineer has checked the layout.
+> **Status: draft (25 December 2026).** A walk through the fab in our main plan: <!--n tools-->85<!--/n--> used 200 mm wafer tools, <!--n runs-->360<!--/n--> runs a year of <!--n wafers-->10<!--/n--> wafers, an in-house mask shop, and a test and packaging line. It goes with the [3D tour](https://universalfoundries.org/fab-tour.html) (including a switchable [1:1 Pocatello, Idaho building shell](https://universalfoundries.org/fab-tour.html?site=pocatello)). The counts, days and prices come from [the small-fab plan](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md). [`fab_tour_plan.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/fab_tour_plan.py) writes them into this chapter and the tour, and the tour works out its own room sizes from the tool counts. No fab engineer has checked the layout.
 
 Most people who design chips never walk onto a fab floor. When fabs do appear in public videos or virtual tours, they are almost always $10–20B, 300 mm leading-edge plants: vast ballrooms with miles of ceiling-mounted overhead hoist tracks (OHT), sealed FOUP pods queueing at 95%-loaded tools, closed vendor control software, and external merchant mask shops, wafer-probe houses, and OSAT packaging plants weeks away.
 
-Our concept fab is built as a complete, self-contained **simulacrum of the foundry we actually want**: **shared runs of <!--n wafers-->5<!--/n--> wafers that deliver working chips in about <!--n avg_days-->26<!--/n--> days on average, masks and breadboard-ready COB packaging under the same roof, full/half/quad sub-tiles that stay cheap to scribe with straight edge-to-edge diamond-saw cuts, and an open control plane that anyone can study and improve.** Walking through the building from West receiving dock to East shipping dock makes every difference concrete.
+Our concept fab is built as a complete, self-contained **simulacrum of the foundry we actually want**: **shared runs of <!--n wafers-->10<!--/n--> wafers that deliver working chips in about <!--n avg_days-->30<!--/n--> days on average, masks and breadboard-ready COB packaging under the same roof, full/half/quad sub-tiles that stay cheap to scribe with straight edge-to-edge diamond-saw cuts, and an open control plane that anyone can study and improve.** Walking through the building from West receiving dock to East shipping dock makes every difference concrete.
 
 ---
 
@@ -4412,11 +4429,11 @@ Our concept fab is built as a complete, self-contained **simulacrum of the found
 
 | System | Standard 300 mm Commercial Fab | Universal Foundries Concept Fab (180 nm · 200 mm · 12 Plant Bays) |
 |---|---|---|
-| **Size & envelope** | 30,000–100,000+ wafers/month ballroom; $10B+ | **<!--n runs-->360<!--/n--> runs a year of <!--n wafers-->5<!--/n--> wafers (<!--n wafers_a_year-->1,800<!--/n--> wafers a year)** on **<!--n tools-->85<!--/n--> used 200 mm wafer tools** and 15 stations for storage, masks, dicing, packaging and shipping, in about <!--n clean_sqft-->25,500–35,600<!--/n--> sq ft of cleanroom |
+| **Size & envelope** | 30,000–100,000+ wafers/month ballroom; $10B+ | **<!--n runs-->360<!--/n--> runs a year of <!--n wafers-->10<!--/n--> wafers (<!--n wafers_a_year-->3,600<!--/n--> wafers a year)** on **<!--n tools-->85<!--/n--> used 200 mm wafer tools** and 15 stations for storage, masks, dicing, packaging and shipping, in about <!--n clean_sqft-->25,500–35,600<!--/n--> sq ft of cleanroom |
 | **Inbound & vaults** | Separate remote warehouses and multi-building material tunnels | **West logistics wing (Bay R & Bay S, $10–18M working capital + <!--n usd:First spare parts-->$5–15M<!--/n--> first spares):** receiving dock, two-stage IPA wipe-down airlock, **N₂-purged 6025 reticle library** (storing reusable frozen masks and archived shuttle sets for $0-mask re-runs), 2–8 °C DUV resist/COB-epoxy cold vault, and prime 200 mm wafer + spare-chamber stock |
 | **Photomasks** | Bought from external merchant mask shops ($40k–$110k/set, 3–5 weeks) | **Budgeted in-house mask shop (Bay 0, $12–25M capital line):** automated tartan tiling, Mycronic SLX with room for about <!--n writer_runs-->417<!--/n--> runs a year around the clock (or revived open-control ALTA), enclosed 6025 MaskTrack, KLA D2DB with AI ADC, and **45-minute scrap-and-rewrite instead of a $1M FIB repair tool**. Each run needs <!--n new_plates-->18<!--/n--> new plates ([`mask-shop.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/mask-shop.md)) |
-| **Moving wafers** | $20–50M+ ceiling OHT tracks and matched FOUP load ports | **No ceiling OHT.** A single 6.8 m central aisle where operators with **AI dispatch tablets** push one 25-slot cassette, holding the whole <!--n wafers-->5<!--/n-->-wafer run, on a cart (Years 1–3), keeping the aisle ready for **cleanroom-shrouded mobile manipulators / humanoids** on night shifts (Years 3–5; [`lean-fab-strategy.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/lean-fab-strategy.md)) |
-| **Tool fleet & queueing** | Uniform vendor-matched machines run at 95%+ utilization (3–4 month queues) | **<!--n tools-->85<!--/n--> used tools of mixed age, with at least two in every group that cannot be mixed.** Tools for wafers that have met metal stay apart from tools for clean wafers. Spare tools mean the tool usually waits for the run, not the other way round. Nine runs in ten should arrive within <!--n p90_days-->29<!--/n--> days, if we keep spare parts ([evidence](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md)) |
+| **Moving wafers** | $20–50M+ ceiling OHT tracks and matched FOUP load ports | **No ceiling OHT.** A single 6.8 m central aisle where operators with **AI dispatch tablets** push one 25-slot cassette, holding the whole <!--n wafers-->10<!--/n-->-wafer run, on a cart (Years 1–3), keeping the aisle ready for **cleanroom-shrouded mobile manipulators / humanoids** on night shifts (Years 3–5; [`lean-fab-strategy.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/lean-fab-strategy.md)) |
+| **Tool fleet & queueing** | Uniform vendor-matched machines run at 95%+ utilization (3–4 month queues) | **<!--n tools-->85<!--/n--> used tools of mixed age, with at least two in every group that cannot be mixed.** Tools for wafers that have met metal stay apart from tools for clean wafers. Spare tools mean the tool usually waits for the run, not the other way round. Nine runs in ten should arrive within <!--n p90_days-->33<!--/n--> days, if we keep spare parts ([evidence](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md)) |
 | **Control & safety** | Closed OEM GUIs and monolithic legacy MES | **Open control plane + aftermarket telemetry ($10–15M line):** 20–50 Hz OES plasma fibers, post-matchbox RF V/I probes, foreline RGAs, pump MCSA clamps, and `secsgem` / KVM-OCR gateways feeding an on-prem Unified Namespace — **physically air-gapped from hardwired SEMI S2 PLC/EMO safety interlocks** ([`agent-architecture.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/agent-architecture.md)) |
 | **Mixed die sizes & scribing** | Uniform die pitch per wafer, or costly laser-dicing / stop-cut NRE for mixed MPWs | **Tartan half & quad sub-tiles (Bay 7):** splitting **whole reticle columns and rows** from `3.56 mm` full pitch to `1.78 mm` half-pitch mixes **full (`3.48×3.48 mm`), half (`1.70×3.48 mm`), and quad (`1.70×1.70 mm`) cells** on one wafer while keeping **100% of `80 µm` diamond-saw streets straight edge-to-edge** (zero stop-cuts) |
 | **Packaging & shipping** | Stops at wafer finish; 3–6 weeks at external probe + OSAT + freight | **Budgeted test, 0.1" COB carrier & courier wing (Bay 7, Bay 8 & Bay X, $5–15M capital line):** shared-padring KGD probe, straight tartan saw, **Chip-on-Board (COB) wire-bond & liquid glob-top onto universal `21×51 mm` 40-pin 0.1" castellated carriers**, 40-pin pogo-socket test, and QR-provenance ESD dry-pack courier shipping ([`subtile-carrier-plan.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/subtile-carrier-plan.md)) |
@@ -4431,7 +4448,7 @@ Modern 300 mm fabs use one giant ballroom because overhead hoists carry sealed F
 - **West inbound & cleanroom-vault wing (`Bay R` & `Bay S`):** Raw 200 mm silicon wafers, pre-coated 6025 quartz mask blanks, panelized `21 × 51 mm` castellated carrier PCBs, slurries, and replacement tool crates enter `Bay R`, shed cardboard in a two-stage HEPA/IPA wipe-down airlock, and stage in `Bay S` (`N₂` reticle library, `2–8 °C` resist/epoxy cold vault, and prime wafer + spare-part racks).
 - **Clean wafer & mask bays (`Bay 0` + `Bays 1–6`, ISO Class 5 with ISO Class 4 mini-environments in Litho and Mask Shop):** Operators — and later mobile robots — travel one straight central aisle where only clean wafer load ports and operator panels face the aisle.
 - **Rear service chases (ISO Class 6–7 behind bulkhead walls):** Roughing pipes, RF generators, gas sticks, heat exchangers, and vintage controller racks face the rear service chases so technicians can swap pumps or attach side-channel DAQ sensors without bringing particles into the wafer corridor.
-- **East KGD probe, tartan saw, COB packaging & outbound courier wing (`Bay 7`, `Bay 8` & `Bay X`, ISO Class 6 → ESD fulfillment):** Finished <!--n wafers-->5<!--/n-->-wafer cassettes step directly into shared-padring wafer sort and straight-through tartan dicing (`Bay 7`), pass verified Known-Good Dies across the spine into 0.1" castellated COB wire-bonding, glob-top cure, and 40-pin socket test (`Bay 8`), and seal into QR-labeled moisture-barrier bags at the East express courier dock (`Bay X`).
+- **East KGD probe, tartan saw, COB packaging & outbound courier wing (`Bay 7`, `Bay 8` & `Bay X`, ISO Class 6 → ESD fulfillment):** Finished <!--n wafers-->10<!--/n-->-wafer cassettes step directly into shared-padring wafer sort and straight-through tartan dicing (`Bay 7`), pass verified Known-Good Dies across the spine into 0.1" castellated COB wire-bonding, glob-top cure, and 40-pin socket test (`Bay 8`), and seal into QR-labeled moisture-barrier bags at the East express courier dock (`Bay X`).
 - **Lower sub-fab / utility spine (`B1` below the cleanroom waffle slab):** Dry and turbo backing pumps, double-contained toxic and bulk gas cabinets, point-of-use scrubbers, ultra-pure water (UPW) polishing, dual-temperature chillers, acid-waste neutralization, and the air-gapped on-prem Unified Namespace server cage sit beneath the wafer bays.
 
 ---
@@ -4574,7 +4591,7 @@ To test our floorplan against reality, pressing **`P`** in the 3D tour ([`univer
 
 A visitor walks down the central aisle once, from receiving (`Bay R`) to shipping (`Bay X`). **A run of wafers does not.** It returns to lithography (`Bay 2`) **<!--n exposures-->20<!--/n--> times**, and visits heating, implant, etch, deposition, cleaning, polishing and measurement in between. A <!--n volts-->3.3 V<!--/n--> run takes <!--n steps-->114<!--/n--> steps and <!--n plates-->19<!--/n--> plates, one of which we keep between runs ([process flow](https://github.com/universalfoundries/universalfoundries/blob/main/docs/process-flow.md)).
 
-Large foundries take 60–110 days in the wafer line alone, partly because their tools are nearly always busy and lots wait at each one. We keep spare tools and small runs instead. **The days below are averages from our simulation, and real tools have not proved them.** The day at each stop comes from the same simulated runs. Nine runs in ten should arrive within <!--n p90_days-->29<!--/n--> days, if we hold spare parts for the tools that break for weeks ([evidence](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md)).
+Large foundries take 60–110 days in the wafer line alone, partly because their tools are nearly always busy and lots wait at each one. We keep spare tools and small runs instead. **The days below are averages from our simulation, and real tools have not proved them.** The day at each stop comes from the same simulated runs. Nine runs in ten should arrive within <!--n p90_days-->33<!--/n--> days, if we hold spare parts for the tools that break for weeks ([evidence](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md)).
 
 <!-- tour:stops -->
 | Stop | When | Exposures | What happens |
@@ -4582,15 +4599,15 @@ Large foundries take 60–110 days in the wafer line alone, partly because their
 | **1** | Before the run · Inbound & Vaults | Stock ready | **Receiving Dock, Wipe-Down Airlock & N2 Reticle/Wafer Vaults.** Prime 200 mm wafers, pre-coated 6025 quartz blanks, and panelized 40-pin 0.1" castellated carrier PCBs arrive at Bay R, pass through the two-stage IPA wipe-down airlock, and stage in Bay S alongside N2-stored frozen reusable masks and 2–8 °C cold-vault DUV resists. |
 | **2** | Days 0–1 · Run closes | 0 of 20 | **Run Closes, Designs Checked and Tiled.** A run closes nearly every day, 360 times a year. Automatic checks take about a day while full (3.48×3.48 mm), half (1.70×3.48 mm), and quad (1.70×1.70 mm) projects pack onto one straight-scribe tartan grid, while excess ramp-up slots auto-fill with closed-loop mask-optimization (OPC/ILT) gauges, SPICE sweeps, and free open IP blocks. |
 | **3** | Days 1–2 · Plates | 18 new plates | **In-House $12–25M Mask Shop: Agentic OPC, SLX Write & Auto-Rewrite.** The pad plate comes from Bay S storage, and our Mycronic SLX writes the other 18. It writes first the plate the wafers need first, so work can start about half a day later while the rest follow. Dense serifs and SRAFs add no writing time. AI checks the inspection scans, and a bad plate is rewritten in about 45 minutes. |
-| **4** | Day 2 · Wafers start | 0 of 20 | **5-Wafer Launch & AI Tablet Dispatch (Zero OHT).** The whole run is 5 wafers in one 25-slot cassette: 130 chips of each full-size design before testing. Bay 5 marks each wafer with an ID, and an operator rolls the cassette down the central aisle on a cart. With so few wafers, no tool keeps the run long, and we need no ceiling tracks ($20–50M in a large fab). |
+| **4** | Day 2 · Wafers start | 0 of 20 | **10-Wafer Launch & AI Tablet Dispatch (Zero OHT).** The whole run is 10 wafers in one 25-slot cassette: 260 chips of each full-size design before testing. Bay 5 marks each wafer with an ID, and an operator rolls the cassette down the central aisle on a cart. With so few wafers, no tool keeps the run long, and we need no ceiling tracks ($20–50M in a large fab). |
 | **5** | Days 2–8 · Isolation and wells | 1–3 of 20 | **FEOL Wells, STI Planarization & Ultra-Clean Gate Oxide.** Wafers cycle through Bay 5 RCA pre-cleans, Bay 1 vertical quartz furnaces (part filled, because we do not wait for more wafers), Bay 5 STI CMP, and Bay 4 analyzer-magnet ion implanters — culminating in clean dry/wet thermal gate-oxide growth. |
 | **6** | Days 8–9 · Gate mask | 4 of 20 | **Gate Lithography in the Amber Bay.** Inside the 580 nm yellow room, a coat and develop track and a 248 nm KrF scanner print the transistor gates, 0.28 µm long for our first 3.3 V process, in 26 shots a wafer. We keep spare tools in every group, so the scanner usually waits for the run and not the other way round. |
-| **7** | Days 9–15 · Transistors and contacts | 5–10 of 20 | **Vacuum Cluster Etch, Open Telemetry & Salicide.** Cassettes pump down inside dual load locks on a Bay 3 cluster etcher while the central vacuum robot feeds ICP chambers. Toggle X-Ray (X) to see OES plasma fibers, post-matchbox RF V/I probes, and foreline RGAs streaming to the Unified Namespace — air-gapped from hardwired SEMI S2 safety interlocks. |
-| **8** | Days 15–23 · Wiring | 11–20 of 20 | **Re-Entrant Back-End Metallization (W Plugs, AlCu & CMP).** Now isolated onto back-end-dedicated tools, the lot loops through PECVD inter-metal oxides, Bay 5 rotary oxide/tungsten CMP, CVD WF6 via plugs, and PVD Ti/TiN/AlCu sputter stacks — finishing all 20 exposures without needing a separate 90 nm copper line. |
+| **7** | Days 9–16 · Transistors and contacts | 5–10 of 20 | **Vacuum Cluster Etch, Open Telemetry & Salicide.** Cassettes pump down inside dual load locks on a Bay 3 cluster etcher while the central vacuum robot feeds ICP chambers. Toggle X-Ray (X) to see OES plasma fibers, post-matchbox RF V/I probes, and foreline RGAs streaming to the Unified Namespace — air-gapped from hardwired SEMI S2 safety interlocks. |
+| **8** | Days 16–26 · Wiring | 11–20 of 20 | **Re-Entrant Back-End Metallization (W Plugs, AlCu & CMP).** Now isolated onto back-end-dedicated tools, the lot loops through PECVD inter-metal oxides, Bay 5 rotary oxide/tungsten CMP, CVD WF6 via plugs, and PVD Ti/TiN/AlCu sputter stacks — finishing all 20 exposures without needing a separate 90 nm copper line. |
 | **9** | Below the Slab · B1 | 24/7 Infrastructure | **Sub-Fab Reality Check: What AI Does Not Make Free.** Drop below the perforated slab: dry vacuum pumps under every vacuum tool, double-contained toxic gas cabinets ($12–36M), and water, power and waste treatment ($5–18M to refit in an existing building). Even if AI cuts staff 10× (189 to 19), the building, gas safety and tools still have to be paid for. |
-| **10** | Days 23–25 · Test and dice | All 20 done | **Shared-Padring KGD Probe & Tartan Straight-Through Saw.** Bay 6 logs PCM transistor curves; Bay 7 steps one shared probe card across full, half, and quad cells on all 5 wafers, mounts wafers on UV frame tape, and cuts straight edge-to-edge 3.56 mm & 1.78 mm tartan saw streets — zero stop-cuts, zero extra scribing cost. |
-| **11** | Optional · about 3 more days | Not in the 26 days | **0.1" Castellated COB Wire-Bond, Glob-Top & 40-Pin Socket Test.** Our 26-day average is for bare chips. Packaging adds about 3 days, and we have not tested that figure. Bay 8 picks only green KGDs onto panelized 21×51 mm 40-pin 0.1" castellated carrier PCBs (pre-fitted with system ESD/flash/oscillator), wire-bonds full, half, or quad padrings to the universal pinout, dispenses glob-top epoxy, singulates modules, and tests every part in a 40-pin pogo socket. |
-| **12** | Day 26 on average · Chips arrive | Nine in ten by day 29 | **ESD Dry-Pack, Outbound Courier Dock & Open Data Flywheel.** Bay X vacuum-seals carrier tubes, bare-die waffle packs, and SMT reels in dry packs with QR wafer-genealogy labels and dispatches via daily express courier. Spatial KGD maps, updated SPICE models, and verified free IP blocks publish openly while customer GDS stays private. |
+| **10** | Days 26–28 · Test and dice | All 20 done | **Shared-Padring KGD Probe & Tartan Straight-Through Saw.** Bay 6 logs PCM transistor curves; Bay 7 steps one shared probe card across full, half, and quad cells on all 10 wafers, mounts wafers on UV frame tape, and cuts straight edge-to-edge 3.56 mm & 1.78 mm tartan saw streets — zero stop-cuts, zero extra scribing cost. |
+| **11** | Optional · about 3 more days | Not in the 30 days | **0.1" Castellated COB Wire-Bond, Glob-Top & 40-Pin Socket Test.** Our 30-day average is for bare chips. Packaging adds about 3 days, and we have not tested that figure. Bay 8 picks only green KGDs onto panelized 21×51 mm 40-pin 0.1" castellated carrier PCBs (pre-fitted with system ESD/flash/oscillator), wire-bonds full, half, or quad padrings to the universal pinout, dispenses glob-top epoxy, singulates modules, and tests every part in a 40-pin pogo socket. |
+| **12** | Day 30 on average · Chips arrive | Nine in ten by day 33 | **ESD Dry-Pack, Outbound Courier Dock & Open Data Flywheel.** Bay X vacuum-seals carrier tubes, bare-die waffle packs, and SMT reels in dry packs with QR wafer-genealogy labels and dispatches via daily express courier. Spatial KGD maps, updated SPICE models, and verified free IP blocks publish openly while customer GDS stays private. |
 <!-- /tour -->
 
 > **What could make this wrong:** the days count bare chips, not packaged ones. They also assume a process that already works. The first runs will be slower while we learn.
@@ -4612,7 +4629,7 @@ Doing that safely relies on the three-step progression in [`agent-architecture.m
 | **1. Receiving Dock, Wipe-Down Airlock & N2 Reticle/Wafer Vaults** | OCR Certificate-of-Analysis parser + RFID 2–8 °C resist thaw-clock + N2 reticle-library lifecycle ledger | Links raw wafer/blank/resist batch IDs to final yield, stages the reusable pad mask (1 of 19 plates a run) and reorder reticles ($0 mask cost), and prevents expired consumables or predictive-spares stockouts. | Electromagnetic dual-door airlock interlocks, N2 O2-depletion monitors, and two-person EHS sign-off on hazardous chemicals. |
 | **2. Run Closes, Designs Checked and Tiled** | Open-PDK CI/CD (KLayout/Magic/Netgen) + Tartan straight-street packer + BoTorch OPC/SPICE Slot Planner | Collapses weeks of manual CAD review into <12 hrs overnight and turns unsold ramp-up slots into a high-throughput litho/OPC testbed calibrating Bay 0 masks to Bay 2's exact scanner lenses. | Customer tiles run only frozen silicon-validated OPC & deterministic DRC/MRC gates; experimental agent OPC/ILT stays sandboxed in unsold emerald slots. |
 | **3. In-House $12–25M Mask Shop: Agentic OPC, SLX Write & Auto-Rewrite** | Differentiable open OPC/ILT (calibrated on Bay 2 scanner data) + ViT/CNN AI ADC + Hopkins printability gate | Writes stepper-matched OPC/ILT at $0 extra raster write time, slashes MPW nuisance defect review 80–95%, and replaces a $1M FIB repair bottleneck with 45-min plate rewrite. | Deterministic MRC, CD, registration & aerial-image printability gates before any reticle crosses the Bay 0 -> Bay 2 pass-through. |
-| **4. 5-Wafer Launch & AI Tablet Dispatch (Zero OHT)** | Open SEMI T7 OCR genealogy + Event-Driven RL Q-Time Dispatcher (Infineon 2025 / Yeganeh 2026) -> Operator Tablets & Year 4 Humanoid gRPC API | Replaces $20–50M of rigid ceiling OHT with dynamic software routing across mismatched bays, enforcing strict clean-to-furnace Q-times and capturing task traces for night-shift robots. | Barcode/RFID cassette-to-tool recipe handshake blocks mis-loading a metal-contaminated cassette into an FEOL tool. |
+| **4. 10-Wafer Launch & AI Tablet Dispatch (Zero OHT)** | Open SEMI T7 OCR genealogy + Event-Driven RL Q-Time Dispatcher (Infineon 2025 / Yeganeh 2026) -> Operator Tablets & Year 4 Humanoid gRPC API | Replaces $20–50M of rigid ceiling OHT with dynamic software routing across mismatched bays, enforcing strict clean-to-furnace Q-times and capturing task traces for night-shift robots. | Barcode/RFID cassette-to-tool recipe handshake blocks mis-loading a metal-contaminated cassette into an FEOL tool. |
 | **5. FEOL Wells, STI Planarization & Ultra-Clean Gate Oxide** | Just-in-time RCA -> Furnace Q-time coordinator + 3-zone Arrhenius tube-trim R2R + Faraday implant dose logger | Eliminates native-oxide re-clean loops by synchronizing Bay 5 wet-bench unload with pre-stabilized Bay 1 quartz boats, while keeping gate-oxide thickness even through the boat. | Hardwired over-temp furnace contactors, pyrogenic H2/O2 torch interlocks, and 100+ kV implanter cages. |
 | **6. Gate Lithography in the Amber Bay** | Open secsgem cross-scanner overlay/focus R2R solver + PEB hotplate RTD tracking + open CD-SEM ViT pattern lock | Cuts test wafers sent ahead of the run, matches the 2 KrF and 2 i-line scanners to one another, and feeds gate CD forward to Bay 3 etch. | Dose/alignment offsets clamped to signed engineering envelopes; UV laser & TMAH track interlocks hardwired. |
 | **7. Vacuum Cluster Etch, Open Telemetry & Salicide** | 20–50 Hz viewport OES + inline post-matchbox RF V/I/phase DAQ + foreline RGA + BoTorch Bayesian recipe optimizer | Stops gate/spacer etch on exact chemical OES endpoint, catches RF micro-arcing or moisture leaks on wafer 1 (holding the run before the other wafers are lost), and cuts new recipe splits 2×–10×. | Air-gapped SEMI S2 hardware PLC retains absolute veto over Cl2/HBr gas valves, RF power, and vacuum slit valves. |
@@ -4694,8 +4711,8 @@ No veteran 200 mm integration, equipment, mask, or packaging engineer has audite
 | **Bay R**: Receiving Dock | Is our West-wing dock clearance and staging bay sized adequately to rig in replacement 200 mm cluster mainframes and implanters without disrupting ISO 5 corridor pressure? |
 | **Bay 5**: Wet & CMP | Do 5 wet benches (before metal 3 · after metal 2), 6 polishers (trench oxide 2 · oxide over metal 2 · tungsten 2) and 5 sorters, markers and scrubbers keep pre-gate cleans safe from slurry and metal? |
 | **Bay 4**: Films & Implant | Are 2 medium-current, 2 high-current and 2 high-energy implanters enough? And can the deposition tools here cover our whole flow with separate sets before and after metal? |
-| **Bay 6**: Metrology | Defect inspection runs at about 10 wafers an hour on 2 tools. How many of our 5 wafers should be checked, and how often, to learn quickly without slowing the run? |
-| **Bay 7**: Probe & Tartan Saw | With 80 µm straight saw streets on mixed 3.56 mm and 1.78 mm tartan pitches, does one dual-spindle 200 mm saw keep up with a 5-wafer run a day, including tape mounting and blade changes? |
+| **Bay 6**: Metrology | Defect inspection runs at about 10 wafers an hour on 2 tools. How many of our 10 wafers should be checked, and how often, to learn quickly without slowing the run? |
+| **Bay 7**: Probe & Tartan Saw | With 80 µm straight saw streets on mixed 3.56 mm and 1.78 mm tartan pitches, does one dual-spindle 200 mm saw keep up with a 10-wafer run a day, including tape mounting and blade changes? |
 | **Bay X**: Pack & Shipping | For 40-pin 21×51 mm castellated modules supplied to PCB assembly houses as well as breadboard users, should standard carrier-tape reel or JEDEC matrix tray be our automated default? |
 <!-- /tour -->
 
@@ -4713,7 +4730,7 @@ We also have four questions that no single bay answers:
 
 # Open Fab Budget: What It Costs and What It Buys
 
-> **Status: Draft (updated 25 December 2026).** One budget for the open fab, from [`models/public_fab_budget.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/public_fab_budget.py). **The plan is now an 85-tool, 180 nm fab in an existing cleanroom,** running up to 360 five-wafer runs a year ([`small-fab-evidence.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md), [`used-tool-fab.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/used-tool-fab.md)), not a 5,000-wafer fab we buy. These are planning ranges, not quotes. Over 80% of the capital is our own estimate, with no quotes behind it. Starting runs are 5 wafers of 3.3 V chips (about 73 good full-tile chips per slot), and customers get every good chip.
+> **Status: Draft (updated 25 December 2026).** One budget for the open fab, from [`models/public_fab_budget.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/public_fab_budget.py). **The plan is now an 85-tool, 180 nm fab in an existing cleanroom,** running up to 360 ten-wafer runs a year ([`speed-curve.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/speed-curve.md), [`small-fab-evidence.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md), [`used-tool-fab.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/used-tool-fab.md)), not a 5,000-wafer fab we buy. These are planning ranges, not quotes. Over 80% of the capital is our own estimate, with no quotes behind it. Starting runs are 10 wafers of 3.3 V chips (about 149 good full-tile chips per slot), and customers get every good chip.
 
 ## What we found
 
@@ -4722,7 +4739,7 @@ Universal Foundries is a nonprofit. We treat yearly support as funding for a pub
 1. **Opening the fab in an existing cleanroom takes about $213–671M in Southeast Asia** at today's staffing and speed, including part of the running costs during a three- to five-year refit. If AI cuts staff and build time tenfold, that falls to [about $170–519M](https://github.com/universalfoundries/universalfoundries/blob/main/docs/used-tool-fab.md). Building a new cleanroom instead would cost **$297–895M** ($240–713M with 10× AI).
 2. **Running the fab takes about $27–47M a year in Southeast Asia** (about $29–49M of net support in year 1 while early weekly runs fly partly empty), or **$20–40M** with the tenfold AI gain. That includes replacing old tools and the people who publish data and support contributors.
 3. **Location matters.** The base running cost is at least $23M a year in Southeast Asia, $31M in Japan, $38M in Western Europe and $50M in the United States, before those extras.
-4. **Demand sets the value for money.** Yearly support per design ranges from about **$2,600 to $61,000** ($8,900 to $230,000 including opening cost over five years).
+4. **Demand sets the value for money.** Yearly support per design ranges from about **$2,700 to $61,000** ($9,000 to $230,000 including opening cost over five years).
 
 ## Money to open
 
@@ -4739,7 +4756,7 @@ Universal Foundries is a nonprofit. We treat yearly support as funding for a pub
 | **Capital** | **167** | **507** | |
 | **With running costs before opening, Southeast Asia** | **213** | **671** | |
 
-**This budget is for 85 tools and one mask writer in an existing cleanroom.** In our [evidence-checked simulation](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md), those 85 tools bring nine 3.3 V runs in ten back within 29 days — provided we hold extra spare parts or donor machines on site so long outages last a week instead of three. Those extra spares are not priced yet; without them, meeting the 30-day goal takes 91 tools ($218–690M to open).
+**This budget is for 85 tools and one mask writer in an existing cleanroom.** In our [evidence-checked simulation](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md), those 85 tools bring nine 5-wafer express runs in ten back within 30 days, and [standard 10-wafer runs](https://github.com/universalfoundries/universalfoundries/blob/main/docs/speed-curve.md) by day 33 — provided we hold extra spare parts or donor machines on site so long outages last a week instead of three. Those extra spares are not priced yet; without them, meeting the 30-day goal takes 91 tools ($218–690M to open).
 
 **Building a new cleanroom instead would raise this to $297–895M** ($237–698M of capital), so finding an existing cleanroom saves about $84–224M.
 
@@ -4755,21 +4772,21 @@ The earlier plan was to buy a running 5,000-wafer fab for $70–100M, which we p
 | Western Europe | 38 | 42–62 |
 | United States | 50 | 54–74 |
 
-The base is the low end. It assumes **189 operating staff** from our [role-by-role count](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-staffing.md) for 85 tools running 360 five-wafer runs a year, plus the open-data team ($2–4M) and tool replacement ($2–5M), and the same non-staff cost everywhere outside the US. Energy prices and local rules would change that.
+The base is the low end. It assumes **189 operating staff** from our [role-by-role count](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-staffing.md) for 85 tools running 360 ten-wafer runs a year, plus the open-data team ($2–4M) and tool replacement ($2–5M), and the same non-staff cost everywhere outside the US. Energy prices and local rules would change that.
 
 ## The whole ask
 
-Opening plus five operating years, $M, after income from chips. "Full demand" is the shuttle ramp in [`ownership-and-early-loading.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/ownership-and-early-loading.md), capped at **360 five-wafer runs a year** (the 30-day limit of our 85-tool wafer line; one mask writer can supply up to 416 runs of 3.3 V chips at 18 new plates a run, or 326 runs with every voltage).
+Opening plus five operating years, $M, after income from chips. "Full demand" is the shuttle ramp in [`ownership-and-early-loading.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/ownership-and-early-loading.md), capped at **360 runs a year** (what our 85-tool wafer line is sized for; one mask writer can supply up to 416 runs of 3.3 V chips at 18 new plates a run, or 326 runs with every voltage).
 
 | Location | Full demand | Half | A quarter | A tenth |
 |---|---:|---:|---:|---:|
-| Southeast Asia | 302–862 | 326–886 | 343–903 | 353–913 |
-| Taiwan | 340–913 | 364–938 | 381–955 | 391–965 |
-| Japan | 363–944 | 387–969 | 404–986 | 414–996 |
-| Western Europe | 410–1,009 | 435–1,033 | 452–1,050 | 462–1,061 |
-| United States | 487–1,108 | 512–1,133 | 529–1,150 | 539–1,160 |
+| Southeast Asia | 304–864 | 328–888 | 344–904 | 354–914 |
+| Taiwan | 342–916 | 366–939 | 382–956 | 392–965 |
+| Japan | 365–947 | 389–970 | 405–987 | 415–996 |
+| Western Europe | 413–1,011 | 436–1,035 | 453–1,051 | 462–1,061 |
+| United States | 490–1,111 | 513–1,134 | 530–1,151 | 539–1,160 |
 
-With a tenfold AI gain in staff and build time, the five-year ask in Southeast Asia falls to **$229–675M** at full demand and **$277–727M** at a tenth ($279–732M and $331–783M in the US).
+With a tenfold AI gain in staff and build time, the five-year ask in Southeast Asia falls to **$230–678M** at full demand and **$277–727M** at a tenth ($282–734M and $331–784M in the US).
 
 **The total moves little with demand,** because most of the cost is having a fab at all. What changes is how many people it serves.
 
@@ -4779,10 +4796,10 @@ Southeast Asia, existing cleanroom, first five operating years:
 
 | Demand | Paid designs | Open tiles | Yearly support per design | With opening cost |
 |---|---:|---:|---:|---:|
-| Full | 33,924 | 15,516 | $2,600–5,600 | $8,900–25,400 |
-| Half | 19,902 | 9,018 | $5,700–10,800 | $16,400–44,500 |
-| A quarter | 9,951 | 4,509 | $13,100–23,300 | $34,500–90,800 |
-| A tenth | 3,969 | 1,791 | $35,400–61,000 | $89,000–230,100 |
+| Full | 33,924 | 15,516 | $2,700–5,700 | $9,000–25,500 |
+| Half | 19,902 | 9,018 | $5,800–10,900 | $16,500–44,600 |
+| A quarter | 9,951 | 4,509 | $13,200–23,400 | $34,600–90,900 |
+| A tenth | 3,969 | 1,791 | $35,500–61,000 | $89,100–230,200 |
 
 Open tiles are slots left for experiments and circuit blocks. They exclude the three process monitors on each run.
 
@@ -4792,7 +4809,7 @@ Open tiles are slots left for experiments and circuit blocks. They exclude the t
 
 **No income from production orders is counted.** Shared runs keep the 85-tool line busy enough that we plan for larger production orders to go to a partner fab.
 
-**These figures assume 5-wafer runs sell at the old prices.** A $2,500 design now gets about 73 chips instead of about 760 ([`maker-demand.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/maker-demand.md)). If fewer people buy at that price, we need more support.
+**These figures assume 10-wafer runs sell at the old prices.** A $2,500 design now gets about 149 chips instead of about 760 ([`maker-demand.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/maker-demand.md)). If fewer people buy at that price, we need more support.
 
 **Full demand is optimistic.** It averages about 6,800 full-size designs a year. Our fastest growth case in [`maker-demand.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/maker-demand.md) averages about 4,600.
 
@@ -4810,7 +4827,7 @@ We have no measured value for what open recipes and data save other people, how 
 4. **A survey of open design kit users:** what they used, and what it saved them. The [first look](https://github.com/universalfoundries/universalfoundries/blob/main/docs/public-value-evidence.md) found many designs but few published measurements.
 
 ```bash
-python3 models/public_fab_budget.py              # the plan: 85 used tools, up to 360 five-wafer runs a year
+python3 models/public_fab_budget.py              # the plan: 85 used tools, up to 360 ten-wafer runs a year
 python3 models/public_fab_budget.py --speedup 10 # AI cuts staff and build time tenfold
 python3 models/public_fab_budget.py --buy-5000   # the earlier 5,000-wafer bought-fab plan
 ```
@@ -4822,7 +4839,7 @@ python3 models/public_fab_budget.py --buy-5000   # the earlier 5,000-wafer bough
 
 # Who Could Fill the Fab
 
-> **Status: Draft (updated 25 December 2026 for the 85-tool, 5-wafer plan).** Demand for the open fab in the years it would operate, from [`models/maker_demand.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/maker_demand.py). This is a projection from a short record, not a forecast. Several inputs are guesses and are marked below.
+> **Status: Draft (updated 25 December 2026 for the 85-tool plan with 10-wafer runs).** Demand for the open fab in the years it would operate, from [`models/maker_demand.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/maker_demand.py). This is a projection from a short record, not a forecast. Several inputs are guesses and are marked below.
 
 ## Why we changed the question
 
@@ -4834,9 +4851,9 @@ AI is lowering the skill barrier. As design gets easier, making the chip becomes
 
 1. **It takes very few people.** Our plan averages about 6,800 full-size designs a year over five years (capped at 360 runs in year 5). One person in a million worldwide, making one design a year, would more than cover it. **The plan is above all four growth cases below,** whose averages run from about 400 to 4,600.
 2. **Growth matters more than anything else.** If small designs keep growing at their three-year average, we need about 355 runs in 2034, just within the 360 our 85-tool line is sized to make. At the slowest rate seen, we need 29.
-3. **A busy fab still needs support, though 5-wafer runs cut the shortfall.** Most new makers want small, cheap chips, which we would sell close to cost, while full-tile designs on 5-wafer runs cost us much less in wafers and masks than 50-wafer runs did. Low-end yearly support in Southeast Asia falls from $27M in 2030 to $10M a year in 2034 on the three-year average, not to zero.
-4. **The value for money becomes very good.** On that path, support per design of any size falls from about $780 in 2030 to about $37 in 2034.
-5. **The fab could fill by 2033.** Our 85-tool wafer line is sized for 360 five-wafer runs a year (and one mask writer can supply up to 416 runs of 3.3 V chips at 18 new plates a run). If growth continues at the latest rate, we pass 360 runs in 2033.
+3. **A busy fab still needs support, though small runs cut the shortfall.** Most new makers want small, cheap chips, which we would sell close to cost, while full-tile designs on 10-wafer runs cost us much less in wafers and masks than 50-wafer runs did. Low-end yearly support in Southeast Asia falls from $27M in 2030 to $11M a year in 2034 on the three-year average, not to zero.
+4. **The value for money becomes very good.** On that path, support per design of any size falls from about $780 in 2030 to about $41 in 2034.
+5. **The fab could fill by 2033.** Our 85-tool wafer line is sized for 360 runs a year (and one mask writer can supply up to 416 runs of 3.3 V chips at 18 new plates a run). If growth continues at the latest rate, we pass 360 runs in 2033.
 
 ## How few people it takes
 
@@ -4872,24 +4889,40 @@ What that means for the fab:
 |---|---:|---:|---:|---:|
 | Slowest year seen | 11 | 29 | 600 | $28M |
 | Its own 2027 forecast | 20 | 88 | 1,800 | $25M |
-| Three-year average | 45 | 355 | 7,300 | $10M |
-| Latest year | 81 | 643, over the 360 limit | 13,200 wanted, about 7,400 made | $10M |
+| Three-year average | 45 | 355 | 7,300 | $11M |
+| Latest year | 81 | 643, over the 360 limit | 13,200 wanted, about 7,400 made | $11M |
 
 Support is the low end for Southeast Asia ($27M base running cost before income) and leaves out income from production orders. We assume weekly runs even when they are not full, to protect turnaround.
 
 ## What each group would buy
 
-On 5-wafer runs of 3.3 V chips (18 new plates a run, [`chip_offers.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/chip_offers.py)):
+On standard 10-wafer runs of 3.3 V chips (18 new plates a run, [`chip_offers.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/chip_offers.py)):
 
 | Offer | Price | What they get | Our direct cost |
 |---|---:|---|---:|
-| Small design | $100 | One shared chip on a board, with a demo board | about $86 |
-| Quarter tile | $500 | 100 tested bare chips of their own (109 if all good chips ship) | about $350 |
-| Full tile | $2,500 | About 73 tested bare chips early on, 100 at 80% yield | about $694 |
+| Small design | $100 | One shared chip on a board, with a demo board | about $87 |
+| Quarter tile | $500 | 100 tested bare chips of their own (221 if all good chips ship) | about $365 |
+| Full tile | $2,500 | About 149 tested bare chips early on, 203 at 80% yield | about $768 |
 
 Direct costs cover wafers, masks, probing, dicing and delivery at 70% slot fill, before the cost of running the fab ([`small-fab-evidence.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md); underlying die and board math in [`cost-per-die.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/cost-per-die.md)).
 
-**The biggest untested guess here is the price.** The same $2,500 used to buy about 760 chips from a 50-wafer run. It now buys about 73, or roughly $34 a chip instead of $3. We assume people will pay that for speed, and we use the same demand as before. If they do not, income falls and the support figures above are too low. [Runs of 10 wafers](https://github.com/universalfoundries/universalfoundries/blob/main/docs/speed-curve.md) would give about 149 chips for nearly the same cost, about three days later.
+**The biggest untested guess here is the price.** The same $2,500 used to buy about 760 chips from a 50-wafer run. It now buys about 149, or roughly $17 a chip instead of $3. We assume people will pay that for speed, and we use the same demand as before. If they do not, income falls and the support figures above are too low.
+
+### A first, very small poll
+
+On 25 December 2026 we asked wafer.space's community: "You have a finished 180nm design. Which would you buy?" With two days still to run, and leaving out our own vote, five people had answered:
+
+| Choice | Votes |
+|---|---:|
+| $2,500: about 73 chips in 30 days | 0 |
+| **$2,500: about 150 chips in 33 days** | **3** |
+| $2,500: about 380 chips in 50 days | 0 |
+| None: too expensive | 2 |
+| None: I'd need more chips than this | 0 |
+
+- **It fits our choice of 10-wafer standard runs,** but five answers from one friendly group prove nothing. Our own vote was visible first, which may have swayed others.
+- **Two of the five would not pay $2,500.** That is as important as the winner. Smaller designs at $100 and $500 were not on the poll.
+- **Nobody was asked to pay.** Saying yes in a poll is easier than ordering.
 
 ## The guesses that matter
 
@@ -4908,7 +4941,7 @@ Only the last has evidence behind it: wafer.space's second run had 54 whole-die 
 ## What this changes
 
 - **Lead with small and quarter-size chips.** They bring in people. Full-size designs bring in most of the income.
-- **Leave room to grow.** One mask writer covers all 360 five-wafer runs of 3.3 V chips (up to 416 runs a year, or 326 runs if every run uses all 23 new plates of the all-voltage flow). Going past 360 runs needs more wafer tools, and going past 416 also needs a second mask writer ($3–9M). The ramp in [`ownership-and-early-loading.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/ownership-and-early-loading.md) reaches 500 runs in year 5; the budget caps our 85-tool line at 360.
+- **Leave room to grow.** One mask writer covers all 360 runs of 3.3 V chips (up to 416 runs a year, or 326 runs if every run uses all 23 new plates of the all-voltage flow). Going past 360 runs needs more wafer tools, and going past 416 also needs a second mask writer ($3–9M). The ramp in [`ownership-and-early-loading.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/ownership-and-early-loading.md) reaches 500 runs in year 5; the budget caps our 85-tool line at 360.
 - **Keep asking for lasting support.** AI-driven demand would make the fab far more useful and cut net support substantially, without making a 30-day open research line pay for its own opening cost at these prices.
 
 ## Limits
@@ -4933,7 +4966,7 @@ python3 models/maker_demand.py
 
 # Public Value: What the Evidence Shows So Far
 
-> **Status: Draft (updated 25 December 2026).** What open chip design kits have produced, how other fields value open data, and how many people would need to use ours. The calculation is in [`models/public_fab_budget.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/public_fab_budget.py), section 8, for the 85-tool, 5-wafer plan. Literature counts were taken on 22 December 2026.
+> **Status: Draft (updated 25 December 2026).** What open chip design kits have produced, how other fields value open data, and how many people would need to use ours. The calculation is in [`models/public_fab_budget.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/public_fab_budget.py), section 8, for the 85-tool plan with 10-wafer runs. Literature counts were taken on 22 December 2026.
 
 ## What we found
 
@@ -4979,10 +5012,10 @@ We count each paid design at $9,762, its cost on bought wafers ([`demand-test.md
 
 | Demand | Designs a year | Data users needed to cover yearly support | With opening cost spread over 20 years |
 |---|---:|---:|---:|
-| Full | 6,785 | 0 | 0–2,100 |
-| Half | 3,980 | 0–1,600 | 0–14,600 |
-| A quarter | 1,990 | 1,500–10,500 | 3,800–23,500 |
-| A tenth | 794 | 4,500–15,800 | 6,900–28,800 |
+| Full | 6,785 | 0 | 0–2,300 |
+| Half | 3,980 | 0–1,700 | 0–14,800 |
+| A quarter | 1,990 | 1,500–10,500 | 3,900–23,600 |
+| A tenth | 794 | 4,500–15,800 | 6,900–28,900 |
 
 **Read the zeros with care.** $9,762 is what the design would cost elsewhere, not what a designer would pay. Many designs would not happen at that price, so this probably overstates the value of access.
 
@@ -5183,7 +5216,7 @@ Korean press puts the Samsung sale at several tens of billions of won for about 
 
 > **Status: Draft (25 December 2026).** The answers that would change [our plan](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md) most, for anyone who has run or maintained a 200 mm line. Rough numbers from memory are welcome. Please share only public or general experience: nothing confidential, under NDA or export-controlled ([`SCOPE.md`](https://github.com/universalfoundries/universalfoundries/blob/main/SCOPE.md)).
 
-**The plan in brief:** a nonprofit, open 180 nm fab built from about 85 used 200 mm tools in an existing cleanroom ([`small-fab-evidence.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md), [`used-tool-fab.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/used-tool-fab.md)). It would run up to 360 shared runs of 5 wafers a year — starting with 3.3 V chips, promising 60 days first and aiming for 30. The [second-draft flow](https://github.com/universalfoundries/universalfoundries/blob/main/docs/process-flow.md) has 130 steps, 25 exposures and five aluminum metal layers (114 steps and 20 exposures for 3.3 V only). Questions Q1 to Q8 also cite our earlier [90- to 111-tool, 50-wafer study](https://github.com/universalfoundries/universalfoundries/blob/main/docs/optimized-plan.md), which tests the same tool groups under heavier load.
+**The plan in brief:** a nonprofit, open 180 nm fab built from about 85 used 200 mm tools in an existing cleanroom ([`small-fab-evidence.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md), [`used-tool-fab.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/used-tool-fab.md)). It would run up to 360 shared runs a year, of 10 wafers or 5 for express, — starting with 3.3 V chips, promising 60 days first and aiming for 30. The [second-draft flow](https://github.com/universalfoundries/universalfoundries/blob/main/docs/process-flow.md) has 130 steps, 25 exposures and five aluminum metal layers (114 steps and 20 exposures for 3.3 V only). Questions Q1 to Q8 also cite our earlier [90- to 111-tool, 50-wafer study](https://github.com/universalfoundries/universalfoundries/blob/main/docs/optimized-plan.md), which tests the same tool groups under heavier load.
 
 **The question we most want answered:** how often is an old tool down for more than a week, and which part usually causes it? Our [latest evidence](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md) says this could decide the plan.
 
@@ -5221,7 +5254,7 @@ Korean press puts the Samsung sale at several tens of billions of won for about 
 
 ## Small, fast runs
 
-These are for our newer goal: [50 chips in 30 days](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fifty-chips-thirty-days.md), in runs of 5 wafers.
+These are for our newer goal: [50 chips in 30 days](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fifty-chips-thirty-days.md), in runs of 5 wafers, which are now our express option. Standard runs are [10 wafers](https://github.com/universalfoundries/universalfoundries/blob/main/docs/speed-curve.md).
 
 **Q13. How long does a 5-wafer lot tie up each kind of tool before and after its wafers run?** Count loading, pumping down, recipe changes and first-wafer checks. We assume 15 minutes everywhere. At 30, our nine-in-ten time grows from 24 days to 28.
 
@@ -6087,7 +6120,7 @@ Includes 1 day of checks and 5 of test and packaging; 24 layers. No queue is inc
 ## E9. The Plan: Small Fab from Used Tools
 
 ```text
-=== Building from Used 200 mm Tools: 85 Tools, 360 Runs of 5 Wafers a Year, 180 nm, Southeast Asia ===
+=== Building from Used 200 mm Tools: 85 Tools, 360 Runs of 10 Wafers a Year, 180 nm, Southeast Asia ===
                                                  85-tool  82-ref
 KrF scanner                                            2       3
 i-line scanner, full field                             2       2
@@ -6576,7 +6609,7 @@ Middle case, change in staff from one change at a time:
 
 ```text
 === Open Fab as a Public Good: Budget and What It Buys ($M) ===
-Up to 360 runs of 5 wafers a year (150 customer wafers a month)
+Up to 360 runs of 10 wafers a year (300 customer wafers a month)
 
 --- 1. Capital to Open (* = our guess, no source yet) ---
 Cleanroom and used tools*                     72     231
@@ -6607,25 +6640,25 @@ United States          265-785
 
 --- 4. Yearly Support, Southeast Asia, Operating Years 1-5 ---
 Demand vs plan         Y1       Y2       Y3       Y4       Y5   Five years
-100%                29-49    27-47    19-39    11-32     3-23       89-190
-50%                 29-50    28-48    24-44    21-41    11-32      113-215
-25%                 29-50    29-49    27-47    25-45    21-41      130-232
+100%                29-49    27-47    19-40    12-32     4-24       91-193
+50%                 29-50    28-48    24-44    21-41    12-32      115-216
+25%                 29-50    29-49    27-47    25-45    21-41      131-233
 10%                 30-50    29-50    28-49    28-48    26-46      141-242
 
 --- 5. Whole Ask: Opening Plus Five Operating Years ---
 Location              100% demand     50% demand     25% demand     10% demand
-Southeast Asia            302-862        326-886        343-903        353-913
-Taiwan                    340-913        364-938        381-955        391-965
-Japan                     363-944        387-969        404-986        414-996
-Western Europe          410-1,009      435-1,033      452-1,050      462-1,061
-United States           487-1,108      512-1,133      529-1,150      539-1,160
+Southeast Asia            304-864        328-888        344-904        354-914
+Taiwan                    342-916        366-939        382-956        392-965
+Japan                     365-947        389-970        405-987        415-996
+Western Europe          413-1,011      436-1,035      453-1,051      462-1,061
+United States           490-1,111      513-1,134      530-1,151      539-1,160
 
 --- 6. What It Buys in Five Operating Years, Southeast Asia ---
 Demand      Paid designs  Open tiles   Yearly support per design   With opening cost
-100%              33,924      15,516                $2,620-5,608       $8,890-25,402
-50%               19,902       9,018               $5,693-10,787      $16,381-44,526
-25%                9,951       4,509              $13,114-23,301      $34,489-90,780
-10%                3,969       1,791              $35,414-60,955     $89,005-230,136
+100%              33,924      15,516                $2,695-5,683       $8,965-25,477
+50%               19,902       9,018               $5,768-10,862      $16,456-44,601
+25%                9,951       4,509              $13,189-23,376      $34,564-90,855
+10%                3,969       1,791              $35,489-61,029     $89,080-230,211
 
 --- 7. Design Tries a Year for One Team ---
 Today, 6-13 months, quarterly runs: 0.8-1.4
@@ -6635,17 +6668,17 @@ Today, 6-13 months, quarterly runs: 0.8-1.4
 --- 8. Users of Open Data Needed Each Year to Justify the Support, Southeast Asia ---
 Counts each paid design at $9,762 and each data user at $2,573-4,500 a year.
 Demand       Yearly support only   With opening cost
-100%                         0-0             0-2,096
-50%                      0-1,586            0-14,634
-25%                 1,482-10,472        3,846-23,521
-10%                 4,525-15,794        6,888-28,842
+100%                         0-0             0-2,293
+50%                      0-1,701            0-14,750
+25%                 1,516-10,530        3,879-23,579
+10%                 4,538-15,817        6,902-28,865
 ```
 
 ## E11. Open Fab Budget with a Tenfold AI Gain
 
 ```text
 === Open Fab as a Public Good: Budget and What It Buys ($M) ===
-Up to 360 runs of 5 wafers a year (150 customer wafers a month)
+Up to 360 runs of 10 wafers a year (300 customer wafers a month)
 
 --- 1. Capital to Open (* = our guess, no source yet) ---
 Cleanroom and used tools*                     72     231
@@ -6676,25 +6709,25 @@ United States          172-523
 
 --- 4. Yearly Support, Southeast Asia, Operating Years 1-5 ---
 Demand vs plan         Y1       Y2       Y3       Y4       Y5   Five years
-100%                22-43    20-40    12-32     4-25     0-16       59-156
-50%                 23-43    21-42    17-37    14-34     4-25       79-181
-25%                 23-43    22-42    20-40    18-38    14-34       96-198
+100%                22-43    20-40    12-33     5-25     0-17       60-159
+50%                 23-43    21-42    17-38    14-35     5-25       81-182
+25%                 23-43    22-42    20-40    18-38    14-35       97-199
 10%                 23-43    22-43    22-42    21-41    19-39      107-208
 
 --- 5. Whole Ask: Opening Plus Five Operating Years ---
 Location              100% demand     50% demand     25% demand     10% demand
-Southeast Asia            229-675        249-700        267-717        277-727
-Taiwan                    231-678        252-703        269-720        279-730
-Japan                     232-680        254-705        271-722        281-732
-Western Europe            235-684        257-708        274-725        285-735
-United States             279-732        304-756        321-773        331-783
+Southeast Asia            230-678        251-701        267-718        277-727
+Taiwan                    233-681        254-704        270-721        280-730
+Japan                     234-683        255-706        272-722        281-732
+Western Europe            237-686        259-710        275-726        285-736
+United States             282-734        305-758        322-774        331-784
 
 --- 6. What It Buys in Five Operating Years, Southeast Asia ---
 Demand      Paid designs  Open tiles   Yearly support per design   With opening cost
-100%              33,924      15,516                $1,732-4,605       $6,746-19,911
-50%               19,902       9,018                $3,983-9,077      $12,529-35,167
-25%                9,951       4,509               $9,694-19,881      $26,786-72,062
-10%                3,969       1,791              $26,840-52,381     $69,692-183,206
+100%              33,924      15,516                $1,774-4,680       $6,788-19,986
+50%               19,902       9,018                $4,058-9,152      $12,604-35,242
+25%                9,951       4,509               $9,769-19,956      $26,861-72,136
+10%                3,969       1,791              $26,915-52,456     $69,767-183,281
 
 --- 7. Design Tries a Year for One Team ---
 Today, 6-13 months, quarterly runs: 0.8-1.4
@@ -6705,9 +6738,9 @@ Today, 6-13 months, quarterly runs: 0.8-1.4
 Counts each paid design at $9,762 and each data user at $2,573-4,500 a year.
 Demand       Yearly support only   With opening cost
 100%                         0-0                 0-0
-50%                          0-0             0-9,031
-25%                      0-7,827        1,860-17,917
-10%                 3,013-13,148        4,902-23,239
+50%                          0-0             0-9,147
+25%                      3-7,885        1,893-17,975
+10%                 3,026-13,171        4,916-23,262
 ```
 
 ## E12. Demand from the Top Down
@@ -6744,17 +6777,17 @@ Latest year (2.18x a year)                81       160       291      466*      
 
 --- 5. Yearly Support, Southeast Asia, Low End, $M ---
 Growth case                             2030      2031      2032      2033      2034
-Slowest year seen (1.29x a year)          29        29        29        29        28
+Slowest year seen (1.29x a year)          30        29        29        29        28
 Its own 2027 forecast (1.49x a year)        29        28        27        26        25
-Three-year average (1.86x a year)         27        25        22        17        10
-Latest year (2.18x a year)                25        21        14        10        10
+Three-year average (1.86x a year)         27        25        23        18        11
+Latest year (2.18x a year)                25        22        15        11        11
 
 --- 6. Support per Design of Any Size ---
 Growth case                             2030      2031      2032      2033      2034
-Slowest year seen (1.29x a year)      $3,546    $2,742    $2,117    $1,632    $1,256
-Its own 2027 forecast (1.49x a year)    $1,959    $1,299      $856      $561      $365
-Three-year average (1.86x a year)       $779      $402      $207       $96       $37
-Latest year (2.18x a year)              $399      $171       $61       $35       $35
+Slowest year seen (1.29x a year)      $3,561    $2,753    $2,126    $1,640    $1,262
+Its own 2027 forecast (1.49x a year)    $1,968    $1,305      $860      $564      $369
+Three-year average (1.86x a year)       $783      $406      $211      $100       $41
+Latest year (2.18x a year)              $402      $174       $65       $39       $39
 
 --- 7. What Moves the Answer (runs needed in the last year, three-year average growth) ---
 As modeled                                       355
@@ -6768,23 +6801,23 @@ Growth stops at 0.1% / 5% of the group      82 / 503
 ## E13. Three Chip Offers
 
 ```text
-=== Three Chip Offers, 5-Wafer Runs at 180 nm (18 new plates) ===
+=== Three Chip Offers, 10-Wafer Runs at 180 nm (18 new plates) ===
 Offer                                          Price   Chips  Direct cost  Left over  Price a chip
-Full tile, all good chips, bare               $2,500      73         $694     $1,806        $34.25
-Full tile, all good chips, mature yield       $2,500     100         $696     $1,804        $25.00
-Quarter tile, bare                              $500     100         $350       $150         $5.00
-Quarter tile, packaged                          $500      10         $401        $99        $50.00
-Quarter tile, packaged                          $500     100         $580       $-80         $5.00
-Quarter tile, all good chips, bare              $500     109         $352       $148         $4.59
-Small design, with demo board                   $100       1          $86        $14       $100.00
-Small design, chip on small board               $100       1          $46        $54       $100.00
+Full tile, all good chips, bare               $2,500     149         $768     $1,732        $16.78
+Full tile, all good chips, mature yield       $2,500     203         $772     $1,728        $12.32
+Quarter tile, bare                              $500     100         $365       $135         $5.00
+Quarter tile, packaged                          $500      10         $415        $85        $50.00
+Quarter tile, packaged                          $500     100         $595       $-95         $5.00
+Quarter tile, all good chips, bare              $500     221         $384       $116         $2.26
+Small design, with demo board                   $100       1          $87        $13       $100.00
+Small design, chip on small board               $100       1          $47        $53       $100.00
 
 Small design, direct cost by how many designs share the chip:
 Designs sharing     With demo board  Small board only
-20                             $117               $77
-40                              $99               $59
+20                             $120               $80
+40                             $101               $61
 80                              $91               $51
-158                             $86               $46
+158                             $87               $47
 300                             $84               $44
 ```
 

@@ -16,12 +16,12 @@ from fab_tour_plan import PLAN, chosen
 from fast_fab import FILLS, QUICK, change, line_for, slot_cost, yearly
 from process_flow import load as load_flow
 from process_flow import plates
-from safer_fab import EXTRA, HOLDS, REPAIR_HOURS, SETUP_HOURS, SPARES, ready
+from safer_fab import EXTRA, HOLDS, OUTAGES, REPAIR_HOURS, SETUP_HOURS, SPARES, ready
 from voltage_menu import kept, options
 
 SIZES, RATES = (5, 10, 15, 20, 25, 50), (360, 180)
 CASSETTE = 25  # larger runs travel as two lots
-STANDARD, EXPRESS = 10, 5  # wafers
+STANDARD, EXPRESS = PLAN["wafers"], PLAN["express"]
 SHARES = (0.1, 0.25, 0.5)  # of runs that are express
 SIM = {"reps": 16, "years": 1.5}
 
@@ -36,6 +36,13 @@ def mix(share: float, first: bool, show: int, pools: Counts, runs: int = PLAN["r
     """Standard and express runs in one line. show is 0 for the standard runs' days and 1 for the express runs'."""
     skip = tuple(options(load_flow())[QUICK])
     return case(STANDARD, runs, pools, menu=[(1 - share, skip), (share, skip)], sizes=[STANDARD, EXPRESS], first=(1,) if first else (), show=show)
+
+
+def standard_cases(pools: Counts) -> dict[Any, Any]:
+    """Standard runs for each choice of voltages: with the first draft of our process, the second, and the second with every fallback mask."""
+    out = {(name, draft): (pools, case(STANDARD, PLAN["runs"], pools, redraft=draft, menu=[(1, tuple(skip))]))
+           for draft, flow in ((False, load()[2]), (True, load_flow()), ("fallbacks", load_flow())) for name, skip in options(flow).items()}
+    return out | {"no spares": (pools, case(STANDARD, PLAN["runs"], pools, outages=OUTAGES)), "weekly": (pools, case(STANDARD, 52, pools, extra_load=3.0))}
 
 
 def cost(size: int, runs: int, pools: Counts) -> dict[str, Any]:
@@ -67,6 +74,11 @@ def main() -> int:
         for first in (False, True):
             small, big = (got[share, first, show] for show in (1, 0))
             print(f"{share:>13.0%}  {'yes' if first else 'no':<20}{small['mean']:>7.1f} /{small['p90']:>5.1f}{big['mean']:>7.1f} /{big['p90']:>5.1f}")
+    print(f"\n=== {STANDARD}-Wafer Runs, {PLAN['runs']} a Year Unless Stated (average / nine in ten) ===")
+    for name, x in results(standard_cases(pools), **SIM).items():
+        print(f"{name if isinstance(name, str) else name[0] + {False: ', first draft', True: '', 'fallbacks': ', all fallback masks'}[name[1]]:<44}{x['mean']:>7.1f} /{x['p90']:>5.1f}")
+    weekly = cost(STANDARD, 52, pools)
+    print(f"Weekly runs: ${weekly['design'][0]:,.0f}-{weekly['design'][1]:,.0f} a design, ${weekly['chip'][0]:.0f}-{weekly['chip'][1]:.0f} a chip")
     return 0
 
 

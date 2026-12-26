@@ -33,7 +33,8 @@ SITE = Path(__file__).resolve().parent.parent / "site"
 PLAN_PATH, PAGE_PATH, DATA_PATH = SITE / "js" / "fab-plan.js", SITE / "fab-tour.html", SITE / "js" / "fab-tour-data.js"
 DOC_PATH = SITE.parent / "docs" / "fab-walkthrough.md"
 SIZES = json.loads((Path(__file__).resolve().parent / "tool_sizes.json").read_text(encoding="utf-8"))["tools"]
-PLAN = {"wafers": 5, "runs": 360, "voltages": QUICK, "extra_tools": ("Tungsten deposition", "Overlay metrology")}
+# "tools_for" is the run size that set the tool counts: express runs, back within 30 days for nine in ten
+PLAN = {"wafers": 10, "express": 5, "tools_for": 5, "runs": 360, "voltages": QUICK, "extra_tools": ("Tungsten deposition", "Overlay metrology")}
 SERVICES = ("Gas and chemical systems", "Cleanroom", "Water, power and waste treatment", "Building")
 PHYSICAL = ("Used tools", "Refurbish", "Move and install", "First spare parts", *SERVICES, "Site, design and permits")
 CASSETTE = 25  # wafer slots in one carrier
@@ -45,7 +46,7 @@ MILESTONES = {"wells": "GATE", "gate": "NLDD", "transistors": "M1DEP", "wiring":
 
 def chosen() -> dict[str, int]:
     """The 85 tools in docs/small-fab-evidence.md, by group."""
-    c = change(PLAN["wafers"], PLAN["runs"], True, True)
+    c = change(PLAN["tools_for"], PLAN["runs"], True, True)
     small = cheapest({"plan": (c, PLAN["voltages"])})["plan"][0]
     out = {**small, SPARE: small[SPARE] + 1}
     for pool in PLAN["extra_tools"]:
@@ -81,7 +82,7 @@ def build() -> dict[str, Any]:
     flow = load_flow()
     skip = options(flow)[PLAN["voltages"]]
     steps = kept(flow, skip)
-    c = {**safer(PLAN["runs"], pools, SPARES), "redraft": True}
+    c = {**safer(PLAN["runs"], pools, SPARES, size=PLAN["wafers"]), "redraft": True}
     days, stops = progress(steps, pools, {**c, "menu": [(1, tuple(skip))]})
     line = line_for({**change(PLAN["wafers"], PLAN["runs"], True, True), "redraft": True, "skip": set(skip)})
     visits = {p: 0 for p in pools}
@@ -102,7 +103,7 @@ def build() -> dict[str, Any]:
         groups.append({"tool": t["tool"], "count": count, "visits": sum(visits[p] for p in mine),
                        "sampled": any(line.sampled[p] < 1 for p in mine), "wafers_per_hour": t["wafers_per_hour"], "price_usd": t["price_usd"], "size": SIZES[t["tool"]],
                        "parts": parts or [{"name": t["tool"], "count": count, "side": "shared"}]})
-    cost = money(pools, PLAN["runs"])
+    cost = money(pools, PLAN["runs"], PLAN["wafers"])
     sized = with_tools(cfg, by_tool(line, pools), line.grows)
     new = plates(steps) - opt["goal"]["plates_kept_between_runs"]
     out = START + days["mean"] - sum(OUTSIDE.values())

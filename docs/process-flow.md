@@ -8,8 +8,8 @@ We plan to develop our own process in the 130–180 nm class and publish all of 
 
 1. **One process for 1.8, 3.3, 5, 6 and 10 V.** It serves dense logic, sensors, power and analog on the same wafer.
 2. **The new draft has 130 steps, 25 exposures and 24 mask plates,** with five layers of aluminum wiring. The first draft had 146, 30 and 27.
-3. **Sharing masks between 1.8 V and 3.3 V looks sound.** Two published processes, from different groups, do it. It saves about 3 days.
-4. **Sharing them with 5 to 10 V is our bet.** If it works, runs with every voltage are back by day 38, not day 47. If it fails, day 44.
+3. **Sharing masks between 1.8 V and 3.3 V looks sound.** Two published processes, from different groups, do it. It saves about 4 days.
+4. **Sharing them with 5 to 10 V is our bet.** If it works, runs with every voltage are back by day 43, not day 54. If it fails, day 48.
 5. **This is our own process.** We compare public sources and follow no single one. Only our own wafers can settle the details.
 
 **Tool plans and budgets still use the [first draft](../models/process_flow_first_draft.json).** They stay there until our own tests show how much we can share.
@@ -38,23 +38,22 @@ The Motorola process saved three masks this way: two for thresholds and one for 
 
 ## What it does to turnaround
 
-On the [85 tools with spare parts](small-fab-evidence.md), in runs of 5 wafers. "Back by" means nine runs in ten:
+On the [85 tools with spare parts](small-fab-evidence.md), in [standard runs of 10 wafers](speed-curve.md). "Back by" means nine runs in ten:
 
 | Voltages | Exposures, first draft | Now | With all fallback masks | Back by, first draft | Now | With all fallback masks |
 |---|---:|---:|---:|---:|---:|---:|
-| 1.8 V only | 20 | 20 | – | Day 30 | Day 29 | – |
-| 3.3 V only | 20 | 20 | – | Day 29 | Day 29 | – |
-| 1.8 and 3.3 V | 25 | 22 | – | Day 35 | **Day 32** | – |
-| 3.3 to 10 V | 25 | 23 | 26 | Day 34 | **Day 33** | Day 36 |
-| Everything | 30 | 25 | 28 | Day 47 | **Day 38** | Day 44 |
+| 1.8 V only | 20 | 20 | – | Day 34 | Day 33 | – |
+| 3.3 V only | 20 | 20 | – | Day 33 | Day 33 | – |
+| 1.8 and 3.3 V | 25 | 22 | – | Day 41 | **Day 36** | – |
+| 3.3 to 10 V | 25 | 23 | 26 | Day 39 | **Day 36** | Day 41 |
+| Everything | 30 | 25 | 28 | Day 54 | **Day 43** | Day 48 |
 
 **If we need every fallback mask, 3.3 to 10 V runs get slower than in the first draft,** and a run with every voltage needs 28 plates, one more than before.
 
 **What sharing costs us:**
 
 - **Separate control.** Changing a shared implant moves several transistors at once.
-- **Perhaps the 5 V PMOS target.** A rough hand estimate from the thesis's long transistors puts 5 to 10 V PMOS near −1.1 V. That suits our 10 V target of −1.02 V, but not −0.83 V for 5 V. NMOS comes out near 0.6 V, against 0.70 to 0.84 V. The same estimate misses the thesis's own 1.8 V transistors by 0.1 to 0.2 V.
-- **One turn-on voltage for 5, 6 and 10 V.** They share a well and an oxide, so our separate targets below nearly contradict each other. [We now suggest](first-experiment.md#what-we-learned-before-spending-anything) about 0.77 V for NMOS and −0.92 V for PMOS.
+- **Separate targets for 5, 6 and 10 V.** They share a well and an oxide, so GF180MCU's separate values nearly contradict each other. [We now use one target](first-experiment.md#what-we-learned-before-spending-anything) for all three: 0.77 V for NMOS and −0.92 V for PMOS. An earlier hand estimate from the thesis's long transistors puts 5 to 10 V PMOS near −1.1 V. NMOS comes out near 0.6 V. So our wells will need different doses from the thesis's. The same estimate misses the thesis's own 1.8 V transistors by 0.1 to 0.2 V.
 - **Perhaps long 1.8 V gates.** The same reasoning puts them near 0.15 to 0.19 V, which would leak.
 - **Perhaps breakdown voltage.** Pocket implants strengthen the field at the drain, which could hurt 5 to 10 V PMOS.
 
@@ -80,18 +79,18 @@ On the [85 tools with spare parts](small-fab-evidence.md), in runs of 5 wafers. 
 
 ## Targets
 
-These are GlobalFoundries' [published typical values](https://gf180mcu-pdk.readthedocs.io/en/latest/analog/spice/elec_specs/elec_specs.html). We aim for transistors close enough that designs could move between fabs. That still has to be proven, and even a close match would need designs to be checked again.
+Except for the 5 to 10 V thresholds, these are GlobalFoundries' [published typical values](https://gf180mcu-pdk.readthedocs.io/en/latest/analog/spice/elec_specs/elec_specs.html). At 3.3 V we aim for transistors close enough that designs could move between fabs. That still has to be proven, and even a close match would need designs to be checked again.
 
 | Transistor | Gate length, µm | Threshold, V | Drive current, µA per µm | Minimum breakdown, V |
 |---|---:|---:|---:|---:|
 | 3.3 V NMOS | 0.28 | 0.63 | 510 | 7 |
 | 3.3 V PMOS | 0.28 | −0.73 | 250 | 6.5 |
-| 5 V NMOS | 0.60 | 0.70 | 500 | 8.5 |
-| 5 V PMOS | 0.50 | −0.83 | 240 | 8.5 |
-| 6 V NMOS | 0.70 | 0.73 | 570 | 8.5 |
-| 6 V PMOS | 0.55 | −0.85 | 290 | 8.5 |
-| 10 V NMOS | 0.60 | 0.84 | 535 | 13.2 |
-| 10 V PMOS | 0.60 | −1.02 | 260 | 13.2 |
+| 5 V NMOS | 0.60 | 0.77 (GF 0.70) | 500 | 8.5 |
+| 5 V PMOS | 0.50 | −0.92 (GF −0.83) | 240 | 8.5 |
+| 6 V NMOS | 0.70 | 0.77 (GF 0.73) | 570 | 8.5 |
+| 6 V PMOS | 0.55 | −0.92 (GF −0.85) | 290 | 8.5 |
+| 10 V NMOS | 0.60 | 0.77 (GF 0.84) | 535 | 13.2 |
+| 10 V PMOS | 0.60 | −0.92 (GF −1.02) | 260 | 13.2 |
 
 **We have no 1.8 V targets yet.** SKY130 publishes some, but for a different kind of PMOS gate.
 

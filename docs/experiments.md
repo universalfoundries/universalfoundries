@@ -20,7 +20,7 @@ One contest is not proof. It would show whether open data attracts useful work, 
 
 ## First Step Toward Our Own Process: Which Masks Can Transistors Share?
 
-Our [process draft](process-flow.md) shares wells and PMOS implants across every voltage. Published processes support that up to 3.3 V. Above it, we are guessing, and a wrong guess costs up to three more masks and about six days on a run with every voltage.
+Our [process draft](process-flow.md) shares wells and PMOS implants across every voltage. Published processes support that up to 3.3 V. Above it, we are guessing, and a wrong guess costs up to three more masks and about five days on a run with every voltage.
 
 **[The full test plan](first-experiment.md) has two stages:** simple capacitors to choose the wells, then real 3.3 to 10 V transistors, whose gates are long enough for a 0.35 µm research line. It gives the splits, the pass and fail limits, four labs to ask and a rough cost.
 

@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Cost of building the open 180 nm fab from used 200 mm tools.
 
-Counts and prices the 85-tool plan (360 five-wafer runs a year in an existing cleanroom, with a new
+Counts and prices the 85-tool plan (360 ten-wafer runs a year in an existing cleanroom, with a new
 cleanroom compared alongside; pass --82-tool for the older 1,500 wafer-a-month reference table that
 fab_optimizer.py scales from). The result replaces the fab purchase in public_fab_budget.py. We
 develop our own open process. The AI scenario cuts headcount and build time by a chosen factor, and
@@ -121,7 +121,7 @@ def plan_85(
     speedup: float = 1,
     labor_cut: float = 1,
 ) -> dict[str, Any]:
-    """The current 85-tool, 5-wafer, existing-cleanroom budget plan (matching safer_fab.py)."""
+    """The current 85-tool, 10-wafer, existing-cleanroom budget plan (matching speed_curve.py)."""
     p = cfg["plan_85"]
     chosen_case = p["case"] if case is None else case
     sc = sized_85(cfg)

@@ -6,7 +6,7 @@
 
 **The change in this version:** we now plan around two cases, because [public sources](engineer-question-research.md) suggest our repair guesses were cautious. We also gave the higher-voltage PMOS their own mask plate and count the time implanters take to change over.
 
-**A weakness we found later:** the days below leave out setup time for each lot at each tool. With 15 minutes of it, these 90 tools average 107 days on 50-wafer runs, but 37 days on [10-wafer runs](run-size.md). We now suggest 5 wafers as the normal run: [83 tools](fifty-chips-thirty-days.md) could bring 3.3 V chips back in 30 days on optimistic inputs, and [85 tools with spare parts](small-fab-evidence.md) are our current plan.
+**A weakness we found later:** the days below leave out setup time for each lot at each tool. With 15 minutes of it, these 90 tools average 107 days on 50-wafer runs, but 37 days on [10-wafer runs](run-size.md). We now plan on [10 wafers as the normal run, and 5 for express](speed-curve.md). For 5-wafer runs, [83 tools](fifty-chips-thirty-days.md) could bring 3.3 V chips back in 30 days on optimistic inputs, and [85 tools with spare parts](small-fab-evidence.md) are our current plan.
 
 ## The plan
 
@@ -172,7 +172,7 @@ These are mostly guesses:
 
 ## How this fits our current plan
 
-This chapter studies 50-wafer runs against our earlier 82-tool reference list. The [used-tool cost breakdown](used-tool-fab.md), the [main budget](public-fab-budget.md), the [demand study](maker-demand.md) and the [fab tour](fab-walkthrough.md) have all since moved to our [85-tool, 5-wafer plan](small-fab-evidence.md) (starting with 3.3 V chips at 18 new plates a run, where one mask writer covers all 360 runs a year). Some earlier 25- and 50-wafer studies, marked at the top of their chapters, still use 20 or 26 new plates.
+This chapter studies 50-wafer runs against our earlier 82-tool reference list. The [used-tool cost breakdown](used-tool-fab.md), the [main budget](public-fab-budget.md), the [demand study](maker-demand.md) and the [fab tour](fab-walkthrough.md) have all since moved to our [85-tool plan](small-fab-evidence.md) with [10-wafer runs](speed-curve.md) (starting with 3.3 V chips at 18 new plates a run, where one mask writer covers all 360 runs a year). Some earlier 25- and 50-wafer studies, marked at the top of their chapters, still use 20 or 26 new plates.
 
 ## What to do next
 

@@ -31,8 +31,8 @@ def ready(groups: Any) -> dict[str, float]:
     return {p: next((a for word, a in READY.items() if word in p), READY_OTHERS) for p in groups}
 
 
-def safer(runs: int, groups: Any, outages: tuple[float, float] = OUTAGES, skip: tuple[str, ...] = (), extra: float = EXTRA) -> dict[str, Any]:
-    c = change(5, runs, True, True, extra_load=extra, hold_factor=HOLDS)
+def safer(runs: int, groups: Any, outages: tuple[float, float] = OUTAGES, skip: tuple[str, ...] = (), extra: float = EXTRA, size: int = 5) -> dict[str, Any]:
+    c = change(size, runs, True, True, extra_load=extra, hold_factor=HOLDS)
     return {**c, "setup_hours": SETUP_HOURS, "repair_hours": REPAIR_HOURS, "ready": ready(groups), "outages": outages, "menu": [(1, skip)]}
 
 
@@ -50,14 +50,14 @@ def buy(counts: Counts, c: dict[str, Any], line: Any, most: int = 40) -> list[tu
     return path
 
 
-def money(tools: Counts, runs: int) -> dict[str, tuple[float, float]]:
+def money(tools: Counts, runs: int, size: int = 5) -> dict[str, tuple[float, float]]:
     """What these tools cost to open and run in an existing cleanroom, and what one full-tile 3.3 V design costs."""
     opt, cfg, flow = load()
-    line, ai = line_for(change(5, runs, True, True)), cfg["ai"]["speedup"]
+    line, ai = line_for(change(size, runs, True, True)), cfg["ai"]["speedup"]
     counts = by_tool(line, tools)
     people = sum(staff(load_staffing(), line, sum(counts.values()), 1).values())
     new = plates(kept(flow, options(flow)[QUICK])) - opt["goal"]["plates_kept_between_runs"]
-    slots, chips, direct = slot_cost(5, new, FILLS[0])
+    slots, chips, direct = slot_cost(size, new, FILLS[0])
     opened, new_site = (opening(cfg, counts, line.grows, case=c) for c in ("existing_cleanroom", "new_site"))
     year = yearly(cfg, counts, line.grows, people)
     share = tuple(y / runs / slots for y in year)

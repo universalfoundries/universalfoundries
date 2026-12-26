@@ -28,8 +28,8 @@ class MakerDemandTests(unittest.TestCase):
         self.assertGreater(market(self.cfg, 2.18, 2060), ceiling * 0.99)
 
     def test_fab_limit(self) -> None:
-        self.assertEqual(run_limit(self.budget, self.mpw), 360)  # 85-tool wafer line: 360 runs of 5 wafers
-        self.assertEqual(run_limit({**self.budget, "capacity_wspm": 250}, self.mpw), 416)  # masks: 7,500 plates at 18 a run
+        self.assertEqual(run_limit(self.budget, self.mpw), 360)  # 85-tool wafer line: 360 runs of 10 wafers
+        self.assertEqual(run_limit({**self.budget, "capacity_wspm": 500}, self.mpw), 416)  # masks: 7,500 plates at 18 a run
         for y in self.sim(2.18):
             self.assertLessEqual(y.runs_made, 360)
             self.assertAlmostEqual(y.served, min(1.0, 360 / y.runs_needed))
