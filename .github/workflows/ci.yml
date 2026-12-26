@@ -57,7 +57,8 @@ jobs:
           python3 models/fab_tour_plan.py
           test -s site/review.html
           node --check site/js/review.js
-          for f in functions/_lib/review.js functions/api/review/chat.js functions/api/review/submit.js; do node --input-type=module --check < "$f"; done
+          for f in functions/_middleware.js functions/_lib/review.js functions/api/review/chat.js functions/api/review/submit.js; do node --input-type=module --check < "$f"; done
+          node --test functions/_lib/test_fel_gate.mjs
           test -s poll/poll.html
           node --check poll/poll.js
           node --input-type=module --check < poll/api-poll.js

@@ -11,7 +11,7 @@ Static Three.js landing page, interactive 12-bay 3D concept-fab walkthrough, tra
 | [`die-size.html`](die-size.html) | Standardized die-size, reticle-packing, yield, and end-to-end cost-per-die trade study |
 | [`gtm.html`](gtm.html) | Go-to-market small-volume production ladder (Trickle-Fill → shared production reticles → dedicated cassettes) |
 | [`review.html`](review.html) | Invited LLM-assisted whitepaper review interview (`/review` + Cloudflare Workers AI + D1) |
-| [`fel/`](fel/index.html) | Free-electron laser research, including the [3D tour](fel/tour/index.html), exposure lab and [beamline](fel/beamline/index.html) |
+| [`fel/`](fel/index.html) | Free-electron laser research preview (gated by `FEL_PASSWORD`), including the [3D tour](fel/tour/index.html), exposure lab and [beamline](fel/beamline/index.html) |
 
 ## Preview Locally
 
@@ -23,6 +23,14 @@ python3 -m http.server 8000 -d site
 ## Refresh the FEL research demo
 
 The files in [`fel/`](fel/) are a static snapshot of [uf-xray](https://github.com/universalfoundries/uf-xray). Its pinned revision is in [`fel/source.txt`](fel/source.txt). This keeps the tour and the lab on the same mask data. The lab at `/fel/` runs on a 2D canvas. The tour at `/fel/tour/` uses WebGL2 and loads Three.js and fonts from public servers.
+
+On Cloudflare Pages, [`functions/_middleware.js`](../functions/_middleware.js) gates `/fel` and everything under `/fel/*` behind the `FEL_PASSWORD` Pages secret (never committed here; fails closed with `503` if unset). Visitors can enter the password at `/fel/`, follow a share link with `?k=<password>` (which sets an `HttpOnly` cookie and redirects to the clean URL), or reuse their 90-day cookie; rotating `FEL_PASSWORD` signs everyone out:
+
+```sh
+for e in production preview; do
+  wrangler pages secret put FEL_PASSWORD --project-name=universalfoundries --env "$e"
+done
+```
 
 Make changes in uf-xray first. From the root of this repository, replace `<revision>` with the reviewed uf-xray commit.
 
