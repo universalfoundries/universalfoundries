@@ -17,7 +17,7 @@ handing high-volume runs off to a commercial partner foundry:
            chips; $0 mask NRE on repeat cassettes, non-priority queue so 5w prototypes jump ahead)
 
 Compares annual net contribution against the 85-tool fab's running cost in Southeast Asia and
-Pocatello, Idaho (today's 189 staff and 10x AI). Sources and discussion: docs/product-ladder.md.
+Pocatello, Idaho (today's 189 staff and with AI). Sources and discussion: docs/product-ladder.md.
 """
 
 from __future__ import annotations
@@ -541,17 +541,17 @@ def simulate_mixed_line(
 def fab_cost_baselines() -> dict[str, list[float]]:
     """Annual running cost ranges [low, high] for the 85-tool fab in SE Asia and Pocatello, ID."""
     b_today = main_plan(speedup=1.0)
-    b_ai = main_plan(speedup=10.0)
+    b_ai = main_plan(ai=True)
     bf_cfg = load_brownfield()
     ut_cfg = json.loads(used_tool_fab.DEFAULT_PATH.read_text(encoding="utf-8"))
     base_b = used_tool_fab.base_plan()
     poc_today = eval_brownfield(bf_cfg, ut_cfg, base_b, "pocatello_id", speedup=1.0)
-    poc_ai = eval_brownfield(bf_cfg, ut_cfg, base_b, "pocatello_id", speedup=10.0)
+    poc_ai = eval_brownfield(bf_cfg, ut_cfg, base_b, "pocatello_id", speedup=used_tool_fab.ai_speedup(ut_cfg))
     return {
         "sea_today": [round(running_cost(b_today, "Southeast Asia", e), 0) for e in ("low", "high")],
-        "sea_10x_ai": [round(running_cost(b_ai, "Southeast Asia", e), 0) for e in ("low", "high")],
+        "sea_with_ai": [round(running_cost(b_ai, "Southeast Asia", e), 0) for e in ("low", "high")],
         "pocatello_today": [round(x, 0) for x in poc_today.net_annual_usd],
-        "pocatello_10x_ai": [round(x, 0) for x in poc_ai.net_annual_usd],
+        "pocatello_with_ai": [round(x, 0) for x in poc_ai.net_annual_usd],
     }
 
 
@@ -898,19 +898,19 @@ def print_report(rep: dict[str, Any]) -> None:
     print(
         f"\n=== 5. Annual Fab Revenue, Net Contribution & Operating Break-Even ($M/yr) ===\n"
         f"85-tool annual running cost floors: SE Asia today ${b['sea_today'][0]/1e6:.1f}–{b['sea_today'][1]/1e6:.1f}M | "
-        f"SE Asia 10x AI ${b['sea_10x_ai'][0]/1e6:.1f}–{b['sea_10x_ai'][1]/1e6:.1f}M | "
+        f"SE Asia with AI ${b['sea_with_ai'][0]/1e6:.1f}–{b['sea_with_ai'][1]/1e6:.1f}M | "
         f"Pocatello today ${b['pocatello_today'][0]/1e6:.1f}–{b['pocatello_today'][1]/1e6:.1f}M | "
-        f"Pocatello 10x AI ${b['pocatello_10x_ai'][0]/1e6:.1f}–{b['pocatello_10x_ai'][1]/1e6:.1f}M"
+        f"Pocatello with AI ${b['pocatello_with_ai'][0]/1e6:.1f}–{b['pocatello_with_ai'][1]/1e6:.1f}M"
     )
     print(
         f"{'Operating scenario':<56}{'Rev':>8}{'Proto net':>11}{'Prod net':>10}{'Total net':>11}"
-        f"{'vs SEA 10xAI':>20}{'vs SEA today':>20}{'vs Poc 10xAI':>20}"
+        f"{'vs SEA w/ AI':>20}{'vs SEA today':>20}{'vs Poc w/ AI':>20}"
     )
     for s in rep["fab_profitability_scenarios"]:
         sv = s["surplus_or_gap_vs_baselines_usd"]
-        s_ai = f"{fmt_signed_m(sv['sea_10x_ai'][0])} / {fmt_signed_m(sv['sea_10x_ai'][1])}"
+        s_ai = f"{fmt_signed_m(sv['sea_with_ai'][0])} / {fmt_signed_m(sv['sea_with_ai'][1])}"
         s_td = f"{fmt_signed_m(sv['sea_today'][0])} / {fmt_signed_m(sv['sea_today'][1])}"
-        p_ai = f"{fmt_signed_m(sv['pocatello_10x_ai'][0])} / {fmt_signed_m(sv['pocatello_10x_ai'][1])}"
+        p_ai = f"{fmt_signed_m(sv['pocatello_with_ai'][0])} / {fmt_signed_m(sv['pocatello_with_ai'][1])}"
         print(
             f"{s['label'][:55]:<56}"
             f"{'$' + format(s['total_revenue_usd']/1e6, '.1f') + 'M':>8}"

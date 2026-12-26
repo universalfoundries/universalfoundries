@@ -50,7 +50,7 @@ Large chipmakers also use AI, with more data and money than we will have. AI alo
 
 Points 5 and 6 are set out, with their limits, in [`lean-fab-strategy.md`](lean-fab-strategy.md).
 
-**Our models do not show this yet.** They credit AI with about $6–8M a year at an acquired fab, around 4% of its costs, mostly from better yield. They put no value on openness, faster turnaround, revived tools or robots. Our newer model adds a scenario, not a result, in which AI cuts staff and build time tenfold ([`used-tool-fab.md`](used-tool-fab.md)).
+**Our models do not show this yet.** They credit AI with about $6–8M a year at an acquired fab, around 4% of its costs, mostly from better yield. They put no value on openness, faster turnaround, revived tools or robots. Our newer model adds a scenario, not a result, in which AI does most desk work and cuts staff two to three times ([`used-tool-fab.md`](used-tool-fab.md)).
 
 ## What would prove us wrong
 

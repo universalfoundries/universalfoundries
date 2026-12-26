@@ -33,13 +33,13 @@
 
 Existing cleanroom, Southeast Asia, 360 5-wafer express runs a year, 70% of slots sold, without the extra shelf-spares allowance ([as in our 85-tool budget](small-fab-evidence.md#what-it-costs); 10-wafer standard runs share the same opening, yearly and staff figures and add about $75 in silicon per design for 149 good chips instead of 73):
 
-| Plan | Tools | Staff | To open | To open, 10× AI | Each year | One full-tile design | Scaled cleanroom budget | Pocatello `Fab 10` fit (40,000 sq ft) |
+| Plan | Tools | Staff | To open | To open, with AI | Each year | One full-tile design | Scaled cleanroom budget | Pocatello `Fab 10` fit (40,000 sq ft) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| **Case 0:** Baseline (5 wet) | **85** | 189 | **$213–671M** | **$170–519M** | **$27–47M** | **$2,469–$3,810** | 25,457–35,640 sq ft | 37,870 sq ft (fits) |
-| **Case 2a:** 4-way wet (8 wet) | 88 | 191 | $216–682M | $173–527M | $27–48M | $2,493–$3,852 | 25,915–36,280 sq ft | 37,870 sq ft (fits) |
-| **Case 2c:** 4-way wet (9 wet) | **89** | 192 | **$217–685M** | **$173–530M** | **$27–48M** | **$2,501–$3,866** | 26,067–36,494 sq ft | 37,870 sq ft (fits) |
-| **Case 3a:** 8 wet + 6 aux | **94** | 195 | **$221–698M** | **$176–540M** | **$28–49M** | **$2,540–$3,936** | 26,829–37,561 sq ft | 37,870 sq ft (fits) |
-| **Case 3b:** 9 wet + 6 aux | **95** | 196 | **$222–702M** | **$177–542M** | **$28–49M** | **$2,548–$3,949** | 26,982–37,774 sq ft | 37,870 sq ft (fits) |
+| **Case 0:** Baseline (5 wet) | **85** | 189 | **$213–671M** | **$178–574M** | **$27–47M** | **$2,469–$3,810** | 25,457–35,640 sq ft | 37,870 sq ft (fits) |
+| **Case 2a:** 4-way wet (8 wet) | 88 | 191 | $216–682M | $180–583M | $27–48M | $2,493–$3,852 | 25,915–36,280 sq ft | 37,870 sq ft (fits) |
+| **Case 2c:** 4-way wet (9 wet) | **89** | 192 | **$217–685M** | **$181–586M** | **$27–48M** | **$2,501–$3,866** | 26,067–36,494 sq ft | 37,870 sq ft (fits) |
+| **Case 3a:** 8 wet + 6 aux | **94** | 195 | **$221–698M** | **$184–597M** | **$28–49M** | **$2,540–$3,936** | 26,829–37,561 sq ft | 37,870 sq ft (fits) |
+| **Case 3b:** 9 wet + 6 aux | **95** | 196 | **$222–702M** | **$185–600M** | **$28–49M** | **$2,548–$3,949** | 26,982–37,774 sq ft | 37,870 sq ft (fits) |
 
 ## Why five wet benches cannot be split four ways
 

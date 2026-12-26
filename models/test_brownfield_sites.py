@@ -220,7 +220,7 @@ class BrownfieldSitesTests(unittest.TestCase):
 
         # Verify key computed table numbers in doc match model outputs
         today = {r["option_id"]: r for r in self.report["scenarios"]["us_today_189_staff"]}
-        ai = {r["option_id"]: r for r in self.report["scenarios"]["us_10x_ai_19_staff"]}
+        ai = {r["option_id"]: r for r in self.report["scenarios"]["us_with_ai"]}
 
         def m_range(pair: list[float], dec: int = 0) -> str:
             return f"{pair[0] / 1e6:,.{dec}f}–{pair[1] / 1e6:,.{dec}f}"
@@ -234,7 +234,7 @@ class BrownfieldSitesTests(unittest.TestCase):
         self.assertIn(m_range(today["eugene_or"]["opening_usd"]), doc)  # 338–1,025
         self.assertIn(m_range(today["eugene_or"]["npv_10yr_usd"]), doc)  # 768–1,626
         self.assertIn(m_range(ai["pocatello_id"]["opening_usd"]), doc)  # 191–588
-        self.assertIn(m_range(ai["pocatello_id"]["npv_10yr_usd"]), doc)  # 431–985
+        self.assertIn(m_range(ai["pocatello_id"]["npv_10yr_usd"]), doc)  # 490–1,151
         self.assertIn(m_range(ai["eugene_or"]["opening_usd"]), doc)  # 219–677
         self.assertIn(m_range(ai["eugene_or"]["npv_10yr_usd"]), doc)  # 472–1,101
         self.assertIn(m_range(self.report["excess_shell_postures_usd_per_year"]["pocatello_id"]["mothballed"], 2), doc)

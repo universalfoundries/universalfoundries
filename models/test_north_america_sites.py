@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 
 from brownfield_sites import USED_TOOL_PATH, breakeven_rent, evaluate_option, load_assumptions
-from north_america_sites import ROBOT_YEARS, cents_per_kwh, gap, robots_after, site, table
+from north_america_sites import CREWS, ROBOT_YEARS, TODAY, ai, cents_per_kwh, gap, robots_after, site, table
 from public_fab_budget import US, base_plan, main_plan, opening_cost, running_cost
 
 DOC = (Path(__file__).resolve().parent.parent / "docs" / "north-america-sites.md").read_text(encoding="utf-8")
@@ -28,7 +28,7 @@ class NorthAmericaTests(unittest.TestCase):
                 self.assertAlmostEqual(got["yearly"][i], running_cost(plan, place, end))
 
     def test_doc_table(self) -> None:
-        now, ai = table(1), table(10)
+        now, later = table(1), table(ai())
         for label, key in {
             "**Pocatello, existing cleanroom**": "Pocatello, Idaho",
             "New building in the US": f"{US}, new building",
@@ -38,11 +38,11 @@ class NorthAmericaTests(unittest.TestCase):
             "*Existing cleanroom in Mexico, if one appears*": "Mexico, existing cleanroom",
         }.items():
             x = now[key]
-            row = f"| {label} | {span(x['open'])} | {span(x['yearly'])} | {span(x['ten_years'])} | {span(ai[key]['ten_years'])} |"
+            row = f"| {label} | {span(x['open'])} | {span(x['yearly'])} | {span(x['ten_years'])} | {span(later[key]['ten_years'])} |"
             self.assertIn(row, DOC)
 
     def test_where_to_build(self) -> None:
-        now, ai = table(1), table(10)
+        now, later = table(1), table(ai())
         for label, key in {
             "**Pocatello, existing cleanroom**": "Pocatello, Idaho",
             "New building in Southeast Asia": "Southeast Asia, new building",
@@ -51,14 +51,17 @@ class NorthAmericaTests(unittest.TestCase):
             "*Existing cleanroom in India, if one appears*": "India, existing cleanroom",
         }.items():
             x = now[key]
-            self.assertIn(f"| {label} | {span(ai[key]['ten_years'])} | {span(x['ten_years'])} | {span(x['open'])} | {span(x['yearly'])} |", CHOICE)
+            self.assertIn(f"| {label} | {span(later[key]['ten_years'])} | {span(x['ten_years'])} | {span(x['open'])} | {span(x['yearly'])} |", CHOICE)
 
         def words(x: tuple[float, float]) -> str:
             a, b = sorted(round(v / 1e6) for v in x)
             return f"${-b}–{-a}M cheaper" if b < 0 else f"${-a}M cheaper to ${b}M dearer"
 
-        for speedup in (1, 2, 3, 5, 10):
-            self.assertIn(f"| {words(gap('Southeast Asia', speedup))} | {words(gap('India', speedup))} |", CHOICE)
+        for crew in (TODAY, *CREWS):
+            star = "*" if crew == 19 else ""
+            cells = [f"{star}{words(gap(place, TODAY / crew))}{star}" for place in ("Southeast Asia", "India")]
+            self.assertIn(f"| {cells[0]} | {cells[1]} |", CHOICE)
+        self.assertEqual(words(gap("Southeast Asia", ai())), "$38–72M cheaper")
         late = ("On opening day", "2 years after opening", "5 years after opening", "Not within ten years")
         for label, years in zip(late, ROBOT_YEARS):
             more = sorted(round((a - b) / 1e6) for a, b in zip(robots_after(None, years), robots_after("Southeast Asia", years)))

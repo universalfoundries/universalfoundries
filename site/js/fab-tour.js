@@ -1039,7 +1039,7 @@ function initFabTour() {
       if (specsEl) {
         specsEl.innerHTML = `
           <div class="spec-cell"><span>Budget Line</span><strong>${z.capex_label.split(": ")[1] || z.capex_label}</strong></div>
-          <div class="spec-cell"><span>AI Cost-Cut Impact</span><strong>Physical plant (not cut by 10× AI)</strong></div>
+          <div class="spec-cell"><span>AI Cost-Cut Impact</span><strong>Physical plant (not cut by AI)</strong></div>
         `;
       }
       if (sensorsEl) {
@@ -1056,7 +1056,7 @@ function initFabTour() {
           `Services sized for ${W.runs} runs of ${W.wafers} wafers a year; refitting an existing cleanroom instead of building one saves ${W["usd:Existing cleanroom saves"]}.`;
       }
       const subQ =
-        `With ${W.ai}× AI help we would have ${W.staff_ai} staff, about ${W.staff_on_site} on site at any time. What is the real EHS minimum shift crew for toxic gas cabinets, scrubbers, and UPW?`;
+        `With AI doing most desk work we would have ${W.staff_ai} staff, with ${W.repair_on_shift} repair people on every shift who also answer emergencies. What is the real EHS minimum shift crew for toxic gas cabinets, scrubbers, and UPW?`;
       if (qEl) qEl.textContent = subQ;
       if (issueBtn) {
         issueBtn.href = buildChallengeIssueUrl(z, {

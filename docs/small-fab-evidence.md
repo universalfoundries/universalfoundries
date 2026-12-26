@@ -73,11 +73,11 @@ At 52 runs a year, we assume three wafers in the line for each customer wafer.
 
 Existing cleanroom, Southeast Asia, without the spare parts:
 
-| | Tools | Staff | To open | Each year | To open, 10× AI | Each year, 10× AI |
+| | Tools | Staff | To open | Each year | To open, with AI | Each year, with AI |
 |---|---:|---:|---:|---:|---:|---:|
-| **85 tools, 360 runs of 10** | **85** | **189** | **$213–671M** | **$27–47M** | **$170–519M** | **$20–40M** |
-| 85 tools, 360 runs of 5 | 85 | 189 | $213–671M | $27–47M | $170–519M | $20–40M |
-| 85 tools, 52 runs of 5 | 85 | 173 | $213–671M | $26–46M | $170–519M | $20–40M |
+| **85 tools, 360 runs of 10** | **85** | **189** | **$213–671M** | **$27–47M** | **$178–574M** | **$22–43M** |
+| 85 tools, 360 runs of 5 | 85 | 189 | $213–671M | $27–47M | $178–574M | $22–43M |
+| 85 tools, 52 runs of 5 | 85 | 173 | $213–671M | $26–46M | $178–574M | $22–43M |
 
 One full-tile design, with 70% of slots sold, at today's staffing:
 
@@ -90,7 +90,7 @@ One full-tile design, with 70% of slots sold, at today's staffing:
 
 - **Opening the fab is extra.** Spread over ten years, it adds about $1,400–4,400 to a design at 360 runs, and $9,700–30,700 at 52.
 - **An existing cleanroom saves about $84–224M** over building one.
-- **"10× AI" is our belief,** as [before](fifty-chips-thirty-days.md#what-it-costs). No fab has shown it.
+- **"With AI" is our belief,** as [before](fifty-chips-thirty-days.md#what-it-costs). No fab has shown it.
 
 ## Which used tools to buy
 

@@ -3,7 +3,7 @@
 """Compare real US 200 mm brownfield shells (Pocatello, ID vs. Eugene, OR) and excess-shell costs.
 
 Models four concrete facility paths for our 85-tool, 360-run/yr open 180 nm foundry in the
-United States (at today's 189 operating staff and under the 10x AI 19-staff scenario):
+United States (at today's 189 operating staff and with AI and 61-91 staff):
   1. New purpose-built right-sized building (~55,000 sq ft, baseline 'new_site' from used_tool_fab.py)
   2. Right-sized leased / carved-out shell (~70,000 sq ft in a multi-tenant park or partner campus)
   3. Pocatello, ID (2300 W. Buckskin Rd, 554,000+ sq ft on 31 acres, idle <1 yr since spring 2026)
@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import Any
 
 from public_fab_budget import ENDS, US, base_plan, capital, opening_cost, running_cost
-from used_tool_fab import DEFAULT_PATH as USED_TOOL_PATH, REGION as SEA_REGION, plan_85
+from used_tool_fab import DEFAULT_PATH as USED_TOOL_PATH, REGION as SEA_REGION, ai_speedup, plan_85
 
 DEFAULT_PATH = Path(__file__).with_name("brownfield_sites_assumptions.json")
 POSTURES = ("mothballed", "conditioned_idle", "subleased_or_trimmed")
@@ -45,8 +45,8 @@ class OptionEvaluation:
     option_id: str
     label: str
     posture: str
-    speedup: float
-    operating_staff: float
+    speedup: Any
+    operating_staff: Any
     total_sqft: int
     active_sqft: int
     excess_sqft: int
@@ -184,7 +184,7 @@ def evaluate_option(
     used_cfg: dict[str, Any],
     budget_cfg: dict[str, Any],
     option_id: str,
-    speedup: float = 1.0,
+    speedup: Any = 1.0,
     posture: str = "mothballed",
     acquisition_override_usd: Range | None = None,
 ) -> OptionEvaluation:
@@ -207,7 +207,7 @@ def evaluate_option(
     )
     restart_cont = tuple(restart_raw[i] * (1.0 + cont[i]) for i in (0, 1))
 
-    delay_div = cfg["horizon"]["ai_physical_delay_divisor"] if speedup > 1.0 else 1.0
+    delay_div = cfg["horizon"]["ai_physical_delay_divisor"] if speedup != 1.0 else 1.0
     delay = tuple(opt["schedule_delay_years"][i] / delay_div for i in (0, 1))
 
     shell_yr = excess_shell_annual_cost(cfg, opt, posture=posture)
@@ -264,7 +264,7 @@ def evaluate_option(
     )
 
 
-def breakeven_rent(cfg: dict[str, Any], used_cfg: dict[str, Any], budget_cfg: dict[str, Any], against: str, speedup: float = 1.0) -> Range:
+def breakeven_rent(cfg: dict[str, Any], used_cfg: dict[str, Any], budget_cfg: dict[str, Any], against: str, speedup: Any = 1.0) -> Range:
     """Rent per sq ft a year at which the leased bay costs the same over ten years as another option."""
     lease = next(o for o in cfg["options"] if o["id"] == "leased_carveout")
     leased, other = (evaluate_option(cfg, used_cfg, budget_cfg, x, speedup=speedup) for x in ("leased_carveout", against))
@@ -285,7 +285,7 @@ def evaluate_all(
     cfg = load_assumptions() if cfg is None else cfg
     used_cfg = json.loads(USED_TOOL_PATH.read_text(encoding="utf-8")) if used_cfg is None else used_cfg
     budget_cfg = base_plan() if budget_cfg is None else budget_cfg
-    ai_speedup = float(used_cfg["ai"]["speedup"])
+    ai = ai_speedup(used_cfg)
 
     b_sea_ex = plan_85(used_cfg, budget_cfg, case="existing_cleanroom", speedup=1)
     b_sea_new = plan_85(used_cfg, budget_cfg, case="new_site", speedup=1)
@@ -300,7 +300,7 @@ def evaluate_all(
     tariffs = {k: asdict(evaluate_tariff(cfg, k)) for k in cfg["electric_tariffs"]}
 
     scenarios: dict[str, list[dict[str, Any]]] = {}
-    for key, speedup in (("us_today_189_staff", 1.0), ("us_10x_ai_19_staff", ai_speedup)):
+    for key, speedup in (("us_today_189_staff", 1.0), ("us_with_ai", ai)):
         rows = [
             asdict(evaluate_option(cfg, used_cfg, budget_cfg, o["id"], speedup=speedup, posture="mothballed"))
             for o in cfg["options"]
@@ -354,7 +354,7 @@ def evaluate_all(
         "scenarios": scenarios,
         "breakeven_rent_usd_per_sqft_year": {
             f"{x}, {name}": breakeven_rent(cfg, used_cfg, budget_cfg, x, speedup)
-            for name, speedup in (("today's staffing", 1.0), ("10x AI", ai_speedup))
+            for name, speedup in (("today's staffing", 1.0), ("with AI", ai))
             for x in ("pocatello_id", "new_greenfield")
         },
     }
@@ -408,7 +408,7 @@ def print_report(report: dict[str, Any]) -> None:
     pv_f = report["pv_10yr_factor_at_5pct"]
     for key, title in (
         ("us_today_189_staff", "4A. United States, Today's Staffing (189 operating staff)"),
-        ("us_10x_ai_19_staff", "4B. United States, With 10x AI (19 operating staff)"),
+        ("us_with_ai", "4B. United States, With AI (61-91 operating staff)"),
     ):
         print(f"\n--- {title} | 10-Year NPV at 5% real (annuity factor {pv_f:.2f}) ---")
         print(

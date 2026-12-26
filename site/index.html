@@ -290,16 +290,16 @@
           <div class="table-scroll">
           <table class="data-table">
             <thead>
-              <tr><th>Existing cleanroom, Southeast Asia</th><th class="num">Tools</th><th class="num">Staff</th><th class="num">To open</th><th class="num">To open, 10× AI</th><th class="num">Each year</th><th class="num">Each year, 10× AI</th></tr>
+              <tr><th>Existing cleanroom, Southeast Asia</th><th class="num">Tools</th><th class="num">Staff</th><th class="num">To open</th><th class="num">To open, with AI</th><th class="num">Each year</th><th class="num">Each year, with AI</th></tr>
             </thead>
             <tbody>
-              <tr class="highlight"><td><strong>85 tools, 360 runs of 10 wafers</strong></td><td class="num"><strong>85</strong></td><td class="num"><strong>189</strong></td><td class="num"><strong>$213–671M</strong></td><td class="num"><strong>$170–519M</strong></td><td class="num"><strong>$27–47M</strong></td><td class="num"><strong>$20–40M</strong></td></tr>
-              <tr><td>90 tools, 360 runs of 50 wafers</td><td class="num">90</td><td class="num">207</td><td class="num">$218–689M</td><td class="num">$174–533M</td><td class="num">$28–49M</td><td class="num">$21–41M</td></tr>
-              <tr><td>56 tools, 52 runs of 5 wafers</td><td class="num">56</td><td class="num">153</td><td class="num">$184–572M</td><td class="num">$147–442M</td><td class="num">$23–40M</td><td class="num">$17–35M</td></tr>
+              <tr class="highlight"><td><strong>85 tools, 360 runs of 10 wafers</strong></td><td class="num"><strong>85</strong></td><td class="num"><strong>189</strong></td><td class="num"><strong>$213–671M</strong></td><td class="num"><strong>$178–574M</strong></td><td class="num"><strong>$27–47M</strong></td><td class="num"><strong>$22–43M</strong></td></tr>
+              <tr><td>90 tools, 360 runs of 50 wafers</td><td class="num">90</td><td class="num">207</td><td class="num">$218–689M</td><td class="num">$182–589M</td><td class="num">$28–49M</td><td class="num">$22–44M</td></tr>
+              <tr><td>57 tools, 52 runs of 5 wafers</td><td class="num">57</td><td class="num">154</td><td class="num">$185–576M</td><td class="num">$155–492M</td><td class="num">$23–41M</td><td class="num">$19–37M</td></tr>
             </tbody>
           </table>
           </div>
-          <p class="table-note">The extra stock of donor machines and long-lead modules is left out of the rows above: our <a href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/spare-parts.md" target="_blank" rel="noopener">first spare-parts estimate</a> adds $3.1–9.6M to open and $0.48–1.29M a year. Staff numbers are for today's methods. "10× AI" means AI cuts staff and building time tenfold, which is our belief and not yet shown in any fab. We advise against the 56-tool fab, because one long repair would stop it. Source: <code>python3 models/safer_fab.py</code>, <code>fast_fab.py</code> and <code>spare_parts.py</code>.</p>
+          <p class="table-note">The extra stock of donor machines and long-lead modules is left out of the rows above: our <a href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/spare-parts.md" target="_blank" rel="noopener">first spare-parts estimate</a> adds $3.1–9.6M to open and $0.48–1.29M a year. Staff numbers are for today's methods. "With AI" means 61 to 91 people: AI does most of the desk work, robots load the tools, and the repair and safety people stay. That is our belief, and no fab has shown it yet. We advise against the 57-tool fab, because one long repair would stop it. Source: <code>python3 models/safer_fab.py</code>, <code>fast_fab.py</code> and <code>spare_parts.py</code>.</p>
         </div>
 
         <div class="tab-panel" id="tab-risk">
@@ -346,7 +346,7 @@
             </div>
             <div>
               <div class="resource-meta" style="margin-bottom:14px;">
-                <span>298 pages · Letter PDF</span>
+                <span>299 pages · Letter PDF</span>
                 <span>·</span>
                 <span>CC-BY-4.0 / Apache-2.0</span>
                 <span>·</span>
@@ -479,8 +479,8 @@
         <div class="roadmap-grid">
           <div class="roadmap-card featured">
             <div class="pillar-num">To open</div>
-            <div class="roadmap-amount">$170M – $519M</div>
-            <h3>If AI cuts staff and building time tenfold</h3>
+            <div class="roadmap-amount">$178M – $574M</div>
+            <h3>If AI does most of the desk work</h3>
             <p>
               At today's staffing and speed, we estimate $213M–$671M. This covers the tools, mask shop and team until the first customer run. It assumes we find an existing cleanroom, and leaves out the extra stock of donor machines and long-lead modules (+$3.1–9.6M in our <a href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/spare-parts.md" target="_blank" rel="noopener">first spare-parts estimate</a>).
             </p>
@@ -488,19 +488,19 @@
 
           <div class="roadmap-card">
             <div class="pillar-num">Each year</div>
-            <div class="roadmap-amount">$20M – $40M</div>
-            <h3>To run the fab</h3>
+            <div class="roadmap-amount">$22M – $43M</div>
+            <h3>To run the fab with AI</h3>
             <p>
-              At today's staffing, $27M–$47M. Income from chips pays part of it. One <a href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/product-ladder.md" target="_blank" rel="noopener">option under study</a> could cover it, but only at the low end of our costs and with a full schedule. We expect to need grants during ramp-up and at higher costs. Breaking even is a long-term hope, not the test of success.
+              That is 61 to 91 people, mostly repairing tools and keeping the site safe. At today's staffing, $27M–$47M. Income from chips pays part of it. One <a href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/product-ladder.md" target="_blank" rel="noopener">option under study</a> could cover it, but only at the low end of our costs and with a full schedule. We expect to need grants during ramp-up and at higher costs. Breaking even is a long-term hope, not the test of success.
             </p>
           </div>
 
           <div class="roadmap-card">
-            <div class="pillar-num">Why we expect tenfold</div>
+            <div class="pillar-num">Why we expect AI to help</div>
             <div class="roadmap-amount">13 instead of 200</div>
             <h3>Experiments to find an etch recipe</h3>
             <p>
-              One vendor reports that result. Separately, AI agents designed a Linux-capable processor in 12 hours, by their authors' account. We found no fab that has cut staff tenfold yet, and AI does not make tools or buildings cheaper.
+              One vendor reports that result. Separately, AI agents designed a Linux-capable processor in 12 hours, by their authors' account. We found no fab that has cut staff this much yet, and AI does not make tools or buildings cheaper.
             </p>
           </div>
         </div>

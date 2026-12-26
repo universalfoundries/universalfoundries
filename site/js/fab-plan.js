@@ -723,9 +723,14 @@ export const FAB_PLAN = {
   },
   "staff": {
     "today": 189,
-    "with_ai": 19,
-    "ai_speedup": 10,
-    "with_ai_on_site": 4
+    "with_ai": [
+      61,
+      91
+    ],
+    "repair_on_shift": [
+      6,
+      12
+    ]
   },
   "usd": {
     "Used tools": [
@@ -777,8 +782,8 @@ export const FAB_PLAN = {
       671480000.0
     ],
     "To open, with AI": [
-      170080000.0,
-      519250000.0
+      177690000.0,
+      574110000.0
     ]
   },
   "clean_sqft": [
@@ -802,9 +807,8 @@ export const FAB_PLAN = {
     "line_out": "26",
     "tested": "28",
     "staff": "189",
-    "staff_ai": "19",
-    "staff_on_site": "4",
-    "ai": "10",
+    "staff_ai": "61–91",
+    "repair_on_shift": "6–12",
     "tool_groups": "23",
     "wafers_a_year": "3,600",
     "clean_sqft": "25,500–35,600",
@@ -874,7 +878,7 @@ export const FAB_PLAN = {
     "usd:Mask shop": "$12–25M",
     "usd:Existing cleanroom saves": "$84–224M",
     "usd:To open": "$213–671M",
-    "usd:To open, with AI": "$170–519M",
+    "usd:To open, with AI": "$178–574M",
     "usd:plant": "$72–231M",
     "usd:services": "$29–100M",
     "from_wells": "1",

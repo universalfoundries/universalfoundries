@@ -37,7 +37,7 @@ This is the smallest set we found for 3.3 V chips, with at least two tools in ev
 
 ### Could we open with single tools?
 
-**It works on paper, but we advise against it.** With one tool in 25 of the 35 groups, 56 tools just meet the goal at one run a week. That saves $27–94M. But:
+**It works on paper, but we advise against it.** With one tool in 24 of the 35 groups, 57 tools just meet the goal at one run a week. That saves $26–90M. But:
 
 - With cautious upkeep, nine in ten take 52 days.
 - With four test wafers for each customer wafer, they take 38 days.
@@ -68,14 +68,14 @@ All rows use 83 tools and 5-wafer runs, at 360 runs a year unless stated.
 
 Existing cleanroom, Southeast Asia:
 
-| | Tools | Staff | To open | Each year | To open, 10× AI | Each year, 10× AI |
+| | Tools | Staff | To open | Each year | To open, with AI | Each year, with AI |
 |---|---:|---:|---:|---:|---:|---:|
-| 90-tool plan, 360 runs of 50 wafers | 90 | 207 | $218–689M | $28–49M | $174–533M | $21–41M |
-| **83 tools, 360 runs of 5** | **83** | **188** | **$211–666M** | **$27–47M** | **$169–515M** | **$20–40M** |
-| 83 tools, 52 runs of 5 | 83 | 172 | $211–666M | $26–46M | $169–515M | $20–40M |
-| 56 tools, 52 runs of 5 | 56 | 153 | $184–572M | $23–40M | $147–442M | $17–35M |
+| 90-tool plan, 360 runs of 50 wafers | 90 | 207 | $218–689M | $28–49M | $182–589M | $22–44M |
+| **83 tools, 360 runs of 5** | **83** | **188** | **$211–666M** | **$27–47M** | **$176–569M** | **$22–43M** |
+| 83 tools, 52 runs of 5 | 83 | 172 | $211–666M | $26–46M | $176–569M | $21–42M |
+| 57 tools, 52 runs of 5 | 57 | 154 | $185–576M | $23–41M | $155–492M | $19–37M |
 
-"10× AI" means AI cuts staff and building time tenfold. That is our belief, and no fab has shown it. Staff numbers are for today's methods.
+"With AI" means AI does most of the desk work, robots load the tools, and the repair and safety people stay. Staff fall two to three times ([how we count them](fab-staffing.md#with-ai)). That is our belief, and no fab has shown it. Staff numbers are for today's methods.
 
 Staff are the middle estimate from our [staffing model](fab-staffing.md). The cost to open still uses our larger budget of 270 people, scaled by tools.
 

@@ -40,10 +40,10 @@ class UsedToolFabTests(unittest.TestCase):
         people = sum(staff(load_staffing(), line, 85, 1).values())
         self.assertAlmostEqual(self.cfg["plan_85"]["operating_staff"], people, places=6)
         self.assertEqual([round(opening_cost(main_plan(), REGION, e) / 1e6) for e in ("low", "high")], [213, 671])
-        self.assertEqual([round(opening_cost(main_plan(speedup=10), REGION, e) / 1e6) for e in ("low", "high")], [170, 519])
+        self.assertEqual([round(opening_cost(main_plan(ai=True), REGION, e) / 1e6) for e in ("low", "high")], [178, 574])
         self.assertEqual([round(opening_cost(main_plan(case="new_site"), REGION, e) / 1e6) for e in ("low", "high")], [297, 895])
         self.assertEqual([round(running_cost(main_plan(), REGION, e) / 1e6) for e in ("low", "high")], [27, 47])
-        self.assertEqual([round(running_cost(main_plan(speedup=10), REGION, e) / 1e6) for e in ("low", "high")], [20, 40])
+        self.assertEqual([round(running_cost(main_plan(ai=True), REGION, e) / 1e6) for e in ("low", "high")], [22, 43])
 
     def test_existing_cleanroom_costs_less_but_is_not_free(self) -> None:
         for end in ("low", "high"):
@@ -66,7 +66,7 @@ class UsedToolFabTests(unittest.TestCase):
     def test_levers_in_the_doc(self) -> None:
         got = {name: tuple(round(x / 1e6) for x in change) for name, change in levers_85(self.cfg, base_plan())}
         self.assertEqual(got["Build a new cleanroom instead"], (84, 224))
-        self.assertEqual(got["A tenth of the staff and build time"], (-43, -152))
+        self.assertEqual(got["The AI crew and a shorter build"], (-35, -97))
         self.assertLess(got["All tools donated, still refurbished"][0], 0)
         legacy = {name: tuple(round(x / 1e6) for x in change) for name, change in levers(self.cfg, base_plan())}
         self.assertEqual(legacy["Existing cleanroom"], (-83, -221))

@@ -90,11 +90,12 @@
     "existing_cleanroom": {"years": [3, 5], "share_of_running_cost": [0.5, 0.65]}
   },
   "ai": {
-    "speedup": 10,
-    "note": "Our belief, not evidence: AI and robots cut headcount and build time tenfold. It does not change tools, buildings, power or gases",
+    "crew": [61, 91],
+    "repair_people_on_shift": [6, 12],
+    "note": "Our belief, not evidence: staff of the 85-tool plan once AI does most desk work and robots load the tools. Repair and safety people stay. Worked out by role in robot_ready.py. The smaller crew goes with the low end of every cost and the larger with the high end. Staff and time to build fall by the same ratio, about two to three times. AI does not change tools, buildings, power or gases",
     "us_salary_usd": 135000,
     "labor_heavy": ["Refurbish", "Move and install", "Site, design and permits", "Bring up and qualify the open process"],
-    "labor_heavy_note": "Upper bound: these lines also fall tenfold, though they include parts, freight, fees and test wafers"
+    "labor_heavy_note": "Upper bound: these lines also fall by the same ratio, though they include parts, freight, fees and test wafers"
   },
   "existing_cleanroom_retrofit_share": [0.25, 0.35]
 }

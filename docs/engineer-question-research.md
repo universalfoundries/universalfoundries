@@ -63,9 +63,9 @@ At that rate 111 tools would break about 16 times a day, not the 28 our cautious
 | [Greenock, Scotland](https://atreg.com/wp-content/uploads/2016/07/TI-Greenock-Scotland-fab-brochure.pdf), 150 and 200 mm | 321 | 269 | 1.2 |
 | [A US 200 mm fab for sale, 2024](https://atreg.com/newsletters/atreg-fab-disposition-newsletter-and-semi-update-q3-2024/) | about 200 | about 200 | 1.0 |
 | Our plan, today's staffing | about 283–318 | 90–111 | 2.9–3.1 |
-| Our plan, 10× AI | about 28–32 | 90–111 | 0.3 |
+| Our plan, with AI | 61–91 | 85 | 0.7–1.1 |
 
-Both fabs run simpler processes than ours, and the figures come from a sales agent. Our staff also run the mask shop, test and packaging. Even so, **our staffing at today's pace looks high, and the 10× case would be three to four times leaner than either fab.**
+Both fabs run simpler processes than ours, and the figures come from a sales agent. Our staff also run the mask shop, test and packaging. Even so, **our staffing at today's pace looks high, and the AI case is about as lean as these fabs, or somewhat leaner.**
 
 ## The tool list (Q5–Q8)
 

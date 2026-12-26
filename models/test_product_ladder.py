@@ -153,15 +153,15 @@ class ProductLadderTests(unittest.TestCase):
         self.assertEqual(s3a.production_contribution_usd, 0.0)
         self.assertGreater(s3b.total_net_contribution_usd - s3a.total_net_contribution_usd, 3_000_000)
 
-        # Stage 3b breaks even on SE Asia 10x AI low end; Stage 3c breaks even on SE Asia today low end;
-        # Stage 3d breaks even on Pocatello 10x AI low end!
-        self.assertGreater(s3b.surplus_or_gap_vs_baselines_usd["sea_10x_ai"][0], 4_000_000)
+        # Stage 3b breaks even on SE Asia with AI low end; Stage 3c breaks even on SE Asia today low end;
+        # Pocatello with AI stays about $5M a year short even in Stage 3d.
+        self.assertGreater(s3b.surplus_or_gap_vs_baselines_usd["sea_with_ai"][0], 2_000_000)
         self.assertGreater(s3c.surplus_or_gap_vs_baselines_usd["sea_today"][0], 2_000_000)
-        self.assertGreater(s3d.surplus_or_gap_vs_baselines_usd["pocatello_10x_ai"][0], 0.0)
+        self.assertLess(s3d.surplus_or_gap_vs_baselines_usd["pocatello_with_ai"][0], 0.0)
 
         # High-end fab costs still show honest deficits (no fake universal profit claim)
-        self.assertLess(s3d.surplus_or_gap_vs_baselines_usd["pocatello_10x_ai"][1], -15_000_000)
-        self.assertEqual([round(x / 1e6, 1) for x in baselines["sea_10x_ai"]], [20.0, 40.3])
+        self.assertLess(s3d.surplus_or_gap_vs_baselines_usd["pocatello_with_ai"][1], -15_000_000)
+        self.assertEqual([round(x / 1e6, 1) for x in baselines["sea_with_ai"]], [21.7, 43.2])
 
     def test_doc_tables_and_links_match_model(self) -> None:
         for heading in (
@@ -217,9 +217,9 @@ class ProductLadderTests(unittest.TestCase):
                 f"${s.proto_contribution_usd / 1e6:.1f}M",
                 f"${s.production_contribution_usd / 1e6:.1f}M",
                 f"${s.total_net_contribution_usd / 1e6:.1f}M",
-                f"{fmt_signed_m(sv['sea_10x_ai'][0])} / {fmt_signed_m(sv['sea_10x_ai'][1])}",
+                f"{fmt_signed_m(sv['sea_with_ai'][0])} / {fmt_signed_m(sv['sea_with_ai'][1])}",
                 f"{fmt_signed_m(sv['sea_today'][0])} / {fmt_signed_m(sv['sea_today'][1])}",
-                f"{fmt_signed_m(sv['pocatello_10x_ai'][0])} / {fmt_signed_m(sv['pocatello_10x_ai'][1])}",
+                f"{fmt_signed_m(sv['pocatello_with_ai'][0])} / {fmt_signed_m(sv['pocatello_with_ai'][1])}",
             ])
 
         # Relative links resolve on disk

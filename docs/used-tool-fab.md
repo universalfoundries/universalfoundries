@@ -5,8 +5,8 @@
 ## What we found
 
 1. **In an existing cleanroom, opening would cost about $213–671M** in Southeast Asia at today's staffing and speed, including running costs during a three- to five-year refit. Building a new cleanroom adds $84–224M, to **$297–895M** over four to six years.
-2. **If AI cuts staff and build time tenfold, opening falls to about $170–519M** in an existing cleanroom ($240–713M in a new one), and the yearly running cost from **$27–47M** to **$20–40M**.
-3. **AI would also free us to choose the location.** With 19 operating staff, an existing cleanroom in the US costs **$172–523M** to open — nearly the same as Southeast Asia.
+2. **If AI does most of the desk work, opening falls to about $178–574M** in an existing cleanroom ($250–779M in a new one), and the yearly running cost from **$27–47M** to **$22–43M**. That case has [61 to 91 staff](fab-staffing.md#with-ai).
+3. **AI narrows the gap between places, but does not close it.** With AI, an existing cleanroom in the US costs **$186–607M** to open, close to Southeast Asia, but about $15–17M more a year to run.
 4. **What AI does not cut is things:** tools, buildings, power and gases. These become almost the whole budget.
 5. **The extra spare parts that protect 30-day runs are left out of the totals below** (+$3.1–9.6M to open and +$0.48–1.29M a year in our [first spare-parts estimate](spare-parts.md)). Our 85-tool simulation assumes shelf spares or donor machines so rare, multi-week outages last one week instead of three ([`small-fab-evidence.md`](small-fab-evidence.md)). Without them, meeting the same turnaround takes 91 tools ($218–690M to open).
 
@@ -28,9 +28,11 @@ It is also where AI could help most: planning experiments, reading measurements 
 
 The first draft of the process flow lists 146 steps and 27 mask plates, for transistors from 1.8 to 10 V. A [second draft](process-flow.md) needs 130 steps and 24 plates, and 3.3 V-only runs need 114 steps and 19 plates (18 new). Our earlier 82-tool reference list was sized for 50-wafer runs by cost alone, taking [90 to 111 tools](optimized-plan.md) to bring nine runs in ten back within 60 days. Moving to **[85 tools with spare parts](small-fab-evidence.md)** brings nine 3.3 V runs in ten back in 33 days in our simulation with [10-wafer runs](speed-curve.md), or 28 with 5-wafer express runs. Standard runs with every voltage take 43 to 48.
 
-## What a tenfold gain from AI would change
+## What AI would change
 
-We plan around a tenfold gain in headcount and build time. No fab has shown that yet, but related work points the same way:
+**We used to plan on a tenfold cut, to 19 staff. That is not practical.** People still have to repair old tools and keep the site safe. So we now [count by role](fab-staffing.md#with-ai): AI does nine tenths of the desk work, robots load the tools, and the repair and safety people stay. That leaves 61 to 91 staff, two to three times fewer than today. We assume the build speeds up by the same ratio, to about 1 to 2.4 years.
+
+No fab has shown this yet. Desk work is where the evidence is best:
 
 | Work | Reported gain | Source |
 |---|---|---|
@@ -39,28 +41,28 @@ We plan around a tenfold gain in headcount and build time. No fab has shown that
 | Collecting materials data in a self-driving lab | At least 10 times more | [NC State](https://www.sciencedaily.com/releases/2025/07/250714052105.htm), compared with earlier self-driving labs |
 | Finding an etch recipe in a simulated contest | Half the cost | [Lam Research, *Nature*, 2023](https://www.nature.com/articles/s41586-023-05773-7) |
 
-**Expect funders to raise the last one.** It is the most careful comparison with human engineers, and it found a twofold gain, with people starting the work and algorithms finishing it. It predates today's AI agents. We found no fab that has cut staff tenfold.
+**Expect funders to raise the last one.** It is the most careful comparison with human engineers, and it found a twofold gain, with people starting the work and algorithms finishing it. It predates today's AI agents. We found no fab that has cut staff this way.
 
 | $M | Operating staff | To open | Each year after |
 |---|---:|---:|---:|
 | **Southeast Asia, existing cleanroom, today** | 189 | **213–671** | **27–47** |
-| **With 10×** | 19 | **170–519** | **20–40** |
-| With 10×, and labor-heavy capital also 10× cheaper | 19 | 116–351 | 20–40 |
+| **With AI** | 61–91 | **178–574** | **22–43** |
+| With AI, and labor-heavy capital cheaper by the same ratio | 61–91 | 137–477 | 22–43 |
 | **Southeast Asia, new cleanroom, today** | 189 | 297–895 | 27–47 |
-| With 10× | 19 | 240–713 | 20–40 |
+| With AI | 61–91 | 250–779 | 22–43 |
 | **United States, existing cleanroom, today** | 189 | 265–785 | 54–74 |
-| **With 10×** | 19 | **172–523** | 31–51 |
+| **With AI** | 61–91 | **186–607** | 36–61 |
 
-Operating staff are the middle estimate from our [staffing model](fab-staffing.md) for 85 tools running 360 ten-wafer runs a year (five-wafer runs need the same number); the build-phase running allowance in "To open" keeps our larger 270-staff budget scaled by tools, and the open-data team ($2–4M a year) stays funded in every row. "Labor-heavy" means refurbishing and installing tools, design and permits, and proving the process. It is an upper bound, because those lines include parts, freight, fees and test wafers.
+Operating staff are the middle estimate from our [staffing model](fab-staffing.md) for 85 tools running 360 ten-wafer runs a year (five-wafer runs need the same number); the build-phase running allowance in "To open" keeps our larger 270-staff budget scaled by tools, and the open-data team ($2–4M a year) stays funded in every row. The smaller AI crew goes with the low end of each cost, and the larger with the high end. "Labor-heavy" means refurbishing and installing tools, design and permits, and proving the process. It is an upper bound, because those lines include parts, freight, fees and test wafers.
 
 **Some limits are physical, not human:**
 
 - Even a 5-wafer lot spends hours heating and cooling in each furnace. Turnaround improves by removing queues and setup delays, not by shortening every step.
 - Standard lifetime tests run about 1,000 hours, or six weeks, and a failed test starts again.
-- Used tools have to be found, shipped and installed, and even an existing cleanroom takes time to refit. A tenfold cut to three to five years would mean about four to six months, which is tight for shipping and qualifying 85 tools.
-- 19 people is about four on site at a time around the clock. Answering a toxic-gas release safely takes five ([`fab-staffing.md`](fab-staffing.md)), so the tenfold case needs robots for routine work and shared site emergency cover.
+- Used tools have to be found, shipped and installed, and even an existing cleanroom takes time to refit. With AI we allow about 1 to 2.4 years, not three to five.
+- Answering a toxic-gas release safely takes about five trained people. The AI case has 6 to 12 repair people on every shift, who would double as that team ([`fab-staffing.md`](fab-staffing.md)).
 
-A slower build changes the cost little. With 19 staff, each extra year of build-phase running costs adds only about $10–26M in Southeast Asia.
+A slower build costs more. With AI, each extra year before opening adds about $11–28M in Southeast Asia.
 
 ## Where the money goes
 
@@ -86,7 +88,7 @@ Change in the money to open, one change at a time, starting from an existing cle
 | Change | Low, $M | High, $M |
 |---|---:|---:|
 | Build a new cleanroom instead | +84 | +224 |
-| A tenth of the staff and build time | −43 | −152 |
+| The AI crew and a shorter build | −35 | −97 |
 | All tools donated, but still refurbished | −12 | −45 |
 | Ten fewer tools | −5 | −18 |
 | A cleanroom one fifth smaller | −2 | −9 |

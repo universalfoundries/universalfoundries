@@ -17,6 +17,7 @@ from fast_fab import ALL, FILLS, GOAL_DAYS, QUICK, SPARE, SPREAD_YEARS, change, 
 from process_flow import load as load_flow
 from process_flow import plates
 from voltage_menu import kept, options
+from used_tool_fab import ai_speedup
 
 SETUP_HOURS, HOLDS, EXTRA = 0.5, 1.25, 1.5  # a lot at a tool, time on hold, and all wafers for each customer wafer
 REPAIR_HOURS = 8  # routine: averages were 3 to 7 hours in 1990s fabs, and our tools are older
@@ -53,7 +54,7 @@ def buy(counts: Counts, c: dict[str, Any], line: Any, most: int = 40) -> list[tu
 def money(tools: Counts, runs: int, size: int = 5) -> dict[str, tuple[float, float]]:
     """What these tools cost to open and run in an existing cleanroom, and what one full-tile 3.3 V design costs."""
     opt, cfg, flow = load()
-    line, ai = line_for(change(size, runs, True, True)), cfg["ai"]["speedup"]
+    line, ai = line_for(change(size, runs, True, True)), ai_speedup(cfg)
     counts = by_tool(line, tools)
     people = sum(staff(load_staffing(), line, sum(counts.values()), 1).values())
     new = plates(kept(flow, options(flow)[QUICK])) - opt["goal"]["plates_kept_between_runs"]
@@ -62,7 +63,7 @@ def money(tools: Counts, runs: int, size: int = 5) -> dict[str, tuple[float, flo
     year = yearly(cfg, counts, line.grows, people)
     share = tuple(y / runs / slots for y in year)
     return {"staff": (people, people), "open": opened, "year": year,
-            "open, AI": opening(cfg, counts, line.grows, case="existing_cleanroom", speedup=ai), "year, AI": yearly(cfg, counts, line.grows, people / ai),
+            "open, AI": opening(cfg, counts, line.grows, case="existing_cleanroom", speedup=ai), "year, AI": yearly(cfg, counts, line.grows, tuple(people / x for x in ai)),
             "existing cleanroom saves": tuple(n - o for n, o in zip(new_site, opened)), "design, share": share, "design": tuple(x + direct for x in share),
             "chip": tuple((x + direct) / chips for x in share), "design, opening": tuple(o / SPREAD_YEARS / runs / slots for o in opened)}
 

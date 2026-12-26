@@ -22,7 +22,7 @@ from process_flow import plates
 from public_fab_budget import base_plan, running_cost
 from run_size import HABITS as LINE_HABITS
 from run_size import SETUP_HOURS
-from used_tool_fab import REGION, plan
+from used_tool_fab import REGION, ai_speedup, plan
 from voltage_menu import kept, options
 
 # Days outside the line, sourced or guessed in docs/fifty-chips-thirty-days.md: check designs, wait for the first plate,
@@ -103,8 +103,10 @@ def single_groups(c: dict[str, Any]) -> tuple[Counts, dict[str, float], int]:
     return sets[n][0], again[n], n
 
 
-def yearly(cfg: dict[str, Any], tools: Counts, grows: float, people: float) -> tuple[float, float]:
-    """Running cost a year with staff from fab_staffing.py's middle estimate."""
+def yearly(cfg: dict[str, Any], tools: Counts, grows: float, people: Any) -> tuple[float, float]:
+    """Running cost a year. people is one number, or a pair for the low and high ends."""
+    if isinstance(people, tuple):
+        return yearly(cfg, tools, grows, people[0])[0], yearly(cfg, tools, grows, people[1])[1]
     c = with_tools(cfg, tools, grows)
     c["running"]["staff"] = people
     b = plan(c, base_plan(), case="existing_cleanroom")
@@ -187,8 +189,8 @@ def main() -> int:
         "Single tools, 52 runs of 5": (lean_line, lean, 52, 5, QUICK),
     }
     print("\n=== Money, $M, Existing Cleanroom, Southeast Asia, Today's Staffing ===")
-    ai = cfg["ai"]["speedup"]
-    print(f"{'':<32}{'Tools':>6}{'Staff':>7}{'To open':>12}{'A year':>9}{f'Opening, {ai}x AI':>18}{f'A year, {ai}x AI':>16}")
+    ai = ai_speedup(cfg)
+    print(f"{'':<32}{'Tools':>6}{'Staff':>7}{'To open':>12}{'A year':>9}{'Opening, with AI':>18}{'A year, with AI':>16}")
     rows = {}
     for name, (line, counts, runs, size, option) in fabs.items():
         tools = by_tool(line, counts)
@@ -196,7 +198,7 @@ def main() -> int:
         opened, year = opening(cfg, tools, line.grows, case="existing_cleanroom"), yearly(cfg, tools, line.grows, people)
         new = plates(kept(flow, menu[option])) - opt["goal"]["plates_kept_between_runs"]
         rows[name] = (runs, size, new, opened, year)
-        with_ai = opening(cfg, tools, line.grows, case="existing_cleanroom", speedup=ai), yearly(cfg, tools, line.grows, people / ai)
+        with_ai = opening(cfg, tools, line.grows, case="existing_cleanroom", speedup=ai), yearly(cfg, tools, line.grows, tuple(people / x for x in ai))
         print(f"{name:<32}{sum(tools.values()):>6}{people:>7.0f}{r(opened):>12}{r(year):>9}{r(with_ai[0]):>18}{r(with_ai[1]):>16}")
 
     print("\n=== Cost of One Full-Tile Design ===")

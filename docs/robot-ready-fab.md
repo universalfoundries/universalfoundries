@@ -1,13 +1,13 @@
 # A Fab Ready for Robots
 
-> **Status: Draft for critique (25 December 2026).** Our plan assumes AI and robots cut staff about tenfold, with humanoid robots at work in the fab within about five years. This page lists what to build in from the start, so that they can. Web research and rough numbers from [`models/robot_ready.py`](../models/robot_ready.py), done by AI. We have contacted no robot maker.
+> **Status: Draft for critique (25 December 2026).** Our plan assumes that AI does most of the desk work and robots load the tools, while people still repair tools and keep the site safe. Humanoid robots may help with repairs within about five years. This page lists what to build in from the start. Web research and rough numbers from [`models/robot_ready.py`](../models/robot_ready.py), done by AI. We have contacted no robot maker.
 
 **The question:** opening the fab takes three to five years, so the robots may arrive around opening day. What must the building, the tools and the software have ready for them?
 
 ## What we found
 
 1. **Robots that only carry wafers save few people.** Loading takes about 11 of 182 staff. Repairs take about 59, and desk work about 80.
-2. **So tenfold needs three things at once:** AI doing most of the desk work, robots that can repair old machines, and robots loading the tools. Repair is the hardest.
+2. **With AI, we plan on 61 to 91 staff.** Most of them repair tools or keep the site safe. Going much lower would need robots that can repair old machines, and we do not count on that.
 3. **Loading needs few robots:** about 3 to 13, including a spare. They might cost $0.1–3.9M to buy and up to $2.3M a year.
 4. **Start with wheeled robots.** They already load 200 mm wafers. Humanoids should take the jobs that wheels cannot do.
 5. **Most of the preparation is cheap if done early:** clear aisles, one kind of cassette, and tools that software can start and stop.
@@ -21,12 +21,12 @@ Our middle estimate for 85 tools and today's way of working:
 | Loading and moving wafers | 11 | Wheeled robots, available now |
 | Repairing tools | 59 | Fewer failures first, then humanoids guided by AI |
 | Power, gas and water; mask shop; test and packaging | 31 | A mix of robots and ordinary automation |
-| Engineers, planning, safety, management, shift leaders | 80 | AI, with people deciding |
+| Engineers, planning, management, shift leaders, safety | 80 | AI, with a few people deciding. The nine safety people stay |
 | **Total** | **182** | |
 
 Rows may not add up exactly because of rounding. The [staffing study](fab-staffing.md) explains the method. The budget uses 189.
 
-**Even with every hands-on job done by robots, about 80 people would remain** unless AI also does most of the desk work.
+**AI at the desks saves far more than robots on the floor.** The [staffing study](fab-staffing.md#with-ai) shows who stays, job by job.
 
 ## What exists today
 
@@ -65,13 +65,9 @@ These are mostly makers' claims or press reports. We found no public example of 
 
 ## Emergencies
 
-With 19 staff, only about four would be on site at once. A toxic gas release takes about five trained people under [US rules](https://www.law.cornell.edu/cfr/text/29/1910.120). Robots could shut valves, look and measure, but we should not count them as rescuers. We would need one of these:
+A toxic gas release takes about five trained people under [US rules](https://www.law.cornell.edu/cfr/text/29/1910.120). Keeping the repair crew solves most of this: about 6 to 12 of them are on every shift, and they can train as the emergency team. Six is tight, because one may be away or busy.
 
-- A fire service or neighboring plant that agrees to respond and trains with us.
-- More trained people on site than the tenfold plan has.
-- A layout that makes the gas safe without anyone going in, accepted by the local authority.
-
-**This may set the real minimum number of staff.** Ask about it early at any site, including Pocatello.
+Robots could shut valves, look and measure, but we should not count them as rescuers. A local fire service or neighboring plant that agrees to respond would still help. Ask about it early at any site, including Pocatello.
 
 ## Order of work
 
@@ -91,7 +87,7 @@ The fab still works, with more people. That costs more, and matters most in a co
 
 - **Robot numbers are averages.** Busy hours would need more, and we have not simulated them.
 - **We guessed** at robot prices, speed, reliability and life.
-- **Tenfold is our planning assumption,** not a result. No fab has shown it.
+- **The AI crew is our planning assumption,** not a result. No fab has shown it.
 
 ## Run it
 

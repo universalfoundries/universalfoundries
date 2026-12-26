@@ -29,6 +29,7 @@ from process_flow import FIRST_PATH, plates
 from process_flow import load as load_flow
 from safer_fab import EXTRA, HOLDS, OUTAGES, REPAIR_HOURS, SETUP_HOURS, SPARES, money, ready
 from voltage_menu import kept, options
+from used_tool_fab import ai_speedup
 
 SQFT_PER_M2 = 10.7639
 CLEARANCE_M = 0.8  # service clearance around each tool, models/tool_sizes.json
@@ -350,7 +351,7 @@ def case_money(wet_benches: int, with_aux: bool = False, runs: int = 360, wafers
     """
     opt, cfg, flow = load()
     line = line_for({**change(wafers, runs, True, True), "lots_per_run": -(-wafers // 25)})
-    ai = cfg["ai"]["speedup"]
+    ai = ai_speedup(cfg)
     tool_counts = by_tool(line, _baseline_chosen())
     tool_counts["Wet bench"] = wet_benches
     ext_cfg = copy.deepcopy(cfg)
@@ -378,7 +379,7 @@ def case_money(wet_benches: int, with_aux: bool = False, runs: int = 360, wafers
         "open": opened,
         "year": year,
         "open, AI": opening(ext_cfg, tool_counts, line.grows, case="existing_cleanroom", speedup=ai),
-        "year, AI": yearly(ext_cfg, tool_counts, line.grows, people / ai),
+        "year, AI": yearly(ext_cfg, tool_counts, line.grows, tuple(people / x for x in ai)),
         "existing cleanroom saves": tuple(n - o for n, o in zip(new_site, opened)),
         "design, share": share,
         "design": tuple(x + direct for x in share),
@@ -602,7 +603,7 @@ def main() -> int:
         print(f"    {line_name:<30} ${pair[0] / 1e6:.2f}-{pair[1] / 1e6:.2f}M")
 
     print("\n=== Cost & Cleanroom Space (Existing Cleanroom, Southeast Asia, 360 Runs of 5 Wafers) ===")
-    print(f"{'Plan':<34}{'Tools':>6}{'Staff':>7}{'To open':>11}{'10x AI':>11}{'Each yr':>10}"
+    print(f"{'Plan':<34}{'Tools':>6}{'Staff':>7}{'To open':>11}{'With AI':>11}{'Each yr':>10}"
           f"{'Design':>13}{'Budget sq ft':>16}{'Fab 10 sq ft':>14}")
     base_open = case_money(5, with_aux=False)["open"]
     for label, wb, aux in (

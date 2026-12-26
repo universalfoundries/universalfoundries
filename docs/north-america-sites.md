@@ -8,7 +8,7 @@
 
 1. **Pocatello is still the site to beat.** We found no empty 200 mm cleanroom in Canada or Mexico, so either would probably need a new building. That wipes out most of what lower pay saves.
 2. **Bromont, Quebec has the best neighbors.** It has a shared 200 mm center and a working chip foundry. But a new fab there costs about the same as Pocatello, and the center's published terms do not fit an open process.
-3. **Mexico is cheapest on paper at today's staffing,** but no company makes wafers there now. If AI cuts staff tenfold, most of the saving goes.
+3. **Mexico is cheapest on paper at today's staffing,** but no company makes wafers there now. If AI cuts staff to 61–91, much of the saving goes.
 4. **AI services work in both.** Neither country is named in the new US rule on advanced AI chips.
 5. **Tariffs look manageable for 180 nm chips today,** but they changed many times in 2026.
 6. **Leasing space in a working fab may not be cheap.** We had assumed ordinary industrial rent.
@@ -32,20 +32,20 @@ Power prices are our sums from [published rates](https://calderandvale.com/en/in
 
 $M, for 85 tools. "Ten years" adds the cost to open and ten years of running, at a 5% discount rate:
 
-| | To open | Each year | Ten years | Ten years, 10× AI |
+| | To open | Each year | Ten years | Ten years, with AI |
 |---|---:|---:|---:|---:|
-| **Pocatello, existing cleanroom** | 292–878 | 54–74 | 710–1,453 | 431–985 |
-| New building in the US | 367–1,031 | 54–74 | 780–1,601 | 478–1,110 |
-| New building in Quebec | 334–999 | 42–66 | 655–1,510 | 464–1,090 |
-| New building in Mexico | 289–901 | 25–48 | 479–1,272 | 397–1,025 |
-| *Existing cleanroom in Quebec, if one appears* | 240–758 | 42–66 | 561–1,269 | 394–896 |
-| *Existing cleanroom in Mexico, if one appears* | 207–676 | 25–48 | 396–1,047 | 327–831 |
+| **Pocatello, existing cleanroom** | 292–878 | 54–74 | 710–1,453 | 490–1,151 |
+| New building in the US | 367–1,031 | 54–74 | 780–1,601 | 541–1,286 |
+| New building in Quebec | 334–999 | 42–66 | 655–1,510 | 505–1,243 |
+| New building in Mexico | 289–901 | 25–48 | 479–1,272 | 415–1,117 |
+| *Existing cleanroom in Quebec, if one appears* | 240–758 | 42–66 | 561–1,269 | 430–1,033 |
+| *Existing cleanroom in Mexico, if one appears* | 207–676 | 25–48 | 396–1,047 | 342–912 |
 
 - **Quebec and Pocatello are too close to call.**
 - **Mexico's lead is less solid than it looks.** Part of it is our budget's older assumption that a US fab costs about $9M a year more to run, apart from pay. We gave Quebec the US figure and Mexico our overseas one. That gap is a benchmark, not a quote.
 - **Training is missing.** We did not price training a wafer workforce from scratch, which would raise Mexico's cost.
 - **Buildings, tools and permits cost the same everywhere here.** That is a guess.
-- **"10× AI" is our belief.** No fab has shown it.
+- **"With AI" means [61 to 91 staff](fab-staffing.md#with-ai).** That is our belief, and no fab has shown it.
 
 Pay is $75,000–105,000 a person in Quebec and $25,000–45,000 in Mexico, with benefits. These are our guesses from [Canadian manufacturing pay](https://calderandvale.com/en/insights/manufacturing-mexico-vs-canada-cost-2026) and [Mexican engineers' salaries](https://www.salary.com/research/mx-salary/benchmark/electronics-engineer-ii-salary/mx/guadalajara), raised for experienced staff.
 

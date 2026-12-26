@@ -108,7 +108,7 @@ MODEL_RUNS: list[tuple[str, list[str]]] = [
     ("E9e. Staff by Role", ["models/fab_staffing.py"]),
     ("E9f. Robots in the Fab", ["models/robot_ready.py"]),
     ("E10. Open Fab Budget at Today's Pace", ["models/public_fab_budget.py"]),
-    ("E11. Open Fab Budget with a Tenfold AI Gain", ["models/public_fab_budget.py", "--speedup", "10"]),
+    ("E11. Open Fab Budget with AI, 61 to 91 Staff", ["models/public_fab_budget.py", "--ai"]),
     ("E12. Demand from the Top Down", ["models/maker_demand.py"]),
     ("E13. Three Chip Offers", ["models/chip_offers.py"]),
     ("E14. Money by Process Node", ["models/node_tradeoff.py"]),
@@ -250,7 +250,7 @@ def build_html(model_outputs: list[tuple[str, str]]) -> str:
       <div class="cover-pillars">
         <h3>Inside This Document</h3>
         <ul>
-          <li><strong>The current plan (chapters 23–39):</strong> an 85-tool, 180 nm fab in an existing cleanroom ($213–671M to open, or $170–519M with a tenfold AI gain), making shared runs of 10 wafers, or 5 for express, with our own open process. Earlier chapters describe larger, acquired fabs and 25- or 50-wafer runs.</li>
+          <li><strong>The current plan (chapters 23–39):</strong> an 85-tool, 180 nm fab in an existing cleanroom ($213–671M to open, or $178–574M with AI doing most desk work), making shared runs of 10 wafers, or 5 for express, with our own open process. Earlier chapters describe larger, acquired fabs and 25- or 50-wafer runs.</li>
           <li><strong>The "JLCPCB of Semiconductors" model:</strong> standardized-tile MPW, zero-idle-silicon experiment flywheel, and small-batch graduation ladder.</li>
           <li><strong>Lean heterogeneous fab operations:</strong> 501(c)(3) donated vintage 200 mm tools, low cassette automation, KGD probe sorting, and Year 3–5 cleanroom humanoids.</li>
           <li><strong>Captive 180/130 nm photomask shop:</strong> real physics of template masks vs. frozen reusable layers + Mycronic SLX shift-math TCO crossover.</li>

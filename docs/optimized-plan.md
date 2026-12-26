@@ -36,17 +36,17 @@ So the first months of running decide how many tools we need. All 90 are also in
 
 **Money to open, $M:**
 
-| | Today's staffing | With 10× AI |
+| | Today's staffing | With AI |
 |---|---:|---:|
-| 82-tool budget, one writer, new cleanroom | 296–894 | 240–712 |
-| **90 tools, one writer, existing cleanroom** | **218–689** | **174–533** |
-| 90 tools, two writers, existing cleanroom | 221–702 | 178–546 |
-| 111 tools, two writers, existing cleanroom | 243–772 | 195–601 |
-| 111 tools, two writers, new cleanroom | 336–1,020 | 272–814 |
+| 82-tool budget, one writer, new cleanroom | 296–894 | 250–777 |
+| **90 tools, one writer, existing cleanroom** | **218–689** | **182–589** |
+| 90 tools, two writers, existing cleanroom | 221–702 | 185–602 |
+| 111 tools, two writers, existing cleanroom | 243–772 | 203–663 |
+| 111 tools, two writers, new cleanroom | 336–1,020 | 283–889 |
 
 The first row includes two extra tools the load requires. **Starting with 90 instead of 111 defers about $22–70M.** Leaving room for the rest would use up part of that, and we have not priced it. The larger set also adds about $5–7M a year in running costs, against $1–2M for the smaller one.
 
-**The 10× AI column has a catch.** Either case means about 28 to 43 new breakdowns a day. About 30 people could not keep up with that. The AI case also needs tools that break less often, or robots that repair them.
+**Repairs decide the AI column.** Either case means about 28 to 43 new breakdowns a day. So the AI case [keeps the repair crew](fab-staffing.md#with-ai), and its low end also needs tools that break half as often.
 
 ## The tool list
 

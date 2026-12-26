@@ -60,11 +60,10 @@ def main() -> int:
     print(f"\nMask layers a day: {layers:,.0f}")
     print(f"At the survey's productivity: {layers / survey['best_layers_per_person_day']:.0f}-{layers / survey['typical_low']:.0f} staff, "
           f"of whom {layers / survey['best_layers_per_operator_day']:.0f}-{layers / survey['low_layers_per_operator_day']:.0f} operators")
-    budget, ai = tools["running"]["staff"], tools["ai"]["speedup"]
+    budget = tools["running"]["staff"]
     print(f"Budget: {budget} staff, {layers / budget:.1f} layers per person a day")
     cover = cfg["people_per_post"]["value"][1]
-    print(f"AI {ai}x: {budget / ai:.0f} staff, about {budget / ai / cover:.1f} on site at a time; "
-          f"the emergency team alone needs {cfg['emergency_team']['value']}, or {cfg['emergency_team']['value'] * cover:.0f} staff")
+    print(f"The emergency team needs {cfg['emergency_team']['value']} people on site, or {cfg['emergency_team']['value'] * cover:.0f} staff. robot_ready.py has the AI crew")
     line = plans["90 tools, good upkeep"][0]
     mid = staff(cfg, line, 90, 1)
     print("\nMiddle case, change in staff from one change at a time:")

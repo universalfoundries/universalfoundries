@@ -2,15 +2,15 @@
 
 > **Status: Draft (25 December 2026).** From public sources only. We have contacted neither seller and hold no confidential broker materials ([`SCOPE.md`](../SCOPE.md)). Compares the two empty US 200 mm semiconductor shells on [`fab-shortlist.md`](fab-shortlist.md) — [Pocatello, Idaho](pocatello-site.md) and the former Hyundai / SK hynix plant in Eugene, Oregon — against a right-sized new building and a leased bay, using [`models/brownfield_sites.py`](../models/brownfield_sites.py).
 
-Our main budget ([`used-tool-fab.md`](used-tool-fab.md)) saves **$84–224M** in Southeast Asia (**$102–247M** in the United States at today's 189 staff, or **$71–194M** with 10× AI) by fitting 85 used tools into an existing cleanroom instead of building a new one. That baseline assumes an idealized shell: free to acquire, warm enough to refit without replacing core utilities, and no bigger than the **~55,000 sq ft** plant our 12 bays need. Real empty 200 mm fabs on the US market break all three assumptions.
+Our main budget ([`used-tool-fab.md`](used-tool-fab.md)) saves **$84–224M** in Southeast Asia (**$102–247M** in the United States at today's 189 staff, or **$75–211M** with AI and [61–91 staff](fab-staffing.md#with-ai)) by fitting 85 used tools into an existing cleanroom instead of building a new one. That baseline assumes an idealized shell: free to acquire, warm enough to refit without replacing core utilities, and no bigger than the **~55,000 sq ft** plant our 12 bays need. Real empty 200 mm fabs on the US market break all three assumptions.
 
 ## What we found
 
 1. **Both available US 200 mm shells are far larger than we need — Pocatello by 10×, Eugene by 21×.** Our 85 wafer tools, mask shop, probe/saw bay, COB packaging line, and vaults fit inside **55,000–55,500 sq ft** (**38,000–40,500 sq ft** of active cleanroom). Pocatello spans **554,000+ sq ft** on 31 acres; Eugene spans **~1.19–1.20M sq ft** across three floors on **197 acres**.
-2. **Pocatello still beats building new by $70–148M in 10-year NPV ($48–125M with 10× AI); Eugene is roughly a wash or worse.** Discounted at 5% real over ten operating years, Pocatello costs **$710–1,453M** at 189 US staff (**$431–985M** with 10× AI) against **$780–1,601M** (**$478–1,110M**) for a brand-new 55,000 sq ft building. Buying and mothballing Eugene costs **$768–1,626M** at 189 staff (**+$12M to −$25M** versus building new, and **$58–173M worse than Pocatello**).
+2. **Pocatello still beats building new by $70–148M in 10-year NPV ($51–135M with AI); Eugene is roughly a wash or worse.** Discounted at 5% real over ten operating years, Pocatello costs **$710–1,453M** at 189 US staff (**$490–1,151M** with AI) against **$780–1,601M** (**$541–1,286M**) for a brand-new 55,000 sq ft building. Buying and mothballing Eugene costs **$768–1,626M** at 189 staff (**+$12M to −$25M** versus building new, and **$58–173M worse than Pocatello**).
 3. **Eighteen years cold costs more than three times as much to wake up as one year cold.** Pocatello stopped running wafers in spring 2026 (<1 year ago); sanitizing or rebuilding its water loop, recommissioning chillers and air handlers, and partitioning off unused halls adds an estimated **$9–31M** (with 25–40% contingency). Eugene closed in September 2008: replacing 18-year-dead DRAM utilities and walling off a slice of a 21-foot-high, 120,000 sq ft ballroom adds **$34–104M** and 9–18 months.
-4. **Cheap Pacific Northwest hydro power cannot pay for 1.1 million empty square feet when the fab only draws 2.2–3.5 MW.** Eugene's EWEB Schedule G-3 hydro rate (**7.7–8.0 ¢/kWh** all-in) saves **$0.15–1.06M a year** against an 8.5–11.5 ¢/kWh US industrial benchmark — covering less than a quarter of Eugene's **$2.28–5.08M a year** mothballed shell upkeep (**7.5–10.0%** of our lean AI-fab budget). Pocatello's Idaho Power Schedule 19 rate (**7.1–7.5 ¢/kWh**) is slightly cheaper still, saving **$0.27–1.23M a year**.
-5. **Even if Eugene were donated for $0, leaving its empty halls conditioned would cost $34–153M more than building a brand-new fab.** That carrying burden explains why a $1.5B 1998 DRAM complex traded down from **$21M** (2015) to **$13.39M** (2017) to **$6.3M** (2020) as three corporate owners walked away.
+4. **Cheap Pacific Northwest hydro power cannot pay for 1.1 million empty square feet when the fab only draws 2.2–3.5 MW.** Eugene's EWEB Schedule G-3 hydro rate (**7.7–8.0 ¢/kWh** all-in) saves **$0.15–1.06M a year** against an 8.5–11.5 ¢/kWh US industrial benchmark — covering less than a quarter of Eugene's **$2.28–5.08M a year** mothballed shell upkeep (**6.3–8.4%** of our AI-case budget). Pocatello's Idaho Power Schedule 19 rate (**7.1–7.5 ¢/kWh**) is slightly cheaper still, saving **$0.27–1.23M a year**.
+5. **Even if Eugene were donated for $0, leaving its empty halls conditioned would cost $36–153M more than building a brand-new fab.** That carrying burden explains why a $1.5B 1998 DRAM complex traded down from **$21M** (2015) to **$13.39M** (2017) to **$6.3M** (2020) as three corporate owners walked away.
 
 ## Two empty US 200 mm shells, side by side
 
@@ -43,8 +43,8 @@ An unused building never costs zero. Standard commercial policies strip vandalis
 
 | Campus & unused floor area | Disciplined mothball | Conditioned (un-mothballed) | Mothball + partial sublease | Active-fab hydro/grid power saving vs. US ref |
 |---|---:|---:|---:|---:|
-| **Pocatello, ID** (`23.5k` clean + `475k` non-clean = **498,500 sq ft** excess) | **$0.81–1.83M/yr**<br>*(1.5–2.5% of 189-staff US budget;<br>2.6–3.6% with 10× AI)* | **$3.04–5.88M/yr**<br>*(5.7–8.0% today;<br>9.9–11.6% with 10× AI)* | **$0.41–1.13M/yr**<br>*(leasing 200k sq ft of detached SE warehouses & offices)* | **−$0.27 to −$1.23M/yr**<br>*(Idaho Power Sch. 19: 7.1–7.5 ¢/kWh)* |
-| **Eugene, OR** (`129.5k` clean + `1,005k` non-clean = **1,134,500 sq ft** excess) | **$2.28–5.08M/yr**<br>*(4.3–6.9% of 189-staff US budget;<br>**7.5–10.0% with 10× AI**)* | **$7.86–15.47M/yr**<br>*(14.7–21.0% today;<br>**25.7–30.5% with 10× AI**)* | **$2.00–4.59M/yr**<br>*(110k admin wing only; **data centers barred by E-1 zoning**)* | **−$0.15 to −$1.06M/yr**<br>*(EWEB Sch. G-3: 7.7–8.0 ¢/kWh)* |
+| **Pocatello, ID** (`23.5k` clean + `475k` non-clean = **498,500 sq ft** excess) | **$0.81–1.83M/yr**<br>*(1.5–2.5% of 189-staff US budget;<br>2.2–3.0% with AI)* | **$3.04–5.88M/yr**<br>*(5.7–8.0% today;<br>8.4–9.7% with AI)* | **$0.41–1.13M/yr**<br>*(leasing 200k sq ft of detached SE warehouses & offices)* | **−$0.27 to −$1.23M/yr**<br>*(Idaho Power Sch. 19: 7.1–7.5 ¢/kWh)* |
+| **Eugene, OR** (`129.5k` clean + `1,005k` non-clean = **1,134,500 sq ft** excess) | **$2.28–5.08M/yr**<br>*(4.3–6.9% of 189-staff US budget;<br>**6.3–8.4% with AI**)* | **$7.86–15.47M/yr**<br>*(14.7–21.0% today;<br>**21.7–25.6% with AI**)* | **$2.00–4.59M/yr**<br>*(110k admin wing only; **data centers barred by E-1 zoning**)* | **−$0.15 to −$1.06M/yr**<br>*(EWEB Sch. G-3: 7.7–8.0 ¢/kWh)* |
 
 Two structural differences stand out:
 
@@ -63,7 +63,7 @@ A closed semiconductor plant decays nonlinearly with time. Below one year cold �
 | **Environmental baseline (AAI / PFAS) & permits** | $1.0–3.5M | $1.5–4.5M | Both need ASTM E1527-21 Phase I/II surveys and PFAS/AWN ring-fencing; Eugene must also re-establish air and wastewater permits after an 18-year operating gap. |
 | **Pre-contingency total** | **$7.0–22.0M** | **$27.5–74.5M** | — |
 | **With 25–40% contingency** (matching [`used_tool_fab.py`](../models/used_tool_fab.py)) | **$8.8–30.8M** | **$34.4–104.3M** | Matches the repository's **$30–100M** cold-fab restart precedent ([`fab-deals-and-targets.md`](fab-deals-and-targets.md)) |
-| **Extra physical restart schedule** | **3–6 months** *(1.5–3 mo w/ AI)* | **9–18 months** *(4.5–9 mo w/ AI)* | Chiller lead times, ballroom construction, and permit sign-offs cannot shrink tenfold with software |
+| **Extra physical restart schedule** | **3–6 months** *(1.5–3 mo w/ AI)* | **9–18 months** *(4.5–9 mo w/ AI)* | Chiller lead times, ballroom construction, and permit sign-offs cannot shrink much with software |
 
 ## When an oversized shell still beats a new building
 
@@ -82,24 +82,24 @@ Putting acquisition, cold-restart capital, build-phase carrying costs, electrici
 
 *(**The leased-bay rent is a guess at ordinary industrial rent, not a cleanroom quote.** Real fitted cleanroom may cost far more. Leasing beats Pocatello only below about $39–101 per sq ft a year, and a new building below about $132–267. See [what we know about cleanroom rent](north-america-sites.md#what-does-it-cost-to-rent-cleanroom).)*
 
-### B. United States, With 10× AI (19 operating staff; base US running cost $30.5–50.8M/yr)
+### B. United States, With AI (61–91 operating staff; base US running cost $36.2–60.5M/yr)
 
 | Facility option | Upfront to open, $M | Annual US cost, $M/yr | Excess-shell drag, $M/yr | 10-yr total cost NPV, $M | 10-yr NPV saving vs. new | Max break-even buy price vs. new, $M |
 |---|---:|---:|---:|---:|---:|---:|
-| **1. New right-sized building (`55k sq ft`)** | 242–717 | 30.5–50.8 | 0.00 | 478–1,110 | Baseline | — |
-| **2. Right-sized leased bay (`70k sq ft`, if rent is only $16–30/sq ft NNN)** | **175–532** | 31.7–52.9 | 1.12–2.10 | **419–941** | **+$59 to +$169M** | +$59 to +$169M *(lease cap)* |
-| **3. Pocatello, ID (`554k sq ft`, <1 yr cold, mothballed)** | **191–588** | **31.1–51.4** | 0.81–1.83 | **431–985** | **+$48 to +$125M** | **+$56 to +$150M** |
-| **4. Eugene, OR (`1.19M sq ft`, ~18 yrs cold, mothballed)** | 219–677 | 32.7–54.8 | 2.28–5.08 | 472–1,101 | **+$7 to +$9M** | **+$13 to +$29M** |
-| *4b. Eugene donated FREE ($0), mothballed* | *213–657* | *32.7–54.8* | *2.28–5.08* | *466–1,081* | *+$13 to +$29M* | *+$13 to +$29M* |
-| *4c. Eugene donated FREE ($0), un-mothballed* | *217–670* | *38.2–65.2* | *7.86–15.47* | *512–1,174* | **−$34 to −$64M** | **−$34 to −$64M** *(dowry needed)* |
+| **1. New right-sized building (`55k sq ft`)** | 261–819 | 36.2–60.5 | 0.00 | 541–1,286 | Baseline | — |
+| **2. Right-sized leased bay (`70k sq ft`, if rent is only $16–30/sq ft NNN)** | **190–621** | 37.3–62.6 | 1.12–2.10 | **478–1,105** | **+$63 to +$181M** | +$63 to +$181M *(lease cap)* |
+| **3. Pocatello, ID (`554k sq ft`, <1 yr cold, mothballed)** | **206–678** | **36.8–61.1** | 0.81–1.83 | **490–1,151** | **+$51 to +$135M** | **+$59 to +$160M** |
+| **4. Eugene, OR (`1.19M sq ft`, ~18 yrs cold, mothballed)** | 237–779 | 38.3–64.6 | 2.28–5.08 | 533–1,278 | **+$8 to +$9M** | **+$14 to +$29M** |
+| *4b. Eugene donated FREE ($0), mothballed* | *231–759* | *38.3–64.6* | *2.28–5.08* | *527–1,258* | *+$14 to +$29M* | *+$14 to +$29M* |
+| *4c. Eugene donated FREE ($0), un-mothballed* | *238–792* | *43.9–75.0* | *7.86–15.47* | *577–1,371* | **−$36 to −$84M** | **−$36 to −$84M** *(dowry needed)* |
 
 *(Illustrative purchase assumptions included in rows 3 and 4: $8–25M for Pocatello and $6–20M for Eugene. "Max break-even buy price" is the purchase price at which 10-year NPV equals a brand-new 55,000 sq ft building; negative numbers mean the buyer would need an upfront cash grant/dowry on top of a free deed just to break even against building new.)*
 
 **What this means for site selection:**
 
 - **Carved-out leased bay (`70,000 sq ft`):** Cheapest only if rent stays near ordinary industrial levels, [which two real deals make doubtful](north-america-sites.md#what-does-it-cost-to-rent-cleanroom), and if an operating semiconductor campus will lease a 60,000–80,000 sq ft cleanroom bay with sub-fab exhaust, acid-waste treatment, and toxic-gas permits while letting us publish every process recipe openly. Standalone commercial industrial parks rarely have H-occupancy silane/chlorine bunkers or waffle sub-fabs.
-- **Pocatello (`554,000 sq ft`, <1 yr cold):** Strongest standalone US brownfield fit. Even with 498,500 sq ft of unused space, `Fab 10` is already sized to our cleanroom need, the plant has been cold less than a year, and Idaho Power's tariff offsets much of the mothballed shell upkeep — preserving **$70–148M** (**$48–125M** with 10× AI) of greenfield savings over ten years. Every extra year Pocatello sits cold without wet/inerted layup erodes that lead toward Eugene's curve.
-- **Eugene (`1.19M sq ft`, ~18 yrs cold):** Built for a 30,000–50,000 wafer-a-month memory manufacturer or multi-company consortium that fills 120,000–170,000 sq ft of ballroom and draws 30–80 MW. For an 85-tool, 2.2–3.5 MW open prototype foundry, 18-year utility replacement and 1.13M sq ft of carrying costs consume virtually the entire greenfield building saving — trailing Pocatello by **$58–173M** (**$41–116M** with 10× AI).
+- **Pocatello (`554,000 sq ft`, <1 yr cold):** Strongest standalone US brownfield fit. Even with 498,500 sq ft of unused space, `Fab 10` is already sized to our cleanroom need, the plant has been cold less than a year, and Idaho Power's tariff offsets much of the mothballed shell upkeep — preserving **$70–148M** (**$51–135M** with AI) of greenfield savings over ten years. Every extra year Pocatello sits cold without wet/inerted layup erodes that lead toward Eugene's curve.
+- **Eugene (`1.19M sq ft`, ~18 yrs cold):** Built for a 30,000–50,000 wafer-a-month memory manufacturer or multi-company consortium that fills 120,000–170,000 sq ft of ballroom and draws 30–80 MW. For an 85-tool, 2.2–3.5 MW open prototype foundry, 18-year utility replacement and 1.13M sq ft of carrying costs consume virtually the entire greenfield building saving — trailing Pocatello by **$58–173M** (**$43–127M** with AI).
 
 ## Limits
 

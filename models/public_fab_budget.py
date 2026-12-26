@@ -55,12 +55,12 @@ def base_plan(path: Path = DEFAULT_PATH) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def main_plan(path: Path = DEFAULT_PATH, speedup: float = 1, case: str | None = None) -> dict[str, Any]:
+def main_plan(path: Path = DEFAULT_PATH, speedup: Any = 1, case: str | None = None, ai: bool = False) -> dict[str, Any]:
     """The current plan: 85 used tools in an existing cleanroom, running up to 360 ten-wafer runs a year."""
     import used_tool_fab  # imported here because it builds on this module
 
     tools = json.loads(used_tool_fab.DEFAULT_PATH.read_text(encoding="utf-8"))
-    return used_tool_fab.plan_85(tools, base_plan(path), case=case, speedup=speedup)
+    return used_tool_fab.plan_85(tools, base_plan(path), case=case, speedup=used_tool_fab.ai_speedup(tools) if ai else speedup)
 
 
 def capacity_wafers(cfg: dict[str, Any]) -> int:
@@ -88,17 +88,17 @@ def placeholder_share(cfg: dict[str, Any], end: str) -> float:
     return guesses / sum(c[key] for c in cfg["capital"])
 
 
-def base_fixed(cfg: dict[str, Any], region: str) -> float:
-    r = cfg["running"]
+def base_fixed(cfg: dict[str, Any], region: str, end: str = "low") -> float:
+    r = cfg["running"].get("by_end", {}).get(end, cfg["running"])
     if region == US:
         return r["us_fixed_usd"]
     return r["non_staff_fixed_usd"] + r["staff"] * r["regions_loaded_salary_usd"][region]
 
 
 def running_cost(cfg: dict[str, Any], region: str, end: str) -> float:
-    r = cfg["running"]
+    r = cfg["running"].get("by_end", {}).get(end, cfg["running"])  # the AI case has a different crew at each end
     extra = r.get("non_staff_extra_usd", {}).get(end, 0)
-    return base_fixed(cfg, region) + extra + r["tool_replacement_usd"][end] + r["open_team_usd"][end]
+    return base_fixed(cfg, region, end) + extra + r["tool_replacement_usd"][end] + r["open_team_usd"][end]
 
 
 def opening_cost(cfg: dict[str, Any], region: str, end: str) -> float:
@@ -231,12 +231,13 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Consolidated budget for the open fab and what the support buys.")
     parser.add_argument("--assumptions", type=Path, default=DEFAULT_PATH)
     parser.add_argument("--buy-5000", action="store_true", help="the earlier plan: buy a running 5,000-wafer fab")
-    parser.add_argument("--speedup", type=float, default=1, help="AI scenario: divide staff and build time by this")
+    parser.add_argument("--ai", action="store_true", help="AI does most desk work and robots load the tools: 61 to 91 staff")
+    parser.add_argument("--speedup", type=float, default=1, help="divide staff and build time by this instead")
     parser.add_argument("--json", action="store_true", dest="as_json")
     args = parser.parse_args()
-    if args.speedup < 1 or (args.buy_5000 and args.speedup != 1):
-        parser.error("--speedup must be at least 1, and does not apply to --buy-5000")
-    cfg = base_plan(args.assumptions) if args.buy_5000 else main_plan(args.assumptions, args.speedup)
+    if args.speedup < 1 or (args.ai and args.speedup != 1) or (args.buy_5000 and (args.ai or args.speedup != 1)):
+        parser.error("--speedup must be at least 1; use only one of --ai, --speedup and --buy-5000")
+    cfg = base_plan(args.assumptions) if args.buy_5000 else main_plan(args.assumptions, args.speedup, ai=args.ai)
     mpw = json.loads(DEFAULT_MPW_ASSUMPTIONS_PATH.read_text(encoding="utf-8"))
     if args.as_json:
         rows = [support(cfg, mpw, r, d, e) for r in regions(cfg) for d in DEMAND for e in ENDS]

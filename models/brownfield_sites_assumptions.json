@@ -9,7 +9,7 @@
     "operating_years": 10,
     "real_discount_rate": 0.05,
     "ai_physical_delay_divisor": 2.0,
-    "ai_delay_note": "Physical UPW sanitization, chiller manufacturing lead times, ballroom bulkhead construction, and environmental discharge permits cannot shrink tenfold with AI; under the 10x AI scenario we halve extra cold-restart schedule drag rather than dividing by 10."
+    "ai_delay_note": "Physical UPW sanitization, chiller manufacturing lead times, ballroom bulkhead construction, and environmental discharge permits cannot shrink much with AI; in the AI case we halve the extra cold-restart delay."
   },
   "active_fab_power": {
     "average_mw": [2.2, 3.5],

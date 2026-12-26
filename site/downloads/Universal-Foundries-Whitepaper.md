@@ -1,6 +1,6 @@
 # Universal Foundries — Technical & Economic Whitepaper (Markdown edition)
 
-> Generated 2026-12-25 from https://github.com/universalfoundries/universalfoundries (rev `1eb13e4`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
+> Generated 2026-12-25 from https://github.com/universalfoundries/universalfoundries (rev `1e2efe0`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
 
 > Reviewing this with an LLM? Start at the last chapter, "Reviewing This Whitepaper with an LLM".
 
@@ -115,7 +115,7 @@ Large chipmakers also use AI, with more data and money than we will have. AI alo
 
 Points 5 and 6 are set out, with their limits, in [`lean-fab-strategy.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/lean-fab-strategy.md).
 
-**Our models do not show this yet.** They credit AI with about $6–8M a year at an acquired fab, around 4% of its costs, mostly from better yield. They put no value on openness, faster turnaround, revived tools or robots. Our newer model adds a scenario, not a result, in which AI cuts staff and build time tenfold ([`used-tool-fab.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/used-tool-fab.md)).
+**Our models do not show this yet.** They credit AI with about $6–8M a year at an acquired fab, around 4% of its costs, mostly from better yield. They put no value on openness, faster turnaround, revived tools or robots. Our newer model adds a scenario, not a result, in which AI does most desk work and cuts staff two to three times ([`used-tool-fab.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/used-tool-fab.md)).
 
 ## What would prove us wrong
 
@@ -2679,8 +2679,8 @@ Taiwan's, Japan's, Korea's and Canada's public chip-access programs, imec, CEA-L
 ## What we found
 
 1. **In an existing cleanroom, opening would cost about $213–671M** in Southeast Asia at today's staffing and speed, including running costs during a three- to five-year refit. Building a new cleanroom adds $84–224M, to **$297–895M** over four to six years.
-2. **If AI cuts staff and build time tenfold, opening falls to about $170–519M** in an existing cleanroom ($240–713M in a new one), and the yearly running cost from **$27–47M** to **$20–40M**.
-3. **AI would also free us to choose the location.** With 19 operating staff, an existing cleanroom in the US costs **$172–523M** to open — nearly the same as Southeast Asia.
+2. **If AI does most of the desk work, opening falls to about $178–574M** in an existing cleanroom ($250–779M in a new one), and the yearly running cost from **$27–47M** to **$22–43M**. That case has [61 to 91 staff](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-staffing.md#with-ai).
+3. **AI narrows the gap between places, but does not close it.** With AI, an existing cleanroom in the US costs **$186–607M** to open, close to Southeast Asia, but about $15–17M more a year to run.
 4. **What AI does not cut is things:** tools, buildings, power and gases. These become almost the whole budget.
 5. **The extra spare parts that protect 30-day runs are left out of the totals below** (+$3.1–9.6M to open and +$0.48–1.29M a year in our [first spare-parts estimate](https://github.com/universalfoundries/universalfoundries/blob/main/docs/spare-parts.md)). Our 85-tool simulation assumes shelf spares or donor machines so rare, multi-week outages last one week instead of three ([`small-fab-evidence.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md)). Without them, meeting the same turnaround takes 91 tools ($218–690M to open).
 
@@ -2702,9 +2702,11 @@ It is also where AI could help most: planning experiments, reading measurements 
 
 The first draft of the process flow lists 146 steps and 27 mask plates, for transistors from 1.8 to 10 V. A [second draft](https://github.com/universalfoundries/universalfoundries/blob/main/docs/process-flow.md) needs 130 steps and 24 plates, and 3.3 V-only runs need 114 steps and 19 plates (18 new). Our earlier 82-tool reference list was sized for 50-wafer runs by cost alone, taking [90 to 111 tools](https://github.com/universalfoundries/universalfoundries/blob/main/docs/optimized-plan.md) to bring nine runs in ten back within 60 days. Moving to **[85 tools with spare parts](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md)** brings nine 3.3 V runs in ten back in 33 days in our simulation with [10-wafer runs](https://github.com/universalfoundries/universalfoundries/blob/main/docs/speed-curve.md), or 28 with 5-wafer express runs. Standard runs with every voltage take 43 to 48.
 
-## What a tenfold gain from AI would change
+## What AI would change
 
-We plan around a tenfold gain in headcount and build time. No fab has shown that yet, but related work points the same way:
+**We used to plan on a tenfold cut, to 19 staff. That is not practical.** People still have to repair old tools and keep the site safe. So we now [count by role](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-staffing.md#with-ai): AI does nine tenths of the desk work, robots load the tools, and the repair and safety people stay. That leaves 61 to 91 staff, two to three times fewer than today. We assume the build speeds up by the same ratio, to about 1 to 2.4 years.
+
+No fab has shown this yet. Desk work is where the evidence is best:
 
 | Work | Reported gain | Source |
 |---|---|---|
@@ -2713,28 +2715,28 @@ We plan around a tenfold gain in headcount and build time. No fab has shown that
 | Collecting materials data in a self-driving lab | At least 10 times more | [NC State](https://www.sciencedaily.com/releases/2025/07/250714052105.htm), compared with earlier self-driving labs |
 | Finding an etch recipe in a simulated contest | Half the cost | [Lam Research, *Nature*, 2023](https://www.nature.com/articles/s41586-023-05773-7) |
 
-**Expect funders to raise the last one.** It is the most careful comparison with human engineers, and it found a twofold gain, with people starting the work and algorithms finishing it. It predates today's AI agents. We found no fab that has cut staff tenfold.
+**Expect funders to raise the last one.** It is the most careful comparison with human engineers, and it found a twofold gain, with people starting the work and algorithms finishing it. It predates today's AI agents. We found no fab that has cut staff this way.
 
 | $M | Operating staff | To open | Each year after |
 |---|---:|---:|---:|
 | **Southeast Asia, existing cleanroom, today** | 189 | **213–671** | **27–47** |
-| **With 10×** | 19 | **170–519** | **20–40** |
-| With 10×, and labor-heavy capital also 10× cheaper | 19 | 116–351 | 20–40 |
+| **With AI** | 61–91 | **178–574** | **22–43** |
+| With AI, and labor-heavy capital cheaper by the same ratio | 61–91 | 137–477 | 22–43 |
 | **Southeast Asia, new cleanroom, today** | 189 | 297–895 | 27–47 |
-| With 10× | 19 | 240–713 | 20–40 |
+| With AI | 61–91 | 250–779 | 22–43 |
 | **United States, existing cleanroom, today** | 189 | 265–785 | 54–74 |
-| **With 10×** | 19 | **172–523** | 31–51 |
+| **With AI** | 61–91 | **186–607** | 36–61 |
 
-Operating staff are the middle estimate from our [staffing model](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-staffing.md) for 85 tools running 360 ten-wafer runs a year (five-wafer runs need the same number); the build-phase running allowance in "To open" keeps our larger 270-staff budget scaled by tools, and the open-data team ($2–4M a year) stays funded in every row. "Labor-heavy" means refurbishing and installing tools, design and permits, and proving the process. It is an upper bound, because those lines include parts, freight, fees and test wafers.
+Operating staff are the middle estimate from our [staffing model](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-staffing.md) for 85 tools running 360 ten-wafer runs a year (five-wafer runs need the same number); the build-phase running allowance in "To open" keeps our larger 270-staff budget scaled by tools, and the open-data team ($2–4M a year) stays funded in every row. The smaller AI crew goes with the low end of each cost, and the larger with the high end. "Labor-heavy" means refurbishing and installing tools, design and permits, and proving the process. It is an upper bound, because those lines include parts, freight, fees and test wafers.
 
 **Some limits are physical, not human:**
 
 - Even a 5-wafer lot spends hours heating and cooling in each furnace. Turnaround improves by removing queues and setup delays, not by shortening every step.
 - Standard lifetime tests run about 1,000 hours, or six weeks, and a failed test starts again.
-- Used tools have to be found, shipped and installed, and even an existing cleanroom takes time to refit. A tenfold cut to three to five years would mean about four to six months, which is tight for shipping and qualifying 85 tools.
-- 19 people is about four on site at a time around the clock. Answering a toxic-gas release safely takes five ([`fab-staffing.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-staffing.md)), so the tenfold case needs robots for routine work and shared site emergency cover.
+- Used tools have to be found, shipped and installed, and even an existing cleanroom takes time to refit. With AI we allow about 1 to 2.4 years, not three to five.
+- Answering a toxic-gas release safely takes about five trained people. The AI case has 6 to 12 repair people on every shift, who would double as that team ([`fab-staffing.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-staffing.md)).
 
-A slower build changes the cost little. With 19 staff, each extra year of build-phase running costs adds only about $10–26M in Southeast Asia.
+A slower build costs more. With AI, each extra year before opening adds about $11–28M in Southeast Asia.
 
 ## Where the money goes
 
@@ -2760,7 +2762,7 @@ Change in the money to open, one change at a time, starting from an existing cle
 | Change | Low, $M | High, $M |
 |---|---:|---:|
 | Build a new cleanroom instead | +84 | +224 |
-| A tenth of the staff and build time | −43 | −152 |
+| The AI crew and a shorter build | −35 | −97 |
 | All tools donated, but still refurbished | −12 | −45 |
 | Ten fewer tools | −5 | −18 |
 | A cleanroom one fifth smaller | −2 | −9 |
@@ -2857,17 +2859,17 @@ So the first months of running decide how many tools we need. All 90 are also in
 
 **Money to open, $M:**
 
-| | Today's staffing | With 10× AI |
+| | Today's staffing | With AI |
 |---|---:|---:|
-| 82-tool budget, one writer, new cleanroom | 296–894 | 240–712 |
-| **90 tools, one writer, existing cleanroom** | **218–689** | **174–533** |
-| 90 tools, two writers, existing cleanroom | 221–702 | 178–546 |
-| 111 tools, two writers, existing cleanroom | 243–772 | 195–601 |
-| 111 tools, two writers, new cleanroom | 336–1,020 | 272–814 |
+| 82-tool budget, one writer, new cleanroom | 296–894 | 250–777 |
+| **90 tools, one writer, existing cleanroom** | **218–689** | **182–589** |
+| 90 tools, two writers, existing cleanroom | 221–702 | 185–602 |
+| 111 tools, two writers, existing cleanroom | 243–772 | 203–663 |
+| 111 tools, two writers, new cleanroom | 336–1,020 | 283–889 |
 
 The first row includes two extra tools the load requires. **Starting with 90 instead of 111 defers about $22–70M.** Leaving room for the rest would use up part of that, and we have not priced it. The larger set also adds about $5–7M a year in running costs, against $1–2M for the smaller one.
 
-**The 10× AI column has a catch.** Either case means about 28 to 43 new breakdowns a day. About 30 people could not keep up with that. The AI case also needs tools that break less often, or robots that repair them.
+**Repairs decide the AI column.** Either case means about 28 to 43 new breakdowns a day. So the AI case [keeps the repair crew](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-staffing.md#with-ai), and its low end also needs tools that break half as often.
 
 ## The tool list
 
@@ -3301,7 +3303,7 @@ This is the smallest set we found for 3.3 V chips, with at least two tools in ev
 
 ### Could we open with single tools?
 
-**It works on paper, but we advise against it.** With one tool in 25 of the 35 groups, 56 tools just meet the goal at one run a week. That saves $27–94M. But:
+**It works on paper, but we advise against it.** With one tool in 24 of the 35 groups, 57 tools just meet the goal at one run a week. That saves $26–90M. But:
 
 - With cautious upkeep, nine in ten take 52 days.
 - With four test wafers for each customer wafer, they take 38 days.
@@ -3332,14 +3334,14 @@ All rows use 83 tools and 5-wafer runs, at 360 runs a year unless stated.
 
 Existing cleanroom, Southeast Asia:
 
-| | Tools | Staff | To open | Each year | To open, 10× AI | Each year, 10× AI |
+| | Tools | Staff | To open | Each year | To open, with AI | Each year, with AI |
 |---|---:|---:|---:|---:|---:|---:|
-| 90-tool plan, 360 runs of 50 wafers | 90 | 207 | $218–689M | $28–49M | $174–533M | $21–41M |
-| **83 tools, 360 runs of 5** | **83** | **188** | **$211–666M** | **$27–47M** | **$169–515M** | **$20–40M** |
-| 83 tools, 52 runs of 5 | 83 | 172 | $211–666M | $26–46M | $169–515M | $20–40M |
-| 56 tools, 52 runs of 5 | 56 | 153 | $184–572M | $23–40M | $147–442M | $17–35M |
+| 90-tool plan, 360 runs of 50 wafers | 90 | 207 | $218–689M | $28–49M | $182–589M | $22–44M |
+| **83 tools, 360 runs of 5** | **83** | **188** | **$211–666M** | **$27–47M** | **$176–569M** | **$22–43M** |
+| 83 tools, 52 runs of 5 | 83 | 172 | $211–666M | $26–46M | $176–569M | $21–42M |
+| 57 tools, 52 runs of 5 | 57 | 154 | $185–576M | $23–41M | $155–492M | $19–37M |
 
-"10× AI" means AI cuts staff and building time tenfold. That is our belief, and no fab has shown it. Staff numbers are for today's methods.
+"With AI" means AI does most of the desk work, robots load the tools, and the repair and safety people stay. Staff fall two to three times ([how we count them](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-staffing.md#with-ai)). That is our belief, and no fab has shown it. Staff numbers are for today's methods.
 
 Staff are the middle estimate from our [staffing model](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-staffing.md). The cost to open still uses our larger budget of 270 people, scaled by tools.
 
@@ -3517,11 +3519,11 @@ At 52 runs a year, we assume three wafers in the line for each customer wafer.
 
 Existing cleanroom, Southeast Asia, without the spare parts:
 
-| | Tools | Staff | To open | Each year | To open, 10× AI | Each year, 10× AI |
+| | Tools | Staff | To open | Each year | To open, with AI | Each year, with AI |
 |---|---:|---:|---:|---:|---:|---:|
-| **85 tools, 360 runs of 10** | **85** | **189** | **$213–671M** | **$27–47M** | **$170–519M** | **$20–40M** |
-| 85 tools, 360 runs of 5 | 85 | 189 | $213–671M | $27–47M | $170–519M | $20–40M |
-| 85 tools, 52 runs of 5 | 85 | 173 | $213–671M | $26–46M | $170–519M | $20–40M |
+| **85 tools, 360 runs of 10** | **85** | **189** | **$213–671M** | **$27–47M** | **$178–574M** | **$22–43M** |
+| 85 tools, 360 runs of 5 | 85 | 189 | $213–671M | $27–47M | $178–574M | $22–43M |
+| 85 tools, 52 runs of 5 | 85 | 173 | $213–671M | $26–46M | $178–574M | $22–43M |
 
 One full-tile design, with 70% of slots sold, at today's staffing:
 
@@ -3534,7 +3536,7 @@ One full-tile design, with 70% of slots sold, at today's staffing:
 
 - **Opening the fab is extra.** Spread over ten years, it adds about $1,400–4,400 to a design at 360 runs, and $9,700–30,700 at 52.
 - **An existing cleanroom saves about $84–224M** over building one.
-- **"10× AI" is our belief,** as [before](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fifty-chips-thirty-days.md#what-it-costs). No fab has shown it.
+- **"With AI" is our belief,** as [before](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fifty-chips-thirty-days.md#what-it-costs). No fab has shown it.
 
 ## Which used tools to buy
 
@@ -3710,7 +3712,7 @@ python3 models/speed_curve.py
 1. **For a 20-module prototype deliverable, 5-wafer priority runs beat 10-wafer runs on turnaround, prober load, and margin.** Five wafers (`130` raw dies per `3.48 × 3.48 mm` full tile) yield **77 good dies at bring-up (`58.9%`)** — **3.7×** the 21 good dies needed to ship **20 tested `0.1"` castellated COB modules** (`113` good dies, or **5.4×** headroom, on a `1.70 × 1.70 mm` quarter tile). Stopping wafer probe once 21 good dies are found (**smart KGD probing**) cuts prober time on a 70%-full full-tile run from **18.2 hours** (10 wafers, all dies) to **2.5 hours**, keeps `Bay 8` bonding to ~840 modules/day, costs **$761 direct** on a `$2,500` full tile (**+$1,739 net contribution**), and delivers packaged modules in **28.4 / 31.4 days** (`average / nine in ten`) instead of ~36 days on 10 wafers.
 2. **Daily 5-wafer shuttle infill still covers the hardest `100 → 2,500` chip first-batch gap with $0 mask and wafer NRE.** At 360 shuttles a year (70% prototype fill, reserving **6 full-tile slots every run** for open process experiments plus 3 PCM tiles), **12 empty full-tile slots ride through the fab free every day** (`30` slots/day at 40% early fill). Because half and quarter tiles pack 2× and 4× per full slot, **1,000 packaged chips** take just **2.1 full slots** on **one daily shuttle** for a quarter tile (`$2.50/chip`), **4.4 slots** on **one shuttle** for a half tile (`$3.25/chip`), or **9.4 slots** across **1–2 daily shuttles** for a full tile (`$4.50/chip`). When an infill buyer books an entire shuttle's spare slots and wants twice the chips immediately, loading **10 wafers on that specific run** adds only **$0.43–$1.95/chip** in silicon cost with zero new masks.
 3. **Priority queueing lets the same 85-tool line and single `Bay 0` SLX mask writer run 48–108 background 25-wafer production cassettes a year (`2,500 → 35,000+` chips) while 5-wafer prototypes lose only 0.8–2.3 days.** Three hundred sixty 3.3 V prototype shuttles (`18` new plates each) use **6,480 of one Mycronic SLX writer's 7,500 yearly plates**, leaving **1,020 spare plates (56 new 18-plate production reticles a year)** — while repeat cassettes pull stored plates from `Bay 1`'s nitrogen vault at **0 new plates**. At 48 background 25-wafer cassettes/yr, 5-wafer bare prototypes still return in **27.2 / 30.2 days** (`29.2 / 32.2 d` packaged COB) and 25-wafer production lots return in **45.2 / 52.0 days** packaged at **$1.34–$2.01/chip direct** (**$0.24/die** for consumer bare-KGD re-orders).
-4. **Adding the production bridge adds $3.3–6.5M/yr in net contribution — enough to reach operating break-even in Southeast Asia (even at today's 189 staff) and at Pocatello, Idaho under 10× AI.** Earlier 85-tool budgets ([`used_tool_fab.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/used_tool_fab.py)) set production orders to zero because 50-wafer shuttles filled the whole fab. With 5-wafer prototype shuttles, daily infill plus 48–108 background 25-wafer cassettes lift full-cadence net contribution from **$21.0M/yr** (prototypes only, access-heavy mix) to **$24.3M/yr** (access mix + 48 cassettes) or **$29.5–31.7M/yr** (startup-led mix + 72–108 cassettes) — clearing Southeast Asia's **$20.0M/yr** 10× AI low-end running cost by **+$4.3–11.7M/yr**, clearing Southeast Asia's **$26.8M/yr** 189-staff low end by **+$2.7–4.9M/yr**, and reaching **+$0.7M/yr** above Pocatello's **$31.1M/yr** 10× AI low end.
+4. **Adding the production bridge adds $3.3–6.5M/yr in net contribution — enough to reach operating break-even at the low end of costs in Southeast Asia, but not at Pocatello, Idaho.** Earlier 85-tool budgets ([`used_tool_fab.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/used_tool_fab.py)) set production orders to zero because 50-wafer shuttles filled the whole fab. With 5-wafer prototype shuttles, daily infill plus 48–108 background 25-wafer cassettes lift full-cadence net contribution from **$21.0M/yr** (prototypes only, access-heavy mix) to **$24.3M/yr** (access mix + 48 cassettes) or **$29.5–31.7M/yr** (startup-led mix + 72–108 cassettes) — clearing Southeast Asia's **$21.7M/yr** low-end running cost with AI ([61–91 staff](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-staffing.md#with-ai)) by **+$2.6–10.0M/yr**, and, with the startup-led mix, its **$26.8M/yr** 189-staff low end by **+$2.7–4.9M/yr**. Pocatello's low end with AI, **$36.8M/yr**, stays **$5.0M/yr** or more out of reach.
 
 ## The four rungs at a glance
 
@@ -3803,7 +3805,7 @@ Up to **72–108 background 25-wafer cassettes a year**, priority 5-wafer protot
 
 ## What the product ladder does to fab profitability and yearly support
 
-We compare six operating stages against the 85-tool fab's annual running-cost ranges in **Southeast Asia** (`$26.8–47.1M/yr` at today's 189 staff; `$20.0–40.3M/yr` with 10× AI, [`public_fab_budget.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/public_fab_budget.py)) and **Pocatello, Idaho** (`$54.0–74.4M/yr` at 189 US staff; `$31.1–51.4M/yr` with 10× AI including mothballed excess halls and Idaho Power Schedule 19 electricity, [`eugene-and-brownfield-costs.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/eugene-and-brownfield-costs.md)).
+We compare six operating stages against the 85-tool fab's annual running-cost ranges in **Southeast Asia** (`$26.8–47.1M/yr` at today's 189 staff; `$21.7–43.2M/yr` with AI, [`public_fab_budget.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/public_fab_budget.py)) and **Pocatello, Idaho** (`$54.0–74.4M/yr` at 189 US staff; `$36.8–61.1M/yr` with AI including mothballed excess halls and Idaho Power Schedule 19 electricity, [`eugene-and-brownfield-costs.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/eugene-and-brownfield-costs.md)).
 
 Two prototype reticle mixes are tested so public-access pricing is not hidden:
 - **Access-heavy nonprofit mix:** `40%` of sold reticle area in `$2,500` Full tiles, `30%` in `$1,250` Half tiles, `20%` in `$500` Quarter tiles (sold near `$416` direct cost), and `10%` in `$100` Small student/maker slices (40 per tile, sold at `$1` over direct cost). Every shuttle also reserves **6 full-tile slots for free open process experiments**.
@@ -3811,19 +3813,19 @@ Two prototype reticle mixes are tested so public-access pricing is not hidden:
 
 *(Positive numbers below mean **annual operating cash-flow surplus** before capital depreciation; negative numbers mean **annual public/philanthropic operating support required**, shown as `vs. low-end cost / vs. high-end cost`.)*
 
-| Operating stage & customer mix | Total revenue | Prototype net | Production net | **Total net contribution** | vs. SE Asia **10× AI** (`$20.0–40.3M`) | vs. SE Asia **today** (`$26.8–47.1M`) | vs. Pocatello **10× AI** (`$31.1–51.4M`) |
+| Operating stage & customer mix | Total revenue | Prototype net | Production net | **Total net contribution** | vs. SE Asia **with AI** (`$21.7–43.2M`) | vs. SE Asia **today** (`$26.8–47.1M`) | vs. Pocatello **with AI** (`$36.8–61.1M`) |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| **Stage 1:** Early ramp (`120` runs/yr, `40%` fill, access mix + early infill) | $8.6M | $3.2M | $0.5M | **$3.7M** | −$16.3M / −$36.6M | −$23.1M / −$43.4M | −$27.4M / −$47.7M |
-| **Stage 2:** Mid ramp (`240` runs/yr, `55%` fill, access mix + infill + `24` bg cassettes) | $25.0M | $10.2M | $2.1M | **$12.3M** | −$7.7M / −$28.0M | −$14.5M / −$34.8M | −$18.7M / −$39.1M |
-| **Stage 3a:** Full `360` runs/yr, `70%` fill — **Prototypes ONLY** (access mix, `$0` prod) | $38.6M | $21.0M | $0.0M | **$21.0M** | **+$1.0M** / −$19.3M | −$5.8M / −$26.1M | −$10.0M / −$30.4M |
-| **Stage 3b:** Full `360` runs/yr, `70%` fill — **Access mix + Infill + `48` bg cassettes** | $46.4M | $21.0M | $3.3M | **$24.3M** | **+$4.3M** / −$16.0M | −$2.5M / −$22.8M | −$6.8M / −$27.1M |
-| **Stage 3c:** Full `360` runs/yr, `70%` fill — **Startup mix + Infill + `72` bg cassettes** | $47.6M | $25.2M | $4.3M | **$29.5M** | **+$9.5M** / −$10.8M | **+$2.7M** / −$17.6M | −$1.6M / −$21.9M |
-| **Stage 3d:** Full `360` runs/yr, `70%` fill — **Startup mix + Infill + `108` bg cassettes** *(1-SLX max)* | $51.2M | $25.2M | $6.5M | **$31.7M** | **+$11.7M** / −$8.6M | **+$4.9M** / −$15.4M | **+$0.7M** / −$19.7M |
+| **Stage 1:** Early ramp (`120` runs/yr, `40%` fill, access mix + early infill) | $8.6M | $3.2M | $0.5M | **$3.7M** | −$18.0M / −$39.5M | −$23.1M / −$43.4M | −$33.0M / −$57.4M |
+| **Stage 2:** Mid ramp (`240` runs/yr, `55%` fill, access mix + infill + `24` bg cassettes) | $25.0M | $10.2M | $2.1M | **$12.3M** | −$9.4M / −$30.8M | −$14.5M / −$34.8M | −$24.4M / −$48.8M |
+| **Stage 3a:** Full `360` runs/yr, `70%` fill — **Prototypes ONLY** (access mix, `$0` prod) | $38.6M | $21.0M | $0.0M | **$21.0M** | −$0.7M / −$22.1M | −$5.8M / −$26.1M | −$15.7M / −$40.1M |
+| **Stage 3b:** Full `360` runs/yr, `70%` fill — **Access mix + Infill + `48` bg cassettes** | $46.4M | $21.0M | $3.3M | **$24.3M** | **+$2.6M** / −$18.9M | −$2.5M / −$22.8M | −$12.5M / −$36.8M |
+| **Stage 3c:** Full `360` runs/yr, `70%` fill — **Startup mix + Infill + `72` bg cassettes** | $47.6M | $25.2M | $4.3M | **$29.5M** | **+$7.8M** / −$13.7M | **+$2.7M** / −$17.6M | −$7.3M / −$31.6M |
+| **Stage 3d:** Full `360` runs/yr, `70%` fill — **Startup mix + Infill + `108` bg cassettes** *(1-SLX max)* | $51.2M | $25.2M | $6.5M | **$31.7M** | **+$10.0M** / −$11.4M | **+$4.9M** / −$15.4M | −$5.0M / −$29.4M |
 
 ### What this tells us about sustainability
 
-1. **Prototyping pays most of the fixed floor; the production ladder closes the last $3–6.5M/yr gap.** In an access-heavy nonprofit mix (`Stage 3a`), selling `$500` quarter tiles and `$100` student boards near cost leaves prototypes `$5.8M/yr` short of Southeast Asia's low-end 189-staff budget and barely `$1.0M/yr` above the 10× AI floor. Monetizing the empty infill slots already riding on those 5-wafer shuttles plus 48–108 background 25-wafer cassettes adds **$3.3–6.5M/yr of high-margin contribution** without adding cleanroom tools or a second mask writer.
-2. **Operating break-even is reachable at the low end of our cost range — including in Pocatello under 10× AI — but not at the high end (`$40–51M/yr`) or during Years 1–3.** Early ramp years (`Stages 1–2`) still need **$8–27M/yr** in operating support (more at the high end of tool/facility upkeep), and capital to open (`$173–681M` with deep spares, [`spare-parts.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/spare-parts.md)) still requires public or philanthropic grants. Treating the fab as public research infrastructure during build-out — with a credible path to self-funded operations once shuttles fill and graduates reorder — is far stronger than promising day-one commercial profit.
+1. **Prototyping pays most of the fixed floor; the production ladder closes the last $3–6.5M/yr gap.** In an access-heavy nonprofit mix (`Stage 3a`), selling `$500` quarter tiles and `$100` student boards near cost leaves prototypes `$5.8M/yr` short of Southeast Asia's low-end 189-staff budget and `$0.7M/yr` short of the floor with AI. Monetizing the empty infill slots already riding on those 5-wafer shuttles plus 48–108 background 25-wafer cassettes adds **$3.3–6.5M/yr of high-margin contribution** without adding cleanroom tools or a second mask writer.
+2. **Operating break-even is reachable in Southeast Asia at the low end of our cost range, but not in Pocatello, at the high end (`$43–61M/yr` with AI), or during Years 1–3.** Early ramp years (`Stages 1–2`) still need **$9–33M/yr** in operating support with AI (more at the high end of tool/facility upkeep), and capital to open (`$181–681M` with deep spares, [`spare-parts.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/spare-parts.md)) still requires public or philanthropic grants. Treating the fab as public research infrastructure during build-out — with a credible path to self-funded operations once shuttles fill and graduates reorder — is far stronger than promising day-one commercial profit.
 3. **Every `$500` quarter tile and `$100` student slice is protected by startup full/half tiles and repeat cassettes.** Rather than raising prices on students and hobbyists, the nonprofit covers its fixed floor when ~1 in 10 prototypes graduates into Rung 2 infill and Rungs 3–4 cassettes.
 
 ## Limits
@@ -3854,7 +3856,7 @@ python3 models/product_ladder.py --json
 ## What we found
 
 1. **Standardizing the 85 live tools onto 15 chassis families lets 18 unhooked "as-is" donor machines back up the whole line.** Buying mixed brands lot-by-lot at auctions (~38 distinct models) would take about **36 donor machines** — doubling the donor bill, warehouse space, and open-control drivers.
-2. **The donor machines plus a pre-tested pool of critical modules add $2.45–6.89M in direct capital, or $3.07–9.65M with our 25–40% contingency.** That raises the money to open in an existing Southeast Asian cleanroom from **$213–671M** to **$216–681M** (or from **$170–519M** to **$173–529M** in our 10× AI case).
+2. **The donor machines plus a pre-tested pool of critical modules add $2.45–6.89M in direct capital, or $3.07–9.65M with our 25–40% contingency.** That raises the money to open in an existing Southeast Asian cleanroom from **$213–671M** to **$216–681M** (or from **$178–574M** to **$181–584M** with AI).
 3. **Deep spares beat buying 91 live tools (`$218–690M`, `+$5.6–18.4M` to open) on cost, space, speed, and obsolescence risk.** Six extra cleanroom tools cost **$250–500k each just to move and hook up**, add permanent cleanroom space and four staff, run three days slower at the 90th percentile on 10-wafer standard runs (36 days vs. 33), and still stall if an obsolete circuit board cannot be bought.
 4. **All 18 unhooked donor carcasses and the module test shop fit in about 4,510–5,885 sq ft of dry warehouse space — and zero ISO 5 cleanroom.** At an oversized brownfield campus like [Pocatello, Idaho](https://github.com/universalfoundries/universalfoundries/blob/main/docs/pocatello-site.md) (554,000+ sq ft of buildings), that is **about 1% of the roofed floor**, or roughly a third of its unused 16,000 sq ft expansion shell alone.
 5. **Spread over 10 years at 360 runs a year (70% fill, 15,120 paid full-tile designs a year), the extra stock adds $20–$64 in capital per design, or $52–$149 including yearly module rebuilds.** That is **$0.71–$2.05 a chip** on a 5-wafer express run (73 good chips) and **$0.35–$1.00 a chip** on a 10-wafer standard run (149 good chips).
@@ -4011,13 +4013,13 @@ python3 models/spare_parts.py --json
 
 Existing cleanroom, Southeast Asia, 360 5-wafer express runs a year, 70% of slots sold, without the extra shelf-spares allowance ([as in our 85-tool budget](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md#what-it-costs); 10-wafer standard runs share the same opening, yearly and staff figures and add about $75 in silicon per design for 149 good chips instead of 73):
 
-| Plan | Tools | Staff | To open | To open, 10× AI | Each year | One full-tile design | Scaled cleanroom budget | Pocatello `Fab 10` fit (40,000 sq ft) |
+| Plan | Tools | Staff | To open | To open, with AI | Each year | One full-tile design | Scaled cleanroom budget | Pocatello `Fab 10` fit (40,000 sq ft) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| **Case 0:** Baseline (5 wet) | **85** | 189 | **$213–671M** | **$170–519M** | **$27–47M** | **$2,469–$3,810** | 25,457–35,640 sq ft | 37,870 sq ft (fits) |
-| **Case 2a:** 4-way wet (8 wet) | 88 | 191 | $216–682M | $173–527M | $27–48M | $2,493–$3,852 | 25,915–36,280 sq ft | 37,870 sq ft (fits) |
-| **Case 2c:** 4-way wet (9 wet) | **89** | 192 | **$217–685M** | **$173–530M** | **$27–48M** | **$2,501–$3,866** | 26,067–36,494 sq ft | 37,870 sq ft (fits) |
-| **Case 3a:** 8 wet + 6 aux | **94** | 195 | **$221–698M** | **$176–540M** | **$28–49M** | **$2,540–$3,936** | 26,829–37,561 sq ft | 37,870 sq ft (fits) |
-| **Case 3b:** 9 wet + 6 aux | **95** | 196 | **$222–702M** | **$177–542M** | **$28–49M** | **$2,548–$3,949** | 26,982–37,774 sq ft | 37,870 sq ft (fits) |
+| **Case 0:** Baseline (5 wet) | **85** | 189 | **$213–671M** | **$178–574M** | **$27–47M** | **$2,469–$3,810** | 25,457–35,640 sq ft | 37,870 sq ft (fits) |
+| **Case 2a:** 4-way wet (8 wet) | 88 | 191 | $216–682M | $180–583M | $27–48M | $2,493–$3,852 | 25,915–36,280 sq ft | 37,870 sq ft (fits) |
+| **Case 2c:** 4-way wet (9 wet) | **89** | 192 | **$217–685M** | **$181–586M** | **$27–48M** | **$2,501–$3,866** | 26,067–36,494 sq ft | 37,870 sq ft (fits) |
+| **Case 3a:** 8 wet + 6 aux | **94** | 195 | **$221–698M** | **$184–597M** | **$28–49M** | **$2,540–$3,936** | 26,829–37,561 sq ft | 37,870 sq ft (fits) |
+| **Case 3b:** 9 wet + 6 aux | **95** | 196 | **$222–702M** | **$185–600M** | **$28–49M** | **$2,548–$3,949** | 26,982–37,774 sq ft | 37,870 sq ft (fits) |
 
 ## Why five wet benches cannot be split four ways
 
@@ -4105,7 +4107,7 @@ python3 models/equipment_gaps.py
 1. **Our budget of 270 staff looks about right.** The middle estimate is about 207 people for 90 tools and 242 for 111. The range is wide: about 120 to 430.
 2. **Maintenance technicians are the biggest group and the biggest unknown.** They range from about 26 to 197.
 3. **Reliable tools save people too.** Going from 80% to 90% ready saves about 31 technicians.
-4. **A tenfold cut leaves only the emergency team.** With 27 staff, five or six people are on site at a time. Answering a gas release takes about five.
+4. **With AI, we plan on 61 to 91 people.** AI takes most desk work, and robots load the tools. Repair and safety people stay. A flat tenfold cut is not practical.
 
 ## Staff by role
 
@@ -4154,9 +4156,26 @@ The open-data team is extra and has its own budget line.
 
 We will handle gases that are toxic or catch fire in air. US rules say an emergency team must [work in pairs, with back-up standing by](https://www.law.cornell.edu/cfr/text/29/1910.120), and recommend at least two people as back-up. With one person in charge, that is five trained people.
 
-They can be operators or technicians with extra training, so this costs little at 200 staff. **At 27 staff they would be nearly everyone on site.** So the tenfold case needs robots for loading and repairs, plus a local fire service or neighboring plant that can answer gas releases. We have not checked the rules in other countries.
+They can be technicians with extra training. That is one reason to keep the repair crew: it puts enough trained people on every shift. We have not checked the rules in other countries.
 
-A twofold or threefold cut, to about 90–135 people, looks much easier to defend.
+## With AI
+
+This is the staffing behind every "with AI" figure in our budgets, for 85 tools ([`robot_ready.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/robot_ready.py)):
+
+| Work | Today | With AI, smaller crew | With AI, larger crew |
+|---|---:|---:|---:|
+| Repairing tools | 59 | 30 | 59 |
+| Safety | 9 | 9 | 9 |
+| Power, gas and water; mask shop; test and packaging | 31 | 16 | 16 |
+| Engineers, planning, management, shift leaders | 71 | 7 | 7 |
+| Loading tools | 11 | Robots | Robots |
+| **Total** | **182** | **61** | **91** |
+| *Repair people on every shift* | *12* | *6* | *12* |
+
+- **Repair decides the total.** The smaller crew needs tools that fail half as often, or repairs that take half the time.
+- **A few people still sign their names** for safety, permits, money and customers. The seven desk jobs are for them.
+- **These shares are our guesses.** No fab has shown them. The total matches the leanest fabs we found for sale, at about [one person per tool](https://github.com/universalfoundries/universalfoundries/blob/main/docs/engineer-question-research.md).
+- **19 staff is only a later goal,** once robots can repair tools. We do not budget for it.
 
 ## People and turnaround
 
@@ -4862,7 +4881,7 @@ Modern 300 mm fabs use one giant ballroom because overhead hoists carry sealed F
 
 ## 3. All 12 `L1` Bays and How They Map to Our Capital Budget
 
-Every wing belongs to a line in our budget. Opening the fab in an existing cleanroom would cost about <!--n usd:To open-->$213–671M<!--/n-->, or <!--n usd:To open, with AI-->$170–519M<!--/n--> if AI does as much of the work as we hope. The extra donor machines and long-lead modules that keep multi-week breakdowns short add about $3.1–9.6M ([spare-parts estimate](https://github.com/universalfoundries/universalfoundries/blob/main/docs/spare-parts.md); [base 85-tool costs](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md)).
+Every wing belongs to a line in our budget. Opening the fab in an existing cleanroom would cost about <!--n usd:To open-->$213–671M<!--/n-->, or <!--n usd:To open, with AI-->$178–574M<!--/n--> if AI does as much of the work as we hope. The extra donor machines and long-lead modules that keep multi-week breakdowns short add about $3.1–9.6M ([spare-parts estimate](https://github.com/universalfoundries/universalfoundries/blob/main/docs/spare-parts.md); [base 85-tool costs](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md)).
 
 <!-- tour:bays -->
 | Bay | What is in it | Share of the plan | What it does |
@@ -4972,7 +4991,7 @@ Most sizes are sellers' estimates, many from the [sale of the BelGaN fab in Belg
 <!-- /tour -->
 
 ### C. The `B1` Sub-Fab & Facility Spine ("What AI Does Not Cut")
-Dropping one level below the cleanroom waffle slab shows why opening still costs **<!--n usd:To open, with AI-->$170–519M<!--/n-->** in an existing cleanroom even if AI cuts staff and build time <!--n ai-->10<!--/n--> times. A new building would add <!--n usd:Existing cleanroom saves-->$84–224M<!--/n--> before that saving ([`small-fab-evidence.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md)):
+Dropping one level below the cleanroom waffle slab shows why opening still costs **<!--n usd:To open, with AI-->$178–574M<!--/n-->** in an existing cleanroom even if AI does most of the desk work and speeds up the build. A new building would add <!--n usd:Existing cleanroom saves-->$84–224M<!--/n--> before that saving ([`small-fab-evidence.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/small-fab-evidence.md)):
 - **Dry & turbomolecular vacuum pumps** (<!--n usd:First spare parts-->$5–15M<!--/n--> in first spares and rebuilds), instrumented with clamp-on **Motor Current Signature Analysis (MCSA) and vibration accelerometers** to catch bearing wear weeks before a mid-lot crash.
 - **Gas and chemical delivery (<!--n usd:Gas and chemical systems-->$12–36M<!--/n-->):** Bulk N₂, O₂, Ar, and H₂ plus double-contained toxic/pyrophoric specialty gas cabinets (SiH₄, WF₆, Cl₂, BCl₃, NF₃, dopants) with continuous hydride/halide gas detectors and hardwired pneumatic shutoffs.
 - **Water, power, exhaust and waste treatment (<!--n usd:Water, power and waste treatment-->$5–18M<!--/n--> to refit):** Ultra-pure water (UPW) RO/EDI polishing loop, point-of-use burn/wet scrubbers on etch and CVD forelines, acid-waste neutralization (AWN), and dual-temperature chillers feeding cleanroom make-up air units (MAUs) and dynamic fan-filter units (FFUs — where supervisory AI trims facility electricity 10–15% without touching wafer recipes).
@@ -4990,7 +5009,7 @@ To test our floorplan against reality, pressing **`P`** in the 3D tour ([`univer
 | **KGD wafer probe & tartan saw (`Bay 7`)** | ~1,650 sq ft inline at the east end of the wafer aisle | Dedicated **7,000 sq ft probe and test lab cleanroom** inside the clean-linked `Fab 9` wing | Nearly 3× the room our prober and dual-spindle saw need (~2,600 sq ft drawn), isolating diamond-saw silicon kerf water from the `Fab 10` wafer cleanroom |
 | **0.1" COB packaging (`Bay 8`) & docks (`Bay R/S/X`)** | Inline end-caps of the single rectangle | Dedicated **on-site prototype assembly lab** plus `Fab 9` truck docks and vault rooms across the 1997 clean-link bridge | Matches our "masks, wafers, probe, and breadboard COB under one roof" plan almost room-for-room |
 | **Total building & land upkeep** | ~47,500 sq ft tight building | **554,000+ sq ft** of buildings on **31 acres** (onsemi SEC filings reported ~575,000 gross sq ft, including 42,100 and 57,900 sq ft southeast buildings) | **~11× more building floor than we need.** Heating, roof/fire upkeep, property taxes, security, and mothballing ~450,000+ sq ft of unused halls are a standing cost penalty |
-| **US annual running cost** | Location-neutral floorplan | In [`used-tool-fab.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/used-tool-fab.md), US operation costs **$54–74M/yr** with <!--n staff-->189<!--/n--> staff ($24M/yr more than Malaysia), falling to **$31–51M/yr** only if <!--n ai-->10<!--/n-->× AI cuts crew to <!--n staff_ai-->19<!--/n--> | Shows why an unsubsidized 342-person US foundry struggled there — and why committed annual funding plus heavy automation would have to come before taking on a US campus |
+| **US annual running cost** | Location-neutral floorplan | In [`used-tool-fab.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/used-tool-fab.md), US operation costs **$54–74M/yr** with <!--n staff-->189<!--/n--> staff ($24M/yr more than Malaysia), falling to **$36–61M/yr** if AI does most of the desk work and cuts the crew to <!--n staff_ai-->61–91<!--/n--> | Shows why an unsubsidized 342-person US foundry struggled there — and why committed annual funding plus heavy automation would have to come before taking on a US campus |
 
 ---
 
@@ -5011,7 +5030,7 @@ Large foundries take 60–110 days in the wafer line alone, partly because their
 | **6** | Days 8–9 · Gate mask | 4 of 20 | **Gate Lithography in the Amber Bay.** Inside the 580 nm yellow room, a coat and develop track and a 248 nm KrF scanner print the transistor gates, 0.28 µm long for our first 3.3 V process, in 26 shots a wafer. We keep spare tools in every group, so the scanner usually waits for the run and not the other way round. |
 | **7** | Days 9–16 · Transistors and contacts | 5–10 of 20 | **Vacuum Cluster Etch, Open Telemetry & Salicide.** Cassettes pump down inside dual load locks on a Bay 3 cluster etcher while the central vacuum robot feeds ICP chambers. Toggle X-Ray (X) to see OES plasma fibers, post-matchbox RF V/I probes, and foreline RGAs streaming to the Unified Namespace — air-gapped from hardwired SEMI S2 safety interlocks. |
 | **8** | Days 16–26 · Wiring | 11–20 of 20 | **Re-Entrant Back-End Metallization (W Plugs, AlCu & CMP).** Now isolated onto back-end-dedicated tools, the lot loops through PECVD inter-metal oxides, Bay 5 rotary oxide/tungsten CMP, CVD WF6 via plugs, and PVD Ti/TiN/AlCu sputter stacks — finishing all 20 exposures without needing a separate 90 nm copper line. |
-| **9** | Below the Slab · B1 | 24/7 Infrastructure | **Sub-Fab Reality Check: What AI Does Not Make Free.** Drop below the perforated slab: dry vacuum pumps under every vacuum tool, double-contained toxic gas cabinets ($12–36M), and water, power and waste treatment ($5–18M to refit in an existing building). Even if AI cuts staff 10× (189 to 19), the building, gas safety and tools still have to be paid for. |
+| **9** | Below the Slab · B1 | 24/7 Infrastructure | **Sub-Fab Reality Check: What AI Does Not Make Free.** Drop below the perforated slab: dry vacuum pumps under every vacuum tool, double-contained toxic gas cabinets ($12–36M), and water, power and waste treatment ($5–18M to refit in an existing building). Even if AI does most of the desk work and cuts staff from 189 to 61–91, the building, gas safety and tools still have to be paid for. |
 | **10** | Days 26–28 · Test and dice | All 20 done | **Shared-Padring KGD Probe & Tartan Straight-Through Saw.** Bay 6 logs PCM transistor curves; Bay 7 steps one shared probe card across full, half, and quad cells on all 10 wafers, mounts wafers on UV frame tape, and cuts straight edge-to-edge 3.56 mm & 1.78 mm tartan saw streets — zero stop-cuts, zero extra scribing cost. |
 | **11** | Optional · about 3 more days | Not in the 30 days | **0.1" Castellated COB Wire-Bond, Glob-Top & 40-Pin Socket Test.** Our 30-day average is for bare chips. Packaging adds about 3 days, and we have not tested that figure. Bay 8 picks only green KGDs onto panelized 21×51 mm 40-pin 0.1" castellated carrier PCBs (pre-fitted with system ESD/flash/oscillator), wire-bonds full, half, or quad padrings to the universal pinout, dispenses glob-top epoxy, singulates modules, and tests every part in a 40-pin pogo socket. |
 | **12** | Day 30 on average · Chips arrive | Nine in ten by day 33 | **ESD Dry-Pack, Outbound Courier Dock & Open Data Flywheel.** Bay X vacuum-seals carrier tubes, bare-die waffle packs, and SMT reels in dry packs with QR wafer-genealogy labels and dispatches via daily express courier. Spatial KGD maps, updated SPICE models, and verified free IP blocks publish openly while customer GDS stays private. |
@@ -5098,7 +5117,7 @@ Each of the **<!--n tool_groups-->23<!--/n--> kinds of wafer tool**, the **15 st
 | **Dual-Temp Chillers, Dynamic FFU Air Return & On-Prem Unified Namespace** | Cleanroom FFUs and chillers consume 40–50% of fab electricity at fixed fan speeds, while legacy VAX/OpenVMS MES silos discard high-frequency sensor traces. | On-prem SEMI E187 OT cluster (Kafka/MQTT + TimescaleDB/ClickHouse + BoTorch/PyTorch) running dynamic FFU airflow & dual-temp chiller staging. | 15–20% FFU fan energy cut and ~12% chiller electricity cut with zero ISO-class particle excursions, while unifying every bay in one open time-series lineage. |
 <!-- /tour -->
 
-> **Where proven gains end and our unproved bet begins:** Multivariate FDC, cross-tool R2R matching, Virtual Metrology sampling cuts, AI mask/wafer ADC, dry-pump MCSA, and 10–15% HVAC/UPW savings are **proven in production fabs today** (yielding the ~4% / $6–8M annual uplift in our baseline acquired-fab model). Replacing every tool controller with open software and cutting total headcount tenfold (<!--n staff-->189<!--/n--> → <!--n staff_ai-->19<!--/n-->) has **not** been demonstrated in any semiconductor fab; reviving a retired mask writer and optical metrology bench under open control is our proposed first test ([`agent-architecture.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/agent-architecture.md), [`mask-shop-first.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/mask-shop-first.md)).
+> **Where proven gains end and our unproved bet begins:** Multivariate FDC, cross-tool R2R matching, Virtual Metrology sampling cuts, AI mask/wafer ADC, dry-pump MCSA, and 10–15% HVAC/UPW savings are **proven in production fabs today** (yielding the ~4% / $6–8M annual uplift in our baseline acquired-fab model). Replacing every tool controller with open software and cutting total headcount two to three times (<!--n staff-->189<!--/n--> → <!--n staff_ai-->61–91<!--/n-->) has **not** been demonstrated in any semiconductor fab; reviving a retired mask writer and optical metrology bench under open control is our proposed first test ([`agent-architecture.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/agent-architecture.md), [`mask-shop-first.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/mask-shop-first.md)).
 
 ---
 
@@ -5126,7 +5145,7 @@ No veteran 200 mm integration, equipment, mask, or packaging engineer has audite
 We also have four questions that no single bay answers:
 
 1. **Cluster or chamber counting:** We price each etcher and deposition tool as a complete machine ($90k–$500k used, plus $250k–$500k to move and install). Does each count match a cluster tool with several chambers (such as Centura, Endura or Novellus Concept) at our number of visits?
-2. **Fewest people for gas safety:** With <!--n ai-->10<!--/n--> times AI help we would have <!--n staff_ai-->19<!--/n--> staff, about <!--n staff_on_site-->4<!--/n--> on site at a time. What is the real minimum shift crew for emergencies with toxic or pyrophoric gases (SiH₄, Cl₂, WF₆, dopants) and HF wet benches?
+2. **Fewest people for gas safety:** With AI doing most desk work we would have <!--n staff_ai-->61–91<!--/n--> staff, with <!--n repair_on_shift-->6–12<!--/n--> repair people on every shift who also answer emergencies. What is the real minimum shift crew for emergencies with toxic or pyrophoric gases (SiH₄, Cl₂, WF₆, dopants) and HF wet benches?
 3. **Humanoid / mobile-manipulator readiness & dock rigging (`Bay R` + Spine):** Before cleanroom-shrouded bimanual robots earn a night-shift role in Years 3–5, what physical aisle widths, dock/airlock rigging clearances, SMIF vs. open-cassette latch standards, and ISO Class 5 particle envelopes should be frozen on Day 1?
 4. **Open-control & SECS/GEM hardware walls:** Which specific 200 mm tool families in Section 7B hide undocumented proprietary fieldbuses, encrypted firmware interlocks, or closed OEM calibration dongles that make Stage 2 (`secsgem` R2R) or Stage 3 (open controller replacement) much harder than we assume?
 
@@ -5143,8 +5162,8 @@ We also have four questions that no single bay answers:
 
 Universal Foundries is a nonprofit. We treat yearly support as funding for a public resource, not as a gap that has to close. The question is what the support buys.
 
-1. **Opening the fab in an existing cleanroom takes about $213–671M in Southeast Asia** at today's staffing and speed, including part of the running costs during a three- to five-year refit. If AI cuts staff and build time tenfold, that falls to [about $170–519M](https://github.com/universalfoundries/universalfoundries/blob/main/docs/used-tool-fab.md). Building a new cleanroom instead would cost **$297–895M** ($240–713M with 10× AI).
-2. **Running the fab takes about $27–47M a year in Southeast Asia** (about $29–49M of net support in year 1 while early weekly runs fly partly empty), or **$20–40M** with the tenfold AI gain. That includes replacing old tools and the people who publish data and support contributors.
+1. **Opening the fab in an existing cleanroom takes about $213–671M in Southeast Asia** at today's staffing and speed, including part of the running costs during a three- to five-year refit. If AI does most of the desk work and speeds up the build, that falls to [about $178–574M](https://github.com/universalfoundries/universalfoundries/blob/main/docs/used-tool-fab.md#what-ai-would-change). Building a new cleanroom instead would cost **$297–895M** ($250–779M with AI).
+2. **Running the fab takes about $27–47M a year in Southeast Asia** (about $29–49M of net support in year 1 while early weekly runs fly partly empty), or **$22–43M** with AI and [61 to 91 staff](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-staffing.md#with-ai). That includes replacing old tools and the people who publish data and support contributors.
 3. **Location matters, and we have not chosen one.** We use Southeast Asia as the main case, but our best building lead is in Idaho ([comparison](https://github.com/universalfoundries/universalfoundries/blob/main/docs/where-to-build.md)). The base running cost is at least $23M a year in Southeast Asia, $31M in Japan, $38M in Western Europe and $50M in the United States, before those extras.
 4. **Demand sets the value for money.** Yearly support per design ranges from about **$2,700 to $61,000** ($9,000 to $230,000 including opening cost over five years).
 
@@ -5193,7 +5212,7 @@ Opening plus five operating years, $M, after income from chips. "Full demand" is
 | Western Europe | 413–1,011 | 436–1,035 | 453–1,051 | 462–1,061 |
 | United States | 490–1,111 | 513–1,134 | 530–1,151 | 539–1,160 |
 
-With a tenfold AI gain in staff and build time, the five-year ask in Southeast Asia falls to **$230–678M** at full demand and **$277–727M** at a tenth ($282–734M and $331–784M in the US).
+With AI, the five-year ask in Southeast Asia falls to **$245–747M** at full demand and **$293–797M** at a tenth ($324–867M and $374–917M in the US).
 
 **The total moves little with demand,** because most of the cost is having a fab at all. What changes is how many people it serves.
 
@@ -5235,7 +5254,7 @@ We have no measured value for what open recipes and data save other people, how 
 
 ```bash
 python3 models/public_fab_budget.py              # the plan: 85 used tools, up to 360 ten-wafer runs a year
-python3 models/public_fab_budget.py --speedup 10 # AI cuts staff and build time tenfold
+python3 models/public_fab_budget.py --ai         # AI does most desk work: 61 to 91 staff
 python3 models/public_fab_budget.py --buy-5000   # the earlier 5,000-wafer bought-fab plan
 ```
 
@@ -5667,9 +5686,9 @@ If they are gone, the site still offers a two-level 200 mm cleanroom, sub-fab, t
 - **Decay.** Idle tools, ultra-pure water loops, chillers, scrubbers, and air systems get worse quickly once a plant is cold.
 - **Pollution.** Chips have been made there since 1970. We found no public record of Superfund or major off-site contamination at this address, but we have not seen a Phase I/II environmental survey.
 - **Size and carrying cost.** Over 554,000 sq ft of buildings is ~11× the ~47,500 sq ft floor area our lean 12-bay plant needs. Heating, roof and fire-system upkeep, security, and property taxes on ~450,000+ sq ft of unused halls could weigh heavily unless older wings can be cleanly mothballed or shared ([modeled alongside Eugene, Oregon](https://github.com/universalfoundries/universalfoundries/blob/main/docs/eugene-and-brownfield-costs.md)).
-- **US operating costs.** In [`used-tool-fab.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/used-tool-fab.md), running an 85-tool fab in the US costs **$54–74M a year** with a conventional 189-person crew ($24M a year more than Malaysia) — dropping to **$31–51M a year** only if 10× AI and open automation shrink the crew toward 19.
+- **US operating costs.** In [`used-tool-fab.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/used-tool-fab.md), running an 85-tool fab in the US costs **$54–74M a year** with a conventional 189-person crew ($24M a year more than Malaysia) — dropping to **$36–61M a year** if AI does most of the desk work and the crew falls to [61–91](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-staffing.md#with-ai).
 - **It has failed once** as an independent commercial foundry. Multi-year operating support ([`public-fab-budget.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/public-fab-budget.md)) would have to be secured before taking title.
-- **Jobs.** The town lost about 342. Our plan relies on AI and automation, and would employ far fewer people on site (roughly 189 without 10× AI, or ~19 with it). Any honest pitch to local leaders has to say so upfront.
+- **Jobs.** The town lost about 342. Our plan relies on AI and automation, and would employ far fewer people on site (roughly 189 at today's methods, or 61–91 with AI, mostly in repair and safety). Any honest pitch to local leaders has to say so upfront.
 - **Process rights.** The old recipes and PDKs may belong to onsemi or others. We plan to develop and publish our own open process.
 
 ## What we need to find out
@@ -5691,15 +5710,15 @@ If you worked there or know the site, please [open an issue](https://github.com/
 
 > **Status: Draft (25 December 2026).** From public sources only. We have contacted neither seller and hold no confidential broker materials ([`SCOPE.md`](https://github.com/universalfoundries/universalfoundries/blob/main/SCOPE.md)). Compares the two empty US 200 mm semiconductor shells on [`fab-shortlist.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-shortlist.md) — [Pocatello, Idaho](https://github.com/universalfoundries/universalfoundries/blob/main/docs/pocatello-site.md) and the former Hyundai / SK hynix plant in Eugene, Oregon — against a right-sized new building and a leased bay, using [`models/brownfield_sites.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/brownfield_sites.py).
 
-Our main budget ([`used-tool-fab.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/used-tool-fab.md)) saves **$84–224M** in Southeast Asia (**$102–247M** in the United States at today's 189 staff, or **$71–194M** with 10× AI) by fitting 85 used tools into an existing cleanroom instead of building a new one. That baseline assumes an idealized shell: free to acquire, warm enough to refit without replacing core utilities, and no bigger than the **~55,000 sq ft** plant our 12 bays need. Real empty 200 mm fabs on the US market break all three assumptions.
+Our main budget ([`used-tool-fab.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/used-tool-fab.md)) saves **$84–224M** in Southeast Asia (**$102–247M** in the United States at today's 189 staff, or **$75–211M** with AI and [61–91 staff](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-staffing.md#with-ai)) by fitting 85 used tools into an existing cleanroom instead of building a new one. That baseline assumes an idealized shell: free to acquire, warm enough to refit without replacing core utilities, and no bigger than the **~55,000 sq ft** plant our 12 bays need. Real empty 200 mm fabs on the US market break all three assumptions.
 
 ## What we found
 
 1. **Both available US 200 mm shells are far larger than we need — Pocatello by 10×, Eugene by 21×.** Our 85 wafer tools, mask shop, probe/saw bay, COB packaging line, and vaults fit inside **55,000–55,500 sq ft** (**38,000–40,500 sq ft** of active cleanroom). Pocatello spans **554,000+ sq ft** on 31 acres; Eugene spans **~1.19–1.20M sq ft** across three floors on **197 acres**.
-2. **Pocatello still beats building new by $70–148M in 10-year NPV ($48–125M with 10× AI); Eugene is roughly a wash or worse.** Discounted at 5% real over ten operating years, Pocatello costs **$710–1,453M** at 189 US staff (**$431–985M** with 10× AI) against **$780–1,601M** (**$478–1,110M**) for a brand-new 55,000 sq ft building. Buying and mothballing Eugene costs **$768–1,626M** at 189 staff (**+$12M to −$25M** versus building new, and **$58–173M worse than Pocatello**).
+2. **Pocatello still beats building new by $70–148M in 10-year NPV ($51–135M with AI); Eugene is roughly a wash or worse.** Discounted at 5% real over ten operating years, Pocatello costs **$710–1,453M** at 189 US staff (**$490–1,151M** with AI) against **$780–1,601M** (**$541–1,286M**) for a brand-new 55,000 sq ft building. Buying and mothballing Eugene costs **$768–1,626M** at 189 staff (**+$12M to −$25M** versus building new, and **$58–173M worse than Pocatello**).
 3. **Eighteen years cold costs more than three times as much to wake up as one year cold.** Pocatello stopped running wafers in spring 2026 (<1 year ago); sanitizing or rebuilding its water loop, recommissioning chillers and air handlers, and partitioning off unused halls adds an estimated **$9–31M** (with 25–40% contingency). Eugene closed in September 2008: replacing 18-year-dead DRAM utilities and walling off a slice of a 21-foot-high, 120,000 sq ft ballroom adds **$34–104M** and 9–18 months.
-4. **Cheap Pacific Northwest hydro power cannot pay for 1.1 million empty square feet when the fab only draws 2.2–3.5 MW.** Eugene's EWEB Schedule G-3 hydro rate (**7.7–8.0 ¢/kWh** all-in) saves **$0.15–1.06M a year** against an 8.5–11.5 ¢/kWh US industrial benchmark — covering less than a quarter of Eugene's **$2.28–5.08M a year** mothballed shell upkeep (**7.5–10.0%** of our lean AI-fab budget). Pocatello's Idaho Power Schedule 19 rate (**7.1–7.5 ¢/kWh**) is slightly cheaper still, saving **$0.27–1.23M a year**.
-5. **Even if Eugene were donated for $0, leaving its empty halls conditioned would cost $34–153M more than building a brand-new fab.** That carrying burden explains why a $1.5B 1998 DRAM complex traded down from **$21M** (2015) to **$13.39M** (2017) to **$6.3M** (2020) as three corporate owners walked away.
+4. **Cheap Pacific Northwest hydro power cannot pay for 1.1 million empty square feet when the fab only draws 2.2–3.5 MW.** Eugene's EWEB Schedule G-3 hydro rate (**7.7–8.0 ¢/kWh** all-in) saves **$0.15–1.06M a year** against an 8.5–11.5 ¢/kWh US industrial benchmark — covering less than a quarter of Eugene's **$2.28–5.08M a year** mothballed shell upkeep (**6.3–8.4%** of our AI-case budget). Pocatello's Idaho Power Schedule 19 rate (**7.1–7.5 ¢/kWh**) is slightly cheaper still, saving **$0.27–1.23M a year**.
+5. **Even if Eugene were donated for $0, leaving its empty halls conditioned would cost $36–153M more than building a brand-new fab.** That carrying burden explains why a $1.5B 1998 DRAM complex traded down from **$21M** (2015) to **$13.39M** (2017) to **$6.3M** (2020) as three corporate owners walked away.
 
 ## Two empty US 200 mm shells, side by side
 
@@ -5732,8 +5751,8 @@ An unused building never costs zero. Standard commercial policies strip vandalis
 
 | Campus & unused floor area | Disciplined mothball | Conditioned (un-mothballed) | Mothball + partial sublease | Active-fab hydro/grid power saving vs. US ref |
 |---|---:|---:|---:|---:|
-| **Pocatello, ID** (`23.5k` clean + `475k` non-clean = **498,500 sq ft** excess) | **$0.81–1.83M/yr**<br>*(1.5–2.5% of 189-staff US budget;<br>2.6–3.6% with 10× AI)* | **$3.04–5.88M/yr**<br>*(5.7–8.0% today;<br>9.9–11.6% with 10× AI)* | **$0.41–1.13M/yr**<br>*(leasing 200k sq ft of detached SE warehouses & offices)* | **−$0.27 to −$1.23M/yr**<br>*(Idaho Power Sch. 19: 7.1–7.5 ¢/kWh)* |
-| **Eugene, OR** (`129.5k` clean + `1,005k` non-clean = **1,134,500 sq ft** excess) | **$2.28–5.08M/yr**<br>*(4.3–6.9% of 189-staff US budget;<br>**7.5–10.0% with 10× AI**)* | **$7.86–15.47M/yr**<br>*(14.7–21.0% today;<br>**25.7–30.5% with 10× AI**)* | **$2.00–4.59M/yr**<br>*(110k admin wing only; **data centers barred by E-1 zoning**)* | **−$0.15 to −$1.06M/yr**<br>*(EWEB Sch. G-3: 7.7–8.0 ¢/kWh)* |
+| **Pocatello, ID** (`23.5k` clean + `475k` non-clean = **498,500 sq ft** excess) | **$0.81–1.83M/yr**<br>*(1.5–2.5% of 189-staff US budget;<br>2.2–3.0% with AI)* | **$3.04–5.88M/yr**<br>*(5.7–8.0% today;<br>8.4–9.7% with AI)* | **$0.41–1.13M/yr**<br>*(leasing 200k sq ft of detached SE warehouses & offices)* | **−$0.27 to −$1.23M/yr**<br>*(Idaho Power Sch. 19: 7.1–7.5 ¢/kWh)* |
+| **Eugene, OR** (`129.5k` clean + `1,005k` non-clean = **1,134,500 sq ft** excess) | **$2.28–5.08M/yr**<br>*(4.3–6.9% of 189-staff US budget;<br>**6.3–8.4% with AI**)* | **$7.86–15.47M/yr**<br>*(14.7–21.0% today;<br>**21.7–25.6% with AI**)* | **$2.00–4.59M/yr**<br>*(110k admin wing only; **data centers barred by E-1 zoning**)* | **−$0.15 to −$1.06M/yr**<br>*(EWEB Sch. G-3: 7.7–8.0 ¢/kWh)* |
 
 Two structural differences stand out:
 
@@ -5752,7 +5771,7 @@ A closed semiconductor plant decays nonlinearly with time. Below one year cold �
 | **Environmental baseline (AAI / PFAS) & permits** | $1.0–3.5M | $1.5–4.5M | Both need ASTM E1527-21 Phase I/II surveys and PFAS/AWN ring-fencing; Eugene must also re-establish air and wastewater permits after an 18-year operating gap. |
 | **Pre-contingency total** | **$7.0–22.0M** | **$27.5–74.5M** | — |
 | **With 25–40% contingency** (matching [`used_tool_fab.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/used_tool_fab.py)) | **$8.8–30.8M** | **$34.4–104.3M** | Matches the repository's **$30–100M** cold-fab restart precedent ([`fab-deals-and-targets.md`](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-deals-and-targets.md)) |
-| **Extra physical restart schedule** | **3–6 months** *(1.5–3 mo w/ AI)* | **9–18 months** *(4.5–9 mo w/ AI)* | Chiller lead times, ballroom construction, and permit sign-offs cannot shrink tenfold with software |
+| **Extra physical restart schedule** | **3–6 months** *(1.5–3 mo w/ AI)* | **9–18 months** *(4.5–9 mo w/ AI)* | Chiller lead times, ballroom construction, and permit sign-offs cannot shrink much with software |
 
 ## When an oversized shell still beats a new building
 
@@ -5771,24 +5790,24 @@ Putting acquisition, cold-restart capital, build-phase carrying costs, electrici
 
 *(**The leased-bay rent is a guess at ordinary industrial rent, not a cleanroom quote.** Real fitted cleanroom may cost far more. Leasing beats Pocatello only below about $39–101 per sq ft a year, and a new building below about $132–267. See [what we know about cleanroom rent](https://github.com/universalfoundries/universalfoundries/blob/main/docs/north-america-sites.md#what-does-it-cost-to-rent-cleanroom).)*
 
-### B. United States, With 10× AI (19 operating staff; base US running cost $30.5–50.8M/yr)
+### B. United States, With AI (61–91 operating staff; base US running cost $36.2–60.5M/yr)
 
 | Facility option | Upfront to open, $M | Annual US cost, $M/yr | Excess-shell drag, $M/yr | 10-yr total cost NPV, $M | 10-yr NPV saving vs. new | Max break-even buy price vs. new, $M |
 |---|---:|---:|---:|---:|---:|---:|
-| **1. New right-sized building (`55k sq ft`)** | 242–717 | 30.5–50.8 | 0.00 | 478–1,110 | Baseline | — |
-| **2. Right-sized leased bay (`70k sq ft`, if rent is only $16–30/sq ft NNN)** | **175–532** | 31.7–52.9 | 1.12–2.10 | **419–941** | **+$59 to +$169M** | +$59 to +$169M *(lease cap)* |
-| **3. Pocatello, ID (`554k sq ft`, <1 yr cold, mothballed)** | **191–588** | **31.1–51.4** | 0.81–1.83 | **431–985** | **+$48 to +$125M** | **+$56 to +$150M** |
-| **4. Eugene, OR (`1.19M sq ft`, ~18 yrs cold, mothballed)** | 219–677 | 32.7–54.8 | 2.28–5.08 | 472–1,101 | **+$7 to +$9M** | **+$13 to +$29M** |
-| *4b. Eugene donated FREE ($0), mothballed* | *213–657* | *32.7–54.8* | *2.28–5.08* | *466–1,081* | *+$13 to +$29M* | *+$13 to +$29M* |
-| *4c. Eugene donated FREE ($0), un-mothballed* | *217–670* | *38.2–65.2* | *7.86–15.47* | *512–1,174* | **−$34 to −$64M** | **−$34 to −$64M** *(dowry needed)* |
+| **1. New right-sized building (`55k sq ft`)** | 261–819 | 36.2–60.5 | 0.00 | 541–1,286 | Baseline | — |
+| **2. Right-sized leased bay (`70k sq ft`, if rent is only $16–30/sq ft NNN)** | **190–621** | 37.3–62.6 | 1.12–2.10 | **478–1,105** | **+$63 to +$181M** | +$63 to +$181M *(lease cap)* |
+| **3. Pocatello, ID (`554k sq ft`, <1 yr cold, mothballed)** | **206–678** | **36.8–61.1** | 0.81–1.83 | **490–1,151** | **+$51 to +$135M** | **+$59 to +$160M** |
+| **4. Eugene, OR (`1.19M sq ft`, ~18 yrs cold, mothballed)** | 237–779 | 38.3–64.6 | 2.28–5.08 | 533–1,278 | **+$8 to +$9M** | **+$14 to +$29M** |
+| *4b. Eugene donated FREE ($0), mothballed* | *231–759* | *38.3–64.6* | *2.28–5.08* | *527–1,258* | *+$14 to +$29M* | *+$14 to +$29M* |
+| *4c. Eugene donated FREE ($0), un-mothballed* | *238–792* | *43.9–75.0* | *7.86–15.47* | *577–1,371* | **−$36 to −$84M** | **−$36 to −$84M** *(dowry needed)* |
 
 *(Illustrative purchase assumptions included in rows 3 and 4: $8–25M for Pocatello and $6–20M for Eugene. "Max break-even buy price" is the purchase price at which 10-year NPV equals a brand-new 55,000 sq ft building; negative numbers mean the buyer would need an upfront cash grant/dowry on top of a free deed just to break even against building new.)*
 
 **What this means for site selection:**
 
 - **Carved-out leased bay (`70,000 sq ft`):** Cheapest only if rent stays near ordinary industrial levels, [which two real deals make doubtful](https://github.com/universalfoundries/universalfoundries/blob/main/docs/north-america-sites.md#what-does-it-cost-to-rent-cleanroom), and if an operating semiconductor campus will lease a 60,000–80,000 sq ft cleanroom bay with sub-fab exhaust, acid-waste treatment, and toxic-gas permits while letting us publish every process recipe openly. Standalone commercial industrial parks rarely have H-occupancy silane/chlorine bunkers or waffle sub-fabs.
-- **Pocatello (`554,000 sq ft`, <1 yr cold):** Strongest standalone US brownfield fit. Even with 498,500 sq ft of unused space, `Fab 10` is already sized to our cleanroom need, the plant has been cold less than a year, and Idaho Power's tariff offsets much of the mothballed shell upkeep — preserving **$70–148M** (**$48–125M** with 10× AI) of greenfield savings over ten years. Every extra year Pocatello sits cold without wet/inerted layup erodes that lead toward Eugene's curve.
-- **Eugene (`1.19M sq ft`, ~18 yrs cold):** Built for a 30,000–50,000 wafer-a-month memory manufacturer or multi-company consortium that fills 120,000–170,000 sq ft of ballroom and draws 30–80 MW. For an 85-tool, 2.2–3.5 MW open prototype foundry, 18-year utility replacement and 1.13M sq ft of carrying costs consume virtually the entire greenfield building saving — trailing Pocatello by **$58–173M** (**$41–116M** with 10× AI).
+- **Pocatello (`554,000 sq ft`, <1 yr cold):** Strongest standalone US brownfield fit. Even with 498,500 sq ft of unused space, `Fab 10` is already sized to our cleanroom need, the plant has been cold less than a year, and Idaho Power's tariff offsets much of the mothballed shell upkeep — preserving **$70–148M** (**$51–135M** with AI) of greenfield savings over ten years. Every extra year Pocatello sits cold without wet/inerted layup erodes that lead toward Eugene's curve.
+- **Eugene (`1.19M sq ft`, ~18 yrs cold):** Built for a 30,000–50,000 wafer-a-month memory manufacturer or multi-company consortium that fills 120,000–170,000 sq ft of ballroom and draws 30–80 MW. For an 85-tool, 2.2–3.5 MW open prototype foundry, 18-year utility replacement and 1.13M sq ft of carrying costs consume virtually the entire greenfield building saving — trailing Pocatello by **$58–173M** (**$43–127M** with AI).
 
 ## Limits
 
@@ -5819,7 +5838,7 @@ python3 models/brownfield_sites.py --json   # structured JSON output (OSM geomet
 
 1. **Pocatello is still the site to beat.** We found no empty 200 mm cleanroom in Canada or Mexico, so either would probably need a new building. That wipes out most of what lower pay saves.
 2. **Bromont, Quebec has the best neighbors.** It has a shared 200 mm center and a working chip foundry. But a new fab there costs about the same as Pocatello, and the center's published terms do not fit an open process.
-3. **Mexico is cheapest on paper at today's staffing,** but no company makes wafers there now. If AI cuts staff tenfold, most of the saving goes.
+3. **Mexico is cheapest on paper at today's staffing,** but no company makes wafers there now. If AI cuts staff to 61–91, much of the saving goes.
 4. **AI services work in both.** Neither country is named in the new US rule on advanced AI chips.
 5. **Tariffs look manageable for 180 nm chips today,** but they changed many times in 2026.
 6. **Leasing space in a working fab may not be cheap.** We had assumed ordinary industrial rent.
@@ -5843,20 +5862,20 @@ Power prices are our sums from [published rates](https://calderandvale.com/en/in
 
 $M, for 85 tools. "Ten years" adds the cost to open and ten years of running, at a 5% discount rate:
 
-| | To open | Each year | Ten years | Ten years, 10× AI |
+| | To open | Each year | Ten years | Ten years, with AI |
 |---|---:|---:|---:|---:|
-| **Pocatello, existing cleanroom** | 292–878 | 54–74 | 710–1,453 | 431–985 |
-| New building in the US | 367–1,031 | 54–74 | 780–1,601 | 478–1,110 |
-| New building in Quebec | 334–999 | 42–66 | 655–1,510 | 464–1,090 |
-| New building in Mexico | 289–901 | 25–48 | 479–1,272 | 397–1,025 |
-| *Existing cleanroom in Quebec, if one appears* | 240–758 | 42–66 | 561–1,269 | 394–896 |
-| *Existing cleanroom in Mexico, if one appears* | 207–676 | 25–48 | 396–1,047 | 327–831 |
+| **Pocatello, existing cleanroom** | 292–878 | 54–74 | 710–1,453 | 490–1,151 |
+| New building in the US | 367–1,031 | 54–74 | 780–1,601 | 541–1,286 |
+| New building in Quebec | 334–999 | 42–66 | 655–1,510 | 505–1,243 |
+| New building in Mexico | 289–901 | 25–48 | 479–1,272 | 415–1,117 |
+| *Existing cleanroom in Quebec, if one appears* | 240–758 | 42–66 | 561–1,269 | 430–1,033 |
+| *Existing cleanroom in Mexico, if one appears* | 207–676 | 25–48 | 396–1,047 | 342–912 |
 
 - **Quebec and Pocatello are too close to call.**
 - **Mexico's lead is less solid than it looks.** Part of it is our budget's older assumption that a US fab costs about $9M a year more to run, apart from pay. We gave Quebec the US figure and Mexico our overseas one. That gap is a benchmark, not a quote.
 - **Training is missing.** We did not price training a wafer workforce from scratch, which would raise Mexico's cost.
 - **Buildings, tools and permits cost the same everywhere here.** That is a guess.
-- **"10× AI" is our belief.** No fab has shown it.
+- **"With AI" means [61 to 91 staff](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-staffing.md#with-ai).** That is our belief, and no fab has shown it.
 
 Pay is $75,000–105,000 a person in Quebec and $25,000–45,000 in Mexico, with benefits. These are our guesses from [Canadian manufacturing pay](https://calderandvale.com/en/insights/manufacturing-mexico-vs-canada-cost-2026) and [Mexican engineers' salaries](https://www.salary.com/research/mx-salary/benchmark/electronics-engineer-ii-salary/mx/guadalajara), raised for experienced staff.
 
@@ -5917,13 +5936,13 @@ python3 models/brownfield_sites.py     # section 5 has the break-even rents
 
 **The question:** our [main budget](https://github.com/universalfoundries/universalfoundries/blob/main/docs/public-fab-budget.md) assumes Southeast Asia, but our [best building lead](https://github.com/universalfoundries/universalfoundries/blob/main/docs/pocatello-site.md) is in Pocatello, Idaho. India is another serious option. What does each choice really trade?
 
-**Our planning case is that AI and robots cut staff about tenfold,** with humanoid robots at work within about five years. That comes first here. Today's staffing is shown as the fallback.
+**Our planning case is that AI does most of the desk work and robots load the tools.** The repair and safety people stay. That means [61 to 91 staff](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-staffing.md#with-ai), not 189. We used to plan on 19, which is not practical. Today's staffing is shown as the fallback.
 
 ## What we found
 
-1. **If the tenfold gain covers building and running, Idaho and Asia cost about the same.** The ranges overlap, from $39M cheaper to $39M dearer over ten years.
-2. **If it covers only the running, Idaho costs about $70–80M more.** Building at today's pace takes many people, and they cost more in the US.
-3. **If the robots never come, Idaho costs about $200M more.**
+1. **With AI, Idaho costs about $40–70M more than Southeast Asia over ten years.** That is for a new building in Asia, because we found no empty one. It is about $4–7M a year.
+2. **If the AI savings come only after we open, the gap grows** to about $110–120M, or about $160M if they take five more years.
+3. **If they never come, Idaho costs about $200M more.**
 4. **Only Idaho has a building we can point to.** We found no empty 200 mm cleanroom in Southeast Asia or India. If one appeared, Asia would win on cost.
 5. **India's largest chip grant is not open to a fab like ours.** It asks for 300 mm wafers and at least 40,000 wafers a month. We plan about 300 a month on 200 mm wafers.
 6. **India already runs a public 180 nm line.** It could be a rival or our best partner.
@@ -5945,48 +5964,48 @@ python3 models/brownfield_sites.py     # section 5 has the break-even rents
 
 $M, for 85 tools. "Ten years" adds the cost to open and ten years of running, at a 5% discount rate:
 
-| | **Ten years, 10× AI** | Ten years, today | To open, today | Each year, today |
+| | **Ten years, with AI** | Ten years, today | To open, today | Each year, today |
 |---|---:|---:|---:|---:|
-| **Pocatello, existing cleanroom** | 431–985 | 710–1,453 | 292–878 | 54–74 |
-| New building in Southeast Asia | 395–1,024 | 504–1,259 | 297–895 | 27–47 |
-| New building in India | 392–1,024 | 464–1,259 | 286–895 | 23–47 |
-| *Existing cleanroom in Southeast Asia, if one appears* | 325–830 | 420–1,035 | 213–671 | 27–47 |
-| *Existing cleanroom in India, if one appears* | 322–830 | 382–1,035 | 204–671 | 23–47 |
+| **Pocatello, existing cleanroom** | 490–1,151 | 710–1,453 | 292–878 | 54–74 |
+| New building in Southeast Asia | 418–1,112 | 504–1,259 | 297–895 | 27–47 |
+| New building in India | 407–1,112 | 464–1,259 | 286–895 | 23–47 |
+| *Existing cleanroom in Southeast Asia, if one appears* | 345–908 | 420–1,035 | 213–671 | 27–47 |
+| *Existing cleanroom in India, if one appears* | 335–908 | 382–1,035 | 204–671 | 23–47 |
 
-**At today's staffing, the money to open is about the same** for Pocatello and a new building in Asia. The difference is in running costs, so it depends on staff:
+The cost to open is close in both places at today's staffing. The difference is mostly in running costs, so it depends on staff:
 
 | Staff running the fab | Southeast Asia, compared with Pocatello | India, compared with Pocatello |
 |---:|---:|---:|
-| **19 (ten times fewer)** | $36M cheaper to $39M dearer | $39M cheaper to $39M dearer |
-| 38 | $52M cheaper to $21M dearer | $58M cheaper to $21M dearer |
-| 63 | $6–74M cheaper | $6–85M cheaper |
-| 94 | $43–103M cheaper | $43–120M cheaper |
+| **61 (AI, smaller crew)** | $4–72M cheaper | $4–82M cheaper |
+| **91 (AI, larger crew)** | $38–99M cheaper | $38–116M cheaper |
+| 126 | $84–134M cheaper | $84–158M cheaper |
 | 189 (today) | $193–205M cheaper | $193–246M cheaper |
+| *19 (later goal, if robots can repair tools)* | *$36M cheaper to $39M dearer* | *$39M cheaper to $39M dearer* |
 
-That table assumes the gain covers the building work too.
+That table assumes the build speeds up as well. The main table pairs the smaller crew with our low costs and the larger with our high ones, which gives $38–72M.
 
-### If the robots come late
+### If the AI savings come late
 
-Here the fab is built at today's pace, and the tenfold gain starts later. Ten-year cost of Pocatello, compared with a new building in Southeast Asia:
+Here the fab is built at today's pace, and the smaller crew comes later. Ten-year cost of Pocatello, compared with a new building in Southeast Asia:
 
-| Tenfold gain starts | Pocatello costs more by |
+| Smaller crew starts | Pocatello costs more by |
 |---|---:|
-| On opening day | $68–81M |
-| 2 years after opening | $99–111M |
-| 5 years after opening | $138–151M |
+| On opening day | $112–121M |
+| 2 years after opening | $134–139M |
+| 5 years after opening | $162–164M |
 | Not within ten years | $193–205M |
 
-Opening takes three to five years, so robots within five years would arrive around opening day. To be ready for them, we wrote [design rules for a robot-ready fab](https://github.com/universalfoundries/universalfoundries/blob/main/docs/robot-ready-fab.md).
+Robots that can also repair tools would cut the gap further. To be ready for them, we wrote [design rules for a robot-ready fab](https://github.com/universalfoundries/universalfoundries/blob/main/docs/robot-ready-fab.md).
 
 - **These gaps are smaller than our uncertainty.** Each total could be off by hundreds of millions of dollars.
 - **Part of the gap is an old benchmark.** Our budget assumes a US fab costs about $9M a year more, apart from pay. Without that, Asia's lead at today's staffing falls to about $92–121M.
 - **Buildings, tools and permits cost the same everywhere here.** New buildings in Asia are probably cheaper, which would help Asia.
 - **Pocatello's figures include a guessed purchase price and restart cost.** Nobody has inspected it.
-- **No fab has shown the AI savings.** Robot prices are not included. At [about $4M at most](https://github.com/universalfoundries/universalfoundries/blob/main/docs/robot-ready-fab.md) for loading, they are small beside these totals, but repair robots would add more.
+- **No fab has shown the AI savings.** Robot prices are not included. At [about $4M at most](https://github.com/universalfoundries/universalfoundries/blob/main/docs/robot-ready-fab.md) for loading, they are small beside these totals.
 
 ## The best case for each
 
-**Idaho.** There is a real 180 nm building, already sized for us, in a town that wants it reopened. AI servers need no export license, and chips for US customers pay no import tariff. If AI cuts staff as we plan, in building as well as running, it costs about the same as Asia.
+**Idaho.** There is a real 180 nm building, already sized for us, in a town that wants it reopened. AI servers need no export license, and chips for US customers pay no import tariff. With AI it costs about $4–7M a year more than a new building in Asia, which real quotes for power, taxes and upkeep could shrink or widen.
 
 **Southeast Asia.** It has people who run 200 mm fabs today, along with suppliers and repair shops. That is the scarcest thing for a new team with old tools. It also stays affordable if the AI savings never come, which makes it the safer bet on cost.
 
@@ -6050,14 +6069,14 @@ python3 models/north_america_sites.py
 
 # A Fab Ready for Robots
 
-> **Status: Draft for critique (25 December 2026).** Our plan assumes AI and robots cut staff about tenfold, with humanoid robots at work in the fab within about five years. This page lists what to build in from the start, so that they can. Web research and rough numbers from [`models/robot_ready.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/robot_ready.py), done by AI. We have contacted no robot maker.
+> **Status: Draft for critique (25 December 2026).** Our plan assumes that AI does most of the desk work and robots load the tools, while people still repair tools and keep the site safe. Humanoid robots may help with repairs within about five years. This page lists what to build in from the start. Web research and rough numbers from [`models/robot_ready.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/robot_ready.py), done by AI. We have contacted no robot maker.
 
 **The question:** opening the fab takes three to five years, so the robots may arrive around opening day. What must the building, the tools and the software have ready for them?
 
 ## What we found
 
 1. **Robots that only carry wafers save few people.** Loading takes about 11 of 182 staff. Repairs take about 59, and desk work about 80.
-2. **So tenfold needs three things at once:** AI doing most of the desk work, robots that can repair old machines, and robots loading the tools. Repair is the hardest.
+2. **With AI, we plan on 61 to 91 staff.** Most of them repair tools or keep the site safe. Going much lower would need robots that can repair old machines, and we do not count on that.
 3. **Loading needs few robots:** about 3 to 13, including a spare. They might cost $0.1–3.9M to buy and up to $2.3M a year.
 4. **Start with wheeled robots.** They already load 200 mm wafers. Humanoids should take the jobs that wheels cannot do.
 5. **Most of the preparation is cheap if done early:** clear aisles, one kind of cassette, and tools that software can start and stop.
@@ -6071,12 +6090,12 @@ Our middle estimate for 85 tools and today's way of working:
 | Loading and moving wafers | 11 | Wheeled robots, available now |
 | Repairing tools | 59 | Fewer failures first, then humanoids guided by AI |
 | Power, gas and water; mask shop; test and packaging | 31 | A mix of robots and ordinary automation |
-| Engineers, planning, safety, management, shift leaders | 80 | AI, with people deciding |
+| Engineers, planning, management, shift leaders, safety | 80 | AI, with a few people deciding. The nine safety people stay |
 | **Total** | **182** | |
 
 Rows may not add up exactly because of rounding. The [staffing study](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-staffing.md) explains the method. The budget uses 189.
 
-**Even with every hands-on job done by robots, about 80 people would remain** unless AI also does most of the desk work.
+**AI at the desks saves far more than robots on the floor.** The [staffing study](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-staffing.md#with-ai) shows who stays, job by job.
 
 ## What exists today
 
@@ -6115,13 +6134,9 @@ These are mostly makers' claims or press reports. We found no public example of 
 
 ## Emergencies
 
-With 19 staff, only about four would be on site at once. A toxic gas release takes about five trained people under [US rules](https://www.law.cornell.edu/cfr/text/29/1910.120). Robots could shut valves, look and measure, but we should not count them as rescuers. We would need one of these:
+A toxic gas release takes about five trained people under [US rules](https://www.law.cornell.edu/cfr/text/29/1910.120). Keeping the repair crew solves most of this: about 6 to 12 of them are on every shift, and they can train as the emergency team. Six is tight, because one may be away or busy.
 
-- A fire service or neighboring plant that agrees to respond and trains with us.
-- More trained people on site than the tenfold plan has.
-- A layout that makes the gas safe without anyone going in, accepted by the local authority.
-
-**This may set the real minimum number of staff.** Ask about it early at any site, including Pocatello.
+Robots could shut valves, look and measure, but we should not count them as rescuers. A local fire service or neighboring plant that agrees to respond would still help. Ask about it early at any site, including Pocatello.
 
 ## Order of work
 
@@ -6141,7 +6156,7 @@ The fab still works, with more people. That costs more, and matters most in a co
 
 - **Robot numbers are averages.** Busy hours would need more, and we have not simulated them.
 - **We guessed** at robot prices, speed, reliability and life.
-- **Tenfold is our planning assumption,** not a result. No fab has shown it.
+- **The AI crew is our planning assumption,** not a result. No fab has shown it.
 
 ## Run it
 
@@ -6286,9 +6301,9 @@ At that rate 111 tools would break about 16 times a day, not the 28 our cautious
 | [Greenock, Scotland](https://atreg.com/wp-content/uploads/2016/07/TI-Greenock-Scotland-fab-brochure.pdf), 150 and 200 mm | 321 | 269 | 1.2 |
 | [A US 200 mm fab for sale, 2024](https://atreg.com/newsletters/atreg-fab-disposition-newsletter-and-semi-update-q3-2024/) | about 200 | about 200 | 1.0 |
 | Our plan, today's staffing | about 283–318 | 90–111 | 2.9–3.1 |
-| Our plan, 10× AI | about 28–32 | 90–111 | 0.3 |
+| Our plan, with AI | 61–91 | 85 | 0.7–1.1 |
 
-Both fabs run simpler processes than ours, and the figures come from a sales agent. Our staff also run the mask shop, test and packaging. Even so, **our staffing at today's pace looks high, and the 10× case would be three to four times leaner than either fab.**
+Both fabs run simpler processes than ours, and the figures come from a sales agent. Our staff also run the mask shop, test and packaging. Even so, **our staffing at today's pace looks high, and the AI case is about as lean as these fabs, or somewhat leaner.**
 
 ## The tool list (Q5–Q8)
 
@@ -7104,7 +7119,7 @@ Fab total                                 72-231     127-368
 
 Change in the money to open, $M, from an existing cleanroom at today's staffing
 Build a new cleanroom instead                +84    +224
-A tenth of the staff and build time          -43    -152
+The AI crew and a shorter build              -35     -97
 All tools donated, still refurbished         -12     -45
 Ten fewer tools                               -5     -18
 A cleanroom one fifth smaller                 -2      -9
@@ -7112,25 +7127,25 @@ A cleanroom one fifth smaller                 -2      -9
                                                All capital     To open   Each year  Staff
 Southeast Asia
   Existing cleanroom                               167-507     213-671       27-47    189
-  Existing cleanroom, 10x staff and time           167-507     170-519       20-40     19
-  Existing cleanroom, and labor-heavy capital      113-339     116-351       20-40     19
+  Existing cleanroom, with AI                      167-507     178-574       22-43  61-91
+  Existing cleanroom, and labor-heavy capital      126-410     137-477       22-43  61-91
   New cleanroom                                    237-698     297-895       27-47    189
-  New cleanroom, 10x staff and time                237-698     240-713       20-40     19
-  New cleanroom, and labor-heavy capital           176-510     179-524       20-40     19
+  New cleanroom, with AI                           237-698     250-779       22-43  61-91
+  New cleanroom, and labor-heavy capital           191-590     204-670       22-43  61-91
 Japan
   Existing cleanroom                               167-507     231-712       35-56    189
-  Existing cleanroom, 10x staff and time           167-507     170-520       21-41     19
-  Existing cleanroom, and labor-heavy capital      113-339     116-352       21-41     19
+  Existing cleanroom, with AI                      167-507     180-583       24-47  61-91
+  Existing cleanroom, and labor-heavy capital      126-410     139-487       24-47  61-91
   New cleanroom                                    237-698     322-944       35-56    189
-  New cleanroom, 10x staff and time                237-698     240-713       21-41     19
-  New cleanroom, and labor-heavy capital           176-510     180-525       21-41     19
+  New cleanroom, with AI                           237-698     253-790       24-47  61-91
+  New cleanroom, and labor-heavy capital           191-590     207-681       24-47  61-91
 United States
   Existing cleanroom                               167-507     265-785       54-74    189
-  Existing cleanroom, 10x staff and time           167-507     172-523       31-51     19
-  Existing cleanroom, and labor-heavy capital      113-339     118-355       31-51     19
+  Existing cleanroom, with AI                      167-507     186-607       36-61  61-91
+  Existing cleanroom, and labor-heavy capital      126-410     145-511       36-61  61-91
   New cleanroom                                    237-698   367-1,031       54-74    189
-  New cleanroom, 10x staff and time                237-698     242-717       31-51     19
-  New cleanroom, and labor-heavy capital           176-510     182-529       31-51     19
+  New cleanroom, with AI                           237-698     261-819       36-61  61-91
+  New cleanroom, and labor-heavy capital           191-590     216-710       36-61  61-91
 ```
 
 ## E9b. Draft Process Flow and Optional Modules
@@ -7263,15 +7278,15 @@ Defect inspection                                    2     10%     80
 KrF scanner                                          3      5%     75
 
 --- Money to Open, $M ---
-                                             Today    AI 10x
-Now, new cleanroom                         296-894   240-712
-Now, existing cleanroom                    212-671   170-519
-Start, one writer, new cleanroom           304-918   246-730
-Start, one writer, existing cleanroom      218-689   174-533
-Start, new cleanroom                       307-930   249-743
-Start, existing cleanroom                  221-702   178-546
-Full, new cleanroom                      336-1,020   272-814
-Full, existing cleanroom                   243-772   195-601
+                                             Today   With AI
+Now, new cleanroom                         296-894   250-777
+Now, existing cleanroom                    212-671   178-574
+Start, one writer, new cleanroom           304-918   256-798
+Start, one writer, existing cleanroom      218-689   182-589
+Start, new cleanroom                       307-930   259-810
+Start, existing cleanroom                  221-702   185-602
+Full, new cleanroom                      336-1,020   283-889
+Full, existing cleanroom                   243-772   203-663
 ```
 
 ## E9d. Simulated Turnaround
@@ -7403,11 +7418,11 @@ Groups that keep two: KrF scanner, i-line scanner, Coat and develop track, Resis
 If each tool had a 2% chance a year of a 30-day outage, the line would stop in 38% of years
 
 === Money, $M, Existing Cleanroom, Southeast Asia, Today's Staffing ===
-                                 Tools  Staff     To open   A year   Opening, 10x AI  A year, 10x AI
-90-tool plan, 360 runs of 50        90    207     218-689    28-49           174-533           21-41
-Suggested set, 360 runs of 5        83    188     211-666    27-47           169-515           20-40
-Suggested set, 52 runs of 5         83    172     211-666    26-46           169-515           20-40
-Single tools, 52 runs of 5          57    154     185-576    23-41           148-445           17-35
+                                 Tools  Staff     To open   A year  Opening, with AI A year, with AI
+90-tool plan, 360 runs of 50        90    207     218-689    28-49           182-589           22-44
+Suggested set, 360 runs of 5        83    188     211-666    27-47           176-569           22-43
+Suggested set, 52 runs of 5         83    172     211-666    26-46           176-569           21-42
+Single tools, 52 runs of 5          57    154     185-576    23-41           155-492           19-37
 
 === Cost of One Full-Tile Design ===
                                  Slots sold  Chips  Direct  Running the fab          Total    With opening   A chip
@@ -7479,8 +7494,8 @@ All of them, 52 runs, with spares               23.7     26.1
 85 tools: 26.3, 29.2
 Added: Tungsten deposition +1, Overlay metrology +1
 To open, $M: 213-671
-360 runs: staff 189-189; open 213-671; year 27-47; open, AI 170-519; year, AI 20-40; existing cleanroom saves 84-224; design, share 1,775-3,116; design 2,469-3,810; chip 34-52; design, opening 1,407-4,441
-52 runs: staff 173-173; open 213-671; year 26-46; open, AI 170-519; year, AI 20-40; existing cleanroom saves 84-224; design, share 11,997-21,280; design 12,691-21,974; chip 174-301; design, opening 9,739-30,745
+360 runs: staff 189-189; open 213-671; year 27-47; open, AI 178-574; year, AI 22-43; existing cleanroom saves 84-224; design, share 1,775-3,116; design 2,469-3,810; chip 34-52; design, opening 1,407-4,441
+52 runs: staff 173-173; open 213-671; year 26-46; open, AI 178-574; year, AI 22-43; existing cleanroom saves 84-224; design, share 11,997-21,280; design 12,691-21,974; chip 174-301; design, opening 9,739-30,745
 goal 26.2/29.0; 52 runs 23.5/26.0; every voltage 39.9/46.5; redraft, 1.8 V only 26.2/29.0; redraft, 3.3 V only 26.4/29.3; redraft, 1.8 and 3.3 V 28.6/32.0; redraft, 3.3 to 10 V 29.2/32.7; redraft, Everything 33.4/38.4; with fallbacks, 3.3 to 10 V 32.3/36.3; with fallbacks, Everything 37.6/43.7
 
 === Buying Tools, All Changes, 360 Runs, without spares ===
@@ -7491,8 +7506,8 @@ goal 26.2/29.0; 52 runs 23.5/26.0; every voltage 39.9/46.5; redraft, 1.8 V only 
 91 tools: 26.1, 29.3
 Added: Coat and develop track +1, Etch: silicon +1, Resist strip, after metal +1, Wet bench, before metal +1, Rapid heating, silicide +1, Line-width microscope +1, Overlay metrology +2
 To open, $M: 218-690
-360 runs: staff 193-193; open 218-690; year 28-48; open, AI 174-533; year, AI 21-41; existing cleanroom saves 86-230; design, share 1,822-3,200; design 2,516-3,894; chip 34-53; design, opening 1,444-4,563
-52 runs: staff 177-177; open 218-690; year 27-48; open, AI 174-533; year, AI 21-41; existing cleanroom saves 86-230; design, share 12,325-21,860; design 13,019-22,554; chip 178-309; design, opening 9,995-31,587
+360 runs: staff 193-193; open 218-690; year 28-48; open, AI 182-590; year, AI 22-44; existing cleanroom saves 86-230; design, share 1,822-3,200; design 2,516-3,894; chip 34-53; design, opening 1,444-4,563
+52 runs: staff 177-177; open 218-690; year 27-48; open, AI 182-590; year, AI 22-44; existing cleanroom saves 86-230; design, share 12,325-21,860; design 13,019-22,554; chip 178-309; design, opening 9,995-31,587
 goal 26.5/30.0; 52 runs 23.9/26.4; every voltage 43.5/69.6; redraft, 1.8 V only 28.5/33.5; redraft, 3.3 V only 27.0/30.7; redraft, 1.8 and 3.3 V 30.7/37.1; redraft, 3.3 to 10 V 29.7/34.7; redraft, Everything 36.5/52.2; with fallbacks, 3.3 to 10 V 33.7/42.0; with fallbacks, Everything 45.7/78.4
 ```
 
@@ -7590,15 +7605,15 @@ Case 3b: 95 tools, 4-way wet (2+3+2+2) + 6 aux      95    26.2    29.0     29.4 
     With 25-40% contingency        $2.44-6.72M
 
 === Cost & Cleanroom Space (Existing Cleanroom, Southeast Asia, 360 Runs of 5 Wafers) ===
-Plan                               Tools  Staff    To open     10x AI   Each yr       Design    Budget sq ft  Fab 10 sq ft
-Case 0: Baseline (5 wet)              85    189  $213-671M  $170-519M   $27-47M $2,469-3,810   25,457-35,640 37,870 (fits)
-Case 2a: 4-way wet (8 wet)            88    191  $216-682M  $173-527M   $27-48M $2,493-3,852   25,915-36,280 37,870 (fits)
+Plan                               Tools  Staff    To open    With AI   Each yr       Design    Budget sq ft  Fab 10 sq ft
+Case 0: Baseline (5 wet)              85    189  $213-671M  $178-574M   $27-47M $2,469-3,810   25,457-35,640 37,870 (fits)
+Case 2a: 4-way wet (8 wet)            88    191  $216-682M  $180-583M   $27-48M $2,493-3,852   25,915-36,280 37,870 (fits)
     Delta vs. 85-tool baseline: +3.1 to +10.4 $M to open | schematic strip 36,029 sq ft | Fab 10 Bay 3+5 packed width 64.9 m / 76 m aisle
-Case 2c: 4-way wet (9 wet)            89    192  $217-685M  $173-530M   $27-48M $2,501-3,866   26,067-36,494 37,870 (fits)
+Case 2c: 4-way wet (9 wet)            89    192  $217-685M  $181-586M   $27-48M $2,501-3,866   26,067-36,494 37,870 (fits)
     Delta vs. 85-tool baseline: +4.2 to +13.9 $M to open | schematic strip 36,100 sq ft | Fab 10 Bay 3+5 packed width 65.1 m / 76 m aisle
-Case 3a: 8 wet + 6 aux                94    195  $221-698M  $176-540M   $28-49M $2,540-3,936   26,829-37,561 37,870 (fits)
+Case 3a: 8 wet + 6 aux                94    195  $221-698M  $184-597M   $28-49M $2,540-3,936   26,829-37,561 37,870 (fits)
     Delta vs. 85-tool baseline: +8.3 to +27.0 $M to open | schematic strip 36,317 sq ft | Fab 10 Bay 3+5 packed width 65.7 m / 76 m aisle
-Case 3b: 9 wet + 6 aux                95    196  $222-702M  $177-542M   $28-49M $2,548-3,949   26,982-37,774 37,870 (fits)
+Case 3b: 9 wet + 6 aux                95    196  $222-702M  $185-600M   $28-49M $2,548-3,949   26,982-37,774 37,870 (fits)
     Delta vs. 85-tool baseline: +9.3 to +30.5 $M to open | schematic strip 39,014 sq ft | Fab 10 Bay 3+5 packed width 73.7 m / 76 m aisle
 ```
 
@@ -7643,14 +7658,14 @@ Bay 0 single SLX mask-writer budget: 360 x 18 = 6,480 proto plates/yr -> 1,020 s
        144      5,400       29.4 / 32.5 d      31.4 / 34.5 d        65.8 / 84.6 d          7,776 (>1 SLX)
 
 === 5. Annual Fab Revenue, Net Contribution & Operating Break-Even ($M/yr) ===
-85-tool annual running cost floors: SE Asia today $26.8–47.1M | SE Asia 10x AI $20.0–40.3M | Pocatello today $54.0–74.4M | Pocatello 10x AI $31.1–51.4M
-Operating scenario                                           Rev  Proto net  Prod net  Total net        vs SEA 10xAI        vs SEA today        vs Poc 10xAI
-Stage 1: Early ramp (120 runs/yr, 40% fill, access mix     $8.6M      $3.2M     $0.5M      $3.7M   −$16.3M / −$36.6M   −$23.1M / −$43.4M   −$27.4M / −$47.7M
-Stage 2: Mid ramp (240 runs/yr, 55% fill, access mix +    $25.0M     $10.2M     $2.1M     $12.3M    −$7.7M / −$28.0M   −$14.5M / −$34.8M   −$18.7M / −$39.1M
-Stage 3a: Full 360 runs/yr, 70% fill — Prototypes ONLY    $38.6M     $21.0M     $0.0M     $21.0M    +$1.0M / −$19.3M    −$5.8M / −$26.1M   −$10.0M / −$30.4M
-Stage 3b: Full 360 runs/yr, 70% fill — Access mix + Inf   $46.4M     $21.0M     $3.3M     $24.3M    +$4.3M / −$16.0M    −$2.5M / −$22.8M    −$6.8M / −$27.1M
-Stage 3c: Full 360 runs/yr, 70% fill — Startup mix + In   $47.6M     $25.2M     $4.3M     $29.5M    +$9.5M / −$10.8M    +$2.7M / −$17.6M    −$1.6M / −$21.9M
-Stage 3d: Full 360 runs/yr, 70% fill — Startup mix + In   $51.2M     $25.2M     $6.5M     $31.7M    +$11.7M / −$8.6M    +$4.9M / −$15.4M    +$0.7M / −$19.7M
+85-tool annual running cost floors: SE Asia today $26.8–47.1M | SE Asia with AI $21.7–43.2M | Pocatello today $54.0–74.4M | Pocatello with AI $36.8–61.1M
+Operating scenario                                           Rev  Proto net  Prod net  Total net        vs SEA w/ AI        vs SEA today        vs Poc w/ AI
+Stage 1: Early ramp (120 runs/yr, 40% fill, access mix     $8.6M      $3.2M     $0.5M      $3.7M   −$18.0M / −$39.5M   −$23.1M / −$43.4M   −$33.0M / −$57.4M
+Stage 2: Mid ramp (240 runs/yr, 55% fill, access mix +    $25.0M     $10.2M     $2.1M     $12.3M    −$9.4M / −$30.8M   −$14.5M / −$34.8M   −$24.4M / −$48.8M
+Stage 3a: Full 360 runs/yr, 70% fill — Prototypes ONLY    $38.6M     $21.0M     $0.0M     $21.0M    −$0.7M / −$22.1M    −$5.8M / −$26.1M   −$15.7M / −$40.1M
+Stage 3b: Full 360 runs/yr, 70% fill — Access mix + Inf   $46.4M     $21.0M     $3.3M     $24.3M    +$2.6M / −$18.9M    −$2.5M / −$22.8M   −$12.5M / −$36.8M
+Stage 3c: Full 360 runs/yr, 70% fill — Startup mix + In   $47.6M     $25.2M     $4.3M     $29.5M    +$7.8M / −$13.7M    +$2.7M / −$17.6M    −$7.3M / −$31.6M
+Stage 3d: Full 360 runs/yr, 70% fill — Startup mix + In   $51.2M     $25.2M     $6.5M     $31.7M   +$10.0M / −$11.4M    +$4.9M / −$15.4M    −$5.0M / −$29.4M
 ```
 
 ## E9e. Staff by Role
@@ -7695,7 +7710,7 @@ Staff per tool                                         1.2     2.2     3.9
 Mask layers a day: 1,479
 At the survey's productivity: 33-148 staff, of whom 17-74 operators
 Budget: 270 staff, 5.5 layers per person a day
-AI 10x: 27 staff, about 5.6 on site at a time; the emergency team alone needs 5, or 24 staff
+The emergency team needs 5 people on site, or 24 staff. robot_ready.py has the AI crew
 
 Middle case, change in staff from one change at a time:
   Tools ready 85%                                    -16
@@ -7711,6 +7726,12 @@ Lots loaded a day: 224
 Robots busy or charging, average: 1.6-11.2
 Fleet with a spare: 3-13, $0.1-3.9M to buy, $0.0-2.3M a year
 Staff, middle case: 182; loading 11; repairs 59; all hands-on work 102; the rest 80
+
+With AI: desk work mostly AI, robots load the tools, repair and safety people stay
+Smaller: 61 staff, of whom 30 repair tools, about 6 of them on every shift
+  Maintenance technicians 30; Facilities: power, gas, water, air 5; Mask shop 4; Test and packaging 7; Process engineers 2; Integration, yield and device engineers 1; Equipment engineers and parts 1; Facilities and safety 9; Planning, software and tool control 1; Customers, quality, buying, finance, management 2
+Larger: 91 staff, of whom 59 repair tools, about 12 of them on every shift
+  Maintenance technicians 59; Facilities: power, gas, water, air 5; Mask shop 4; Test and packaging 7; Process engineers 2; Integration, yield and device engineers 1; Equipment engineers and parts 1; Facilities and safety 9; Planning, software and tool control 1; Customers, quality, buying, finance, management 2
 ```
 
 ## E10. Open Fab Budget at Today's Pace
@@ -7782,7 +7803,7 @@ Demand       Yearly support only   With opening cost
 10%                 4,538-15,817        6,902-28,865
 ```
 
-## E11. Open Fab Budget with a Tenfold AI Gain
+## E11. Open Fab Budget with AI, 61 to 91 Staff
 
 ```text
 === Open Fab as a Public Good: Budget and What It Buys ($M) ===
@@ -7802,40 +7823,40 @@ Guesses are 80%-87% of capital before contingency.
 
 --- 2. Running Cost a Year, by Location ---
 Location              Base   With tools and open team
-Southeast Asia          16                      20-40
-Taiwan                  17                      21-41
-Japan                   17                      21-41
-Western Europe          18                      22-42
-United States           27                      31-51
+Southeast Asia          18                      22-43
+Taiwan                  19                      23-46
+Japan                   20                      24-47
+Western Europe          23                      27-50
+United States           32                      36-61
 
 --- 3. Money Needed Before the First Customer Run (capital + build-phase running) ---
-Southeast Asia         170-519
-Taiwan                 170-519
-Japan                  170-520
-Western Europe         170-520
-United States          172-523
+Southeast Asia         178-574
+Taiwan                 179-580
+Japan                  180-583
+Western Europe         181-591
+United States          186-607
 
 --- 4. Yearly Support, Southeast Asia, Operating Years 1-5 ---
 Demand vs plan         Y1       Y2       Y3       Y4       Y5   Five years
-100%                22-43    20-40    12-33     5-25     0-17       60-159
-50%                 23-43    21-42    17-38    14-35     5-25       81-182
-25%                 23-43    22-42    20-40    18-38    14-35       97-199
-10%                 23-43    22-43    22-42    21-41    19-39      107-208
+100%                24-46    22-43    14-36     7-28     0-20       67-173
+50%                 24-46    23-45    19-40    16-37     7-28       89-197
+25%                 24-46    24-45    22-43    20-41    16-37      106-213
+10%                 24-46    24-46    23-45    23-44    21-42      115-223
 
 --- 5. Whole Ask: Opening Plus Five Operating Years ---
 Location              100% demand     50% demand     25% demand     10% demand
-Southeast Asia            230-678        251-701        267-718        277-727
-Taiwan                    233-681        254-704        270-721        280-730
-Japan                     234-683        255-706        272-722        281-732
-Western Europe            237-686        259-710        275-726        285-736
-United States             282-734        305-758        322-774        331-784
+Southeast Asia            245-747        267-771        283-787        293-797
+Taiwan                    253-766        277-789        293-806        303-815
+Japan                     259-777        283-800        299-817        309-827
+Western Europe            271-800        295-824        311-840        321-850
+United States             324-867        348-891        364-907        374-917
 
 --- 6. What It Buys in Five Operating Years, Southeast Asia ---
 Demand      Paid designs  Open tiles   Yearly support per design   With opening cost
-100%              33,924      15,516                $1,774-4,680       $6,788-19,986
-50%               19,902       9,018                $4,058-9,152      $12,604-35,242
-25%                9,951       4,509               $9,769-19,956      $26,861-72,136
-10%                3,969       1,791              $26,915-52,456     $69,767-183,281
+100%              33,924      15,516                $1,973-5,105       $7,210-22,029
+50%               19,902       9,018                $4,481-9,876      $13,409-38,723
+25%                9,951       4,509              $10,615-21,405      $28,471-79,099
+10%                3,969       1,791              $29,036-56,088     $73,804-200,737
 
 --- 7. Design Tries a Year for One Team ---
 Today, 6-13 months, quarterly runs: 0.8-1.4
@@ -7846,9 +7867,9 @@ Today, 6-13 months, quarterly runs: 0.8-1.4
 Counts each paid design at $9,762 and each data user at $2,573-4,500 a year.
 Demand       Yearly support only   With opening cost
 100%                         0-0                 0-0
-50%                          0-0             0-9,147
-25%                      3-7,885        1,893-17,975
-10%                 3,026-13,171        4,916-23,262
+50%                        0-177            0-11,333
+25%                    377-9,006        2,352-20,162
+10%                 3,400-14,292        5,374-25,449
 ```
 
 ## E12. Demand from the Top Down
@@ -7983,21 +8004,21 @@ Public sources only (OpenStreetMap polygons, ATREG/Evertiq/ISJ/OPB notices, Idah
   4b. Eugene donated FREE ($0), mothballed              332-1,005   55.6-77.8    2.28-5.08   762-1,606      +18 to -5      +18 to -5
   4c. Eugene donated FREE ($0), un-mothballed           353-1,073   61.2-88.2   7.86-15.47   826-1,754    -46 to -153    -46 to -153
 
---- 4B. United States, With 10x AI (19 operating staff) | 10-Year NPV at 5% real (annuity factor 7.72) ---
+--- 4B. United States, With AI (61-91 operating staff) | 10-Year NPV at 5% real (annuity factor 7.72) ---
   Option                                                  To open   Annual US   Shell drag   10-yr NPV     NPV vs New     Max Buy $M
-  1. New right-sized building (55k sq ft)                 242-717   30.5-50.8    0.00-0.00   478-1,110       +0 to +0       +0 to +0
-  2. Right-sized leased / carved-out shell (70k sq ft)    175-532   31.7-52.9    1.12-2.10     419-941    +59 to +169    +59 to +169
-  3. Pocatello, ID (554k sq ft, <1 yr cold)               191-588   31.1-51.4    0.81-1.83     431-985    +48 to +125    +56 to +150
-  4. Eugene, OR (1.19M sq ft, ~18 yrs cold)               219-677   32.7-54.8    2.28-5.08   472-1,101       +7 to +9     +13 to +29
-  4b. Eugene donated FREE ($0), mothballed                213-657   32.7-54.8    2.28-5.08   466-1,081     +13 to +29     +13 to +29
-  4c. Eugene donated FREE ($0), un-mothballed             217-670   38.2-65.2   7.86-15.47   512-1,174     -34 to -64     -34 to -64
+  1. New right-sized building (55k sq ft)                 261-819   36.2-60.5    0.00-0.00   541-1,286       +0 to +0       +0 to +0
+  2. Right-sized leased / carved-out shell (70k sq ft)    190-621   37.3-62.6    1.12-2.10   478-1,105    +63 to +181    +63 to +181
+  3. Pocatello, ID (554k sq ft, <1 yr cold)               206-678   36.8-61.1    0.81-1.83   490-1,151    +51 to +135    +59 to +160
+  4. Eugene, OR (1.19M sq ft, ~18 yrs cold)               237-779   38.3-64.6    2.28-5.08   533-1,278       +8 to +9     +14 to +29
+  4b. Eugene donated FREE ($0), mothballed                231-759   38.3-64.6    2.28-5.08   527-1,258     +14 to +29     +14 to +29
+  4c. Eugene donated FREE ($0), un-mothballed             238-792   43.9-75.0   7.86-15.47   577-1,371     -36 to -84     -36 to -84
 
 --- 5. Highest Rent at Which a Leased Bay Still Wins ($ per sq ft a year) ---
 The $16-30 rent above is a guess at ordinary industrial rent. Real cleanroom may cost far more.
   against pocatello_id, today's staffing      39-101
   against new_greenfield, today's staffing    132-267
-  against pocatello_id, 10x AI                37-106
-  against new_greenfield, 10x AI              121-323
+  against pocatello_id, with AI               36-95
+  against new_greenfield, with AI             120-286
 ```
 
 ## E16. The Fab in Other Countries
@@ -8017,32 +8038,32 @@ Southeast Asia, existing cleanroom         213-671       27-47     420-1,035
 United States, new building              367-1,031       54-74     780-1,601
 United States, existing cleanroom          265-785       54-74     678-1,354
 
-=== 85-Tool Fab by Place, Tenfold AI Gain ($M) ===
+=== 85-Tool Fab by Place, With AI, 61 to 91 Staff ($M) ===
                                            To open   Each year     Ten years
-Pocatello, Idaho                           191-588       31-51       431-985
-Quebec, new building                       242-717       29-48     464-1,090
-Quebec, existing cleanroom                 172-523       29-48       394-896
-Mexico, new building                       240-713       20-40     397-1,025
-Mexico, existing cleanroom                 170-519       20-40       327-831
-India, new building                        240-713       20-40     392-1,024
-India, existing cleanroom                  170-519       20-40       322-830
-Southeast Asia, new building               240-713       20-40     395-1,024
-Southeast Asia, existing cleanroom         170-519       20-40       325-830
-United States, new building                242-717       31-51     478-1,110
-United States, existing cleanroom          172-523       31-51       408-915
+Pocatello, Idaho                           206-678       37-61     490-1,151
+Quebec, new building                       258-811       32-56     505-1,243
+Quebec, existing cleanroom                 183-601       32-56     430-1,033
+Mexico, new building                       250-780       21-44     415-1,117
+Mexico, existing cleanroom                 177-575       21-44       342-912
+India, new building                        249-779       20-43     407-1,112
+India, existing cleanroom                  177-574       20-43       335-908
+Southeast Asia, new building               250-779       22-43     418-1,112
+Southeast Asia, existing cleanroom         178-574       22-43       345-908
+United States, new building                261-819       36-61     541-1,286
+United States, existing cleanroom          186-607       36-61     466-1,075
 
 === Ten Years in a New Building Abroad, Less Pocatello ($M; negative means abroad is cheaper) ===
  Staff    Southeast Asia         India   SE Asia, US-level other costs
    189      -205 to -193  -246 to -193                     -121 to -92
-    94       -103 to -43   -120 to -43                      -27 to +41
-    63         -74 to -6     -85 to -6                       -1 to +73
-    38        -52 to +21    -58 to +21                      +19 to +95
+    61         -72 to -4     -82 to -4                       +1 to +75
+    91        -99 to -38   -116 to -38                      -24 to +45
+   126       -134 to -84   -158 to -84                       -55 to +6
     19        -36 to +39    -39 to +39                     +33 to +110
 
-=== Pocatello's Extra Ten-Year Cost Over a New Building in Southeast Asia, by Years of Running Before the Tenfold Gain ($M) ===
-   0 years: 81 to 68
-   2 years: 111 to 99
-   5 years: 151 to 138
+=== Pocatello's Extra Ten-Year Cost Over a New Building in Southeast Asia, by Years of Running Before the AI Crew ($M) ===
+   0 years: 112 to 121
+   2 years: 134 to 139
+   5 years: 164 to 162
   10 years: 205 to 193
 
 Power, US cents a kWh: Quebec 5.3, Monterrey 11.5

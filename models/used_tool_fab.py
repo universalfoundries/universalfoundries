@@ -5,8 +5,8 @@
 Counts and prices the 85-tool plan (360 ten-wafer runs a year in an existing cleanroom, with a new
 cleanroom compared alongside; pass --82-tool for the older 1,500 wafer-a-month reference table that
 fab_optimizer.py scales from). The result replaces the fab purchase in public_fab_budget.py. We
-develop our own open process. The AI scenario cuts headcount and build time by a chosen factor, and
-can also cut labor-heavy capital.
+develop our own open process. The AI case keeps the repair and safety people, hands
+most desk work to AI, and shortens the build by the same ratio. It can also cut labor-heavy capital.
 """
 
 from __future__ import annotations
@@ -71,11 +71,38 @@ def fab_parts(cfg: dict[str, Any], case: str = "new_site", labor_cut: float = 1)
     return {k: tuple(x / (labor_cut if k in cfg["ai"]["labor_heavy"] else 1) for x in v) for k, v in parts.items()}
 
 
-def plan(cfg: dict[str, Any], budget: dict[str, Any], case: str = "new_site", speedup: float = 1, labor_cut: float = 1) -> dict[str, Any]:
+def ai_speedup(cfg: dict[str, Any]) -> Range:
+    """How many times fewer staff the AI case has than today's plan, for the low and high ends of cost."""
+    return tuple(cfg["plan_85"]["operating_staff"] / crew for crew in cfg["ai"]["crew"])
+
+
+def by_end(make: Any, speedup: Any, labor_cut: Any) -> dict[str, Any]:
+    """One plan whose low end uses the first speedup and whose high end uses the second."""
+    cuts = labor_cut if isinstance(labor_cut, tuple) else (labor_cut, labor_cut)
+    low, high = (make(s, c) for s, c in zip(speedup, cuts))
+    out = copy.deepcopy(high)
+    for mine, theirs in zip(out["capital"], low["capital"]):
+        mine["low_usd"] = theirs["low_usd"]
+    out["build_phase"]["years"]["low"] = low["build_phase"]["years"]["low"]
+    out["running"] = {"by_end": {"low": low["running"], "high": high["running"]}, "staff": (low["running"]["staff"], high["running"]["staff"]),
+                      "regions_loaded_salary_usd": high["running"]["regions_loaded_salary_usd"]}
+    if "running" in high["build_phase"]:
+        out["build_phase"]["running"] = {"by_end": {"low": low["build_phase"]["running"], "high": high["build_phase"]["running"]}}
+    return out
+
+
+def staff_words(staff: Any) -> str:
+    return "-".join(f"{x:.0f}" for x in staff) if isinstance(staff, tuple) else f"{staff:.0f}"
+
+
+def plan(cfg: dict[str, Any], budget: dict[str, Any], case: str = "new_site", speedup: Any = 1, labor_cut: Any = 1) -> dict[str, Any]:
     """The main budget with the used-tool fab in place of a bought one.
 
-    speedup divides staff and build years. labor_cut divides the labor-heavy capital lines.
+    speedup divides staff and build years. labor_cut divides the labor-heavy capital lines. Either can be a pair, for the low and
+    high ends.
     """
+    if isinstance(speedup, tuple):
+        return by_end(lambda s, c: plan(cfg, budget, case, s, c), speedup, labor_cut)
     parts, b = fab_parts(cfg, case, labor_cut), copy.deepcopy(budget)
     items = {x["item"]: x for x in b["capital"]}
     items[FAB_ITEM].update(item="Cleanroom and used tools", basis="placeholder", source="docs/used-tool-fab.md")
@@ -118,10 +145,12 @@ def plan_85(
     cfg: dict[str, Any],
     budget: dict[str, Any],
     case: str | None = None,
-    speedup: float = 1,
-    labor_cut: float = 1,
+    speedup: Any = 1,
+    labor_cut: Any = 1,
 ) -> dict[str, Any]:
     """The current 85-tool, 10-wafer, existing-cleanroom budget plan (matching speed_curve.py)."""
+    if isinstance(speedup, tuple):
+        return by_end(lambda s, c: plan_85(cfg, budget, case, s, c), speedup, labor_cut)
     p = cfg["plan_85"]
     chosen_case = p["case"] if case is None else case
     sc = sized_85(cfg)
@@ -162,7 +191,7 @@ def levers(cfg: dict[str, Any], budget: dict[str, Any]) -> list[tuple[str, Range
     donated = tuple(base[i] - bought[i] * (1 + cfg["contingency"][i]) for i in (0, 1))
     options = [
         ("Existing cleanroom", cost(cfg, case="existing_cleanroom")),
-        ("A tenth of the staff and build time", cost(cfg, speedup=cfg["ai"]["speedup"])),
+        ("The AI crew and a shorter build", cost(cfg, speedup=ai_speedup(cfg))),
         ("All tools donated, still refurbished", donated),
         ("A cleanroom one fifth smaller", cost(smaller)),
         ("Ten fewer tools", cost(fewer_tools(10))),
@@ -193,7 +222,7 @@ def levers_85(cfg: dict[str, Any], budget: dict[str, Any]) -> list[tuple[str, Ra
     donated = tuple(base[i] - bought[i] * (1 + cfg["contingency"][i]) for i in (0, 1))
     options = [
         ("Build a new cleanroom instead", cost(case="new_site")),
-        ("A tenth of the staff and build time", cost(speedup=cfg["ai"]["speedup"])),
+        ("The AI crew and a shorter build", cost(speedup=ai_speedup(cfg))),
         ("All tools donated, still refurbished", donated),
         ("Ten fewer tools", cost(fewer_tools(10))),
         ("A cleanroom one fifth smaller", cost(smaller)),
@@ -242,16 +271,16 @@ def main() -> int:
     for name, (lo, hi) in levers_85(cfg, budget):
         print(f"{name:<40}{lo / 1e6:>+8,.0f}{hi / 1e6:>+8,.0f}")
 
-    ai = cfg["ai"]["speedup"]
+    ai = ai_speedup(cfg)
     print(f"\n{'':<46}{'All capital':>12}{'To open':>12}{'Each year':>12}{'Staff':>7}")
     for region in (REGION, "Japan", US):
         print(region)
         for case, label in (("existing_cleanroom", "Existing cleanroom"), ("new_site", "New cleanroom")):
-            for note, speedup, cut in (("", 1, 1), (f", {ai}x staff and time", ai, 1), (", and labor-heavy capital", ai, ai)):
+            for note, speedup, cut in (("", 1, 1), (", with AI", ai, 1), (", and labor-heavy capital", ai, ai)):
                 b = plan_85(cfg, budget, case, speedup, cut)
                 cap, op, yr = (r(f("low"), f("high")) for f in (
                     lambda e: capital(b, e), lambda e: opening_cost(b, region, e), lambda e: running_cost(b, region, e)))
-                print(f"  {label + note:<44}{cap:>12}{op:>12}{yr:>12}{b['running']['staff']:>7.0f}")
+                print(f"  {label + note:<44}{cap:>12}{op:>12}{yr:>12}{staff_words(b['running']['staff']):>7}")
     return 0
 
 

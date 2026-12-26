@@ -7,7 +7,7 @@
 1. **Our budget of 270 staff looks about right.** The middle estimate is about 207 people for 90 tools and 242 for 111. The range is wide: about 120 to 430.
 2. **Maintenance technicians are the biggest group and the biggest unknown.** They range from about 26 to 197.
 3. **Reliable tools save people too.** Going from 80% to 90% ready saves about 31 technicians.
-4. **A tenfold cut leaves only the emergency team.** With 27 staff, five or six people are on site at a time. Answering a gas release takes about five.
+4. **With AI, we plan on 61 to 91 people.** AI takes most desk work, and robots load the tools. Repair and safety people stay. A flat tenfold cut is not practical.
 
 ## Staff by role
 
@@ -56,9 +56,26 @@ The open-data team is extra and has its own budget line.
 
 We will handle gases that are toxic or catch fire in air. US rules say an emergency team must [work in pairs, with back-up standing by](https://www.law.cornell.edu/cfr/text/29/1910.120), and recommend at least two people as back-up. With one person in charge, that is five trained people.
 
-They can be operators or technicians with extra training, so this costs little at 200 staff. **At 27 staff they would be nearly everyone on site.** So the tenfold case needs robots for loading and repairs, plus a local fire service or neighboring plant that can answer gas releases. We have not checked the rules in other countries.
+They can be technicians with extra training. That is one reason to keep the repair crew: it puts enough trained people on every shift. We have not checked the rules in other countries.
 
-A twofold or threefold cut, to about 90–135 people, looks much easier to defend.
+## With AI
+
+This is the staffing behind every "with AI" figure in our budgets, for 85 tools ([`robot_ready.py`](../models/robot_ready.py)):
+
+| Work | Today | With AI, smaller crew | With AI, larger crew |
+|---|---:|---:|---:|
+| Repairing tools | 59 | 30 | 59 |
+| Safety | 9 | 9 | 9 |
+| Power, gas and water; mask shop; test and packaging | 31 | 16 | 16 |
+| Engineers, planning, management, shift leaders | 71 | 7 | 7 |
+| Loading tools | 11 | Robots | Robots |
+| **Total** | **182** | **61** | **91** |
+| *Repair people on every shift* | *12* | *6* | *12* |
+
+- **Repair decides the total.** The smaller crew needs tools that fail half as often, or repairs that take half the time.
+- **A few people still sign their names** for safety, permits, money and customers. The seven desk jobs are for them.
+- **These shares are our guesses.** No fab has shown them. The total matches the leanest fabs we found for sale, at about [one person per tool](engineer-question-research.md).
+- **19 staff is only a later goal,** once robots can repair tools. We do not budget for it.
 
 ## People and turnaround
 

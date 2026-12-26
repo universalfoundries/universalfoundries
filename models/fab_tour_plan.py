@@ -26,7 +26,7 @@ from fast_fab import OUTSIDE, QUICK, SPARE, change, cheapest, line_for, slot_cos
 from process_flow import exposures, plates
 from process_flow import load as load_flow
 from safer_fab import SPARES, money, safer
-from used_tool_fab import fab_parts
+from used_tool_fab import ai_speedup, fab_parts
 from voltage_menu import kept, options
 
 SITE = Path(__file__).resolve().parent.parent / "site"
@@ -116,8 +116,7 @@ def build() -> dict[str, Any]:
         "writer_runs_a_year": round(runs_a_year(opt, new)),
         "days": {"average": round(days["mean"]), "nine_in_ten": round(days["p90"]), "wafers_start": START, "line_out": round(out),
                  "tested": round(out + OUTSIDE["test"] + OUTSIDE["dice"]), "stops": stops},
-        "staff": {"today": round(crew), "with_ai": round(crew / cfg["ai"]["speedup"]), "ai_speedup": cfg["ai"]["speedup"],
-                  "with_ai_on_site": round(crew / cfg["ai"]["speedup"] / load_staffing()["people_per_post"]["value"][1])},
+        "staff": {"today": round(crew), "with_ai": [round(crew / x) for x in ai_speedup(cfg)], "repair_on_shift": cfg["ai"]["repair_people_on_shift"]},
         "usd": {**{k: [round(x, -4) for x in v] for k, v in fab_parts(sized, "existing_cleanroom").items()},
                 "Mask shop": cfg["other_capital_usd"]["Mask shop"], "Existing cleanroom saves": [round(x, -4) for x in cost["existing cleanroom saves"]], "To open": [round(x, -4) for x in cost["open"]],
                 "To open, with AI": [round(x, -4) for x in cost["open, AI"]]},
@@ -134,7 +133,7 @@ def words(p: dict[str, Any]) -> dict[str, str]:
     flat = {"tools": p["tools"], "wafers": p["run"]["wafers"], "runs": p["run"]["a_year"], "shots": p["run"]["shots"], "volts": p["run"]["voltages"],
             "good_chips": p["run"]["good_chips"], **p["flow"], "writer_runs": p["writer_runs_a_year"], "avg_days": p["days"]["average"],
             "p90_days": p["days"]["nine_in_ten"], "line_out": p["days"]["line_out"], "tested": p["days"]["tested"], "staff": p["staff"]["today"],
-            "staff_ai": p["staff"]["with_ai"], "staff_on_site": p["staff"]["with_ai_on_site"], "ai": p["staff"]["ai_speedup"],
+            "staff_ai": "–".join(str(x) for x in p["staff"]["with_ai"]), "repair_on_shift": "–".join(str(x) for x in p["staff"]["repair_on_shift"]),
             "tool_groups": len(p["groups"]), "wafers_a_year": f"{p['run']['wafers'] * p['run']['a_year']:,}"}
     flat["clean_sqft"] = "–".join(f"{x:,.0f}" for x in p["clean_sqft"])
     flat |= {f"day_{k}": v["day"] for k, v in p["days"]["stops"].items()} | {f"exp_{k}": v["exposures"] for k, v in p["days"]["stops"].items()}

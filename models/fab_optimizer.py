@@ -24,7 +24,7 @@ from process_flow import FIRST_PATH, exposures, plates, with_fallbacks
 from process_flow import load as load_flow
 from public_fab_budget import base_plan, opening_cost
 from used_tool_fab import DEFAULT_PATH as TOOL_PATH
-from used_tool_fab import CASES, HOURS_PER_MONTH, REGION, plan, r, tool_count, total_tools
+from used_tool_fab import CASES, HOURS_PER_MONTH, REGION, ai_speedup, plan, r, tool_count, total_tools
 
 DEFAULT_PATH = Path(__file__).with_name("fab_optimizer_assumptions.json")
 Counts = dict[str, int]
@@ -296,8 +296,8 @@ def main() -> int:
         print(f"{t:<48}{best_t[t]:>6}{chance[t]:>8.0%}{worth[t] / 1e3:>7.0f}")
 
     print("\n--- Money to Open, $M ---")
-    ai = cfg["ai"]["speedup"]
-    print(f"{'':<40}{'Today':>10}{f'AI {ai}x':>10}")
+    ai = ai_speedup(cfg)
+    print(f"{'':<40}{'Today':>10}{'With AI':>10}")
     for label, tools, extra in (("Now", now_t, (0, 0)), ("Start, one writer", start_t, (0, 0)), ("Start", start_t, writer), ("Full", best_t, writer)):
         for case, site in CASES.items():
             print(f"{label + ', ' + site.lower():<40}{r(*opening(cfg, tools, line.grows, extra, case=case)):>10}{r(*opening(cfg, tools, line.grows, extra, case=case, speedup=ai)):>10}")

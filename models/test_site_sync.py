@@ -61,7 +61,7 @@ class SiteTests(unittest.TestCase):
 
     def test_headline_costs(self) -> None:
         text = re.sub(r"\s", "", HOME)
-        for value in ("$170M–$519M", "$213M–$671M", "$20M–$40M", "$27M–$47M"):
+        for value in ("$178M–$574M", "$213M–$671M", "$22M–$43M", "$27M–$47M"):
             self.assertIn(value, text)
 
     def test_prices_are_for_the_fab_we_promise(self) -> None:

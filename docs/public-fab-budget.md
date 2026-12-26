@@ -6,8 +6,8 @@
 
 Universal Foundries is a nonprofit. We treat yearly support as funding for a public resource, not as a gap that has to close. The question is what the support buys.
 
-1. **Opening the fab in an existing cleanroom takes about $213–671M in Southeast Asia** at today's staffing and speed, including part of the running costs during a three- to five-year refit. If AI cuts staff and build time tenfold, that falls to [about $170–519M](used-tool-fab.md). Building a new cleanroom instead would cost **$297–895M** ($240–713M with 10× AI).
-2. **Running the fab takes about $27–47M a year in Southeast Asia** (about $29–49M of net support in year 1 while early weekly runs fly partly empty), or **$20–40M** with the tenfold AI gain. That includes replacing old tools and the people who publish data and support contributors.
+1. **Opening the fab in an existing cleanroom takes about $213–671M in Southeast Asia** at today's staffing and speed, including part of the running costs during a three- to five-year refit. If AI does most of the desk work and speeds up the build, that falls to [about $178–574M](used-tool-fab.md#what-ai-would-change). Building a new cleanroom instead would cost **$297–895M** ($250–779M with AI).
+2. **Running the fab takes about $27–47M a year in Southeast Asia** (about $29–49M of net support in year 1 while early weekly runs fly partly empty), or **$22–43M** with AI and [61 to 91 staff](fab-staffing.md#with-ai). That includes replacing old tools and the people who publish data and support contributors.
 3. **Location matters, and we have not chosen one.** We use Southeast Asia as the main case, but our best building lead is in Idaho ([comparison](where-to-build.md)). The base running cost is at least $23M a year in Southeast Asia, $31M in Japan, $38M in Western Europe and $50M in the United States, before those extras.
 4. **Demand sets the value for money.** Yearly support per design ranges from about **$2,700 to $61,000** ($9,000 to $230,000 including opening cost over five years).
 
@@ -56,7 +56,7 @@ Opening plus five operating years, $M, after income from chips. "Full demand" is
 | Western Europe | 413–1,011 | 436–1,035 | 453–1,051 | 462–1,061 |
 | United States | 490–1,111 | 513–1,134 | 530–1,151 | 539–1,160 |
 
-With a tenfold AI gain in staff and build time, the five-year ask in Southeast Asia falls to **$230–678M** at full demand and **$277–727M** at a tenth ($282–734M and $331–784M in the US).
+With AI, the five-year ask in Southeast Asia falls to **$245–747M** at full demand and **$293–797M** at a tenth ($324–867M and $374–917M in the US).
 
 **The total moves little with demand,** because most of the cost is having a fab at all. What changes is how many people it serves.
 
@@ -98,6 +98,6 @@ We have no measured value for what open recipes and data save other people, how 
 
 ```bash
 python3 models/public_fab_budget.py              # the plan: 85 used tools, up to 360 ten-wafer runs a year
-python3 models/public_fab_budget.py --speedup 10 # AI cuts staff and build time tenfold
+python3 models/public_fab_budget.py --ai         # AI does most desk work: 61 to 91 staff
 python3 models/public_fab_budget.py --buy-5000   # the earlier 5,000-wafer bought-fab plan
 ```

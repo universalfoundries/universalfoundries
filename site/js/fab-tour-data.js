@@ -1229,7 +1229,7 @@ const TEXT = /* BEGIN_FAB_TOUR_DATA_JSON */ {
       "floor": "B1",
       "bay_id": "sub-gas",
       "mask_layer": "24/7 Infrastructure",
-      "summary": "Drop below the perforated slab: dry vacuum pumps under every vacuum tool, double-contained toxic gas cabinets ({usd:Gas and chemical systems}), and water, power and waste treatment ({usd:Water, power and waste treatment} to refit in an existing building). Even if AI cuts staff {ai}× ({staff} to {staff_ai}), the building, gas safety and tools still have to be paid for.",
+      "summary": "Drop below the perforated slab: dry vacuum pumps under every vacuum tool, double-contained toxic gas cabinets ({usd:Gas and chemical systems}), and water, power and waste treatment ({usd:Water, power and waste treatment} to refit in an existing building). Even if AI does most of the desk work and cuts staff from {staff} to {staff_ai}, the building, gas safety and tools still have to be paid for.",
       "agent_control": {
         "open_stack": "Clamp-on dry-pump MCSA/vibration PdM + Supervisory AI over FFUs, dual-temp chillers & UPW + air-gapped SEMI E187 on-prem UNS",
         "performance_gain": "Cuts unplanned vacuum-pump crashes ~85% with 2–4 weeks warning and trims cleanroom HVAC/chiller/UPW electricity 10–15% — zero recipe risk, 100% on-premises.",

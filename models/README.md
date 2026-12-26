@@ -65,7 +65,7 @@ Prices the $100, $500 and $2,500 offers on 5-wafer runs of 3.3 V chips at 180 nm
 Compares opening cost, yearly cost, mask cost and turnaround from 180 to 28 nm. See [`docs/node-tradeoff.md`](../docs/node-tradeoff.md).
 
 ### 18. Building from Used Tools (`used_tool_fab.py` + `used_tool_fab_assumptions.json`)
-Prices the 85 used 200 mm tools of our current plan (or `--82-tool` for the earlier 1,500 wafer-a-month reference list that `fab_optimizer.py` scales from), adds the cleanroom and installation, and swaps the result into the budget. Compares an existing and a new cleanroom, and shows what a tenfold cut in staff and build time from AI would change. See [`docs/used-tool-fab.md`](../docs/used-tool-fab.md).
+Prices the 85 used 200 mm tools of our current plan (or `--82-tool` for the earlier 1,500 wafer-a-month reference list that `fab_optimizer.py` scales from), adds the cleanroom and installation, and swaps the result into the budget. Compares an existing and a new cleanroom, and shows what changes when AI does most of the desk work (61 to 91 staff). See [`docs/used-tool-fab.md`](../docs/used-tool-fab.md).
 
 ### 19. Draft Process Flow (`process_flow.py` + `process_flow.json`)
 Lists our draft steps and optional modules, maps them to public sources (SKY130, GF180MCU and Berkeley), and counts masks and tool visits. The tool plans and budgets still use `process_flow_first_draft.json`. See [`docs/process-flow.md`](../docs/process-flow.md).
