@@ -11,7 +11,7 @@
 1. **With AI, Idaho costs about $40–70M more than Southeast Asia over ten years.** That is for a new building in Asia, because we found no empty one. It is about $4–7M a year.
 2. **If the AI savings come only after we open, the gap grows** to about $110–120M, or about $160M if they take five more years.
 3. **If they never come, Idaho costs about $200M more.**
-4. **Only Idaho has a building we can point to.** We found no empty 200 mm cleanroom in Southeast Asia or India. If one appeared, Asia would win on cost.
+4. **Only Idaho has a building we can point to.** We found no empty 200 mm cleanroom in Southeast Asia or India, though [one large plant in Malaysia](malaysia-and-mexico.md) wants someone to share or buy it. If the right space appeared, Asia would win on cost.
 5. **India's largest chip grant is not open to a fab like ours.** It asks for 300 mm wafers and at least 40,000 wafers a month. We plan about 300 a month on 200 mm wafers.
 6. **India already runs a public 180 nm line.** It could be a rival or our best partner.
 7. **The big US tax credit is about to close.** It needs construction to begin by 31 December 2026, and we cannot do that.
@@ -103,6 +103,7 @@ The thresholds come from one press report. The official documents would not open
 | Pocatello's cleanroom is badly decayed, polluted or no longer for sale | Asia |
 | The US credit is extended and a nonprofit can use it | Idaho |
 | An Asian fab would lease us space and let us publish everything | That country |
+| Malaysia will not let us import [tools over five years old](malaysia-and-mexico.md#the-five-year-rule) | Idaho, or another Asian country |
 | India's research support is open to us, or SCL wants an open process | India, at least as a partner |
 | Our first pilots show that AI does not cut staff much | Asia |
 | The US widens its license rule or its chip tariffs | Idaho |
@@ -122,7 +123,7 @@ The thresholds come from one press report. The official documents would not open
 - **We left out** local taxes, land, power prices in Asia, water, earthquakes, shipping times, visas, and how freely we could publish.
 - **Trade and grant rules change quickly.** Check them again before any decision.
 
-See also [Canada and Mexico](north-america-sites.md) and [the two empty US fabs](eugene-and-brownfield-costs.md).
+See also [Malaysia or Mexico, up close](malaysia-and-mexico.md), [Canada and Mexico](north-america-sites.md) and [the two empty US fabs](eugene-and-brownfield-costs.md).
 
 ## Run it
 

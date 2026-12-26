@@ -45,6 +45,7 @@
 | [`docs/robot-ready-fab.md`](docs/robot-ready-fab.md) | **A fab ready for robots:** whose work robots would do, what exists today, and 12 design rules to follow from the start |
 | [`docs/where-to-build.md`](docs/where-to-build.md) | **Idaho, Southeast Asia or India?** The best case for each, what it costs, who would pay, and what would change our minds |
 | [`docs/north-america-sites.md`](docs/north-america-sites.md) | **Could we build in Canada or Mexico?** What is there, rough costs, AI access, tariffs, and what cleanroom might cost to rent |
+| [`docs/malaysia-and-mexico.md`](docs/malaysia-and-mexico.md) | **Malaysia or Mexico, up close.** Real sites, import rules, tariffs, power, pay and partners in each |
 | [`docs/used-tool-fab.md`](docs/used-tool-fab.md) | **Building from used tools:** what our 85-tool, 10-wafer fab needs and costs in an existing or new cleanroom, and how it compares with real projects |
 | [`docs/optimized-plan.md`](docs/optimized-plan.md) | **The optimized fab plan:** the cheapest tool set that brings nine runs in ten back within 60 days, simulated run by run, and what might be donated |
 | [`docs/turnaround-levers.md`](docs/turnaround-levers.md) | **What would shorten turnaround most:** levers simulated one by one and together, and whether we can beat 60 days at real fabs' pace |

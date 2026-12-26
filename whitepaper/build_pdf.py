@@ -71,10 +71,11 @@ CHAPTERS: list[tuple[str, str]] = [
     ("44. Two Empty US Fabs, and What Oversized Buildings Cost to Keep", "eugene-and-brownfield-costs.md"),
     ("45. Could We Build in Canada or Mexico", "north-america-sites.md"),
     ("46. Idaho, Southeast Asia or India", "where-to-build.md"),
-    ("47. A Fab Ready for Robots", "robot-ready-fab.md"),
-    ("48. Questions for a Fab Engineer", "engineer-questions.md"),
-    ("49. What Public Sources Say About Those Questions", "engineer-question-research.md"),
-    ("50. Reviewing This Whitepaper with an LLM", "review-guide.md"),
+    ("47. Malaysia or Mexico, Up Close", "malaysia-and-mexico.md"),
+    ("48. A Fab Ready for Robots", "robot-ready-fab.md"),
+    ("49. Questions for a Fab Engineer", "engineer-questions.md"),
+    ("50. What Public Sources Say About Those Questions", "engineer-question-research.md"),
+    ("51. Reviewing This Whitepaper with an LLM", "review-guide.md"),
 ]
 
 OUT_MD = ROOT / "site" / "downloads" / "Universal-Foundries-Whitepaper.md"

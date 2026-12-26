@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Rough cost of our 85-tool fab in Quebec, Mexico, India or Southeast Asia, beside Pocatello and a new US building.
+"""Rough cost of our 85-tool fab in Quebec, Mexico, Malaysia, India or Southeast Asia, beside Pocatello and a new US building.
 
 Only pay, electricity and other yearly costs change by country. Building, tool and permit costs stay the same everywhere, which is
-a guess. See docs/north-america-sites.md and docs/where-to-build.md.
+a guess. See docs/north-america-sites.md, docs/where-to-build.md and docs/malaysia-and-mexico.md.
 """
 
 from __future__ import annotations
@@ -17,9 +17,11 @@ from public_fab_budget import ENDS, US, base_plan, opening_cost, running_cost
 from used_tool_fab import ai_speedup, plan_85
 
 CAD, MXN = 1.4222, 18.4163  # per US dollar, October 2026
+MYR = 4.175  # per US dollar, 22 December 2026
 PAY = {  # loaded cost per person a year, low and high; our guesses from public pay data
     "Quebec": (75_000, 105_000),
     "Mexico": (25_000, 45_000),
+    "Malaysia": (25_000, 40_000),  # local job ads say $9,000-26,000; we need senior people
     "India": (20_000, 40_000),
     "Southeast Asia": (40_000, 40_000),
     US: (135_000, 135_000),
@@ -39,12 +41,14 @@ def cents_per_kwh(place: str) -> float:
         return (18.242 / hours + 0.04666) / CAD * 100
     if place == "Mexico":  # Monterrey, GDMTH; a plain average of the three time bands
         return ((386.39 + 57.74) / hours + (0.9904 + 1.5334 + 1.6634) / 3) / MXN * 100
+    if place == "Malaysia":  # TNB medium voltage, with the December 2026 fuel charge
+        return (89.27 / hours + 0.2983 + 0.0379) / MYR * 100
     raise ValueError(place)
 
 
 def power_change(cfg: dict[str, Any], place: str) -> tuple[float, float]:
     """Yearly saving or extra against the US power price used in brownfield_sites.py."""
-    if place not in ("Quebec", "Mexico"):
+    if place not in ("Quebec", "Mexico", "Malaysia"):
         return (0.0, 0.0)
     ref = cfg["electric_tariffs"]["us_industrial_reference"]["energy_usd_per_kwh"]
     mw = cfg["active_fab_power"]["average_mw"]
@@ -116,7 +120,7 @@ def main() -> int:
     for years in ROBOT_YEARS:
         here, there = robots_after(None, years), robots_after("Southeast Asia", years)
         print(f"{years:>4} years: " + " to ".join(f"{(a - b) / 1e6:.0f}" for a, b in zip(here, there)))
-    print(f"\nPower, US cents a kWh: Quebec {cents_per_kwh('Quebec'):.1f}, Monterrey {cents_per_kwh('Mexico'):.1f}")
+    print(f"\nPower, US cents a kWh: Quebec {cents_per_kwh('Quebec'):.1f}, Monterrey {cents_per_kwh('Mexico'):.1f}, Malaysia {cents_per_kwh('Malaysia'):.1f}")
     return 0
 
 

@@ -1,6 +1,6 @@
 # Universal Foundries — Technical & Economic Whitepaper (Markdown edition)
 
-> Generated 2026-12-25 from https://github.com/universalfoundries/universalfoundries (rev `1e2efe0`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
+> Generated 2026-12-25 from https://github.com/universalfoundries/universalfoundries (rev `b7ad019`). Status: Draft / Exploratory. Nothing herein is a commercial quote, legal/tax advice, or a commitment by any organization. License: CC-BY-4.0 (docs) / Apache-2.0 (code).
 
 > Reviewing this with an LLM? Start at the last chapter, "Reviewing This Whitepaper with an LLM".
 
@@ -52,10 +52,11 @@
 - 44. Two Empty US Fabs, and What Oversized Buildings Cost to Keep
 - 45. Could We Build in Canada or Mexico
 - 46. Idaho, Southeast Asia or India
-- 47. A Fab Ready for Robots
-- 48. Questions for a Fab Engineer
-- 49. What Public Sources Say About Those Questions
-- 50. Reviewing This Whitepaper with an LLM
+- 47. Malaysia or Mexico, Up Close
+- 48. A Fab Ready for Robots
+- 49. Questions for a Fab Engineer
+- 50. What Public Sources Say About Those Questions
+- 51. Reviewing This Whitepaper with an LLM
 - Appendix: Live Python Model Outputs
 
 
@@ -5832,13 +5833,15 @@ python3 models/brownfield_sites.py --json   # structured JSON output (OSM geomet
 
 > **Status: Draft for critique (25 December 2026).** Web research and rough costs from [`models/north_america_sites.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/north_america_sites.py), done by AI. We have contacted nobody, and no fab engineer, trade lawyer or local expert has checked it.
 
+**We have since looked harder at Mexico,** beside Malaysia: see [Malaysia or Mexico, up close](https://github.com/universalfoundries/universalfoundries/blob/main/docs/malaysia-and-mexico.md).
+
 **The question:** we have studied [two empty fabs in the US](https://github.com/universalfoundries/universalfoundries/blob/main/docs/eugene-and-brownfield-costs.md). Is there a better place outside the US, but close by, where we can use AI freely and ship chips without heavy tariffs?
 
 ## What we found
 
 1. **Pocatello is still the site to beat.** We found no empty 200 mm cleanroom in Canada or Mexico, so either would probably need a new building. That wipes out most of what lower pay saves.
 2. **Bromont, Quebec has the best neighbors.** It has a shared 200 mm center and a working chip foundry. But a new fab there costs about the same as Pocatello, and the center's published terms do not fit an open process.
-3. **Mexico is cheapest on paper at today's staffing,** but no company makes wafers there now. If AI cuts staff to 61–91, much of the saving goes.
+3. **Mexico is cheapest on paper at today's staffing,** but no company makes wafers there now. One [small plant](https://github.com/universalfoundries/universalfoundries/blob/main/docs/malaysia-and-mexico.md) is due to open in 2027. If AI cuts staff to 61–91, much of the saving goes.
 4. **AI services work in both.** Neither country is named in the new US rule on advanced AI chips.
 5. **Tariffs look manageable for 180 nm chips today,** but they changed many times in 2026.
 6. **Leasing space in a working fab may not be cheap.** We had assumed ordinary industrial rent.
@@ -5943,7 +5946,7 @@ python3 models/brownfield_sites.py     # section 5 has the break-even rents
 1. **With AI, Idaho costs about $40–70M more than Southeast Asia over ten years.** That is for a new building in Asia, because we found no empty one. It is about $4–7M a year.
 2. **If the AI savings come only after we open, the gap grows** to about $110–120M, or about $160M if they take five more years.
 3. **If they never come, Idaho costs about $200M more.**
-4. **Only Idaho has a building we can point to.** We found no empty 200 mm cleanroom in Southeast Asia or India. If one appeared, Asia would win on cost.
+4. **Only Idaho has a building we can point to.** We found no empty 200 mm cleanroom in Southeast Asia or India, though [one large plant in Malaysia](https://github.com/universalfoundries/universalfoundries/blob/main/docs/malaysia-and-mexico.md) wants someone to share or buy it. If the right space appeared, Asia would win on cost.
 5. **India's largest chip grant is not open to a fab like ours.** It asks for 300 mm wafers and at least 40,000 wafers a month. We plan about 300 a month on 200 mm wafers.
 6. **India already runs a public 180 nm line.** It could be a rival or our best partner.
 7. **The big US tax credit is about to close.** It needs construction to begin by 31 December 2026, and we cannot do that.
@@ -6035,6 +6038,7 @@ The thresholds come from one press report. The official documents would not open
 | Pocatello's cleanroom is badly decayed, polluted or no longer for sale | Asia |
 | The US credit is extended and a nonprofit can use it | Idaho |
 | An Asian fab would lease us space and let us publish everything | That country |
+| Malaysia will not let us import [tools over five years old](https://github.com/universalfoundries/universalfoundries/blob/main/docs/malaysia-and-mexico.md#the-five-year-rule) | Idaho, or another Asian country |
 | India's research support is open to us, or SCL wants an open process | India, at least as a partner |
 | Our first pilots show that AI does not cut staff much | Asia |
 | The US widens its license rule or its chip tariffs | Idaho |
@@ -6054,7 +6058,7 @@ The thresholds come from one press report. The official documents would not open
 - **We left out** local taxes, land, power prices in Asia, water, earthquakes, shipping times, visas, and how freely we could publish.
 - **Trade and grant rules change quickly.** Check them again before any decision.
 
-See also [Canada and Mexico](https://github.com/universalfoundries/universalfoundries/blob/main/docs/north-america-sites.md) and [the two empty US fabs](https://github.com/universalfoundries/universalfoundries/blob/main/docs/eugene-and-brownfield-costs.md).
+See also [Malaysia or Mexico, up close](https://github.com/universalfoundries/universalfoundries/blob/main/docs/malaysia-and-mexico.md), [Canada and Mexico](https://github.com/universalfoundries/universalfoundries/blob/main/docs/north-america-sites.md) and [the two empty US fabs](https://github.com/universalfoundries/universalfoundries/blob/main/docs/eugene-and-brownfield-costs.md).
 
 ## Run it
 
@@ -6065,7 +6069,115 @@ python3 models/north_america_sites.py
 
 ---
 
-<!-- Chapter 47. A Fab Ready for Robots — docs/robot-ready-fab.md -->
+<!-- Chapter 47. Malaysia or Mexico, Up Close — docs/malaysia-and-mexico.md -->
+
+# Malaysia or Mexico, Up Close
+
+> **Status: Draft for critique (25 December 2026).** Web research and rough costs from [`models/north_america_sites.py`](https://github.com/universalfoundries/universalfoundries/blob/main/models/north_america_sites.py), done by AI. We have contacted nobody, and no local expert, trade lawyer or fab engineer has checked it. We checked the points marked ✓ in the official text ourselves.
+
+**The question:** Malaysia and Mexico both look cheaper than [Pocatello, Idaho](https://github.com/universalfoundries/universalfoundries/blob/main/docs/pocatello-site.md). Could we really build our [85-tool fab](https://github.com/universalfoundries/universalfoundries/blob/main/docs/used-tool-fab.md) in either one, and where?
+
+## What we found
+
+1. **Malaysia is the stronger place for a fab.** It has several working 200 mm fabs, so it has the repair people, suppliers and services we need.
+2. **Mexico is the stronger place for easy rules, but it lacks people.** Used tools enter free of duty, and AI servers need no US license. But no 200 mm fab runs there.
+3. **We found no empty 200 mm cleanroom ready for us in either.** One large plant in Malaysia is looking for someone to share or buy it.
+4. **They cost about the same.** Each is about $415M to $1.1B over ten years with AI, for a new building. Local pay hardly changes that.
+5. **One Malaysian rule could stop us.** It limits some used equipment to five years old, and our tools are 20 or more. We cannot tell if it covers fab tools.
+6. **Neither beats Pocatello yet.** Pocatello costs about $35–75M more over ten years, but it has a building.
+
+## Side by side
+
+| | Malaysia | Mexico |
+|---|---|---|
+| **Working wafer fabs** | At least five companies, including 200 mm at [SilTerra](https://theedgemalaysia.com/node/826590), [X-FAB](https://smttoday.com/2025/09/16/x-fab-opens-new-cleanroom-at-its-malaysian-site/) and [Infineon](https://www.infineon.com/assets/row/public/documents/corporate/media-book-kulim-3.pdf) | None yet. [QSM](https://expansion.mx/carrera/2026/12/11/alejandro-franco-qsm-semiconductores-mexico) ✓ is moving a small California plant to Querétaro |
+| **Importing 20-year-old tools** | **Unclear** (see below) | No duty on chipmaking tools ([tariff law](https://www.diputados.gob.mx/LeyesBiblio/pdf/LIGIE_2022.pdf) ✓). The [permit list](https://www.snice.gob.mx/~oracle/SNICE_DOCS/ACUERDO-REGLAS-SE-02ABRIL2026-BIBLIOTECA_20260520-20260520.pdf) does not name them |
+| **Buying advanced AI servers** | US license, [except for buyers with a US headquarters or US parent](https://www.govinfo.gov/content/pkg/FR-2026-11-19/html/2026-23529.htm) ✓. It does not mention nonprofits | Not named in that rule |
+| **US tariff on our chips today** | None that we found | None that we found |
+| **What could change that** | A [new tariff of up to 18%, or 25% if talks fail](https://www.govinfo.gov/content/pkg/FR-2026-12-03/pdf/2026-24542.pdf). Chips and chipmaking tools are on its exemption list ✓ | The US [ruled against Mexico's factory policies](https://ustr.gov/about/policy-offices/press-office/press-releases/2026/december/ustr-makes-determinations-section-301-investigation-mexico-relating-structural-excess-capacity-and) ✓ in December. No tariff is set |
+| **Power, all in** | About 11.5 US cents a kWh | About 10 to 12, or 8 in Baja California, where the grid is weak |
+| **Pay with benefits** | About $9,000–26,000 for local staff | About $13,500–32,000 |
+| **Owning a fab** | [100% foreign ownership allowed](https://mida.gov.my/setting-up-content/equity-policy-protect-foreign-investment) | A foreign nonprofit can own a Mexican company |
+| **Main local worries** | Water in Penang and Kulim, and rivals for technicians | Slow power connections, water in the north, and crime |
+
+Pay figures come from public job sites, not from fabs, so they are weak. We use $25,000–40,000 a person for Malaysia and $25,000–45,000 for Mexico, because we need senior people.
+
+## What it might cost
+
+$M, for 85 tools, with [61 to 91 staff](https://github.com/universalfoundries/universalfoundries/blob/main/docs/fab-staffing.md#with-ai). "Ten years" adds the cost to open and ten years of running, at a 5% discount rate:
+
+| | To open | Each year | Ten years |
+|---|---:|---:|---:|
+| New building in Malaysia | 250–779 | 21–43 | 415–1,112 |
+| New building in Mexico | 250–780 | 21–44 | 415–1,117 |
+| *Existing cleanroom in Malaysia, if one appears* | 177–574 | 21–43 | 342–908 |
+| *Existing cleanroom in Mexico, if one appears* | 177–575 | 21–44 | 342–912 |
+| **Pocatello, existing cleanroom** | 206–678 | 37–61 | 490–1,151 |
+
+- **A cleanroom is worth far more than cheap labor.** An existing one saves about $70–200M. Halving local pay would save about $1–2M a year.
+- **Buildings, tools and permits cost the same everywhere here.** That is a guess.
+- **Training is not included.** It would cost more in Mexico.
+
+## Malaysia: where exactly
+
+1. **Kulim 2, a shared corner.** This is a new 200 mm LED plant in Kulim that ams OSRAM no longer fully needs.
+   - In November its finance chief said they want "[either to share it or to sell it](https://stockanalysis.com/quote/swx/AMS/transcripts/778968-q3-2026-fixed-income/)". Nothing is ready to sign, and he hopes to finish in 2027.
+   - Pension funds [own the building](https://www.digitalnewsasia.com/business/after-losing-major-customer-osram-scales-back-micro-led-dream-sell-plant-malaysia-owned-pnb). The lease is a [€457 million liability](https://inside.lighting/news/26-11/samsung-pays-60-premium-ams-osram-stake), so the whole plant is far beyond us.
+   - Samsung has reserved some of its capacity. Nobody has said the building could be divided.
+2. **MIMOS, for early experiments.** This government lab in Kuala Lumpur has [most of a 200 mm tool set](https://www.mimos.my/wafer-fabrication-prototyping/) and [takes outside users](https://www.mimos.my/services/shared-facilities/). It also [put some fab equipment up for disposal](https://www.mimos.my/mf-cb1-s-2026-d-disposal-of-wafer-fab-assets-4-based-on-as-is-where-is-basis-for-mimos-berhad/) ✓ in April 2026. We found no rules on who owns processes developed there.
+3. **Kulim Hi-Tech Park, a new or converted building.** It has [four wafer fabs and its own power provider](https://www.khtp.com.my/wp-content/uploads/2026/09/KHTP-Company-Profile-July-2026.pdf). Its next phase has no completion date.
+
+**A good technical partner:** Universiti Sains Malaysia, whose chip design center [runs designs at SilTerra](https://www.silterra.com/news/announcements/silterra-signs-collaboration-agreement-ca-with-universiti-sains-malaysia-usm-through-the-center-of-excellence-for-microelectronics-design-collaboration-cedec/) on 180 nm.
+
+### The five-year rule
+
+Malaysia's environment department [says](https://www.doe.gov.my/wp-content/uploads/2021/09/1.-Guidelines-for-the-Transboundary-Movement-of-Used-Electrical-and-Electronic-in-Malaysia.pdf) ✓ that imported used electrical and electronic equipment must be five years old or less.
+
+- **It may not cover us.** Its definitions of reuse, repair and refurbishment speak only of "computing equipment".
+- **But it does not exclude us.** The policy itself says "equipment", with no list and no exception for factory machines.
+- **The trade ministry also has a five-year limit,** for heavy machinery. A [freight company](https://dnelogistics.com.my/importing-used-machinery-malaysia.html) says it covers cranes and vehicles, and most other machines need no approval.
+- **There may be a route.** MIMOS has [asked for bids on a refurbished wafer bonder](https://www.mimos.my/mf-cb1-trd-2025-provision-of-supply-delivery-installation-testing-commissioning-and-acceptance-of-one-1-unit-of-refurbished-wafer-bonding-system-for-mimos-berhad/).
+
+**We need a written answer before spending anything in Malaysia.**
+
+## Mexico: where exactly
+
+1. **Puebla, as a research partner.** The national lab INAOE has a [small 6-inch line, mostly donated by Motorola](https://www-elec.inaoep.mx/~jmolina/2010_Laboratorio%20Nacional%20de%20Nanoelectronica.pdf). That description is from 2010. It also hosts the government's [new chip test lab](https://inaoe.gob.mx/noticias/?anio=2026&noticia=1494).
+2. **Querétaro, for users and neighbors.** The research center CIDESI helps run [shared wafers of student designs, made in Mexico](https://microfabmx.com/en-cidesi-impulsamos-la-segunda-edicion-del-proyecto-oblea-multiproyecto/). QSM's plant will be nearby. It has slipped to the first half of 2027.
+3. **Infineon's Tijuana plant, if it is sold.** Infineon is [moving production out over the next few years](https://evertiq.com/design/2026-06-08-infineon-to-transfer-backend-production-out-of-tijuana-over-coming-years). The plant packages and tests chips and never made wafers. Tijuana gets [about 90% of its water](https://zetatijuana.com/2026/11/tijuana-cuando-el-agua-se-convierte-en-presion-diplomatica/) from the shrinking Colorado River.
+
+**The government's own fab is still an idea.** Its chip program, [Kutsari](https://kutsari.innovabienestar.mx/), trains designers. We found no fab budget, site, wafer size or technology.
+
+**Chips made there should count as Mexican** under the US trade deal, because the rule asks for [no change of tariff class](https://ustr.gov/sites/default/files/files/agreements/FTA/USMCA/Text/04-Rules-of-Origin.pdf) ✓. That is our reading. Only US customs can confirm it. The US [declined to extend the deal](https://ustr.gov/about/policy-offices/press-office/press-releases/2026/july/ambassador-greer-issues-statement-usmca-joint-review) in July 2026, but it stays in force.
+
+**Two smaller costs:** import sales tax is 16%, which can be credited with the right certificate. The working week also falls from 48 hours to [40 by 2030](https://www.diputados.gob.mx/LeyesBiblio/legis/reflxvi/096_LFT_01may26.doc), so round-the-clock shifts will need about 20% more people.
+
+## What we suggest
+
+1. **Keep Pocatello first, and Malaysia as the backup.** Mexico is a partner, not a first site.
+2. **Get two answers from Malaysia first.** May we import 20-year-old fab tools to use ourselves? Would Kulim 2 or anyone else rent us 40,000 square feet and let us publish our process? A no to the first ends the case.
+3. **Offer [UF180](https://github.com/universalfoundries/uf180), our open design kit, to partners later.** The university in Penang and the shared-wafer program in Mexico look like the best fits.
+4. **Use a normal company owned by the nonprofit** in either country. Selling chips could cost a charity its tax status in Mexico, and Malaysia's nonprofit form is slow to approve.
+
+## Limits
+
+- **"None found" is not proof.** Spare fabs are often sold privately.
+- **Not settled:** Malaysia's limits on toxic gases, real pay inside fabs, water prices in Kulim, and power connection times in Mexico.
+- **Some sites refused our tools,** including the US State Department and Malaysia's trade ministry. We did not work around them.
+- **Trade rules change quickly.** Two of the US actions here are less than a month old.
+
+See also [Idaho, Southeast Asia or India](https://github.com/universalfoundries/universalfoundries/blob/main/docs/where-to-build.md) and [Canada and Mexico](https://github.com/universalfoundries/universalfoundries/blob/main/docs/north-america-sites.md).
+
+## Run it
+
+```bash
+python3 models/north_america_sites.py
+```
+
+
+---
+
+<!-- Chapter 48. A Fab Ready for Robots — docs/robot-ready-fab.md -->
 
 # A Fab Ready for Robots
 
@@ -6167,7 +6279,7 @@ python3 models/robot_ready.py
 
 ---
 
-<!-- Chapter 48. Questions for a Fab Engineer — docs/engineer-questions.md -->
+<!-- Chapter 49. Questions for a Fab Engineer — docs/engineer-questions.md -->
 
 # Questions for a Fab Engineer
 
@@ -6234,7 +6346,7 @@ We will change the assumptions, rerun the [simulation](https://github.com/univer
 
 ---
 
-<!-- Chapter 49. What Public Sources Say About Those Questions — docs/engineer-question-research.md -->
+<!-- Chapter 50. What Public Sources Say About Those Questions — docs/engineer-question-research.md -->
 
 # What Public Sources Say About Our Engineer Questions
 
@@ -6343,7 +6455,7 @@ Patents may still be in force or may limit what we can use. We cite them as publ
 
 ---
 
-<!-- Chapter 50. Reviewing This Whitepaper with an LLM — docs/review-guide.md -->
+<!-- Chapter 51. Reviewing This Whitepaper with an LLM — docs/review-guide.md -->
 
 # Reviewing the Whitepaper with an LLM
 
@@ -8031,6 +8143,8 @@ Quebec, new building                       334-999       42-66     655-1,510
 Quebec, existing cleanroom                 240-758       42-66     561-1,269
 Mexico, new building                       289-901       25-48     479-1,272
 Mexico, existing cleanroom                 207-676       25-48     396-1,047
+Malaysia, new building                     289-895       25-47     479-1,259
+Malaysia, existing cleanroom               207-671       25-47     396-1,035
 India, new building                        286-895       23-47     464-1,259
 India, existing cleanroom                  204-671       23-47     382-1,035
 Southeast Asia, new building               297-895       27-47     504-1,259
@@ -8045,6 +8159,8 @@ Quebec, new building                       258-811       32-56     505-1,243
 Quebec, existing cleanroom                 183-601       32-56     430-1,033
 Mexico, new building                       250-780       21-44     415-1,117
 Mexico, existing cleanroom                 177-575       21-44       342-912
+Malaysia, new building                     250-779       21-43     415-1,112
+Malaysia, existing cleanroom               177-574       21-43       342-908
 India, new building                        249-779       20-43     407-1,112
 India, existing cleanroom                  177-574       20-43       335-908
 Southeast Asia, new building               250-779       22-43     418-1,112
@@ -8066,7 +8182,7 @@ United States, existing cleanroom          186-607       36-61     466-1,075
    5 years: 164 to 162
   10 years: 205 to 193
 
-Power, US cents a kWh: Quebec 5.3, Monterrey 11.5
+Power, US cents a kWh: Quebec 5.3, Monterrey 11.5, Malaysia 11.5
 ```
 
 ## F. 200 mm Fab Archetype Comparison & Sensitivity Sweeps

@@ -2,13 +2,15 @@
 
 > **Status: Draft for critique (25 December 2026).** Web research and rough costs from [`models/north_america_sites.py`](../models/north_america_sites.py), done by AI. We have contacted nobody, and no fab engineer, trade lawyer or local expert has checked it.
 
+**We have since looked harder at Mexico,** beside Malaysia: see [Malaysia or Mexico, up close](malaysia-and-mexico.md).
+
 **The question:** we have studied [two empty fabs in the US](eugene-and-brownfield-costs.md). Is there a better place outside the US, but close by, where we can use AI freely and ship chips without heavy tariffs?
 
 ## What we found
 
 1. **Pocatello is still the site to beat.** We found no empty 200 mm cleanroom in Canada or Mexico, so either would probably need a new building. That wipes out most of what lower pay saves.
 2. **Bromont, Quebec has the best neighbors.** It has a shared 200 mm center and a working chip foundry. But a new fab there costs about the same as Pocatello, and the center's published terms do not fit an open process.
-3. **Mexico is cheapest on paper at today's staffing,** but no company makes wafers there now. If AI cuts staff to 61–91, much of the saving goes.
+3. **Mexico is cheapest on paper at today's staffing,** but no company makes wafers there now. One [small plant](malaysia-and-mexico.md) is due to open in 2027. If AI cuts staff to 61–91, much of the saving goes.
 4. **AI services work in both.** Neither country is named in the new US rule on advanced AI chips.
 5. **Tariffs look manageable for 180 nm chips today,** but they changed many times in 2026.
 6. **Leasing space in a working fab may not be cheap.** We had assumed ordinary industrial rent.

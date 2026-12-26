@@ -12,6 +12,8 @@ from public_fab_budget import US, base_plan, main_plan, opening_cost, running_co
 
 DOC = (Path(__file__).resolve().parent.parent / "docs" / "north-america-sites.md").read_text(encoding="utf-8")
 
+CLOSE_UP = (Path(__file__).resolve().parent.parent / "docs" / "malaysia-and-mexico.md").read_text(encoding="utf-8")
+
 CHOICE = (Path(__file__).resolve().parent.parent / "docs" / "where-to-build.md").read_text(encoding="utf-8")
 
 
@@ -68,6 +70,18 @@ class NorthAmericaTests(unittest.TestCase):
             self.assertIn(f"| {label} | ${more[0]}–{more[1]}M |", CHOICE)
         self.assertIn("$92–121M", CHOICE)
         self.assertEqual(words(gap("Southeast Asia", 1, True)), "$92–121M cheaper")
+
+    def test_malaysia_and_mexico(self) -> None:
+        later = table(ai())
+        for label, key in {
+            "New building in Malaysia": "Malaysia, new building",
+            "New building in Mexico": "Mexico, new building",
+            "*Existing cleanroom in Malaysia, if one appears*": "Malaysia, existing cleanroom",
+            "*Existing cleanroom in Mexico, if one appears*": "Mexico, existing cleanroom",
+            "**Pocatello, existing cleanroom**": "Pocatello, Idaho",
+        }.items():
+            self.assertIn(f"| {label} | " + " | ".join(span(x) for x in later[key].values()) + " |", CLOSE_UP)
+        self.assertIn(f"About {cents_per_kwh('Malaysia'):.1f} US cents", CLOSE_UP)
 
     def test_power_by_hand(self) -> None:
         self.assertAlmostEqual(cents_per_kwh("Quebec"), (18.242 / 620.5 + 0.04666) / 1.4222 * 100, places=6)
