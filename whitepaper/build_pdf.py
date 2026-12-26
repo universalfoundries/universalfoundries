@@ -72,10 +72,11 @@ CHAPTERS: list[tuple[str, str]] = [
     ("45. Could We Build in Canada or Mexico", "north-america-sites.md"),
     ("46. Idaho, Southeast Asia or India", "where-to-build.md"),
     ("47. Malaysia or Mexico, Up Close", "malaysia-and-mexico.md"),
-    ("48. A Fab Ready for Robots", "robot-ready-fab.md"),
-    ("49. Questions for a Fab Engineer", "engineer-questions.md"),
-    ("50. What Public Sources Say About Those Questions", "engineer-question-research.md"),
-    ("51. Reviewing This Whitepaper with an LLM", "review-guide.md"),
+    ("48. What It Takes to Break Even in Pocatello — and What Would Force Us Overseas", "pocatello-breakeven.md"),
+    ("49. A Fab Ready for Robots", "robot-ready-fab.md"),
+    ("50. Questions for a Fab Engineer", "engineer-questions.md"),
+    ("51. What Public Sources Say About Those Questions", "engineer-question-research.md"),
+    ("52. Reviewing This Whitepaper with an LLM", "review-guide.md"),
 ]
 
 OUT_MD = ROOT / "site" / "downloads" / "Universal-Foundries-Whitepaper.md"
@@ -115,6 +116,7 @@ MODEL_RUNS: list[tuple[str, list[str]]] = [
     ("E14. Money by Process Node", ["models/node_tradeoff.py"]),
     ("E15. Two Empty US 200 mm Shells & Excess-Building Costs", ["models/brownfield_sites.py"]),
     ("E16. The Fab in Other Countries", ["models/north_america_sites.py"]),
+    ("E17. Pocatello Operating Break-Even, Donated Tools & Overseas Decision Gates", ["models/pocatello_breakeven.py"]),
     ("F. 200 mm Fab Archetype Comparison & Sensitivity Sweeps", ["models/foundry_model.py", "--sensitivity"]),
     ("G. Phase 1–2 AI Instrumentation & Control-Plane Uplift", ["models/foundry_model.py", "--ai-uplift"]),
 ]

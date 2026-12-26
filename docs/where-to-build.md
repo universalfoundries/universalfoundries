@@ -123,7 +123,7 @@ The thresholds come from one press report. The official documents would not open
 - **We left out** local taxes, land, power prices in Asia, water, earthquakes, shipping times, visas, and how freely we could publish.
 - **Trade and grant rules change quickly.** Check them again before any decision.
 
-See also [Malaysia or Mexico, up close](malaysia-and-mexico.md), [Canada and Mexico](north-america-sites.md) and [the two empty US fabs](eugene-and-brownfield-costs.md).
+See also [what it takes to break even in Pocatello (and what would force us overseas)](pocatello-breakeven.md), [Malaysia or Mexico, up close](malaysia-and-mexico.md), [Canada and Mexico](north-america-sites.md) and [the two empty US fabs](eugene-and-brownfield-costs.md).
 
 ## Run it
 

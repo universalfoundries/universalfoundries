@@ -46,6 +46,7 @@
 | [`docs/where-to-build.md`](docs/where-to-build.md) | **Idaho, Southeast Asia or India?** The best case for each, what it costs, who would pay, and what would change our minds |
 | [`docs/north-america-sites.md`](docs/north-america-sites.md) | **Could we build in Canada or Mexico?** What is there, rough costs, AI access, tariffs, and what cleanroom might cost to rent |
 | [`docs/malaysia-and-mexico.md`](docs/malaysia-and-mexico.md) | **Malaysia or Mexico, up close.** Real sites, import rules, tariffs, power, pay and partners in each |
+| [`docs/pocatello-breakeven.md`](docs/pocatello-breakeven.md) | **What it takes to break even in Pocatello — and what would force us overseas:** official 2025 Idaho OEWS wages, cleanroom tax exemptions, donated/in-place 200 mm equipment tiers, 10-wafer & 5-wafer/20-COB operating matrix, and six go/no-go overseas gates |
 | [`docs/used-tool-fab.md`](docs/used-tool-fab.md) | **Building from used tools:** what our 85-tool, 10-wafer fab needs and costs in an existing or new cleanroom, and how it compares with real projects |
 | [`docs/optimized-plan.md`](docs/optimized-plan.md) | **The optimized fab plan:** the cheapest tool set that brings nine runs in ten back within 60 days, simulated run by run, and what might be donated |
 | [`docs/turnaround-levers.md`](docs/turnaround-levers.md) | **What would shorten turnaround most:** levers simulated one by one and together, and whether we can beat 60 days at real fabs' pace |
@@ -135,6 +136,9 @@ python3 models/brownfield_sites.py
 
 # Four-rung 5-wafer/20-COB product ladder, mixed-queue turnaround & fab profitability
 python3 models/product_ladder.py
+
+# Pocatello operating break-even, donated/in-place 200 mm tools & overseas decision gates
+python3 models/pocatello_breakeven.py
 
 # Output machine-readable JSON
 python3 models/foundry_model.py --json

@@ -97,6 +97,9 @@ An option under study, not the current plan. Models unit costs, smart-KGD prober
 ### 28. Robots in the Fab (`robot_ready.py`)
 Estimates how many robots could load the tools, what they might cost, and which jobs the staff do. See [`docs/robot-ready-fab.md`](../docs/robot-ready-fab.md).
 
+### 29. Pocatello Operating Break-Even, Donated Tools & Overseas Decision Gates (`pocatello_breakeven.py`)
+Separates Pocatello's default US model penalty into inherited coastal/5,000-WSPM benchmark padding vs. bottom-up Idaho costs (2025 Idaho Dept. of Labor OEWS wages for the Pocatello MSA, Idaho Power Schedule 19, Idaho Code § 63-3622NN / § 63-602NN exemptions, and detached warehouse subleasing), prices four used/donated/in-place equipment tiers on opening capex separately from base annual opex, evaluates annual operating net cash flow across both the 10-wafer standard baseline and the 5-wafer / 20-COB product-ladder option at ≤ 70% fill, and defines six falsifiable go/no-go gates for moving overseas. See [`docs/pocatello-breakeven.md`](../docs/pocatello-breakeven.md).
+
 ## Running the Models
 
 ```bash
@@ -144,6 +147,9 @@ python3 models/demand_test.py
 
 # Own the mask shop, rent the wafer line: break-even volumes and days saved
 python3 models/mask_shop_model.py
+
+# Pocatello operating break-even, donated/in-place 200 mm tools & overseas decision gates
+python3 models/pocatello_breakeven.py
 
 # Output JSON for plotting or notebooks
 python3 models/foundry_model.py --json
