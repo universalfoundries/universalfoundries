@@ -14,6 +14,8 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
+      - name: Install pdfinfo for the donor PDF page check
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
       - name: Run model unit tests
         run: python3 -m unittest discover -s models -v
       - name: Run model comparison and sensitivity smoke test
