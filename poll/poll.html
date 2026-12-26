@@ -1,0 +1,352 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Field Checks &amp; Speed-vs.-Chips Poll — Universal Foundries</title>
+  <meta name="description" content="Vote on our central chip-designer question — 73 chips in 29 days vs. 149 chips in 33 days — or challenge our 200 mm equipment, spare-parts, and Pocatello/Eugene site assumptions." />
+  <link rel="stylesheet" href="./css/styles.css?v=20261218b" />
+  <link rel="stylesheet" href="./css/themes.css?v=20261218b" />
+  <script type="module" src="./js/themes.js?v=20261218b"></script>
+  <style>
+    .poll-hero { padding: 34px 0 22px; }
+    .poll-hero h1 { font-size: clamp(28px, 4vw, 44px); margin-bottom: 10px; }
+    .poll-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+      gap: 20px;
+      align-items: start;
+    }
+    .poll-card, .check-card {
+      background: var(--card);
+      border: 1px solid var(--border-grid, var(--border));
+      padding: 20px;
+    }
+    .option-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+    .speed-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 14px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .speed-opt:hover { border-color: var(--border-strong); }
+    .speed-opt.selected {
+      border-color: var(--cyan);
+      background: var(--highlight-row);
+    }
+    .speed-opt input { margin-top: 4px; accent-color: var(--cyan); }
+    .speed-opt-title {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--ink);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .speed-opt-badge {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--cyan);
+    }
+    .speed-opt-sub {
+      font-size: 13.2px;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.48;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 6px 0 14px;
+    }
+    .pill-opt {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 11px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      cursor: pointer;
+    }
+    .pill-opt.active {
+      background: var(--accent-btn-bg, #2563eb);
+      border-color: var(--accent-btn-bg, #2563eb);
+      color: var(--accent-btn-fg, #ffffff);
+      font-weight: 600;
+    }
+    .bar-row { margin-bottom: 14px; }
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      margin-bottom: 5px;
+    }
+    .bar-track {
+      height: 10px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--cyan);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+    .checks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .check-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .check-card h3 { margin: 4px 0 8px; font-size: 17.5px; }
+    .check-card p { margin: 0; font-size: 13.6px; color: var(--muted); line-height: 1.52; }
+    @media (max-width: 960px) {
+      .poll-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="./">
+        <svg viewBox="0 0 36 36" width="30" height="30" fill="none" aria-hidden="true">
+          <circle cx="18" cy="18" r="15.5" stroke="#38bdf8" stroke-width="1.8" />
+          <rect x="9.5" y="9.5" width="7" height="7" rx="1.2" fill="#38bdf8" fill-opacity="0.32" stroke="#38bdf8" stroke-width="1.2" />
+          <rect x="19.5" y="9.5" width="7" height="7" rx="1.2" fill="#34d399" fill-opacity="0.35" stroke="#34d399" stroke-width="1.2" />
+          <rect x="9.5" y="19.5" width="7" height="7" rx="1.2" fill="#fbbf24" fill-opacity="0.32" stroke="#fbbf24" stroke-width="1.2" />
+          <rect x="19.5" y="19.5" width="7" height="7" rx="1.2" fill="#38bdf8" fill-opacity="0.32" stroke="#38bdf8" stroke-width="1.2" />
+        </svg>
+        <span>Universal Foundries</span>
+      </a>
+      <nav class="nav" id="primary-nav" aria-label="Primary">
+        <a href="./fab-tour.html">Fab Tour</a>
+        <a href="./#plan">The Plan</a>
+        <a href="./die-size.html">Die Size</a>
+        <a href="./#economics">Numbers</a>
+        <a href="./poll.html" class="active" aria-current="page">Poll &amp; Review</a>
+        <a href="./#collaborate" class="btn btn-primary btn-sm">Get Involved</a>
+      </nav>
+      <div class="header-controls">
+        <button type="button" class="mode-switch" id="mode-switch" aria-label="Toggle color mode" title="Toggle light/dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+          <span>Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="poll-hero">
+      <div class="container">
+        <div class="eyebrow"><span>External Reality Checks · Designers, 200 mm Engineers &amp; Former Pocatello / Eugene Staff</span></div>
+        <h1>What Simulations <span class="gradient-text">Cannot Decide</span></h1>
+        <p class="hero-lead" style="max-width: 880px;">
+          Our Python models say an 85-tool 200 mm fab can offer <strong>both 5-wafer express runs and 10-wafer standard runs</strong> in the same line — and that a design costs nearly the same either way because masks and fixed fab operations dominate (<a href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/speed-curve.md" target="_blank" rel="noopener"><code>docs/speed-curve.md</code></a>). Tell us which option you would actually book, or poke holes in our equipment and site assumptions below.
+        </p>
+      </div>
+    </section>
+
+    <section style="padding-bottom: 48px;">
+      <div class="container">
+        <div class="poll-grid">
+          <!-- Left: 1-Click Anonymous Designer Poll -->
+          <form class="poll-card" id="speed-poll-form">
+            <div class="eyebrow" style="margin-bottom:6px;">Question 1 · Chip Designers &amp; Hardware Builders</div>
+            <h2 style="margin:0 0 6px; font-size:21px;">For the same ~$2,500–$3,900 full-tile price, which run do you pick?</h2>
+            <p style="margin:0; font-size:13.4px; color:var(--muted);">
+              3.3 V 180 nm open CMOS, 360 runs/yr at 70% fill. Half and quad tartan sub-tiles scale the slot price down proportionally (~$650–$1,000 for a 1.70×1.70 mm quad slot). Days are simulated 9-in-10 (<code>p90</code>) bare-die turnaround after run close.
+            </p>
+
+            <div class="option-list" role="radiogroup" aria-label="Speed vs chip count preference">
+              <label class="speed-opt" data-speed="express_5w">
+                <input type="radio" name="speed_choice" value="express_5w" />
+                <div style="flex:1;">
+                  <div class="speed-opt-title">
+                    <span>A · 5-Wafer Express (~73 good chips in 28–29 days)</span>
+                    <span class="speed-opt-badge">~$34–$52 / chip</span>
+                  </div>
+                  <div class="speed-opt-sub">
+                    Priority queue at every tool. Half as many chips, ~4–5 days sooner — best when proving first silicon or iterating an analog/RISC-V block fast.
+                  </div>
+                </div>
+              </label>
+
+              <label class="speed-opt selected" data-speed="standard_10w">
+                <input type="radio" name="speed_choice" value="standard_10w" checked />
+                <div style="flex:1;">
+                  <div class="speed-opt-title">
+                    <span>B · 10-Wafer Standard (~149 good chips in 33 days)</span>
+                    <span class="speed-opt-badge">~$17–$26 / chip</span>
+                  </div>
+                  <div class="speed-opt-sub">
+                    Five extra wafers add only ~$75 in silicon cost, doubling your tested chip count and halving per-chip cost for ~4 extra days.
+                  </div>
+                </div>
+              </label>
+
+              <label class="speed-opt" data-speed="pilot_25w">
+                <input type="radio" name="speed_choice" value="pilot_25w" />
+                <div style="flex:1;">
+                  <div class="speed-opt-title">
+                    <span>C · 25-Wafer Pilot (~377 good chips in 51 days)</span>
+                    <span class="speed-opt-badge">~$7–$11 / chip</span>
+                  </div>
+                  <div class="speed-opt-sub">
+                    Full 25-wafer cassette share (~7 weeks) when you already trust your GDS and want enough chips for a 300-board pilot run.
+                  </div>
+                </div>
+              </label>
+            </div>
+
+            <div class="field">
+              <label style="font-size:12.5px;">Which tartan sub-tile size fits your typical design?</label>
+              <div class="pill-row" data-pill-group="tile_tier">
+                <button type="button" class="pill-opt active" data-val="full">Full (3.48×3.48 mm · ~350k gates)</button>
+                <button type="button" class="pill-opt" data-val="half">Half (1.70×3.48 mm · ~150k gates)</button>
+                <button type="button" class="pill-opt" data-val="quad">Quad (1.70×1.70 mm · ~60k gates)</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label style="font-size:12.5px;">How would you want chips delivered?</label>
+              <div class="pill-row" data-pill-group="package_pref">
+                <button type="button" class="pill-opt active" data-val="cob_breadboard">40-Pin 0.1&quot; COB Breadboard (+3d)</button>
+                <button type="button" class="pill-opt" data-val="cob_reel">44 mm SMT Castellated Reel (+3d)</button>
+                <button type="button" class="pill-opt" data-val="bare_kgd">Bare Tested KGD Waffle Pack</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label style="font-size:12.5px;">Who are you building as?</label>
+              <div class="pill-row" data-pill-group="segment">
+                <button type="button" class="pill-opt active" data-val="maker">Indie / Maker</button>
+                <button type="button" class="pill-opt" data-val="university">University / Lab</button>
+                <button type="button" class="pill-opt" data-val="startup">Hardware Startup</button>
+                <button type="button" class="pill-opt" data-val="product_team">Established Product Team</button>
+              </div>
+            </div>
+
+            <div class="field" style="margin-bottom:14px;">
+              <label for="poll-note" style="font-size:12.5px;">Optional: what chip would you build first, or what price breaks it?</label>
+              <input id="poll-note" type="text" maxlength="600" placeholder="e.g., mixed-signal motor controller, custom sensor AFE, class tapeout..." />
+            </div>
+
+            <div style="display:none;" aria-hidden="true">
+              <input id="poll-website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="poll-submit-btn" style="width:100%;">Record Anonymous Vote</button>
+            <p class="table-note" style="margin:8px 0 0;">
+              Zero email or raw IP stored (one vote per daily salted hash in Cloudflare D1).
+            </p>
+            <div class="form-status" id="poll-status" role="status" aria-live="polite"></div>
+          </form>
+
+          <!-- Right: Live Anonymized Tally + Decision Rule -->
+          <aside class="poll-card">
+            <div class="eyebrow" style="margin-bottom:6px;">Live Community Tally</div>
+            <h2 style="margin:0 0 6px; font-size:19px;">Current Speed-vs.-Chips Votes (<span id="poll-total-count">0</span>)</h2>
+            <p style="margin:0 0 16px; font-size:13px; color:var(--muted);">
+              How this changes our plan (<a href="https://github.com/universalfoundries/universalfoundries/blob/main/docs/field-validation.md" target="_blank" rel="noopener"><code>docs/field-validation.md</code></a>): if &ge;60% of builders prefer 149 chips in 33 days, 10-wafer runs become our default schedule and 5-wafer express runs become a 25% priority tier.
+            </p>
+
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span>5-Wafer Express (73 chips · 28–29d)</span>
+                <strong id="lbl-express_5w">0 (0%)</strong>
+              </div>
+              <div class="bar-track"><div class="bar-fill" id="bar-express_5w" style="background:#38bdf8;"></div></div>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span>10-Wafer Standard (149 chips · 33d)</span>
+                <strong id="lbl-standard_10w">0 (0%)</strong>
+              </div>
+              <div class="bar-track"><div class="bar-fill" id="bar-standard_10w" style="background:#34d399;"></div></div>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span>25-Wafer Pilot (377 chips · 51d)</span>
+                <strong id="lbl-pilot_25w">0 (0%)</strong>
+              </div>
+              <div class="bar-track"><div class="bar-fill" id="bar-pilot_25w" style="background:#fbbf24;"></div></div>
+            </div>
+
+            <div style="border-top:1px solid var(--border); margin-top:18px; padding-top:14px; font-size:12.6px; color:var(--muted);">
+              <strong style="color:var(--ink); display:block; margin-bottom:6px;">Sub-tile &amp; packaging breakdown</strong>
+              <div id="poll-sub-breakdown" style="font-family:var(--mono); font-size:11.5px; line-height:1.65;">
+                Loading live counts…
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Part 2: Veteran 200 mm Engineer & Former Pocatello / Eugene Staff Field Checks -->
+    <section class="band" id="field-checks">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Veteran 200 mm Engineers &amp; Former Site Staff</div>
+          <h2>Five field checks where real fab experience beats more modeling</h2>
+          <p>
+            Please share <strong>public or general operating experience only</strong> — never NDA, confidential broker material, or proprietary vendor recipes (<a href="https://github.com/universalfoundries/universalfoundries/blob/main/SCOPE.md" target="_blank" rel="noopener"><code>SCOPE.md</code></a>). Click any card to open a pre-structured GitHub issue, or use our <a href="./review.html">guided review interview</a>.
+          </p>
+        </div>
+
+        <div class="checks-grid" id="field-checks-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>Universal Foundries</strong> · <code>universalfoundries.org</code> · Exploratory open-infrastructure initiative.
+      </div>
+      <div>
+        Licensed under <a href="https://github.com/universalfoundries/universalfoundries/blob/main/LICENSE" target="_blank" rel="noopener">CC-BY-4.0 (docs) &amp; Apache-2.0 (code)</a> ·
+        <a href="https://github.com/universalfoundries/universalfoundries/blob/main/SCOPE.md" target="_blank" rel="noopener">Public Scope &amp; NDA Boundary</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/nav.js?v=20261218b"></script>
+  <script type="module" src="./js/poll.js?v=20261225a"></script>
+</body>
+</html>

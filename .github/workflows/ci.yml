@@ -51,6 +51,9 @@ jobs:
           test -s site/review.html
           node --check site/js/review.js
           for f in functions/_lib/review.js functions/api/review/chat.js functions/api/review/submit.js; do node --input-type=module --check < "$f"; done
+          test -s poll/poll.html
+          node --check poll/poll.js
+          node --input-type=module --check < poll/api-poll.js
           test -s site/downloads/Universal-Foundries-Whitepaper.pdf
           test -s site/downloads/Universal-Foundries-Whitepaper.md
 
