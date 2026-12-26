@@ -100,6 +100,9 @@ Estimates how many robots could load the tools, what they might cost, and which 
 ### 29. Pocatello Operating Break-Even, Donated Tools & Overseas Decision Gates (`pocatello_breakeven.py`)
 Separates Pocatello's default US model penalty into inherited coastal/5,000-WSPM benchmark padding vs. bottom-up Idaho costs (2025 Idaho Dept. of Labor OEWS wages for the Pocatello MSA, Idaho Power Schedule 19, Idaho Code § 63-3622NN / § 63-602NN exemptions, and detached warehouse subleasing), prices four used/donated/in-place equipment tiers on opening capex separately from base annual opex, evaluates annual operating net cash flow across both the 10-wafer standard baseline and the 5-wafer / 20-COB product-ladder option at ≤ 70% fill, and defines six falsifiable go/no-go gates for moving overseas. See [`docs/pocatello-breakeven.md`](../docs/pocatello-breakeven.md).
 
+### 30. Five-Year Donor Operating Plan: Idaho vs. Overseas (`donor_summary.py`)
+Computes pre-opening capital (with Strategy B deep spares and donated/in-place US IDM tools) plus Operating Years 1–5 gross running costs, earned chip net contribution, net donor operating grants, Year-5 operating surplus, and public-good support per design in two versions — Version A (Pocatello, ID) and Version B (Kulim, Malaysia) — across full ramp, 4-rung graduation, and half-demand downside. Drives the strict 2-page PDF (`whitepaper/build_donor_pdf.py`). See [`docs/donor-executive-summary.md`](../docs/donor-executive-summary.md).
+
 ## Running the Models
 
 ```bash
@@ -150,6 +153,9 @@ python3 models/mask_shop_model.py
 
 # Pocatello operating break-even, donated/in-place 200 mm tools & overseas decision gates
 python3 models/pocatello_breakeven.py
+
+# Five-year donor operating plan: Idaho vs. Overseas
+python3 models/donor_summary.py
 
 # Output JSON for plotting or notebooks
 python3 models/foundry_model.py --json

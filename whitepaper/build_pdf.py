@@ -63,20 +63,21 @@ CHAPTERS: list[tuple[str, str]] = [
     ("36. Our First Process Experiment: Test Plan", "first-experiment.md"),
     ("37. Walking Through the Concept Fab", "fab-walkthrough.md"),
     ("38. Open Fab Budget: What It Costs & What It Buys", "public-fab-budget.md"),
-    ("39. Who Could Fill the Fab", "maker-demand.md"),
-    ("40. Evidence of Public Value", "public-value-evidence.md"),
-    ("41. Which Process Node", "node-tradeoff.md"),
-    ("42. Which Fab Could We Actually Get", "fab-shortlist.md"),
-    ("43. An Empty 180 nm Fab in Pocatello, Idaho", "pocatello-site.md"),
-    ("44. Two Empty US Fabs, and What Oversized Buildings Cost to Keep", "eugene-and-brownfield-costs.md"),
-    ("45. Could We Build in Canada or Mexico", "north-america-sites.md"),
-    ("46. Idaho, Southeast Asia or India", "where-to-build.md"),
-    ("47. Malaysia or Mexico, Up Close", "malaysia-and-mexico.md"),
-    ("48. What It Takes to Break Even in Pocatello — and What Would Force Us Overseas", "pocatello-breakeven.md"),
-    ("49. A Fab Ready for Robots", "robot-ready-fab.md"),
-    ("50. Questions for a Fab Engineer", "engineer-questions.md"),
-    ("51. What Public Sources Say About Those Questions", "engineer-question-research.md"),
-    ("52. Reviewing This Whitepaper with an LLM", "review-guide.md"),
+    ("39. Two-Page Donor Executive Summary: Five-Year Plan (Idaho vs. Overseas)", "donor-executive-summary.md"),
+    ("40. Who Could Fill the Fab", "maker-demand.md"),
+    ("41. Evidence of Public Value", "public-value-evidence.md"),
+    ("42. Which Process Node", "node-tradeoff.md"),
+    ("43. Which Fab Could We Actually Get", "fab-shortlist.md"),
+    ("44. An Empty 180 nm Fab in Pocatello, Idaho", "pocatello-site.md"),
+    ("45. Two Empty US Fabs, and What Oversized Buildings Cost to Keep", "eugene-and-brownfield-costs.md"),
+    ("46. Could We Build in Canada or Mexico", "north-america-sites.md"),
+    ("47. Idaho, Southeast Asia or India", "where-to-build.md"),
+    ("48. Malaysia or Mexico, Up Close", "malaysia-and-mexico.md"),
+    ("49. What It Takes to Break Even in Pocatello — and What Would Force Us Overseas", "pocatello-breakeven.md"),
+    ("50. A Fab Ready for Robots", "robot-ready-fab.md"),
+    ("51. Questions for a Fab Engineer", "engineer-questions.md"),
+    ("52. What Public Sources Say About Those Questions", "engineer-question-research.md"),
+    ("53. Reviewing This Whitepaper with an LLM", "review-guide.md"),
 ]
 
 OUT_MD = ROOT / "site" / "downloads" / "Universal-Foundries-Whitepaper.md"
@@ -111,6 +112,7 @@ MODEL_RUNS: list[tuple[str, list[str]]] = [
     ("E9f. Robots in the Fab", ["models/robot_ready.py"]),
     ("E10. Open Fab Budget at Today's Pace", ["models/public_fab_budget.py"]),
     ("E11. Open Fab Budget with AI, 61 to 91 Staff", ["models/public_fab_budget.py", "--ai"]),
+    ("E11b. Five-Year Donor Operating Plan: Idaho vs. Overseas", ["models/donor_summary.py"]),
     ("E12. Demand from the Top Down", ["models/maker_demand.py"]),
     ("E13. Three Chip Offers", ["models/chip_offers.py"]),
     ("E14. Money by Process Node", ["models/node_tradeoff.py"]),
@@ -316,6 +318,7 @@ def main() -> int:
     size_kb = OUT_PDF.stat().st_size / 1024
     print(f"Built {OUT_PDF.relative_to(ROOT)} ({size_kb:.1f} KiB)")
     update_homepage_page_count()
+    subprocess.run([sys.executable, str(WHITEPAPER_DIR / "build_donor_pdf.py")], cwd=ROOT, check=True)
     return 0
 
 

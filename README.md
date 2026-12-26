@@ -36,6 +36,7 @@
 | [`docs/demand-test.md`](docs/demand-test.md) | **Proposed first phase:** four shuttles on bought wafers for about $2M, testing demand and who will fund open process research, with what an open fab costs beyond buying wafers |
 | [`docs/mask-shop-first.md`](docs/mask-shop-first.md) | **Option under study:** own the mask shop and rent the wafer line, with break-even volumes, days saved, and reviving an old mask writer as the first hardware project |
 | [`docs/public-fab-budget.md`](docs/public-fab-budget.md) | **What the open fab costs and buys:** one budget by location and demand, treating yearly support as funding for a public good |
+| [`docs/donor-executive-summary.md`](docs/donor-executive-summary.md) | **Two-page donor executive summary ([PDF](site/downloads/Universal-Foundries-Donor-Summary.pdf)):** five-year operating plan in two versions — Version A (Pocatello, Idaho brownfield + donated US IDM tools) vs. Version B (Kulim, Malaysia overseas hub), stage-gated from a $2M Phase 0 demand test |
 | [`docs/public-value-evidence.md`](docs/public-value-evidence.md) | **Evidence of public value:** what open design kits have produced, how other fields value open data, and how many users we would need |
 | [`docs/maker-demand.md`](docs/maker-demand.md) | **Who could fill the fab:** demand from the top down as AI makes design easier, how few people it takes, and when the fab runs out of room |
 | [`docs/node-tradeoff.md`](docs/node-tradeoff.md) | **Money against ambition:** what each process node from 180 to 28 nm costs to open and run, and what it buys |
@@ -139,6 +140,9 @@ python3 models/product_ladder.py
 
 # Pocatello operating break-even, donated/in-place 200 mm tools & overseas decision gates
 python3 models/pocatello_breakeven.py
+
+# Five-year donor operating plan: Version A (Idaho) vs. Version B (Overseas)
+python3 models/donor_summary.py
 
 # Output machine-readable JSON
 python3 models/foundry_model.py --json
