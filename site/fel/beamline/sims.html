@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<!-- Universal Foundries modifications to Amir Hirsch's beamline (see NOTICE). -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>xraylitho · all sims</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #0b0e14; color: #cdd6f4; font-family: system-ui, sans-serif; }
+    #app { display: flex; height: 100%; }
+    nav {
+      width: 220px; flex-shrink: 0; border-right: 1px solid #1e2430;
+      display: flex; flex-direction: column; padding: 12px 0;
+    }
+    nav .brand { padding: 4px 16px 14px; font-size: 15px; font-weight: 700; letter-spacing: 0.5px; }
+    nav .brand small { display: block; font-weight: 400; font-size: 11px; opacity: 0.55; margin-top: 2px; }
+    nav button.tab {
+      all: unset; cursor: pointer; padding: 10px 16px; font-size: 13px; line-height: 1.35;
+      border-left: 3px solid transparent; color: #aab3c5;
+    }
+    nav button.tab small { display: block; font-size: 11px; opacity: 0.55; }
+    nav button.tab:hover { background: #131826; color: #e2e8f4; }
+    nav button.tab.active { border-left-color: #73dcff; background: #131826; color: #fff; }
+    main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+    #sim-header { padding: 10px 16px; font-size: 13px; opacity: 0.75; border-bottom: 1px solid #1e2430; }
+    #view { flex: 1; position: relative; min-height: 0; }
+    #view canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    #controls {
+      display: flex; gap: 10px 18px; padding: 9px 16px; font-size: 12px; align-items: center;
+      border-top: 1px solid #1e2430; min-height: 26px; flex-wrap: wrap;
+    }
+    #controls label { display: flex; align-items: center; gap: 8px; }
+    #controls button { background: #1e2430; color: #cdd6f4; border: 1px solid #2c3444; border-radius: 4px; padding: 4px 12px; cursor: pointer; font-size: 12px; }
+    #controls button:hover { background: #2c3444; }
+    input[type=range] { width: 140px; }
+    .legend { display: inline-flex; align-items: center; gap: 6px; }
+    .legend i { width: 14px; height: 3px; display: inline-block; }
+    @media (max-width: 700px) {
+      #app { flex-direction: column; }
+      nav {
+        width: auto; min-height: 92px; border-right: 0; border-bottom: 1px solid #1e2430;
+        flex-direction: row; overflow-x: auto; padding: 8px 8px 0;
+      }
+      nav .brand { min-width: 128px; padding: 4px 10px 8px; }
+      nav button.tab {
+        min-width: 134px; padding: 8px 10px; border-left: 0; border-bottom: 3px solid transparent;
+      }
+      nav button.tab.active { border-left-color: transparent; border-bottom-color: #73dcff; }
+      #sim-header { font-size: 12px; line-height: 1.25; padding: 8px 10px; max-height: 62px; overflow: auto; }
+      #controls { gap: 12px; padding: 8px 10px; align-items: flex-start; max-height: 132px; overflow: auto; }
+      #controls label { flex-direction: column; align-items: flex-start; gap: 4px; }
+      input[type=range] { width: 116px; }
+    }
+  </style>
+</head>
+<body>
+<div id="app">
+  <nav id="tabs"></nav>
+  <main>
+    <div id="sim-header"></div>
+    <div id="view"></div>
+    <div id="controls"></div>
+  </main>
+</div>
+
+<script type="module">
+import mhd from './src/mhd.js';
+import mhd2d from './src/mhd2d.js';
+import lensing from './src/lensing.js';
+import cpa from './src/cpa.js';
+import wiggler from './src/wiggler.js';
+import fel from './src/fel.js';
+
+const sims = [mhd, mhd2d, lensing, cpa, wiggler, fel];
+const tabsEl = document.getElementById('tabs');
+const viewEl = document.getElementById('view');
+const headerEl = document.getElementById('sim-header');
+const controlsEl = document.getElementById('controls');
+
+const brand = document.createElement('div');
+brand.className = 'brand';
+brand.innerHTML = 'XRAYLITHO<small>x-ray litho physics, for mere mortals</small><small><a href="index.html" style="color:#73dcff">Main beamline</a> · <a href="../" style="color:#73dcff">Exposure lab</a></small>';
+tabsEl.appendChild(brand);
+
+let current = null;
+
+function activate(sim, btn) {
+  if (current) { current.dispose?.(); current = null; }
+  tabsEl.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  headerEl.textContent = sim.subtitle;
+  controlsEl.innerHTML = '';
+  viewEl.innerHTML = '';
+  const canvas = document.createElement('canvas');
+  viewEl.appendChild(canvas);
+  try {
+    current = sim.create(canvas, controlsEl);
+  } catch (error) {
+    viewEl.innerHTML = '<p style="margin:2rem">This view could not start. Check WebGL2 support or use the <a href="../" style="color:#73dcff">2D exposure lab</a>.</p>';
+    console.error(error);
+    return;
+  }
+  location.hash = sim.id;
+  requestAnimationFrame(() => btn.scrollIntoView({ block: 'nearest', inline: 'nearest' }));
+}
+
+const buttons = sims.map(sim => {
+  const btn = document.createElement('button');
+  btn.className = 'tab';
+  btn.innerHTML = `${sim.title}<small>${sim.tag}</small>`;
+  btn.addEventListener('click', () => activate(sim, btn));
+  tabsEl.appendChild(btn);
+  return btn;
+});
+
+const startIdx = Math.max(0, sims.findIndex(s => s.id === location.hash.slice(1)));
+activate(sims[startIdx], buttons[startIdx]);
+</script>
+
+</body>
+</html>

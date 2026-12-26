@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free-electron chip printer</title>
+<meta name="claude:search" content="A scroll-driven 3D fly-through of two free-electron laser lithography machines. It follows electrons through an accelerator and light through six mirrors, then dives into a mask that forms its own image. Readers scroll or press play, drag a light plane and add mask exposures. White architectural model with blue light and red electrons.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%2304f' d='M0 0h8v8H0z'/%3E%3Cpath fill='%23fff' d='M1 1h6L4 7z'/%3E%3C/svg%3E">
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage" aria-hidden="true"><div id="labels"></div><div id="veil"></div></div>
+<p id="status" role="status">Loading the 3D model. You can start reading now.</p>
+
+<main>
+<section class="ch first" id="start"><div class="card">
+  <h1>Printing chips with a <span class="whole">free-electron</span> laser</h1>
+  <p>Fly through two machines that we are designing in the open. One would mass-produce the finest chips. The other would print prototypes with no projection mirrors at all.</p>
+  <p class="note">Both are calculations and simulations. Nobody has built either one.</p>
+  <button id="play-first" class="solid" type="button">Play the tour</button>
+  <p class="hint">Or scroll at your own pace.</p>
+</div></section>
+
+<section class="ch" id="electrons"><div class="card">
+  <h2>Start with fast electrons</h2>
+  <p>A chain of 58 superconducting cavities pushes bunches of electrons to 850 MeV, close to the speed of light.</p>
+  <p>After making light, each bunch comes back through the same cavities half a beat late. It hands its energy to the next bunch, so most of the power is used again.</p>
+  <p class="note">Watch the bunches. Red ones are at full energy, and pale ones are just starting out or have given their energy back.</p>
+</div></section>
+
+<section class="ch" id="light"><div class="card">
+  <h2>Shake them until they shine</h2>
+  <p>Rows of magnets flip direction every 14 mm. The electrons weave from side to side and give off light.</p>
+  <p>The light pushes the electrons into thin sheets, and the sheets shine in step. The beam grows along the magnets until it is a laser.</p>
+  <p class="figure"><b>13.5 nm</b> The same colour of light today’s best chip printers use, about 40 times shorter than green light.</p>
+</div></section>
+
+<section class="ch" id="hall"><div class="card">
+  <h2>One laser feeds twelve printers</h2>
+  <p>Sharing the light spreads the cost of the accelerator across the whole hall.</p>
+  <div class="bars" role="group" aria-label="Wafers an hour for each printer">
+    <h3>Wafers an hour, each printer</h3>
+    <p><span>Our design</span><i style="width:100%" class="ours"></i><b>222</b></p>
+    <p><span>ASML High-NA</span><i style="width:78.8%"></i><b>175</b></p>
+  </div>
+  <div class="bars" role="group" aria-label="Estimated cost of one pass">
+    <h3>Estimated cost of one pass</h3>
+    <p><span>Our design</span><i style="width:61.7%" class="ours"></i><b>$37</b></p>
+    <p><span>ASML High-NA</span><i style="width:100%"></i><b>$60</b></p>
+  </div>
+  <p class="note">Our cost could be anywhere from $30 to $48. A more cautious ten-printer version comes to $53 against $59, and loses that lead if several things go wrong at once.</p>
+</div></section>
+
+<section class="ch" id="mirrors"><div class="card">
+  <h2>Six mirrors shrink the pattern</h2>
+  <p>Glass absorbs this light, so mirrors must do the work of lenses. The light bounces off a patterned mask, then off six curved mirrors that shrink the image onto the wafer.</p>
+  <p>Mask and wafer slide in opposite directions while a thin strip of light sweeps across the chip.</p>
+  <p class="figure"><b>8%</b> About how much light our model expects to survive the six mirrors. The finest lines would be about 8 nm, the same as High-NA.</p>
+  <p class="note">The blue paths are ray traced. We refitted a published Zeiss layout with an aperture of 0.22. Our design needs 0.55, with much larger mirrors.</p>
+</div></section>
+
+<section class="ch" id="catch"><div class="card">
+  <h2>The catch is the laser</h2>
+  <p>The tiny red cube is the strongest average power we have found published for a free-electron laser at this colour, about 0.25 W at FLASH in Hamburg.</p>
+  <p>The large cube shows our proposed laser’s calculated output of 18,600 W. In our conservative design, the twelve printers would need about 2,700 W with beam switching or 4,900 W with a fixed split.</p>
+  <p class="figure"><b>75,000×</b> The cubes compare proposed and measured laser power by volume. We would try to close that gap by recovering energy from the electrons. No one has shown that yet.</p>
+</div></section>
+
+<section class="ch" id="printer"><div class="card">
+  <h2>What if we drop the mirrors?</h2>
+  <p>The second machine holds a mask a few micrometres above the wafer and shines the laser straight through it. The mask forms the image by itself.</p>
+  <p>With no projection mirrors, far less light is wasted.</p>
+  <p class="figure"><b>0.015 W</b> We estimate this much laser power would supply the light for one 300 mm wafer layer in an hour. Moving and aligning the masks takes extra time. Lines would be 20 nm wide: coarser than the big machine, but fine enough for many prototypes.</p>
+  <p class="note">The gap is drawn thousands of times too large. A 2026 experiment has printed 40 nm patterns this way.</p>
+</div></section>
+
+<section class="ch dark" id="mask"><div class="card">
+  <h2>This mask looks like noise</h2>
+  <p>Each block is ruthenium, 10 nm wide and 45 nm tall. A computer chose where every one goes.</p>
+  <p>The metal delays the light as well as dimming it. Waves from thousands of gaps meet below, adding up in some places and cancelling in others.</p>
+  <p class="note">This is a real design from our simulation: a patch 1.3 µm wide. Blocks this small and tall are close to the limit of what has been made.</p>
+</div></section>
+
+<section class="ch dark" id="gap"><div class="card">
+  <h2>Follow the light down</h2>
+  <p>Under the mask the light is a scramble. It falls 2 µm and turns into wiring only as it reaches the wafer.</p>
+  <label for="depth">Distance below the mask: <output id="depth-out" for="depth">0 nm</output></label>
+  <input id="depth" type="range" min="0" max="2000" step="10" value="0">
+  <p class="pick">Mask</p>
+  <div class="row" id="which" role="group" aria-label="Choose a mask"></div>
+  <p class="note">Computed brightness from our wave simulation. One mask gives an uneven, incomplete picture.</p>
+</div></section>
+
+<section class="ch dark" id="exposures"><div class="card">
+  <h2>Four flashes make one layer</h2>
+  <p>We design the masks together, so each one fixes what the others miss. Add them one at a time or <a href="../">try the exposure lab</a>.</p>
+  <p class="pick">Masks used</p>
+  <div class="row" id="count" role="group" aria-label="Number of masks used"></div>
+  <p class="figure" aria-live="polite"><b id="wrong">77</b> <span id="wrong-text">of 4,096 spots print wrong with one mask. They are marked in red.</span></p>
+  <p class="note">Left: the light added up. Right: what prints at the best dose for that many masks. With all four, this patch still prints correctly with a dose error of up to about ±59%. Larger patches managed ±52 to 56%.</p>
+</div></section>
+
+<section class="ch" id="proof"><div class="card">
+  <h2>What still has to be proven</h2>
+  <p><b>The big machine</b> needs a laser far beyond any yet measured, and mirrors that stay accurate under its heat.</p>
+  <p><b>The small machine</b> needs three things:</p>
+  <ul>
+    <li>masks that nobody has made yet</li>
+    <li>a gap held to about 10 nm, and flashes lined up to about 2 nm</li>
+    <li>proof beyond the 10 µm patches we have simulated. A chip is millimetres wide</li>
+  </ul>
+  <p>We think the small one comes first. A test patch could fit at a laser that already runs, such as FERMI in Italy. We have not approached them.</p>
+</div></section>
+</main>
+
+<footer>
+  <div>
+    <h2>Check our work</h2>
+    <p><a href="../">Try the exposure lab</a> to change the gap, alignment and dose. The lab keeps a fixed threshold for all four flashes.</p>
+    <p>Our numbers come from code you can run, and the measurements from public sources. If you find a mistake, please <a href="https://github.com/universalfoundries/uf-xray/issues">tell us</a>.</p>
+  </div>
+  <ul>
+    <li><a href="https://github.com/universalfoundries/uf-xray/blob/main/lensless/README.md">Self-imaging masks</a> and how we tested them</li>
+    <li><a href="https://github.com/universalfoundries/uf-xray/blob/main/candidate/README.md">The twelve-printer design</a></li>
+    <li><a href="https://github.com/universalfoundries/uf-xray/blob/main/design/README.md">The cautious ten-printer design</a></li>
+    <li><a href="https://github.com/universalfoundries/uf-xray/blob/main/projector/README.md">Ray traces of the mirrors</a></li>
+    <li><a href="https://github.com/universalfoundries/uf-xray/blob/main/physics/source-evidence.md">Measured laser power</a>, with sources</li>
+    <li><a href="https://arxiv.org/abs/2605.21430">The 40 nm experiment</a> (preprint)</li>
+  </ul>
+  <p class="credit">This project extends <a href="https://amirhirsch.com/xraylitho/index.html">xraylitho</a> by Amir Hirsch. The machines are drawn as models, not to scale unless we say so. The mask, the light below it, the exposures and the ray paths come from our simulations. Code is under the Apache 2.0 license, by <a href="https://universalfoundries.org">Universal Foundries</a>.</p>
+</footer>
+
+<nav id="bar" aria-label="Tour controls">
+  <button id="back" type="button">Back</button>
+  <button id="play" type="button" aria-pressed="false">Play</button>
+  <button id="next" type="button">Next</button>
+  <span id="where">1 of 11</span>
+</nav>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

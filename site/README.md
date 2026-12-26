@@ -11,6 +11,7 @@ Static Three.js landing page, interactive 12-bay 3D concept-fab walkthrough, tra
 | [`die-size.html`](die-size.html) | Standardized die-size, reticle-packing, yield, and end-to-end cost-per-die trade study |
 | [`gtm.html`](gtm.html) | Go-to-market small-volume production ladder (Trickle-Fill → shared production reticles → dedicated cassettes) |
 | [`review.html`](review.html) | Invited LLM-assisted whitepaper review interview (`/review` + Cloudflare Workers AI + D1) |
+| [`fel/`](fel/index.html) | Free-electron laser research, including the [3D tour](fel/tour/index.html), exposure lab and [beamline](fel/beamline/index.html) |
 
 ## Preview Locally
 
@@ -18,6 +19,19 @@ Static Three.js landing page, interactive 12-bay 3D concept-fab walkthrough, tra
 python3 -m http.server 8000 -d site
 # Open http://localhost:8000
 ```
+
+## Refresh the FEL research demo
+
+The files in [`fel/`](fel/) are a static snapshot of [uf-xray](https://github.com/universalfoundries/uf-xray). Its pinned revision is in [`fel/source.txt`](fel/source.txt). This keeps the tour and the lab on the same mask data. The lab at `/fel/` runs on a 2D canvas. The tour at `/fel/tour/` uses WebGL2 and loads Three.js and fonts from public servers.
+
+Make changes in uf-xray first. From the root of this repository, replace `<revision>` with the reviewed uf-xray commit.
+
+```sh
+python3 scripts/sync_fel.py ../uf-xray <revision>
+python3 scripts/sync_fel.py ../uf-xray <revision> --check
+```
+
+Check the homepage links, lab, tour and beamline in the local preview. Commit the refreshed snapshot with its license and attribution. Normal site deployments include it without access to a second checkout.
 
 ## Redraw the Fab Tour for a New Plan
 

@@ -1,0 +1,12 @@
+uf-xray
+Copyright 2026 Universal Foundries contributors
+
+beamline/ is the work of Amir Hirsch, copied on 26 December 2026 from
+  https://amirhirsch.com/xraylitho/
+and included here under the Apache License 2.0 with the author's agreement.
+The first commit holds that copy unmodified. Later changes are by Universal Foundries
+contributors and appear in the commit history.
+
+patterning/henke.json is an excerpt of the atomic scattering factors of Henke, Gullikson and
+Davis (1993), published by Lawrence Berkeley National Laboratory's Center for X-Ray Optics:
+  https://henke.lbl.gov/optical_constants/

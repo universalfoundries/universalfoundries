@@ -1,0 +1,149 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1016">
+  <title>Lensless lithography lab · Universal Foundries</title>
+  <meta name="description" content="See how four patterned masks shape 13.5 nm free-electron laser light. Test the effect of spacing, drift and dose on a simulated 20 nm wiring pattern.">
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./lab.css">
+  <script type="module" src="./lab.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#experiment">Skip to experiment</a>
+  <header>
+    <nav class="frame" aria-label="Main">
+      <a class="brand" href="https://universalfoundries.org/"><img src="mark.svg" width="34" height="34" alt="">Universal Foundries</a>
+      <button id="menu" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="links">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <div id="links">
+        <a href="#experiment" aria-current="page">Exposure lab</a>
+        <a href="./tour/">3D tour</a>
+        <a href="./beamline/">Beamline</a>
+        <a href="./beamline/sims.html">Simulations</a>
+        <a class="source" href="https://github.com/universalfoundries/uf-xray">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 7-5 5 5 5M17.5 7l5 5-5 5M14 4l-4 16"/></svg>Research
+        </a>
+      </div>
+    </nav>
+  </header>
+  <main class="frame">
+    <div class="intro">
+      <div>
+        <p class="eyebrow"><svg viewBox="0 0 36 16" aria-hidden="true"><path d="M0 8h5c4 0 4-6 7-6s3 12 6 12 3-12 6-12 3 6 7 6h5"/></svg>Free-electron laser <span>/</span> 13.5 nm EUV</p>
+        <h1>Lensless lithography</h1>
+        <p>Combine four exposures to draw 20 nm wires with light. Move the mask and see where the pattern breaks.</p>
+      </div>
+      <a href="#method" class="about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5m0-3v.25"/></svg>How it works</a>
+    </div>
+
+    <section id="experiment" aria-label="Optical simulation">
+      <div class="viewer">
+        <div class="toolbar">
+          <div role="group" aria-label="Simulation view" class="switch">
+            <button type="button" data-view="light" aria-pressed="true">Light map</button>
+            <button type="button" data-view="cells" aria-pressed="false">Cell test</button>
+            <button type="button" data-view="errors" aria-pressed="false">Errors</button>
+          </div>
+          <button type="button" id="zoom" aria-pressed="false" title="Switch between the full field and the center detail">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/></svg><span>Full field</span>
+          </button>
+        </div>
+
+        <div id="viewport">
+          <div id="field">
+            <canvas id="image" width="512" height="512" aria-label="Simulated wafer after diffraction through the masks"></canvas>
+            <canvas id="target" width="64" height="64" aria-label="Intended wiring pattern"></canvas>
+            <div id="divider"><span><i></i><i></i><i></i></span></div>
+            <input id="compare" aria-label="Reveal target percentage" type="range" min="0" max="100" value="38">
+          </div>
+          <span class="tag" id="left-label">Target</span>
+          <span class="tag" id="right-label">Simulated light</span>
+          <div class="scale"><span id="bar"></span>100 nm</div>
+          <div id="loading" role="status">Computing light through four masks…</div>
+          <noscript>Enable JavaScript to run the optical model.</noscript>
+        </div>
+        <div class="key">
+          <span id="legend"><span>Low</span><i class="ramp"></i><span>High dose</span></span>
+          <span id="hint">Drag to compare</span>
+        </div>
+        <div id="stats" role="status" aria-live="polite" aria-atomic="true">
+          <div><span>Cell errors</span><div><strong id="wrong">–</strong> <span class="small">/ 4,096</span></div></div>
+          <div><span>Wire misses</span><strong id="missed">–</strong></div>
+          <div><span>Extra marks</span><strong id="extra">–</strong></div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="heading"><h2>Exposure settings</h2>
+          <button type="button" id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v6h6M4.5 11a8 8 0 1 1 2 7"/></svg>Reset</button>
+        </div>
+        <div class="row sequence">
+          <span id="mask-label">Masks exposed</span>
+          <output id="count">4 of 4</output>
+        </div>
+        <div class="masks" role="group" aria-labelledby="mask-label">
+          <button type="button" data-pass="1" aria-pressed="false" aria-label="First exposure only"><canvas width="48" height="32"></canvas><span>1</span></button>
+          <button type="button" data-pass="2" aria-pressed="false" aria-label="First two exposures"><canvas width="48" height="32"></canvas><span>2</span></button>
+          <button type="button" data-pass="3" aria-pressed="false" aria-label="First three exposures"><canvas width="48" height="32"></canvas><span>3</span></button>
+          <button type="button" data-pass="4" aria-pressed="true" aria-label="All four exposures"><canvas width="48" height="32"></canvas><span>4</span></button>
+        </div>
+        <button type="button" id="play" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8z"/></svg>
+          <span>Replay exposures</span>
+        </button>
+        <div class="knobs">
+          <div>
+            <div class="row"><label for="gap">Mask–wafer gap</label><output for="gap" id="gap-value">2,000 nm</output></div>
+            <input type="range" id="gap" min="1925" max="2075" step="1" value="2000">
+          </div>
+          <div>
+            <div class="row"><label for="drift">Lateral drift</label><output for="drift" id="drift-value">0 nm</output></div>
+            <input type="range" id="drift" min="0" max="24" step="1" value="0">
+          </div>
+          <div>
+            <div class="row"><label for="dose">Dose per exposure</label><output for="dose" id="dose-value">100%</output></div>
+            <input type="range" id="dose" min="25" max="300" step="1" value="100">
+          </div>
+        </div>
+        <div class="examples" role="group" aria-label="Example settings">
+          <span>Try</span>
+          <button type="button" data-example="gap">Gap +50 nm</button>
+          <button type="button" data-example="drift">Drift 12 nm</button>
+          <button type="button" data-example="dose">Low dose</button>
+        </div>
+      </div>
+    </section>
+    <p class="note">The simulation checks all 4,096 cell centers in a 1.28 µm square. Even a perfect score leaves wire edges, resist chemistry and yield untested.</p>
+
+    <section id="method" aria-labelledby="method-title">
+      <div>
+        <p class="eyebrow">Inside the model</p>
+        <h2 id="method-title">How four masks draw one layer</h2>
+        <p>A free-electron laser supplies extreme ultraviolet light. Each ruthenium mask changes the phase and brightness of the wave. As light crosses the vacuum gap, the waves spread and interfere, drawing a pattern without projection mirrors.</p>
+        <p>Each flash adds light to the same wafer. The four masks were designed together, so one pass can fill in the dim spots left by another. <a href="./tour/">See the machine in 3D</a>.</p>
+      </div>
+      <div class="notes">
+        <details open><summary>What counts as an error?</summary>
+          <p>Each 20 nm cell should hold a wire or a space. We average the light over its central 10 nm square. A missed wire falls below the threshold. An extra mark is a space that reaches it. The error view shows the entire field.</p>
+        </details>
+        <details><summary>How do the controls change the image?</summary>
+          <p>Gap changes the propagation distance for every mask. Drift moves the four exposures horizontally by equal steps, from zero on the first to the chosen distance on the fourth. Dose scales the incident energy per flash. The 3D tour picks a new dose at each step. Here the dose stays under your control. The threshold stays fixed at the midpoint between the dimmest wire and brightest space in the aligned, four-pass reference.</p>
+        </details>
+        <details><summary>What does the calculation assume?</summary>
+          <p>The model uses one wavelength, a repeating test pattern, 10 nm mask pixels and 45 nm of ruthenium. It propagates a scalar wave through eight slices of each mask on a 2.5 nm grid. The light map uses false color. The wiring is a random test pattern. No physical wafer was printed in this study.</p>
+          <p><a href="https://github.com/universalfoundries/uf-xray/tree/main/lensless">Read the self-imaging mask study</a> or <a href="https://github.com/universalfoundries/uf-xray/blob/main/lensless/layer.py">inspect the design code</a>.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer><div class="frame">
+    <a href="https://universalfoundries.org">Universal Foundries</a>
+    <span>Beamline adapted from <a href="https://amirhirsch.com/xraylitho/">Amir Hirsch’s xraylitho</a></span>
+    <span><a href="./license.txt">Apache 2.0</a> · <a href="./notice.txt">Credits</a></span>
+  </div></footer>
+</body>
+</html>

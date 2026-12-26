@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<!-- Universal Foundries revised the introduction to Amir Hirsch's tour. See NOTICE. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>xraylitho · x-ray FEL beamline</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #0b0e14; color: #cdd6f4; font-family: system-ui, sans-serif; }
+    #app { display: flex; flex-direction: column; height: 100%; }
+    header {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 14px; padding: 10px 16px;
+      border-bottom: 1px solid #1e2430;
+    }
+    header .brand { font-size: 15px; font-weight: 700; letter-spacing: 0.5px; white-space: nowrap; }
+    header .brand small { font-weight: 400; font-size: 11px; opacity: 0.55; margin-left: 8px; }
+    header .spacer { flex: 1; }
+    header a { color: #73dcff; font-size: 12px; text-decoration: none; white-space: nowrap; }
+    header a:hover { text-decoration: underline; }
+    .machineSeg {
+      display: flex; border: 1px solid #2c3444; border-radius: 6px; overflow: hidden;
+      white-space: nowrap; user-select: none;
+    }
+    .machineSeg button {
+      background: transparent; color: #aab3c5; border: none; padding: 4px 10px;
+      font-size: 11px; cursor: pointer; line-height: 1.3;
+    }
+    .machineSeg button + button { border-left: 1px solid #2c3444; }
+    .machineSeg button:hover { color: #cdd6f4; background: #131826; }
+    .machineSeg button.active { background: #1d2c44; color: #fff; }
+    .machineSeg button small { display: block; font-size: 9px; opacity: 0.6; }
+    #helpBtn {
+      background: #1e2430; color: #cdd6f4; border: 1px solid #2c3444; border-radius: 50%;
+      width: 24px; height: 24px; cursor: pointer; font-size: 13px; font-weight: 700; line-height: 1;
+    }
+    #helpBtn:hover { background: #2c3444; }
+    #view { flex: 1; position: relative; min-height: 0; }
+    #view canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    #controlsToggle {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      background: #10141e; color: #8fa0bd; border: none; border-top: 1px solid #1e2430;
+      width: 100%; padding: 5px 0; cursor: pointer; font-size: 11px; letter-spacing: 0.4px;
+    }
+    #controlsToggle:hover { background: #131826; color: #cdd6f4; }
+    #controls {
+      display: flex; gap: 24px; padding: 10px 16px; font-size: 12px; align-items: center;
+      border-top: 1px solid #1e2430; min-height: 26px; flex-wrap: wrap;
+    }
+    #controls.closed { display: none; }
+    #controls label { display: flex; align-items: center; gap: 8px; }
+    #controls button { background: #1e2430; color: #cdd6f4; border: 1px solid #2c3444; border-radius: 4px; padding: 4px 12px; cursor: pointer; font-size: 12px; }
+    #controls button:hover { background: #2c3444; }
+    input[type=range] { width: 140px; }
+    .legend { display: inline-flex; align-items: center; gap: 6px; }
+    .legend i { width: 14px; height: 3px; display: inline-block; }
+    #introModal {
+      position: fixed; inset: 0; z-index: 50;
+      background: rgba(4, 6, 10, 0.72); backdrop-filter: blur(3px);
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+    }
+    #introModal.hidden { display: none; }
+    #introModal .card {
+      max-width: 580px; background: #10141e; border: 1px solid #2c3444; border-radius: 12px;
+      padding: 26px 30px; font-size: 15px; line-height: 1.65; box-shadow: 0 12px 48px rgba(0,0,0,0.6);
+    }
+    #introModal h2 { margin: 0 0 4px; font-size: 20px; letter-spacing: 0.4px; }
+    #introModal h2 small { display: block; font-size: 12px; font-weight: 400; opacity: 0.55; margin-top: 3px; letter-spacing: 0; }
+    #introModal p { margin: 14px 0; opacity: 0.9; }
+    #introModal .hint { font-size: 13px; opacity: 0.65; }
+    #introModal .machineRow { display: flex; align-items: center; gap: 10px; margin: 14px 0 6px; font-size: 13px; color: #aab3c5; }
+    #introModal .machineSeg { flex: 1; }
+    #introModal .machineSeg button { flex: 1; padding: 8px 10px; font-size: 13px; }
+    #introModal .go {
+      background: #1d2c44; color: #fff; border: 1px solid #73dcff; border-radius: 6px;
+      padding: 8px 22px; cursor: pointer; font-size: 14px; font-weight: 600; margin-top: 6px;
+    }
+    #introModal .go:hover { background: #24405f; }
+    @media (max-width: 700px) {
+      header { gap: 8px; }
+      header .brand small { display: none; }
+      #controls { gap: 12px; padding: 8px 10px; align-items: flex-start; max-height: 132px; overflow: auto; }
+      #controls label { flex-direction: column; align-items: flex-start; gap: 4px; }
+      input[type=range] { width: 116px; }
+    }
+  </style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand">XRAYLITHO<small>x-ray litho physics, for mere mortals</small></div>
+    <div class="spacer"></div>
+    <div class="machineSeg" id="machineSwitch" title="pick the accelerator (links: #erl, #ring)">
+      <button data-m="wf">wakefield</button>
+      <button data-m="erl">ERL</button>
+      <button data-m="ring">ring</button>
+    </div>
+    <button id="helpBtn" title="what is this?">?</button>
+    <a href="sims.html">All sims</a>
+    <a href="../">Exposure lab</a>
+  </header>
+  <main id="view"></main>
+  <button id="controlsToggle">⚙ controls ▾</button>
+  <div id="controls"></div>
+</div>
+
+<div id="introModal" class="hidden">
+  <div class="card">
+    <h2>X-ray FEL beamline for lithography<small>xraylitho · x-ray litho physics, for mere mortals</small></h2>
+    <p id="introText">Follow an electron bunch from the injector through the magnets that produce light. Compare plasma wakefield stages with an energy-recovery linac (<b>#erl</b>) and a storage ring (<b>#ring</b>). You can switch machines at any step.</p>
+    <p>The plots estimate wavelength and, for single-pass beams with small enough energy spread, amplification. The purple cone shows the proposed path to the mask. Delivering enough light to print a wafer remains an open question.</p>
+    <div class="machineRow">
+      <span>accelerator:</span>
+      <div class="machineSeg" id="machineSwitchIntro">
+        <button data-m="wf">wakefield<small>cm-scale, violent</small></button>
+        <button data-m="erl">ERL linac<small>km-scale, calm</small></button>
+        <button data-m="ring">storage ring<small>SSMB, patient</small></button>
+      </div>
+    </div>
+    <p class="hint">Each tour step plays out, then waits for you — hit "continue" when you've read it (or scrub the timeline / jump between stops anytime; "scroll mode" steps with the mouse wheel instead). Drag to rotate, shift-drag to pan, scroll to zoom. Hover the graphs to highlight that spot in the scene, and reopen this intro anytime with the [?] up top.</p>
+    <button class="go" id="introGo">start the tour →</button>
+  </div>
+</div>
+
+<script type="module">
+import fel from './src/fel.js';
+
+const viewEl = document.getElementById('view');
+const canvas = document.createElement('canvas');
+viewEl.appendChild(canvas);
+let sim;
+try {
+  sim = fel.create(canvas, document.getElementById('controls'));
+} catch (error) {
+  viewEl.innerHTML = '<p style="margin:2rem">This 3D view needs WebGL2. You can still use the <a href="../" style="color:#73dcff">2D exposure lab</a>.</p>';
+  for (const id of ['controlsToggle', 'controls', 'machineSwitch', 'helpBtn']) document.getElementById(id).remove();
+  throw error;
+}
+
+const machineBtns = [...document.querySelectorAll('.machineSeg button')];
+machineBtns.forEach(b => b.addEventListener('click', () => sim.setMachine(b.dataset.m)));
+const showMachine = m => machineBtns.forEach(b => b.classList.toggle('active', b.dataset.m === m));
+sim.onMachineChange(m => {
+  showMachine(m);
+  history.replaceState(null, '', m === 'wf' ? location.pathname + location.search : '#' + m);
+});
+const hashMachine = () => location.hash === '#erl' ? 'erl' : location.hash === '#ring' ? 'ring' : 'wf';
+window.addEventListener('hashchange', () => sim.setMachine(hashMachine()));
+showMachine(hashMachine());
+if (hashMachine() !== 'wf') sim.setMachine(hashMachine());
+
+const controlsEl = document.getElementById('controls');
+const controlsToggle = document.getElementById('controlsToggle');
+const setControls = open => {
+  controlsEl.classList.toggle('closed', !open);
+  controlsToggle.textContent = open ? '⚙ controls ▾' : '⚙ controls ▸';
+};
+controlsToggle.addEventListener('click', () => setControls(controlsEl.classList.contains('closed')));
+if (matchMedia('(max-width: 700px)').matches) setControls(false);
+
+const modal = document.getElementById('introModal');
+const openModal = () => modal.classList.remove('hidden');
+const closeModal = () => modal.classList.add('hidden');
+document.getElementById('helpBtn').addEventListener('click', openModal);
+document.getElementById('introGo').addEventListener('click', closeModal);
+modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+openModal();
+</script>
+
+</body>
+</html>
